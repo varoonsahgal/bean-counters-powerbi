@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 1 · Green Beans · Bean Counters</title>
-<meta name="description" content="Raw beans arrive in sacks: lumpy, dusty, mislabelled. Today you inspect them, sort them and load them. That means Power BI&#39;s moving parts, Get Data, Power Query, and the habit that separates hobby reports from production ones: doing the work in the right place.">
+<meta name="description" content="Raw beans arrive lumpy, dusty and mislabelled. Today you meet Power BI&#39;s moving parts, then inspect, sort and load the data in Power Query, doing each job in the right place.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Day 1 · Green Beans · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 1 · Connect &amp; shape · Unroasted</div>
         <h1>Day 1 · Green Beans</h1>
-        <p class="subtitle">Raw beans arrive in sacks: lumpy, dusty, mislabelled. Today you inspect them, sort them and load them. That means Power BI&#39;s moving parts, Get Data, Power Query, and the habit that separates hobby reports from production ones: doing the work in the right place.</p>
+        <p class="subtitle">Raw beans arrive lumpy, dusty and mislabelled. Today you meet Power BI&#39;s moving parts, then inspect, sort and load the data in Power Query, doing each job in the right place.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6.5 hours</span>
@@ -194,12 +194,12 @@
 
 <p>By the end of today you can:</p>
 <ul>
-<li>explain what Power BI Desktop, the service, a semantic model, a report, a dashboard and an app each are, and who uses which</li>
-<li>pick a storage mode deliberately, and explain what you give up with each one</li>
-<li>connect to files through a parameterised path, combine a folder safely, and spot trap files</li>
-<li>clean real-world text, dates and duplicates in Power Query, and read the M it writes for you</li>
-<li>reshape wide data into long data, and separate staging queries from the queries that load</li>
-<li>explain query folding, check whether it's happening, and say why heavy transformation belongs upstream</li>
+<li>name Power BI's moving parts (Desktop, the service, semantic model, report, dashboard, app) and say who uses each → <a href="#the-power-bi-landscape">the landscape</a></li>
+<li>choose a storage mode on purpose, and say what each one costs you → <a href="#getting-data-in">getting data in</a></li>
+<li>connect to a folder through a parameter, combine it safely and catch trap files → <a href="lab-1-1.html">Lab 1.1</a></li>
+<li>clean messy text, dates and duplicates in Power Query, and read the M it writes for you → <a href="lab-1-2.html">Lab 1.2</a></li>
+<li>unpivot wide data, reconcile it to the source, and keep staging queries out of the model → <a href="lab-1-3.html">Lab 1.3</a></li>
+<li>predict, prove and fix query folding, and explain why heavy work belongs upstream → <a href="lab-1-4.html">Lab 1.4</a></li>
 </ul>
 <h2 id="the-power-bi-landscape">The Power BI landscape</h2>
 <p>Power BI isn't one program. It's a set of tools that hand work to each other.</p>
@@ -242,7 +242,7 @@
 </figure>
 
 <p><strong>The four artifacts</strong> people mean when they say "a Power BI":</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Artifact</th>
@@ -272,10 +272,10 @@
 <td>Most consumers. This is the front door.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A good team builds <strong>few models and many reports</strong>. One well-built <code>Bean Counter Sales</code> model can feed the executive report, the store manager report and the finance budget report. Building a separate model for each report is how organisations end up with seven different definitions of "revenue".</p>
 <h3 id="licensing-in-one-table-late-2026">Licensing in one table (late 2026)</h3>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>License</th>
@@ -310,16 +310,16 @@
 <td>Enterprise distribution</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">Prices change, but the rules rarely do</span></p>
 <p>Microsoft raised Pro and PPU list prices in April 2025. Check your agreement for current pricing. The rule that matters for design is the last column: sharing needs either <strong>everyone on Pro/PPU</strong>, or <strong>content hosted on large-enough capacity</strong>.</p>
 </div>
 <h3 id="where-power-bi-sits-in-a-data-platform">Where Power BI sits in a data platform</h3>
-<p>In a mature organisation, Power BI is the <strong>semantic and presentation layer</strong>. It isn't the ETL engine. Data is extracted, cleaned and conformed upstream, in a warehouse, lakehouse, dbt project or pipeline. Power BI then models it, adds business logic in DAX, and presents it. That's the theme of today's last session, and it shapes every decision you'll make this week.</p>
+<p>In a mature organisation, Power BI is the <strong>semantic and presentation layer</strong>. It isn't the ETL engine (ETL: <em>extract, transform, load</em>, the machinery that moves and cleans data). Data is extracted, cleaned and conformed upstream, in a warehouse, lakehouse, dbt project or pipeline. Power BI then models it, adds business logic in DAX, and presents it. That idea is today's last session, and it shapes every decision you'll make this week.</p>
 <h2 id="getting-data-in">Getting data in</h2>
 <p>Power BI has hundreds of connectors, but every connection makes the same big choice: <strong>where does the data live while people use the report?</strong></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Storage mode</th>
@@ -332,7 +332,7 @@
 <tbody>
 <tr>
 <td><strong>Import</strong></td>
-<td>Compressed in the model (VertiPaq)</td>
+<td>Compressed in the model's in-memory engine (VertiPaq)</td>
 <td>⚡ Fastest</td>
 <td>As of last refresh (up to 8/day on Pro, 48/day on Premium)</td>
 <td>Model size limits, refresh windows</td>
@@ -366,7 +366,7 @@
 <td>You can't add tables. You can add report-level measures.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Composite models</strong> mix modes, for example an imported <code>Sales</code> history and a DirectQuery <code>Inventory</code> table, or your own table added to a published model.</p>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Why Import is the default answer</span></p>
@@ -382,7 +382,7 @@
 <li><strong>TMDL</strong> shows the whole model as code, which you can script and diff (Day 5).</li>
 </ul>
 <h2 id="power-query-the-shaping-engine">Power Query, the shaping engine</h2>
-<p>Power Query is the <strong>ETL inside Power BI</strong> (also in Excel, Dataflows and Fabric). You click buttons. Power Query records each click as an <strong>applied step</strong>, written in a functional language called <strong>M</strong>.</p>
+<p>Power Query is the <strong>ETL inside Power BI</strong> (it's also in Excel, Dataflows and Fabric). You click buttons, and Power Query records each click as an <strong>applied step</strong>, written in a functional language called <strong>M</strong>.</p>
 <ul>
 <li>Every step is a formula you can see in the <strong>formula bar</strong>, and every query is a <code>let … in</code> expression you can see in the <strong>Advanced Editor</strong>.</li>
 <li>Steps run <strong>top to bottom on every refresh</strong>, not just once. Cleaning in Power Query is repeatable, unlike cleaning in Excel by hand.</li>
@@ -401,9 +401,9 @@
 <p>The status bar says <em>"Column profiling based on top 1000 rows"</em>. Click it and switch to <strong>entire data set</strong> when you need the truth. In Lab 1.1 the guest orders, online orders and ship dates don't spread evenly through the file. A 1,000-row sample tells a very different story from the full 383,088 rows.</p>
 </div>
 <h3 id="types-and-locale">Types and locale</h3>
-<p>Every column needs a deliberate <strong>data type</strong>. Power Query auto-adds a <em>Changed Type</em> step after promoting headers, but it guesses from the first 200 rows, using <strong>your PC's locale</strong>. A date like <code>03/04/2025</code> is the 4<sup>th</sup> of March in the US and the 3<sup>rd</sup> of April in the UK. When a source uses a different convention, use <strong>Change Type → Using Locale…</strong> and say what the <em>source</em> means.</p>
+<p>Every column needs a deliberate <strong>data type</strong>. Power Query adds a <em>Changed Type</em> step after promoting headers, but it guesses the types from the first 200 rows, using <strong>your PC's locale</strong>. A date like <code>03/04/2025</code> is the 4<sup>th</sup> of March in the US and the 3<sup>rd</sup> of April in the UK. When a source uses a different convention, use <strong>Change Type → Using Locale…</strong> and say what the <em>source</em> means.</p>
 <h2 id="reshaping">Reshaping</h2>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>You have…</th>
@@ -433,7 +433,7 @@
 <td><strong>Group By</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Two habits that keep a Power Query project sane:</p>
 <ol>
 <li><strong>Staging vs model queries.</strong> A <em>staging</em> query does a shared job, like reading and typing the raw sales folder. The <em>model</em> queries that load into the model <strong>reference</strong> it. Turn off <strong>Enable load</strong> on staging queries so they don't become tables in your model.</li>
@@ -500,7 +500,7 @@
 </details>
 <details class="question">
 <summary><span class="ttl">2. Import or DirectQuery: a 6 GB sales history refreshed nightly, viewed by 400 people every morning?</span></summary>
-<p><strong>Import</strong>, unless policy forbids copying the data. Nightly freshness is fine, it's the fastest option for 400 concurrent users, and it puts no load on the source during business hours. Use incremental refresh (Day 5) to make the nightly refresh cheap.</p>
+<p><strong>Import</strong>, unless policy forbids copying the data. Nightly freshness is enough, Import is the fastest option for 400 people at once, and it puts no load on the source during business hours. Incremental refresh (Day 5) keeps the nightly refresh cheap.</p>
 </details>
 <details class="question">
 <summary><span class="ttl">3. True or false: if <em>View Native Query</em> is greyed out on the last step, nothing in the query folded.</span></summary>
@@ -515,8 +515,9 @@
 <p>Profiling defaults to the <strong>top 1,000 rows</strong>. Switch the status-bar setting to <em>Column profiling based on entire data set</em>.</p>
 </details>
 <h2 id="wrap-and-catch-up">Wrap and catch-up</h2>
-<p><strong>Done today:</strong> a parameterised Power Query project that loads seven clean tables. Save it as <code>BeanCounter_Day1.pbix</code>.</p>
-<p><strong>Behind?</strong> Day 2 starts from the <strong>clean</strong> files. In <a href="lab-2-1.html">Lab 2.1</a> you point <code>DataFolder</code> at <code>C:\BeanCounter\clean\</code> and continue from there. Nobody gets left on Day 1.</p>
+<p><strong>Done today:</strong> a parameterised Power Query project that loads seven clean tables, saved as <code>BeanCounter_Day1.pbix</code>.</p>
+<p><strong>Behind?</strong> Day 2 can start from the <strong>clean</strong> files. <a href="lab-2-1.html">Lab 2.1</a> shows how: point <code>DataFolder</code> at <code>C:\BeanCounter\clean\</code> and carry on. Nobody gets left on Day 1.</p>
+<p><strong>Next:</strong> <a href="day2.html">Day 2 · The Roast</a>, where the seven tables become a star schema.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="mac.html"><div class="dir">← Previous</div><div class="ttl">The Mac test kitchen</div></a>
         <a class="next" href="lab-1-1.html"><div class="dir">Next →</div><div class="ttl">Lab 1.1 · The receiving dock</div></a>
@@ -536,6 +537,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

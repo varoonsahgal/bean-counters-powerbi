@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 4 · The Pour · Bean Counters</title>
-<meta name="description" content="A great espresso poured into a paper cup still tastes like a paper cup. Today the model you built and the measures you wrote turn into pages people actually read: designed for a reader, honest about the numbers, quick to answer the next question, and usable by everyone.">
+<meta name="description" content="Great espresso in a paper cup still tastes like the cup. Today your model and measures become pages people read: designed for a reader, honest with the numbers, and usable by everyone.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Day 4 · The Pour · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 4 · Visualize · Dark roast</div>
         <h1>Day 4 · The Pour</h1>
-        <p class="subtitle">A great espresso poured into a paper cup still tastes like a paper cup. Today the model you built and the measures you wrote turn into pages people actually read: designed for a reader, honest about the numbers, quick to answer the next question, and usable by everyone.</p>
+        <p class="subtitle">Great espresso in a paper cup still tastes like the cup. Today your model and measures become pages people read: designed for a reader, honest with the numbers, and usable by everyone.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6.5 hours</span>
@@ -188,22 +188,22 @@
 <li><span class="t">13:55 – 14:20</span><span class="a"><a href="#bookmarks-buttons-and-field-parameters">Bookmarks, buttons &amp; field parameters</a></span><span class="d">Letting the reader change the question without a new page for every variation</span></li>
 <li class="brk"><span class="t">14:20 – 14:35</span><span class="a">Break</span></li>
 <li><span class="t">14:35 – 15:35</span><span class="a"><a href="lab-4-3.html">Lab 4.3 · The heat check</a></span><span class="d">A bookmark toggle, a metric switcher, and a scatter that proves the weather sells iced drinks</span></li>
-<li><span class="t">15:35 – 15:55</span><span class="a"><a href="#performance-and-accessibility">Performance &amp; accessibility</a></span><span class="d">Performance Analyzer, alt text, tab order, contrast, never colour alone, mobile layout</span></li>
+<li><span class="t">15:35 – 15:55</span><span class="a"><a href="#performance-and-accessibility">Performance &amp; accessibility</a></span><span class="d">Performance analyzer, alt text, tab order, contrast, never colour alone, mobile layout</span></li>
 <li><span class="t">15:55 – 16:35</span><span class="a"><a href="lab-4-4.html">Lab 4.4 · Quality control</a></span><span class="d">Time your visuals, audit accessibility, critique and redesign a deliberately bad page</span></li>
 <li><span class="t">16:35 – 16:45</span><span class="a"><a href="#knowledge-check">Knowledge check &amp; wrap</a></span></li>
 </ul>
 
 <p>By the end of today you can:</p>
 <ul>
-<li>start a report from the reader's question, and sketch it before you build it</li>
-<li>choose a visual by the question it answers, not by what looks impressive</li>
-<li>use colour deliberately and apply it everywhere at once with a theme file</li>
-<li>build interactions readers understand: slicers, cross-filtering, drill-down, drill-through and report-page tooltips</li>
-<li>let readers switch metrics and views with bookmarks, buttons and field parameters</li>
-<li>find slow visuals with Performance Analyzer, and make a report usable with a keyboard, a screen reader and a phone</li>
+<li>sketch a page from the reader's question, with the 3-second answer top left (<a href="lab-4-1.html">Lab 4.1</a>)</li>
+<li>apply a theme, and use conditional formatting so the exceptions find the reader (<a href="lab-4-1.html">Lab 4.1</a>)</li>
+<li>give readers the next click: drill-through, report-page tooltips, drill-down and edit interactions (<a href="lab-4-2.html">Lab 4.2</a>)</li>
+<li>let readers change the question themselves with bookmarks and field parameters (<a href="lab-4-3.html">Lab 4.3</a>)</li>
+<li>put a number on a pattern with a scatter chart and a DAX query (<a href="lab-4-3.html">Lab 4.3</a>)</li>
+<li>time a page with Performance analyzer, make it work by keyboard, screen reader and phone, and spot a chart that misleads (<a href="lab-4-4.html">Lab 4.4</a>)</li>
 </ul>
 <h2 id="design-before-pixels">Design before pixels</h2>
-<p>Most bad reports aren't bad because of the tool. They're bad because somebody opened a blank canvas and started dragging fields. Before you touch Desktop, answer three questions on paper:</p>
+<p>Most bad reports aren't the tool's fault. Somebody opened a blank canvas and started dragging fields. Before you touch Desktop, answer three questions on paper:</p>
 <ol>
 <li><strong>Who reads this?</strong> The COO on a phone at 7:30am needs something different from a store manager planning next week's rota.</li>
 <li><strong>What decision does it support?</strong> "Which stores need a visit this week" is a decision. "Sales dashboard" is not.</li>
@@ -211,8 +211,8 @@
 </ol>
 <p>For Bean Counter's exec page, the answers are: the leadership team; "are we on track for the year, and where aren't we?"; and "open the store that's off track".</p>
 <h3 id="the-3-30-300-rule">The 3-30-300 rule</h3>
-<p>A useful design heuristic says a report should work at three speeds:</p>
-<table>
+<p>A useful rule of thumb says a report should work at three speeds:</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Time</th>
@@ -237,10 +237,10 @@
 <td>Drill-through pages, tooltips and detail tables, one click away and not on the front page</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The most common failure is putting the 300-second detail on the 3-second page. A 40-row table on the landing page means nobody gets past second three.</p>
 <h3 id="layout-follows-the-eye">Layout follows the eye</h3>
-<p>Readers of left-to-right languages scan a page roughly in a <strong>Z</strong>: top left, across, down to the left, across again. Put the most important thing where the eye lands first. Group related visuals, align them to a grid, and leave white space. Space is free, and it's what makes a page look calm rather than crowded.</p>
+<p>Readers of left-to-right languages scan a page roughly in a <strong>Z</strong>: top left, across, down to the left, across again. Put the most important thing where the eye lands first. Group related visuals, align them to a grid, and leave white space. Space is free, and it makes a page look calm rather than crowded.</p>
 <figure class="diagram">
 <svg viewBox="0 0 760 330" role="img" aria-label="Wireframe of the executive page: a title bar with Fiscal Year and Channel slicers; a row of five KPI cards; below, a wide line chart of Net Sales against prior year on the left and a Region and Store matrix on the right. Numbered badges show the Z-shaped reading order: title, slicers, KPI cards, trend, matrix.">
 <rect x="10" y="10" width="740" height="310" rx="14" fill="var(--surface-2)" stroke="var(--line-2)"/>
@@ -283,7 +283,7 @@
 </div>
 <h2 id="choosing-the-right-visual">Choosing the right visual</h2>
 <p>Pick the visual from the <strong>question</strong>, not from the gallery. Almost every business question is one of six kinds:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>The question is about…</th>
@@ -330,11 +330,11 @@
 <td>A table as the landing page</td>
 </tr>
 </tbody>
-</table>
-<p>And for the single most important number: a <strong>card</strong>. The current card visual (generally available since November 2025; the original is now called the <em>legacy</em> card) can hold several values in one container, each with reference labels such as "vs PY". Recent releases also let a card carry a small trend chart under the value. If your version can't, a slim line chart directly beneath the card does the same job.</p>
+</table></div>
+<p>For the single most important number, use a <strong>card</strong>. The current card visual has been generally available since November 2025, and the original is now called the <em>legacy</em> card. It holds several values in one container, each with <strong>reference labels</strong>: smaller secondary values such as "vs PY". Recent releases also let a card carry a small trend chart under the value. If your version can't, a slim line chart directly beneath the card does the same job.</p>
 <div class="admonition warning">
 <p class="admonition-title"><span class="ttl">Truncated axes lie</span></p>
-<p>A bar's length is how the eye reads its value. Start a bar chart's axis at 65% and an 84% bar looks <em>nine times</em> the size of a 67% bar. Bars and columns start at zero, always. Lines and scatter plots may zoom in, because there you read position, not length. You'll catch this one red-handed in Lab 4.4.</p>
+<p>The eye reads a bar's value from its length. Start a bar chart's axis at 65% and an 84% bar looks <em>nine times</em> the size of a 67% bar. Bars and columns start at zero, always. Lines and scatter plots may zoom in, because there you read position, not length. You'll catch this one red-handed in Lab 4.4.</p>
 </div>
 <h3 id="colour-with-a-job">Colour with a job</h3>
 <p>Colour is the strongest signal on the page, so use it sparingly and on purpose:</p>
@@ -357,14 +357,19 @@
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Three layers decide how a visual looks, and the most specific one wins: the <strong>theme</strong>, then any <strong>style preset</strong> you pick for that visual (named combinations of formatting such as "minimal" layouts for buttons, slicers and charts, which arrived with the modern visual defaults), then whatever you change by hand in the <strong>Format</strong> pane.</p>
+<p>Three layers decide how a visual looks, and the most specific one wins:</p>
+<ol>
+<li>the <strong>theme</strong>, for the whole report</li>
+<li>any <strong>style preset</strong> you pick for that visual: a named bundle of formatting, such as a "minimal" layout for buttons, slicers and charts, which arrived with the modern visual defaults</li>
+<li>whatever you change by hand in the <strong>Format</strong> pane</li>
+</ol>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">2026 defaults</span></p>
 <p>New reports now start on a more modern base theme with refreshed visual defaults, and the theme formatting panes moved out of preview in 2026. Reports created earlier keep their old look until you change the theme. If a screenshot in a blog post looks different from your screen, that's usually why.</p>
 </div>
 <h2 id="interactivity">Interactivity</h2>
 <h3 id="slicers-or-the-filter-pane">Slicers or the filter pane?</h3>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -389,10 +394,10 @@
 <td>Visual, page or all pages</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Power BI has several slicer types: the classic slicer (list, dropdown, between), the <strong>button slicer</strong>, the <strong>list slicer</strong>, and the <strong>text slicer</strong> for search-style filtering. They all do the same job: put a filter in the reader's hands.</p>
 <h3 id="every-visual-talks-to-every-other-visual">Every visual talks to every other visual</h3>
-<p>Click a bar and the rest of the page responds. Columns and bars <strong>highlight</strong> (the selected part darkens and the rest fades), and most other visuals <strong>filter</strong>. You control this per pair of visuals with <strong>Format → Edit interactions</strong>. Select the source visual, then pick <em>Filter</em>, <em>Highlight</em> or <em>None</em> on each target. Use <em>None</em> when a visual is context that shouldn't move, such as a company-wide total next to a store breakdown.</p>
+<p>Click a bar and the rest of the page responds. Columns and bars <strong>highlight</strong> (the selected part darkens and the rest fades), and most other visuals <strong>filter</strong>. You control this for each pair of visuals with <strong>Format → Edit interactions</strong>: select the source visual, then pick <em>Filter</em>, <em>Highlight</em> or <em>None</em> on each target. Use <em>None</em> when a visual is context that shouldn't move, such as a company-wide total next to a store breakdown.</p>
 <h3 id="drill-down-vs-drill-through">Drill-down vs drill-through</h3>
 <figure class="diagram">
 <svg viewBox="0 0 760 190" role="img" aria-label="Drill-down moves down a hierarchy inside the same visual, from fiscal year to quarter to month. Drill-through jumps from a store row on one page to a separate Store Detail page filtered to that store.">
@@ -420,10 +425,10 @@
 </figure>
 
 <h3 id="report-page-tooltips">Report-page tooltips</h3>
-<p>Hovering shows a tooltip. By default it lists the values under the mouse. A <strong>report-page tooltip</strong> replaces that with a whole small page of visuals, filtered to whatever you're hovering over. Hover over Capitol Hill and see its hourly sales pattern without leaving the page. It's the cheapest 300-second detail there is: no click, no new page, gone when the mouse moves.</p>
+<p>Hovering shows a tooltip, which by default lists the values under the mouse. A <strong>report-page tooltip</strong> replaces that list with a small page of visuals, filtered to whatever you're hovering over. Hover over Capitol Hill and see its hourly sales pattern without leaving the page. It's the cheapest 300-second detail there is: no click, no new page, gone when the mouse moves.</p>
 <h2 id="bookmarks-buttons-and-field-parameters">Bookmarks, buttons and field parameters</h2>
-<p>Sooner or later someone asks for "the same chart, but by orders instead of sales", then "by channel instead of region". Don't build twelve pages. You have three tools:</p>
-<table>
+<p>Sooner or later someone asks for "the same chart, but by orders instead of sales", then "by channel instead of region". Don't build twelve pages. Use these three tools:</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Tool</th>
@@ -448,9 +453,9 @@
 <td>Metric switchers and dimension switchers in <em>one</em> visual</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The <strong>page navigator</strong> and <strong>bookmark navigator</strong> (<strong>Insert → Buttons → Navigator</strong>) build a row of buttons automatically and keep it up to date when you add pages or bookmarks.</p>
-<p>Field parameters are created with <strong>Modeling → New parameter → Fields</strong> and have been generally available since July 2025. Behind the dialog is a DAX table you can read and edit:</p>
+<p>You create field parameters with <strong>Modeling → New parameter → Fields</strong>. They've been generally available since July 2025. Behind the dialog is a DAX table you can read and edit:</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Metric <span class="tok-op">=</span> {
     ( <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales]</span> ), <span class="tok-n">0</span> ),
     ( <span class="tok-s">&quot;Orders&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Orders]</span> ), <span class="tok-n">1</span> ),
@@ -463,17 +468,23 @@
 </div>
 <h2 id="performance-and-accessibility">Performance and accessibility</h2>
 <h3 id="find-the-slow-visual-dont-guess">Find the slow visual, don't guess</h3>
-<p><strong>Optimize → Performance analyzer → Start recording → Refresh visuals</strong> times every visual on the page and splits each time into:</p>
+<p><strong>Optimize → Performance analyzer → Start recording → Refresh visuals</strong> times every visual on the page and splits each visual's time into three parts:</p>
 <ul>
 <li><strong>DAX query</strong>: the time the engine took. Large here means a heavy measure or a big model scan.</li>
 <li><strong>Visual display</strong>: the time drawing took. Large here means too many points or a complex custom visual.</li>
-<li><strong>Other</strong>: waiting for other visuals in the queue. Many visuals on one page all wait for each other.</li>
+<li><strong>Other</strong>: waiting for other visuals in the queue. The more visuals on a page, the more they wait for each other.</li>
 </ul>
 <p>Expand any visual and choose <strong>Run in DAX query view</strong> (or <strong>Copy query</strong>) to get the exact query it sent. You can then test and tune it in DAX query view, the same place you tested measures on Day 3.</p>
-<p>The usual culprits are predictable: too many visuals on one page (each one sends at least one query), a table of every sales line, measures that iterate over big tables in every cell of a large matrix, and "show items with no data" on high-cardinality fields.</p>
+<p>The usual culprits are predictable:</p>
+<ul>
+<li>too many visuals on one page (each one sends at least one query)</li>
+<li>a table of every sales line</li>
+<li>measures that iterate over big tables in every cell of a large matrix</li>
+<li><em>Show items with no data</em> turned on for a field with many distinct values</li>
+</ul>
 <h3 id="everyone-can-read-it">Everyone can read it</h3>
 <p>Accessibility isn't a separate project. It's a handful of habits:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Habit</th>
@@ -506,9 +517,9 @@
 <td>Built in, so keep visuals simple enough for it to make sense</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="phones">Phones</h3>
-<p><strong>View → Mobile layout</strong> gives each page a phone-shaped canvas. You drag the visuals you want onto it, in the order you want, and can format them differently there. It's the same visuals and the same model in a different arrangement, so plan it for the 3-second layer only: cards and one trend.</p>
+<p><strong>View → Mobile layout</strong> gives each page a phone-shaped canvas. Drag the visuals you want onto it, in the order you want, and format them differently there if you like. It's the same visuals and the same model in a different arrangement. Plan it for the 3-second layer only: cards and one trend.</p>
 <h2 id="knowledge-check">Knowledge check</h2>
 <details class="question">
 <summary><span class="ttl">1. A store manager asks for 'a dashboard with everything on it'. What three questions do you ask before you open Desktop?</span></summary>
@@ -524,15 +535,15 @@
 </details>
 <details class="question">
 <summary><span class="ttl">4. Your conditional formatting rule says <em>green if value ≥ 0 Percent</em>, and stores that are 2% under budget turn green. Why?</span></summary>
-<p>In the rules dialog, <strong>Percent</strong> means <em>percent of the range</em> between the lowest and highest values in the column, not the value itself. A store at −2% is above the bottom 0% of the range. Choose <strong>Number</strong> and type the decimal thresholds instead (0, −0.05).</p>
+<p>In the rules dialog, <strong>Percent</strong> means <em>percent of the range</em> between the lowest and highest values in the column, not the value itself. "0 Percent" is the column's minimum, so every store above the worst one passes, including one at −2%. Choose <strong>Number</strong> and type the decimal thresholds instead (0, −0.05).</p>
 </details>
 <details class="question">
-<summary><span class="ttl">5. Performance Analyzer shows a visual with a tiny <em>DAX query</em> time but a huge <em>Other</em> time. What's going on, and what do you do?</span></summary>
-<p><em>Other</em> is mostly waiting for other visuals to finish. The visual isn't slow itself; the page is busy. Reduce the number of visuals on the page (combine cards into one card visual, move detail to drill-through or tooltip pages), then measure again.</p>
+<summary><span class="ttl">5. Performance analyzer shows a visual with a tiny <em>DAX query</em> time but a huge <em>Other</em> time. What's going on, and what do you do?</span></summary>
+<p><em>Other</em> is mostly waiting for other visuals to finish. The visual isn't slow; the page is busy. Reduce the number of visuals (combine cards into one card visual, move detail to drill-through or tooltip pages), then measure again.</p>
 </details>
 <h2 id="wrap-and-catch-up">Wrap and catch-up</h2>
 <p><strong>Done today:</strong> a themed, interactive report with an exec page, a drill-through store page, an hourly tooltip, a metric switcher and a heat-check page, timed and audited. Save it as <code>BeanCounter_Day4.pbix</code>.</p>
-<p><strong>Behind?</strong> Day 5 publishes and secures this report. If you didn't finish the Day 3 measures, open your Day 2 model, go to <strong>DAX query view</strong>, open <a href="downloads/day3-measures.dax">downloads/day3-measures.dax</a>, run it and click <strong>Update model with changes</strong>. Then build at least the Lab 4.1 exec page. Day 5's security and publishing labs need a report to protect, not a perfect one.</p>
+<p><strong>Behind?</strong> Day 5 publishes and secures this report. Missing Day 3 measures: open your Day 2 model, paste <a href="downloads/day3-measures.dax"><code>day3-measures.dax</code></a> into <strong>DAX query view</strong>, run it and click <strong>Update model with changes</strong>. Then build at least the <a href="lab-4-1.html">Lab 4.1</a> exec page. Day 5's security and publishing labs need a report to protect, not a perfect one.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-3-4.html"><div class="dir">← Previous</div><div class="ttl">Lab 3.4 · House specials</div></a>
         <a class="next" href="lab-4-1.html"><div class="dir">Next →</div><div class="ttl">Lab 4.1 · The morning briefing</div></a>
@@ -552,6 +563,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

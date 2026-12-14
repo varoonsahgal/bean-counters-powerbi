@@ -3,7 +3,7 @@ title: "Day 3 · The Grind"
 nav: Day 3 overview
 tag: "D3"
 kicker: "Day 3 · DAX · Medium roast"
-subtitle: "Grind size decides everything that happens next. Too coarse and the coffee is thin; too fine and it chokes. DAX is the same: the right expression in the right context gives you exactly the number the business means. Today you learn how DAX thinks, then write the measures every report this week will use."
+subtitle: "Grind too coarse and the coffee is thin; too fine and it chokes. Today you learn how DAX thinks, then write the measures every report this week uses."
 duration: 6.5 hours
 ---
 
@@ -28,16 +28,17 @@ duration: 6.5 hours
 
 By the end of today you can:
 
-- choose between a measure and a calculated column, and explain what each costs
-- explain row context and filter context, and predict what an iterator like `SUMX` does with them
-- use `CALCULATE` to add, replace, remove and keep filters, and recognise context transition when it happens
-- build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of your data
-- reach a table with no relationship (`TREATAS`) or with an inactive one (`USERELATIONSHIP`)
-- test every measure in DAX query view before it reaches a report, and package repeated logic as a DAX function
+- choose between a measure and a calculated column, and say what each costs ([Lab 3.1](lab-3-1.html))
+- prove a measure in DAX query view before it reaches a report ([Lab 3.1](lab-3-1.html), then every lab)
+- predict what an iterator such as `SUMX` does, and spot context transition when it happens ([Lab 3.2](lab-3-2.html))
+- use `CALCULATE` to replace, keep and remove filters, and pick the right denominator for a share ([Lab 3.2](lab-3-2.html))
+- build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of your data ([Lab 3.3](lab-3-3.html))
+- reach a table through an inactive relationship (`USERELATIONSHIP`) or no relationship at all (`TREATAS`) ([Lab 3.3](lab-3-3.html))
+- rank, write self-updating labels, and package repeated logic as a DAX function ([Lab 3.4](lab-3-4.html))
 
 ## How DAX thinks
 
-DAX (Data Analysis Expressions) is the formula language of the semantic model. It looks like Excel formulas, which helps on day one and hurts on day two. Excel formulas point at **cells**. DAX formulas work on **tables and columns**, and the result depends on **where the formula is evaluated**.
+DAX (Data Analysis Expressions) is the formula language of the semantic model: the tables, relationships and measures behind every report. It looks like Excel formulas, which helps on day one and hurts on day two. Excel formulas point at **cells**. DAX formulas work on **tables and columns**, and the result depends on **where the formula is evaluated**.
 
 ### Measures vs calculated columns
 
@@ -54,7 +55,7 @@ You can write DAX in two places, and the choice matters more than any function y
 The rule of thumb: **if you'll put it on an axis, slicer or filter, it might be a column. If you'll put it in the Values well, it's a measure.** And if it can be done in Power Query, a column belongs there instead (Day 1's upstream rule).
 
 !!! pitfall "Implicit measures"
-    Drag a numeric column like `Sales[Quantity]` into a visual and Power BI quietly creates *Sum of Quantity*. That's an **implicit measure**. It works, but it can't be reused, renamed in one place, or formatted consistently, and it breaks features like calculation groups. In Lab 3.1 you'll write **explicit** measures and hide the raw numeric columns, so report authors use your definitions and not their own.
+    Drag a numeric column like `Sales[Quantity]` into a visual and Power BI creates *Sum of Quantity* for you. That's an **implicit measure**. It works, but you can't reuse it, rename it in one place or format it consistently. It also breaks features like calculation groups. In Lab 3.1 you'll write **explicit** measures and hide the raw numeric columns, so report authors use your definitions and not their own.
 
 ### Row context and iterators
 
@@ -64,7 +65,7 @@ A **row context** means "the current row". A calculated column has one automatic
 Gross Sales = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
 ```
 
-Read it aloud: *for each row of `Sales` (in the current filter context), multiply quantity by price, then add up the results.* Writing `SUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )` instead would multiply two totals, which is a very different (and wrong) number.
+Read it aloud: *for each row of `Sales` (in the current filter context), multiply quantity by price, then add up the results.* `SUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )` would multiply two totals instead, which gives a different and wrong number.
 
 Inside a row context you can follow a relationship **towards the one side** with `RELATED`:
 
@@ -77,7 +78,7 @@ COGS = SUMX ( Sales, Sales[Quantity] * RELATED ( Products[UnitCost] ) )
 
 ### Filter context
 
-Every cell in a visual is computed under a **filter context**: the set of filters coming from the visual's rows and columns, slicers, page and report filters, and anything `CALCULATE` adds. Filters land on dimension tables and **flow along relationships** from the one side to the many side, into the fact table. The measure then aggregates only the fact rows that survive.
+Every cell in a visual is computed under a **filter context**: the filters from the visual's rows and columns, slicers, page and report filters, and anything `CALCULATE` adds. Filters land on dimension tables and **flow along relationships** from the one side to the many side, into the fact table. The measure then aggregates only the fact rows that survive.
 
 <figure class="diagram">
 <svg viewBox="0 0 760 300" role="img" aria-label="Four dimension tables, Date, Products, Stores and Members, each carry a filter. The filters flow along relationships into the Sales fact table, and the measure aggregates only the rows that match all four filters.">
@@ -127,7 +128,7 @@ RETURN
     DIVIDE ( Profit, Revenue )
 ```
 
-- **`VAR … RETURN`** names intermediate results. Each variable is evaluated **once**, in the context where it's defined, which makes formulas faster and much easier to debug. (Swap the `RETURN` line to `RETURN Profit` to inspect a step.)
+- **`VAR … RETURN`** names intermediate results. Each variable is evaluated **once**, in the context where it's defined. That makes formulas faster and easier to debug: change the last line to `RETURN Profit` to inspect a step.
 - **`DIVIDE ( a, b )`** returns BLANK when `b` is zero or blank instead of an error. Use it for every ratio.
 
 ## DAX query view: your test bench
@@ -149,7 +150,7 @@ ORDER BY 'Date'[Fiscal Year]
 - **`EVALUATE`** runs a table expression and shows the result. Every query needs at least one.
 - **`DEFINE MEASURE`** creates a measure that exists only for this query, so you can experiment safely.
 - **`SUMMARIZECOLUMNS`** is the function a table visual uses behind the scenes: group by some columns, compute some measures, drop rows where every measure is blank.
-- **CodeLens** links appear above each definition: **Update model: Add new measure** (or **Update model: Overwrite measure** if it already exists). Click one to make the measure real. When a block has several new or changed definitions, **Update model with changes** above `DEFINE` applies them all at once.
+- **CodeLens** links are the small clickable labels above each definition: **Update model: Add new measure**, or **Update model: Overwrite measure** if it already exists. Click one to make the measure real. **Update model with changes**, above `DEFINE`, applies every new or changed definition in the block at once.
 
 !!! tip "Quick queries"
     Right-click a table in the **Data** pane of DAX query view to get ready-made queries, such as showing the top rows or defining all of a table's measures. "Define all measures" is the fastest way to read, copy or review someone else's model.
@@ -162,7 +163,7 @@ ORDER BY 'Date'[Fiscal Year]
 Iced Sales = CALCULATE ( [Net Sales], Products[Temperature] = "Iced" )
 ```
 
-The filter argument `Products[Temperature] = "Iced"` is shorthand. DAX expands it to `FILTER ( ALL ( Products[Temperature] ), Products[Temperature] = "Iced" )`: *remove any existing filter on Temperature, then apply this one.* That **replace** behaviour is usually what you want, and occasionally a surprise. Lab 3.2 shows both.
+Read it aloud: *Net Sales, with the Temperature filter set to Iced.* The filter argument `Products[Temperature] = "Iced"` is shorthand. DAX expands it to `FILTER ( ALL ( Products[Temperature] ), Products[Temperature] = "Iced" )`: *remove any existing filter on Temperature, then apply this one.* That **replace** behaviour is usually what you want, and occasionally a surprise. Lab 3.2 shows both.
 
 | Modifier | What it does to the filter context | Typical use |
 |---|---|---|
@@ -178,13 +179,13 @@ The filter argument `Products[Temperature] = "Iced"` is shorthand. DAX expands i
 
 ### Context transition
 
-When `CALCULATE` runs **inside a row context**, it turns the current row into an equivalent filter context. That's **context transition**. It happens automatically every time you **reference a measure** inside an iterator or a calculated column, because every measure reference is wrapped in an invisible `CALCULATE`.
+When `CALCULATE` runs **inside a row context**, it turns the current row into an equivalent filter. That's **context transition**. You rarely write that `CALCULATE` yourself: every measure reference is wrapped in an invisible one. So context transition happens whenever you **reference a measure** inside an iterator or a calculated column.
 
 ```dax
 Lifetime Net = [Net Sales]
 ```
 
-As a calculated column in `Stores`, this returns each store's own lifetime sales, because `[Net Sales]` triggers context transition and the store row becomes a filter on `Stores`, which flows into `Sales`. The same column written as a raw `SUMX ( Sales, … )` returns the company total on every row. Context transition is powerful, and it's also why iterating a large table while calling a measure can be slow.
+As a calculated column in `Stores`, this returns each store's own lifetime sales. Read it aloud: *take this store row, turn it into a filter on `Stores`, let that filter flow into `Sales`, then compute Net Sales.* The same column written as a raw `SUMX ( Sales, … )` returns the company total on every row. Context transition is powerful. It's also why calling a measure while iterating a large table can be slow.
 
 ## Time intelligence
 
@@ -204,7 +205,7 @@ Net Sales FYTD = TOTALYTD ( [Net Sales], 'Date'[Date], "6-30" )
 ```
 
 !!! pitfall "The edges of your data"
-    The date table runs to December 2026, but sales stop on 30 June 2026. Ask for "last year" at the *Year = 2026* level and a naive measure compares six months of 2026 with **all twelve** months of 2025. The YoY looks like a collapse. It's also why FY2025's growth looks spectacular: the data starts in January 2024, so FY2024 holds only six months. Lab 3.3 builds measures that only compare dates that actually have sales, and teaches you to check data coverage before quoting a growth rate.
+    The date table runs to December 2026, but sales stop on 30 June 2026. Ask for "last year" at the *Year = 2026* level and a naive measure compares six months of 2026 with **all twelve** months of 2025. The YoY looks like a collapse. The same edge makes FY2025's growth look spectacular: the data starts in January 2024, so FY2024 holds only six months. Lab 3.3 builds measures that compare only dates that have sales, and teaches you to check coverage before quoting a growth rate.
 
 | Function | Returns | Example question |
 |---|---|---|
@@ -223,7 +224,7 @@ Three tools finish the day, each solving a different "I keep writing the same th
 
 **Ranking.** `RANKX ( ALL ( Stores[StoreName] ), [Net Sales] )` ranks the current store against every store. `TOPN ( 1, VALUES ( Products[ProductName] ), [Net Sales] )` returns the best-selling product as a table, which `CONCATENATEX` can turn into text.
 
-**User-defined functions (UDFs).** Since June 2026 you can define your own reusable DAX functions in the model, generally available, at compatibility level 1702 or later. Write the logic once, call it from any measure:
+**User-defined functions (UDFs).** You can define your own reusable DAX functions in the model. They've been generally available since June 2026 and need compatibility level 1702 or later. Write the logic once, then call it from any measure:
 
 ```dax
 DEFINE
@@ -236,7 +237,7 @@ DEFINE
 
 Function names can contain periods, so prefix your organisation's functions (`BC.`) to keep them apart from built-ins and from libraries you import.
 
-**Visual calculations** are DAX calculations that live **on a visual**, not in the model. They work on the visual's own grid of rows and columns, with functions like `RUNNINGSUM`, `MOVINGAVERAGE` and `PREVIOUS`. They're the right tool for "running total down this table" or "change versus the previous row" that only one visual needs. They're the wrong tool for business definitions everyone should share, which belong in the model as measures.
+**Visual calculations** are DAX calculations that live **on a visual**, not in the model. They work on the visual's own grid of rows and columns, with functions like `RUNNINGSUM`, `MOVINGAVERAGE` and `PREVIOUS`. Use them for presentation arithmetic that only one visual needs, such as "running total down this table" or "change from the previous row". Business definitions everyone should share belong in the model as measures.
 
 ## Knowledge check
 
@@ -255,14 +256,17 @@ Function names can contain periods, so prefix your organisation's functions (`BC
 ??? question "5. You need "% of the stores the user picked in the Region slicer". REMOVEFILTERS or ALLSELECTED?"
     `ALLSELECTED ( Stores )`. `REMOVEFILTERS ( Stores )` ignores the slicer too, giving "% of all stores". `ALLSELECTED` removes only the filters coming from the visual itself (its rows) and keeps the ones from outside it (the slicer).
 
+??? question "6. `Weather` has no relationship to `Stores`. How can Avg High Temp still change when you pick a store?"
+    `TREATAS ( VALUES ( Stores[City] ), Weather[City] )` takes the cities of the visible stores and applies them as a filter on `Weather[City]`, as if a relationship existed. Pick Capitol Hill and the measure averages Seattle's weather (Lab 3.3, Part H).
+
 ## Wrap and catch-up
 
 **Done today:** a `_Measures` table holding every core measure, organised in display folders, each one tested in DAX query view, plus your first DAX function. Save as `BeanCounter_Day3.pbix`.
 
 **Behind?** Day 4 needs every Day 3 measure. Download the catch-up script, **[day3-measures.dax](downloads/day3-measures.dax)** (it's also in `BeanCounter.zip` under `extras\`):
 
-1. Open your Day 2 model (or the Day 2 catch-up) and check that it has an empty `_Measures` table.
-2. Open **DAX query view**, paste the whole script, and click **Run** to check that the smoke-test query returns three fiscal years.
+1. Open your Day 2 model and check that it has a `_Measures` table. No model yet? Build the minimum described in the [Day 2 wrap](day2.html#wrap-and-catch-up), starting from the clean files in [Lab 2.1, Part A](lab-2-1.html#part-a-pick-your-starting-point-10-min).
+2. Open **DAX query view**, paste the whole script and click **Run**. The test query at the bottom should return three fiscal years.
 3. Click **Update model with changes** above `DEFINE`. Every measure and the `BC.PctChange` function are added to the model.
 4. Set formats and display folders as in [Lab 3.1, Part E](lab-3-1.html#part-e-format-and-file-10-min). The script can't set those for you.
 

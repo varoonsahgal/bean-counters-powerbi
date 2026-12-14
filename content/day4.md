@@ -3,7 +3,7 @@ title: "Day 4 · The Pour"
 nav: Day 4 overview
 tag: "D4"
 kicker: "Day 4 · Visualize · Dark roast"
-subtitle: "A great espresso poured into a paper cup still tastes like a paper cup. Today the model you built and the measures you wrote turn into pages people actually read: designed for a reader, honest about the numbers, quick to answer the next question, and usable by everyone."
+subtitle: "Great espresso in a paper cup still tastes like the cup. Today your model and measures become pages people read: designed for a reader, honest with the numbers, and usable by everyone."
 duration: 6.5 hours
 ---
 
@@ -20,23 +20,23 @@ duration: 6.5 hours
 <li><span class="t">13:55 – 14:20</span><span class="a"><a href="#bookmarks-buttons-and-field-parameters">Bookmarks, buttons &amp; field parameters</a></span><span class="d">Letting the reader change the question without a new page for every variation</span></li>
 <li class="brk"><span class="t">14:20 – 14:35</span><span class="a">Break</span></li>
 <li><span class="t">14:35 – 15:35</span><span class="a"><a href="lab-4-3.html">Lab 4.3 · The heat check</a></span><span class="d">A bookmark toggle, a metric switcher, and a scatter that proves the weather sells iced drinks</span></li>
-<li><span class="t">15:35 – 15:55</span><span class="a"><a href="#performance-and-accessibility">Performance &amp; accessibility</a></span><span class="d">Performance Analyzer, alt text, tab order, contrast, never colour alone, mobile layout</span></li>
+<li><span class="t">15:35 – 15:55</span><span class="a"><a href="#performance-and-accessibility">Performance &amp; accessibility</a></span><span class="d">Performance analyzer, alt text, tab order, contrast, never colour alone, mobile layout</span></li>
 <li><span class="t">15:55 – 16:35</span><span class="a"><a href="lab-4-4.html">Lab 4.4 · Quality control</a></span><span class="d">Time your visuals, audit accessibility, critique and redesign a deliberately bad page</span></li>
 <li><span class="t">16:35 – 16:45</span><span class="a"><a href="#knowledge-check">Knowledge check &amp; wrap</a></span></li>
 </ul>
 
 By the end of today you can:
 
-- start a report from the reader's question, and sketch it before you build it
-- choose a visual by the question it answers, not by what looks impressive
-- use colour deliberately and apply it everywhere at once with a theme file
-- build interactions readers understand: slicers, cross-filtering, drill-down, drill-through and report-page tooltips
-- let readers switch metrics and views with bookmarks, buttons and field parameters
-- find slow visuals with Performance Analyzer, and make a report usable with a keyboard, a screen reader and a phone
+- sketch a page from the reader's question, with the 3-second answer top left ([Lab 4.1](lab-4-1.html))
+- apply a theme, and use conditional formatting so the exceptions find the reader ([Lab 4.1](lab-4-1.html))
+- give readers the next click: drill-through, report-page tooltips, drill-down and edit interactions ([Lab 4.2](lab-4-2.html))
+- let readers change the question themselves with bookmarks and field parameters ([Lab 4.3](lab-4-3.html))
+- put a number on a pattern with a scatter chart and a DAX query ([Lab 4.3](lab-4-3.html))
+- time a page with Performance analyzer, make it work by keyboard, screen reader and phone, and spot a chart that misleads ([Lab 4.4](lab-4-4.html))
 
 ## Design before pixels
 
-Most bad reports aren't bad because of the tool. They're bad because somebody opened a blank canvas and started dragging fields. Before you touch Desktop, answer three questions on paper:
+Most bad reports aren't the tool's fault. Somebody opened a blank canvas and started dragging fields. Before you touch Desktop, answer three questions on paper:
 
 1. **Who reads this?** The COO on a phone at 7:30am needs something different from a store manager planning next week's rota.
 2. **What decision does it support?** "Which stores need a visit this week" is a decision. "Sales dashboard" is not.
@@ -46,7 +46,7 @@ For Bean Counter's exec page, the answers are: the leadership team; "are we on t
 
 ### The 3-30-300 rule
 
-A useful design heuristic says a report should work at three speeds:
+A useful rule of thumb says a report should work at three speeds:
 
 | Time | The reader wants… | So the page has… |
 |---|---|---|
@@ -58,7 +58,7 @@ The most common failure is putting the 300-second detail on the 3-second page. A
 
 ### Layout follows the eye
 
-Readers of left-to-right languages scan a page roughly in a **Z**: top left, across, down to the left, across again. Put the most important thing where the eye lands first. Group related visuals, align them to a grid, and leave white space. Space is free, and it's what makes a page look calm rather than crowded.
+Readers of left-to-right languages scan a page roughly in a **Z**: top left, across, down to the left, across again. Put the most important thing where the eye lands first. Group related visuals, align them to a grid, and leave white space. Space is free, and it makes a page look calm rather than crowded.
 
 <figure class="diagram">
 <svg viewBox="0 0 760 330" role="img" aria-label="Wireframe of the executive page: a title bar with Fiscal Year and Channel slicers; a row of five KPI cards; below, a wide line chart of Net Sales against prior year on the left and a Region and Store matrix on the right. Numbered badges show the Z-shaped reading order: title, slicers, KPI cards, trend, matrix.">
@@ -112,10 +112,10 @@ Pick the visual from the **question**, not from the gallery. Almost every busine
 | **Relationship** | Does hot weather sell iced drinks? | Scatter, with a trend line | Two lines on two axes that "look related" |
 | **Detail / lookup** | What did Capitol Hill sell last month by category? | Matrix or table, with conditional formatting | A table as the landing page |
 
-And for the single most important number: a **card**. The current card visual (generally available since November 2025; the original is now called the *legacy* card) can hold several values in one container, each with reference labels such as "vs PY". Recent releases also let a card carry a small trend chart under the value. If your version can't, a slim line chart directly beneath the card does the same job.
+For the single most important number, use a **card**. The current card visual has been generally available since November 2025, and the original is now called the *legacy* card. It holds several values in one container, each with **reference labels**: smaller secondary values such as "vs PY". Recent releases also let a card carry a small trend chart under the value. If your version can't, a slim line chart directly beneath the card does the same job.
 
 !!! warning "Truncated axes lie"
-    A bar's length is how the eye reads its value. Start a bar chart's axis at 65% and an 84% bar looks *nine times* the size of a 67% bar. Bars and columns start at zero, always. Lines and scatter plots may zoom in, because there you read position, not length. You'll catch this one red-handed in Lab 4.4.
+    The eye reads a bar's value from its length. Start a bar chart's axis at 65% and an 84% bar looks *nine times* the size of a 67% bar. Bars and columns start at zero, always. Lines and scatter plots may zoom in, because there you read position, not length. You'll catch this one red-handed in Lab 4.4.
 
 ### Colour with a job
 
@@ -143,7 +143,11 @@ A **theme** is a JSON file that sets the palette, sentiment colours, fonts and d
 }
 ```
 
-Three layers decide how a visual looks, and the most specific one wins: the **theme**, then any **style preset** you pick for that visual (named combinations of formatting such as "minimal" layouts for buttons, slicers and charts, which arrived with the modern visual defaults), then whatever you change by hand in the **Format** pane.
+Three layers decide how a visual looks, and the most specific one wins:
+
+1. the **theme**, for the whole report
+2. any **style preset** you pick for that visual: a named bundle of formatting, such as a "minimal" layout for buttons, slicers and charts, which arrived with the modern visual defaults
+3. whatever you change by hand in the **Format** pane
 
 !!! note "2026 defaults"
     New reports now start on a more modern base theme with refreshed visual defaults, and the theme formatting panes moved out of preview in 2026. Reports created earlier keep their old look until you change the theme. If a screenshot in a blog post looks different from your screen, that's usually why.
@@ -162,7 +166,7 @@ Power BI has several slicer types: the classic slicer (list, dropdown, between),
 
 ### Every visual talks to every other visual
 
-Click a bar and the rest of the page responds. Columns and bars **highlight** (the selected part darkens and the rest fades), and most other visuals **filter**. You control this per pair of visuals with **Format → Edit interactions**. Select the source visual, then pick *Filter*, *Highlight* or *None* on each target. Use *None* when a visual is context that shouldn't move, such as a company-wide total next to a store breakdown.
+Click a bar and the rest of the page responds. Columns and bars **highlight** (the selected part darkens and the rest fades), and most other visuals **filter**. You control this for each pair of visuals with **Format → Edit interactions**: select the source visual, then pick *Filter*, *Highlight* or *None* on each target. Use *None* when a visual is context that shouldn't move, such as a company-wide total next to a store breakdown.
 
 ### Drill-down vs drill-through
 
@@ -193,11 +197,11 @@ Click a bar and the rest of the page responds. Columns and bars **highlight** (t
 
 ### Report-page tooltips
 
-Hovering shows a tooltip. By default it lists the values under the mouse. A **report-page tooltip** replaces that with a whole small page of visuals, filtered to whatever you're hovering over. Hover over Capitol Hill and see its hourly sales pattern without leaving the page. It's the cheapest 300-second detail there is: no click, no new page, gone when the mouse moves.
+Hovering shows a tooltip, which by default lists the values under the mouse. A **report-page tooltip** replaces that list with a small page of visuals, filtered to whatever you're hovering over. Hover over Capitol Hill and see its hourly sales pattern without leaving the page. It's the cheapest 300-second detail there is: no click, no new page, gone when the mouse moves.
 
 ## Bookmarks, buttons and field parameters
 
-Sooner or later someone asks for "the same chart, but by orders instead of sales", then "by channel instead of region". Don't build twelve pages. You have three tools:
+Sooner or later someone asks for "the same chart, but by orders instead of sales", then "by channel instead of region". Don't build twelve pages. Use these three tools:
 
 | Tool | What it does | Use it for |
 |---|---|---|
@@ -207,7 +211,7 @@ Sooner or later someone asks for "the same chart, but by orders instead of sales
 
 The **page navigator** and **bookmark navigator** (**Insert → Buttons → Navigator**) build a row of buttons automatically and keep it up to date when you add pages or bookmarks.
 
-Field parameters are created with **Modeling → New parameter → Fields** and have been generally available since July 2025. Behind the dialog is a DAX table you can read and edit:
+You create field parameters with **Modeling → New parameter → Fields**. They've been generally available since July 2025. Behind the dialog is a DAX table you can read and edit:
 
 ```dax
 Metric = {
@@ -225,15 +229,20 @@ Metric = {
 
 ### Find the slow visual, don't guess
 
-**Optimize → Performance analyzer → Start recording → Refresh visuals** times every visual on the page and splits each time into:
+**Optimize → Performance analyzer → Start recording → Refresh visuals** times every visual on the page and splits each visual's time into three parts:
 
 - **DAX query**: the time the engine took. Large here means a heavy measure or a big model scan.
 - **Visual display**: the time drawing took. Large here means too many points or a complex custom visual.
-- **Other**: waiting for other visuals in the queue. Many visuals on one page all wait for each other.
+- **Other**: waiting for other visuals in the queue. The more visuals on a page, the more they wait for each other.
 
 Expand any visual and choose **Run in DAX query view** (or **Copy query**) to get the exact query it sent. You can then test and tune it in DAX query view, the same place you tested measures on Day 3.
 
-The usual culprits are predictable: too many visuals on one page (each one sends at least one query), a table of every sales line, measures that iterate over big tables in every cell of a large matrix, and "show items with no data" on high-cardinality fields.
+The usual culprits are predictable:
+
+- too many visuals on one page (each one sends at least one query)
+- a table of every sales line
+- measures that iterate over big tables in every cell of a large matrix
+- *Show items with no data* turned on for a field with many distinct values
 
 ### Everyone can read it
 
@@ -250,7 +259,7 @@ Accessibility isn't a separate project. It's a handful of habits:
 
 ### Phones
 
-**View → Mobile layout** gives each page a phone-shaped canvas. You drag the visuals you want onto it, in the order you want, and can format them differently there. It's the same visuals and the same model in a different arrangement, so plan it for the 3-second layer only: cards and one trend.
+**View → Mobile layout** gives each page a phone-shaped canvas. Drag the visuals you want onto it, in the order you want, and format them differently there if you like. It's the same visuals and the same model in a different arrangement. Plan it for the 3-second layer only: cards and one trend.
 
 ## Knowledge check
 
@@ -264,13 +273,13 @@ Accessibility isn't a separate project. It's a handful of habits:
     **Drill-down.** It's one measure moving down a hierarchy inside the same visual. Drill-through is for jumping to a separate page about one thing (a store, a product) with that thing pre-filtered.
 
 ??? question "4. Your conditional formatting rule says *green if value ≥ 0 Percent*, and stores that are 2% under budget turn green. Why?"
-    In the rules dialog, **Percent** means *percent of the range* between the lowest and highest values in the column, not the value itself. A store at −2% is above the bottom 0% of the range. Choose **Number** and type the decimal thresholds instead (0, −0.05).
+    In the rules dialog, **Percent** means *percent of the range* between the lowest and highest values in the column, not the value itself. "0 Percent" is the column's minimum, so every store above the worst one passes, including one at −2%. Choose **Number** and type the decimal thresholds instead (0, −0.05).
 
-??? question "5. Performance Analyzer shows a visual with a tiny *DAX query* time but a huge *Other* time. What's going on, and what do you do?"
-    *Other* is mostly waiting for other visuals to finish. The visual isn't slow itself; the page is busy. Reduce the number of visuals on the page (combine cards into one card visual, move detail to drill-through or tooltip pages), then measure again.
+??? question "5. Performance analyzer shows a visual with a tiny *DAX query* time but a huge *Other* time. What's going on, and what do you do?"
+    *Other* is mostly waiting for other visuals to finish. The visual isn't slow; the page is busy. Reduce the number of visuals (combine cards into one card visual, move detail to drill-through or tooltip pages), then measure again.
 
 ## Wrap and catch-up
 
 **Done today:** a themed, interactive report with an exec page, a drill-through store page, an hourly tooltip, a metric switcher and a heat-check page, timed and audited. Save it as `BeanCounter_Day4.pbix`.
 
-**Behind?** Day 5 publishes and secures this report. If you didn't finish the Day 3 measures, open your Day 2 model, go to **DAX query view**, open [downloads/day3-measures.dax](downloads/day3-measures.dax), run it and click **Update model with changes**. Then build at least the Lab 4.1 exec page. Day 5's security and publishing labs need a report to protect, not a perfect one.
+**Behind?** Day 5 publishes and secures this report. Missing Day 3 measures: open your Day 2 model, paste [`day3-measures.dax`](downloads/day3-measures.dax) into **DAX query view**, run it and click **Update model with changes**. Then build at least the [Lab 4.1](lab-4-1.html) exec page. Day 5's security and publishing labs need a report to protect, not a perfect one.

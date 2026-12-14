@@ -3,7 +3,7 @@ title: "Lab 5.1 · Staff only"
 nav: Staff only
 tag: "5.1"
 kicker: "Day 5 · Lab 1 of 3"
-subtitle: "Five regional managers are about to get the report. Each of them should see their own cafés and nothing else, and the loyalty list shouldn't leak to anyone. Build row-level security two ways, test it as each manager, then find the hole RLS leaves open."
+subtitle: "Five regional managers get the report on Monday. Make sure each one sees only their own cafés, prove it as each of them, then plug the hole RLS leaves open."
 duration: 55 min
 level: Core
 tools: Power BI Desktop · TMDL view
@@ -16,12 +16,18 @@ lab: true
     *"Region managers get the store report from Monday. Avery runs the Northwest and doesn't need to see Denver's numbers, and none of them should be browsing the member list. Can you lock it down before the app goes out?"*
     — Head of Operations
 
+!!! before "Before you start"
+    - **Open** your Day 4 file. Part A saves it as `BeanCounter_Day5.pbix`.
+    - **You need** the `Net Sales` and `Budget Amount` measures, the `Stores` → `Budget` relationship, and the `RegionManagers` table from Lab 1.3. No Day 4 visuals are needed.
+    - **Behind?** Missing measures? Run [`day3-measures.dax`](downloads/day3-measures.dax) in DAX query view and click **Update model with changes**. No working model? Rebuild one from the clean files: the catch-up tab in [Lab 2.1](lab-2-1.html) Part A (it loads `RegionManagers` too), that lab's Date table and relationships, and the budget relationships in [Lab 2.2](lab-2-2.html) Part B. Then run the script.
+    - **Service** Not needed. Everything here happens in Desktop. Lab 5.2 puts real people into the roles in the service.
+
 ## What you'll build
 
 - two **static** roles (`Northwest`, `Mountain`) that filter `Stores` by region
 - one **dynamic** role, `Region Manager`, driven by the `RegionManagers` security table and `USERPRINCIPALNAME()`
-- a small **security test page** that shows exactly what the current viewer can see
-- an **object-level security** rule that hides `Members[Email]`
+- a small **security test page** that shows what the current viewer can see
+- an **object-level security** (OLS) rule that hides `Members[Email]`
 
 **Skills:** Manage roles · DAX role filters · security tables · `USERPRINCIPALNAME()` · View as (role and other user) · filter flow and its limits · OLS in TMDL view
 
@@ -63,7 +69,7 @@ lab: true
 
 Before you secure anything, build a page that will tell you what a viewer can see. You'll use it after every change.
 
-- [ ] Open your Day 4 file and save a copy as `BeanCounter_Day5.pbix`. (Behind? Use the Day 3 catch-up script on any Day 2 model. See [Lab 3.1](lab-3-1.html).)
+- [ ] In Desktop, open your Day 4 file and save a copy as `BeanCounter_Day5.pbix`.
 - [ ] Add four helper measures to `_Measures`. In **DAX query view**, run this and click **Update model: Add new measure** on each one (or create them with **New measure**):
 
 ```dax
@@ -76,7 +82,7 @@ EVALUATE
 { ( [Visible Stores], [Visible Members], [Visible Products], [Signed In As] ) }
 ```
 
-- [ ] Add a new page called **Security test**. On it, add:
+- [ ] In Report view, add a new page called **Security test**. On it, add:
     1. A **slicer** on `Date[Fiscal Year]`, set to `FY2026`.
     2. A **table** with `Stores[Region]`, `Net Sales`, `Budget Amount` and `Visible Stores`.
     3. A **card** (or multi-row card) with `Signed In As`, `Visible Members` and `Visible Products`.
@@ -95,7 +101,7 @@ EVALUATE
     Visible Members = {{ans:d5_members_all}} (the members plus the `GUEST` row). Visible Products = {{ans:d5_products_all}}.
 
 ??? hint "Budget Amount is blank, or the same on every row"
-    Check the Day 2 relationship **Stores → Budget** on `StoreID`. Without it, nothing filters `Budget` by store or region, so every row shows the grand total. If the measure doesn't exist yet, it's `Budget Amount = SUM ( Budget[BudgetAmount] )`.
+    Check the Day 2 relationship **Stores → Budget** on `StoreID`. Without it, nothing filters `Budget` by store or region, so every row shows the grand total. If the measure is missing, run the catch-up script from *Before you start*. It adds the full Day 3 version of `Budget Amount`.
 
 ## Part B · Static roles (10 min)
 
@@ -139,14 +145,17 @@ EVALUATE
 [ManagerEmail] = USERPRINCIPALNAME ()
 ```
 
-- [ ] **Save.** Here's what happens for a signed-in user: the filter keeps the one `RegionManagers` row whose email matches, that row's region filters `Stores`, and `Stores` filters `Sales` and `Budget`.
+- [ ] **Save.**
+
+For a signed-in user, the filter keeps the one `RegionManagers` row whose email matches. That row's region filters `Stores`, and `Stores` filters `Sales` and `Budget`.
 
 !!! tip "USERPRINCIPALNAME, not USERNAME"
     In the service both return the sign-in name (`avery.lindqvist@beancounter.example`). In Desktop, `USERNAME()` returns `DOMAIN\user` and `USERPRINCIPALNAME()` returns the email-style name, so only `USERPRINCIPALNAME()` behaves the same in both places. Sign-in names compare case-insensitively in DAX, but keep the security table lower-case anyway. It's tidier, and other tools may be stricter.
 
 ## Part D · Test as each manager (10 min)
 
-- [ ] **Modeling → View as**. Tick **Other user** and type `avery.lindqvist@beancounter.example`. Also tick the **Region Manager** role. Both boxes matter: *Other user* sets what `USERPRINCIPALNAME()` returns, and the role tick applies the filter. Click **OK**.
+- [ ] **Modeling → View as**. Tick **Other user** and type `avery.lindqvist@beancounter.example`.
+- [ ] Also tick the **Region Manager** role, then click **OK**. Both ticks matter: *Other user* sets what `USERPRINCIPALNAME()` returns, and the role applies the filter.
 - [ ] Check that `Signed In As` shows Avery's email and the table shows only the Northwest.
 - [ ] Repeat for each manager in `RegionManagers`, then once with **your own** email.
 
@@ -165,12 +174,12 @@ EVALUATE
 ??? question "Why does your own email see nothing at all? Isn't that a bug?"
     It's the most important property of RLS: **once someone is in a role, they see only the rows the role allows**. Your email matches no row in `RegionManagers`, so no region passes the filter, and every visual is empty. That's the safe failure. The unsafe version is a role filter that returns TRUE when it can't find the user, for example one that handles a blank with `OR`. Never write a "default to everything" branch into a role.
 
-??? instructor "If View as shows everything"
-    The usual causes, in order: (1) only *Other user* was ticked, not the role; (2) the relationship is missing or points the wrong way (Stores → RegionManagers), so the filter doesn't reach `Stores`; (3) the role filter was put on `Stores` with a column name that doesn't exist there. The Security test page makes all three obvious within seconds, which is why it comes first.
+??? hint "View as still shows every region"
+    The usual causes, in order: (1) you ticked *Other user* but not the role; (2) the relationship is missing or points the wrong way (Stores → RegionManagers), so the filter doesn't reach `Stores`; (3) the role filter sits on `Stores` and uses a column that doesn't exist there. The Security test page shows all three within seconds, which is why you built it first. More causes: [Troubleshooting · RLS doesn't hide anything](troubleshooting.html#rls).
 
 ## Part E · What RLS doesn't protect (10 min)
 
-View as Avery again and look at **Visible Members**: {{ans:d5_members_all}}. Avery can't see Denver's sales, but a table visual on `Members` would list every loyalty member in the company, **with email addresses**. Filters only travel one way, from `Members` to `Sales`, never back.
+View as Avery again and look at **Visible Members**: {{ans:d5_members_all}}. Avery can't see Denver's sales, but a table visual on `Members` would list every loyalty member in the company, **with email addresses**. Filters travel one way, from `Members` to `Sales`, never back.
 
 You have three options. Think about each before you read the verdict.
 
@@ -180,7 +189,10 @@ You have three options. Think about each before you read the verdict.
 | Filter Members by home store (a second relationship or a role filter on `Members[HomeStoreID]`) | {{ans:d5_nw_members_home}} members with a Northwest home store | ⚠️ Defensible if managers really need their local members. Otherwise they still see personal data they don't need. |
 | **Don't expose the column**: remove `Email` in Power Query if no report needs it, or hide it with object-level security | No emails, for anyone in the role | ✅ The least-privilege answer. Data nobody can see can't leak. |
 
-- [ ] Use object-level security to hide the column from the `Region Manager` role. Open **TMDL view**, start a new tab, paste the script below, and click **Apply**:
+Object-level security hides whole tables or columns from a role. Desktop has no dialog for it, so you'll write it in TMDL, the model's text format.
+
+- [ ] Open **TMDL view** (the icon in Desktop's left rail) and start a new tab.
+- [ ] Paste the script below and click **Apply**:
 
 ```tmdl
 createOrReplace
@@ -196,7 +208,7 @@ createOrReplace
 				metadataPermission: none
 ```
 
-- [ ] View as Avery with the Region Manager role. Any visual that uses `Members[Email]` now shows an error instead of data, and the column is gone from the Data pane. Everything else still works.
+- [ ] View as Avery with the Region Manager role. Any visual that uses `Members[Email]` now shows an error instead of data, and the column disappears from the Data pane. Everything else still works.
 
 !!! warning "OLS breaks visuals on purpose"
     For a secured role, a hidden column doesn't exist. Any visual or measure that uses it fails for that role. Keep personal data out of shared pages entirely, and use OLS as the safety net, not the design.
@@ -230,7 +242,7 @@ createOrReplace
     Roles are defined in Desktop, but **membership** lives in the service: semantic model → **Security** → choose the role → add people or, better, **security groups**. For dynamic RLS, add one group containing all managers to `Region Manager`. The `RegionManagers` table decides who sees what. You'll do this in [Lab 5.2](lab-5-2.html). You can also test there with **Test as role**.
 
 !!! mac "On a Mac"
-    RLS needs Desktop (or web modelling with a work account). Without either, work through the checkpoints as a reasoning exercise: for each manager, trace the filter from `RegionManagers` to `Stores` to `Sales`, and explain each number in Checkpoint D. The answer key was computed from the same data on a Mac by the course's test kitchen.
+    RLS needs Desktop, or web modelling with a work account. Without either, work through the checkpoints as a reasoning exercise. For each manager, trace the filter from `RegionManagers` to `Stores` to `Sales`, and explain each number in Checkpoint D. The course's test kitchen computed the answer key from the same data, on a Mac.
 
 ## Stretch goals
 
@@ -258,7 +270,9 @@ createOrReplace
 
 ## What just happened
 
-- RLS is **just a filter**, applied before anything else and impossible for a viewer to remove. It obeys the same relationship rules you learned on Day 2.
-- A **security table** turns access control into data: a reorganisation becomes an edit to a CSV, not a model change.
-- **Test as someone else, every time.** The developer always sees everything.
-- RLS protects rows of data along relationships. It does **not** hide tables that sit upstream, or sensitive columns. Least privilege means not exposing those at all.
+- **RLS is a filter in the model.** It runs before any measure, and no viewer can clear it. It follows the same one-way relationship rules you learned on Day 2.
+- **A security table turns access into data.** A reorganisation becomes an edit to a CSV, not a change to the model.
+- **Test as someone else, every time.** You, the developer, always see everything, so your own view proves nothing.
+- **RLS protects rows, not columns.** It doesn't hide upstream tables or sensitive columns. Least privilege means not exposing those at all, with OLS as the safety net.
+
+**Next:** [Lab 5.2 · Opening the doors](lab-5-2.html) publishes this secured model and puts real people into the `Region Manager` role.

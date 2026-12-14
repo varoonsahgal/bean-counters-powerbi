@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 3.2 · Dialing in · Bean Counters</title>
-<meta name="description" content="A barista dials in the grinder a notch at a time until the shot tastes right. CALCULATE is your grinder: add a filter, remove one, keep one, swap one. Build the mix, share-of-total and like-for-like measures the leadership team keeps asking for.">
+<meta name="description" content="A barista dials in the grinder one notch at a time. CALCULATE is your grinder: build the mix, share-of-total and like-for-like measures leadership keeps asking for.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 3.2 · Dialing in · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 3 · Lab 2 of 4</div>
         <h1>Lab 3.2 · Dialing in</h1>
-        <p class="subtitle">A barista dials in the grinder a notch at a time until the shot tastes right. CALCULATE is your grinder: add a filter, remove one, keep one, swap one. Build the mix, share-of-total and like-for-like measures the leadership team keeps asking for.</p>
+        <p class="subtitle">A barista dials in the grinder one notch at a time. CALCULATE is your grinder: build the mix, share-of-total and like-for-like measures leadership keeps asking for.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>75 min (split across lunch)</span>
@@ -183,9 +183,17 @@
 <p><em>"Three questions for Monday's leadership meeting. How much of our drink business is iced, and does it really follow the weather? What share of sales does each store bring in, compared with the whole company and with its own region? And how much of this year's growth is real, as opposed to just opening new cafés?"</em>
 — VP of Retail Operations</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day3.pbix</code>, saved at the end of Lab 3.1.</li>
+<li><strong>You need</strong> Net Sales and the other Lab 3.1 measures in <code>_Measures</code>.</li>
+<li><strong>Behind?</strong> In DAX query view, run the queries from <a href="lab-3-1.html#part-c-the-nine-core-measures-20-min">Lab 3.1, Part C</a> and <a href="lab-3-1.html#part-d-members-and-baskets-10-min">Part D</a>, clicking <strong>Update model with changes</strong> after each. It takes five minutes. Formats can wait.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
-<p>Nine measures, all built on <code>[Net Sales]</code> with <code>CALCULATE</code>:</p>
-<table>
+<p>Ten measures, all built on <code>[Net Sales]</code> with <code>CALCULATE</code> (one of them a rewrite):</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Folder</th>
@@ -206,12 +214,12 @@
 <td>% of All Stores, % of Category, % of Selected, LFL Net Sales</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Skills:</strong> context transition · <code>CALCULATE</code> with boolean filters · <code>KEEPFILTERS</code> · <code>REMOVEFILTERS</code> · <code>ALLSELECTED</code> · <code>VALUES</code> · <code>FILTER</code> over a dimension · variables</p>
 <h2 id="part-a-the-column-that-lied-10-min">Part A · The column that lied (10 min)</h2>
 <p>Before writing measures, watch the most important idea of the day happen in front of you.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> In <strong>Table view</strong>, select <code>Stores</code> and add two calculated columns (<strong>Table tools → New column</strong>):</li>
+<li class="task-list-item"><input type="checkbox"/> In <strong>Table view</strong>, select <code>Stores</code> and add two calculated columns (<strong>Table tools → New column</strong>, once for each):</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Lifetime Net Naive <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> <span class="tok-op">-</span> <span class="tok-t">Sales</span><span class="tok-col">[DiscountAmount]</span> )</code></pre></div>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Lifetime Net <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span></code></pre></div>
@@ -220,7 +228,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · two columns, same arithmetic</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Store</th>
@@ -245,18 +253,18 @@
 <td><em>its own total</em></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="answer">
 <summary><span class="ttl">Why does the naive column show the company total on every row?</span></summary>
-<p>A calculated column has a <strong>row context</strong>: it knows which store row it's on. But a row context doesn't filter anything. <code>SUMX ( Sales, … )</code> iterates every visible row of <code>Sales</code>, and nothing is filtering <code>Sales</code>, so every store gets the grand total.</p>
+<p>A calculated column has a <strong>row context</strong>: it knows which store row it's on. But a row context doesn't filter anything. <code>SUMX ( Sales, … )</code> iterates every visible row of <code>Sales</code>. Nothing is filtering <code>Sales</code>, so every store gets the grand total.</p>
 <p><code>[Net Sales]</code> is a <strong>measure reference</strong>, and every measure reference is wrapped in an invisible <code>CALCULATE</code>. <code>CALCULATE</code> performs <strong>context transition</strong>: it turns the current row (this store) into a filter on <code>Stores</code>, which flows along the relationship to <code>Sales</code>. Now the sum sees only this store's sales.</p>
 <p>You could also write <code>CALCULATE ( SUMX ( Sales, … ) )</code> explicitly and get the same result as <code>Lifetime Net</code>.</p>
 </details>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Delete both columns. They were a demonstration. Store totals belong in a measure, sliced by <code>Stores[StoreName]</code>.</li>
 </ul>
-<h2 id="part-b-iced-vs-hot-15-min">Part B · Iced vs hot (15 min)</h2>
+<h2 id="part-b-iced-vs-hot-20-min">Part B · Iced vs hot (20 min)</h2>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> In DAX query view, define the first version of Iced Sales and look at it <strong>by temperature</strong>:</li>
 </ul>
@@ -273,7 +281,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B1 · something's off</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Temperature</th>
@@ -298,10 +306,10 @@
 <td>$404,794</td>
 </tr>
 </tbody>
-</table>
-<p>The <em>Hot</em> row says iced drinks sold $404,794. That's not wrong, exactly, but nobody reading it would expect it.</p>
+</table></div>
+<p>The <em>Hot</em> row claims iced drinks sold $404,794. Technically true, and useless on a row labelled Hot.</p>
 </div>
-<p>The boolean filter <code>Products[Temperature] = "Iced"</code> <strong>replaces</strong> whatever filter was on <code>Temperature</code>, including the row of the matrix. So every row computes "all iced sales". When a measure means <em>the iced part of whatever I'm looking at</em>, you want the filter to <strong>intersect</strong> instead.</p>
+<p>The boolean filter <code>Products[Temperature] = "Iced"</code> <strong>replaces</strong> whatever filter was on <code>Temperature</code>, including the one from the current row. So every row computes "all iced sales". When a measure means <em>the iced part of whatever I'm looking at</em>, you want the filter to <strong>intersect</strong> instead.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Rewrite it with <code>KEEPFILTERS</code>, add Hot Sales and Iced Share, and run again:</li>
 </ul>
@@ -316,20 +324,21 @@
     <span class="tok-s">&quot;Hot Sales&quot;</span>, <span class="tok-m">[Hot Sales]</span>,
     <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-m">[Iced Share]</span>
 )</code></pre></div>
-<p>Now the Hot row shows no iced sales, the Iced row shows only iced sales, and N/A (food, beans and merch) is blank for both. At the total, nothing changed.</p>
+<p>Read the new Iced Sales aloud: <em>Net Sales for the iced part of whatever this cell already shows.</em> Now the Hot row shows no iced sales, the Iced row shows only iced sales, and N/A (food, beans and merch) is blank for both. The total doesn't change.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Put the three measures in display folder <code>4 · Mix</code> and format Iced Share as a percentage with 1 decimal.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Put the three measures in display folder <code>4 · Mix</code>, and format Iced Share as a percentage with 1 decimal.</li>
 </ul>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Iced Share is iced ÷ (iced + hot), not iced ÷ net sales</span></p>
-<p>Croissants and bags of beans aren't drinks. Dividing by Net Sales would make iced share fall whenever the bakery has a good week. The denominator is <em>drinks that have a temperature</em>. Decide what the denominator means before you write a ratio, and write it in the measure's description.</p>
+<p>Croissants and bags of beans aren't drinks. Dividing by Net Sales would make iced share fall whenever the bakery has a good week. The denominator is <em>drinks that have a temperature</em>. Decide what a ratio's denominator means before you write it, then put that in the measure's description.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Build a quick matrix to check the story: <code>Date[Year Month]</code> on rows, <code>Iced Share</code> in values. Then swap rows for <code>Stores[Region]</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> On a report page, build a quick matrix: <code>Date[Year Month]</code> on rows, <code>Iced Share</code> in values. Then swap the rows for <code>Stores[Region]</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B2 · does it follow the weather?</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Slice</th>
@@ -366,8 +375,8 @@
 <td>(blank)</td>
 </tr>
 </tbody>
-</table>
-<p>Strongly seasonal, and much higher in Texas than in Seattle. The Online row is blank because the web shop sells only beans and merch: iced + hot = 0, and <code>DIVIDE</code> returns BLANK instead of an error. In Lab 3.3 you'll bring in the actual temperature.</p>
+</table></div>
+<p>Strongly seasonal, and much higher in Texas than in Seattle. The Online row is blank because the web shop sells only beans and merch. Iced + hot = 0 there, and <code>DIVIDE</code> returns BLANK instead of an error. In Lab 3.3 you'll bring in the actual temperature.</p>
 </div>
 <h2 id="part-c-channels-and-members-10-min">Part C · Channels and members (10 min)</h2>
 <ul class="task-list">
@@ -387,11 +396,12 @@
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span></code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run it. CodeLens shows <strong>Overwrite measure</strong> above Member Sales, because it already exists. Check that the totals match Lab 3.1, then <strong>Update model with changes</strong>. Folder: Mobile Share and Online Sales go in <code>4 · Mix</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Run it. Above Member Sales, CodeLens offers <strong>Update model: Overwrite measure</strong>, because the measure already exists. Check that Member Sales still matches Lab 3.1.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Put Mobile Share and Online Sales in folder <code>4 · Mix</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · the app is eating the counter</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Year</th>
@@ -412,8 +422,8 @@
 <td>26.6%</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -430,15 +440,41 @@
 <td>$1,571,022</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Why KEEPFILTERS on these too?</span></p>
-<p>Put <code>Sales[Channel]</code> on the rows of a matrix with the plain version of Mobile Share, and the <em>Online</em> row would divide all mobile sales by online sales, which is more than 100%. With <code>KEEPFILTERS</code>, the Online row shows 0% and the Mobile Order row shows 100%: exactly what someone reading the matrix expects. Use <code>KEEPFILTERS</code> when the filter picks out <strong>a part of whatever is on screen</strong>. Leave it off when you mean "regardless of what's on screen", as you will for the denominators in Part D.</p>
+<p>Put <code>Sales[Channel]</code> on the rows of a matrix with the plain version of Mobile Share. The <em>Online</em> row would divide all mobile sales by online sales, which is more than 100%. With <code>KEEPFILTERS</code>, the Online row shows 0% and the Mobile Order row shows 100%, which is what someone reading the matrix expects. Use <code>KEEPFILTERS</code> when the filter picks out <strong>a part of whatever is on screen</strong>. Leave it off when you mean "regardless of what's on screen", as you will for the denominators in Part D.</p>
 </div>
-<p><strong>Lunch.</strong> You've written seven measures. After lunch: shares of a total, and the growth question.</p>
+<p><strong>Lunch.</strong> Six measures done, counting the Member Sales rewrite. After lunch: shares of a total, and the growth question.</p>
 <h2 id="part-d-shares-of-a-total-20-min">Part D · Shares of a total (20 min)</h2>
-<p>A "% of total" is a ratio whose <strong>denominator removes some filters</strong>. Which filters you remove decides which question it answers.</p>
+<p>A "% of total" is a ratio whose <strong>denominator removes some filters</strong>. Which filters you remove decides which question it answers:</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Denominator</th>
+<th>The question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>% of All Stores</td>
+<td><code>REMOVEFILTERS ( Stores )</code></td>
+<td>What share of the whole company is this?</td>
+</tr>
+<tr>
+<td>% of Selected</td>
+<td><code>ALLSELECTED ( Stores )</code></td>
+<td>What share of the stores I picked is this?</td>
+</tr>
+<tr>
+<td>% of Category</td>
+<td><code>REMOVEFILTERS ( Products )</code>, <code>VALUES ( Products[Category] )</code></td>
+<td>What share of its own category is this product?</td>
+</tr>
+</tbody>
+</table></div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Define all three and test them by store:</li>
 </ul>
@@ -457,13 +493,13 @@
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-m">[Net Sales]</span> <span class="tok-k">DESC</span></code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>, folder <code>5 · Share of total</code>, format all three as percentages with 1 decimal.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Put all three in folder <code>5 · Share of total</code> and format them as percentages with 1 decimal.</li>
 </ul>
 <h3 id="d1-of-all-stores">D1. % of All Stores</h3>
-<p><code>REMOVEFILTERS ( Stores )</code> removes every filter on the <code>Stores</code> table (store, region, city…), so the denominator is the whole company <em>for the same dates and products</em>.</p>
+<p><code>REMOVEFILTERS ( Stores )</code> removes every filter on the <code>Stores</code> table (store, region, city…). So the denominator is the whole company <em>for the same dates and products</em>.</p>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D1 · who carries the company?</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Store</th>
@@ -484,7 +520,7 @@
 <td>9.6%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <h3 id="d2-of-selected">D2. % of Selected</h3>
 <ul class="task-list">
@@ -492,7 +528,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D2 · same store, two answers</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Store (Region = Mountain)</th>
@@ -507,7 +543,7 @@
 <td>44.5%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The Mountain region's three stores add up to $548,083. <code>ALLSELECTED</code> removes the table visual's own filter (the store on each row) but keeps the slicer's, so LoDo is compared with its region. <code>REMOVEFILTERS</code> ignores the slicer too.</p>
 </div>
 <h3 id="d3-of-category">D3. % of Category</h3>
@@ -516,7 +552,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D3 · within the category</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Product</th>
@@ -541,14 +577,14 @@
 <td>100.0%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="why">
 <summary><span class="ttl">Why REMOVEFILTERS ( Products ), VALUES ( Products[Category] ) and not just REMOVEFILTERS ( Products[ProductName] )?</span></summary>
-<p><code>REMOVEFILTERS ( Products[ProductName] )</code> only removes a filter on that one column. Put <code>Products[ProductID]</code> or <code>Products[Subcategory]</code> on the rows instead and the "category total" is still filtered to the row, giving 100% everywhere. The robust pattern <strong>removes every filter on Products, then puts back only the category</strong>: <code>VALUES ( Products[Category] )</code> is evaluated <em>before</em> the filters are removed, so it captures the categories visible in the current cell. Whatever product attribute is on the rows, the denominator is that row's whole category.</p>
+<p><code>REMOVEFILTERS ( Products[ProductName] )</code> removes the filter on that one column only. Put <code>Products[ProductID]</code> or <code>Products[Subcategory]</code> on the rows instead and the "category total" is still filtered to the row, giving 100% everywhere. The robust pattern <strong>removes every filter on Products, then puts back only the category</strong>. <code>VALUES ( Products[Category] )</code> is evaluated <em>before</em> the filters are removed, so it captures the categories visible in the current cell. Whatever product attribute is on the rows, the denominator is that row's whole category.</p>
 </details>
 <h2 id="part-e-like-for-like-15-min">Part E · Like-for-like (15 min)</h2>
-<p>FY2026 grew +18.3%. But during the comparison window the company opened two cafés and closed a kiosk. Retailers answer "how much of that is real?" with <strong>like-for-like</strong> (LFL, also called <em>same-store</em>) sales: only stores that traded for the <strong>whole</strong> comparison period.</p>
+<p>FY2026 grew +18.3%. But during the comparison window the company opened two cafés and closed a kiosk. Retailers answer "how much of that is real?" with <strong>like-for-like</strong> (LFL, also called <em>same-store</em>) sales: sales from stores that traded for the <strong>whole</strong> comparison period.</p>
 <p>Our rule for the FY2025 vs FY2026 comparison: <strong>a store is LFL if it opened on or before 1 Jul 2024 and didn't close before 30 Jun 2026.</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Define the measure:</li>
@@ -572,12 +608,13 @@
     <span class="tok-s">&quot;LFL Net Sales&quot;</span>, <span class="tok-m">[LFL Net Sales]</span>
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<p>Read it aloud: <em>Net Sales, counting only stores that were open for the whole window.</em></p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run, check, then <strong>Update model with changes</strong> (folder <code>5 · Share of total</code>, currency, 0 decimals).</li>
+<li class="task-list-item"><input type="checkbox"/> Run it and compare with Checkpoint E. Then <strong>Update model with changes</strong> (folder <code>5 · Share of total</code>, currency, 0 decimals).</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint E · how much growth is real?</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -610,12 +647,12 @@
 <td>+18.3%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>So $62,345 of the year's growth came from store openings and closures, not from existing cafés selling more. Both numbers are true. The VP needs both, clearly labelled.</p>
 </div>
 <details class="why">
 <summary><span class="ttl">Why FILTER ( Stores, … ) here, when Part B used a simple boolean?</span></summary>
-<p>The condition involves <strong>two columns</strong> (<code>OpenDate</code> and <code>CloseDate</code>) and a variable. A boolean shorthand filters one column at a time, so this needs a table filter. <code>FILTER ( Stores, … )</code> iterates only the store rows that are currently visible (14 at most), keeps those that pass, and hands that table to <code>CALCULATE</code> as a filter. Iterating a tiny dimension like this is cheap. Iterating the fact table (<code>FILTER ( Sales, … )</code>) inside <code>CALCULATE</code> is the version to avoid.</p>
+<p>The condition involves <strong>two columns</strong> (<code>OpenDate</code> and <code>CloseDate</code>) and a variable. A boolean shorthand filters one column at a time, so this needs a table filter. <code>FILTER ( Stores, … )</code> iterates the visible store rows (14 at most), keeps those that pass, and hands that table to <code>CALCULATE</code> as a filter. Iterating a tiny dimension like this is cheap. Iterating the fact table (<code>FILTER ( Sales, … )</code>) inside <code>CALCULATE</code> is the version to avoid.</p>
 </details>
 <details class="solution">
 <summary><span class="ttl">All Lab 3.2 measures, final versions</span></summary>
@@ -656,11 +693,12 @@ LFL Net Sales <span class="tok-op">=</span>
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li><strong>Context transition</strong> turns a row into a filter. It happens every time you reference a measure from a row context, and that explains both the lying column and why measures "just work" inside iterators.</li>
-<li><strong><code>CALCULATE</code> filter arguments replace by default.</strong> <code>KEEPFILTERS</code> intersects. Choose deliberately.</li>
+<li><strong>Context transition</strong> turns a row into a filter. It happens every time you reference a measure from a row context. It explains both the lying column and why measures work inside iterators.</li>
+<li><strong><code>CALCULATE</code> filter arguments replace by default; <code>KEEPFILTERS</code> intersects.</strong> Choose deliberately, or a Hot row will report iced sales.</li>
 <li><strong>A % of total is defined by what its denominator removes</strong>: everything (<code>REMOVEFILTERS</code>), only the visual's own filters (<code>ALLSELECTED</code>), or everything except one attribute (<code>REMOVEFILTERS</code> + <code>VALUES</code>).</li>
-<li><strong>LFL</strong> shows how growth splits between existing cafés and new ones. The rule is a business decision, written as code.</li>
+<li><strong>LFL</strong> splits growth between existing cafés and new ones. The rule is a business decision, written as code.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-3-3.html">Lab 3.3 · The roast log</a>, where the filters you change are dates: last year, year to date, and the last 28 days.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-3-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 3.1 · First pull</div></a>
         <a class="next" href="lab-3-3.html"><div class="dir">Next →</div><div class="ttl">Lab 3.3 · The roast log</div></a>
@@ -669,7 +707,7 @@ LFL Net Sales <span class="tok-op">=</span>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-the-column-that-lied-10-min" class="lvl2">Part A · The column that lied (10 min)</a><a href="#part-b-iced-vs-hot-15-min" class="lvl2">Part B · Iced vs hot (15 min)</a><a href="#part-c-channels-and-members-10-min" class="lvl2">Part C · Channels and members (10 min)</a><a href="#part-d-shares-of-a-total-20-min" class="lvl2">Part D · Shares of a total (20 min)</a><a href="#d1-of-all-stores" class="lvl3">D1. % of All Stores</a><a href="#d2-of-selected" class="lvl3">D2. % of Selected</a><a href="#d3-of-category" class="lvl3">D3. % of Category</a><a href="#part-e-like-for-like-15-min" class="lvl2">Part E · Like-for-like (15 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-the-column-that-lied-10-min" class="lvl2">Part A · The column that lied (10 min)</a><a href="#part-b-iced-vs-hot-20-min" class="lvl2">Part B · Iced vs hot (20 min)</a><a href="#part-c-channels-and-members-10-min" class="lvl2">Part C · Channels and members (10 min)</a><a href="#part-d-shares-of-a-total-20-min" class="lvl2">Part D · Shares of a total (20 min)</a><a href="#d1-of-all-stores" class="lvl3">D1. % of All Stores</a><a href="#d2-of-selected" class="lvl3">D2. % of Selected</a><a href="#d3-of-category" class="lvl3">D3. % of Category</a><a href="#part-e-like-for-like-15-min" class="lvl2">Part E · Like-for-like (15 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -680,6 +718,6 @@ LFL Net Sales <span class="tok-op">=</span>
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

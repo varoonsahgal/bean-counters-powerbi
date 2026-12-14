@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 3 · The Grind · Bean Counters</title>
-<meta name="description" content="Grind size decides everything that happens next. Too coarse and the coffee is thin; too fine and it chokes. DAX is the same: the right expression in the right context gives you exactly the number the business means. Today you learn how DAX thinks, then write the measures every report this week will use.">
+<meta name="description" content="Grind too coarse and the coffee is thin; too fine and it chokes. Today you learn how DAX thinks, then write the measures every report this week uses.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Day 3 · The Grind · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 3 · DAX · Medium roast</div>
         <h1>Day 3 · The Grind</h1>
-        <p class="subtitle">Grind size decides everything that happens next. Too coarse and the coffee is thin; too fine and it chokes. DAX is the same: the right expression in the right context gives you exactly the number the business means. Today you learn how DAX thinks, then write the measures every report this week will use.</p>
+        <p class="subtitle">Grind too coarse and the coffee is thin; too fine and it chokes. Today you learn how DAX thinks, then write the measures every report this week uses.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6.5 hours</span>
@@ -196,18 +196,19 @@
 
 <p>By the end of today you can:</p>
 <ul>
-<li>choose between a measure and a calculated column, and explain what each costs</li>
-<li>explain row context and filter context, and predict what an iterator like <code>SUMX</code> does with them</li>
-<li>use <code>CALCULATE</code> to add, replace, remove and keep filters, and recognise context transition when it happens</li>
-<li>build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of your data</li>
-<li>reach a table with no relationship (<code>TREATAS</code>) or with an inactive one (<code>USERELATIONSHIP</code>)</li>
-<li>test every measure in DAX query view before it reaches a report, and package repeated logic as a DAX function</li>
+<li>choose between a measure and a calculated column, and say what each costs (<a href="lab-3-1.html">Lab 3.1</a>)</li>
+<li>prove a measure in DAX query view before it reaches a report (<a href="lab-3-1.html">Lab 3.1</a>, then every lab)</li>
+<li>predict what an iterator such as <code>SUMX</code> does, and spot context transition when it happens (<a href="lab-3-2.html">Lab 3.2</a>)</li>
+<li>use <code>CALCULATE</code> to replace, keep and remove filters, and pick the right denominator for a share (<a href="lab-3-2.html">Lab 3.2</a>)</li>
+<li>build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of your data (<a href="lab-3-3.html">Lab 3.3</a>)</li>
+<li>reach a table through an inactive relationship (<code>USERELATIONSHIP</code>) or no relationship at all (<code>TREATAS</code>) (<a href="lab-3-3.html">Lab 3.3</a>)</li>
+<li>rank, write self-updating labels, and package repeated logic as a DAX function (<a href="lab-3-4.html">Lab 3.4</a>)</li>
 </ul>
 <h2 id="how-dax-thinks">How DAX thinks</h2>
-<p>DAX (Data Analysis Expressions) is the formula language of the semantic model. It looks like Excel formulas, which helps on day one and hurts on day two. Excel formulas point at <strong>cells</strong>. DAX formulas work on <strong>tables and columns</strong>, and the result depends on <strong>where the formula is evaluated</strong>.</p>
+<p>DAX (Data Analysis Expressions) is the formula language of the semantic model: the tables, relationships and measures behind every report. It looks like Excel formulas, which helps on day one and hurts on day two. Excel formulas point at <strong>cells</strong>. DAX formulas work on <strong>tables and columns</strong>, and the result depends on <strong>where the formula is evaluated</strong>.</p>
 <h3 id="measures-vs-calculated-columns">Measures vs calculated columns</h3>
 <p>You can write DAX in two places, and the choice matters more than any function you'll learn today.</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -242,16 +243,16 @@
 <td>Every number you aggregate: totals, ratios, comparisons</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The rule of thumb: <strong>if you'll put it on an axis, slicer or filter, it might be a column. If you'll put it in the Values well, it's a measure.</strong> And if it can be done in Power Query, a column belongs there instead (Day 1's upstream rule).</p>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Implicit measures</span></p>
-<p>Drag a numeric column like <code>Sales[Quantity]</code> into a visual and Power BI quietly creates <em>Sum of Quantity</em>. That's an <strong>implicit measure</strong>. It works, but it can't be reused, renamed in one place, or formatted consistently, and it breaks features like calculation groups. In Lab 3.1 you'll write <strong>explicit</strong> measures and hide the raw numeric columns, so report authors use your definitions and not their own.</p>
+<p>Drag a numeric column like <code>Sales[Quantity]</code> into a visual and Power BI creates <em>Sum of Quantity</em> for you. That's an <strong>implicit measure</strong>. It works, but you can't reuse it, rename it in one place or format it consistently. It also breaks features like calculation groups. In Lab 3.1 you'll write <strong>explicit</strong> measures and hide the raw numeric columns, so report authors use your definitions and not their own.</p>
 </div>
 <h3 id="row-context-and-iterators">Row context and iterators</h3>
 <p>A <strong>row context</strong> means "the current row". A calculated column has one automatically. So do <strong>iterators</strong>, the functions ending in <strong>X</strong> (<code>SUMX</code>, <code>AVERAGEX</code>, <code>MAXX</code>, <code>COUNTX</code>, <code>RANKX</code>…), which walk a table one row at a time.</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Gross Sales <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> )</code></pre></div>
-<p>Read it aloud: <em>for each row of <code>Sales</code> (in the current filter context), multiply quantity by price, then add up the results.</em> Writing <code>SUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )</code> instead would multiply two totals, which is a very different (and wrong) number.</p>
+<p>Read it aloud: <em>for each row of <code>Sales</code> (in the current filter context), multiply quantity by price, then add up the results.</em> <code>SUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )</code> would multiply two totals instead, which gives a different and wrong number.</p>
 <p>Inside a row context you can follow a relationship <strong>towards the one side</strong> with <code>RELATED</code>:</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>COGS <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-f">RELATED</span> ( <span class="tok-t">Products</span><span class="tok-col">[UnitCost]</span> ) )</code></pre></div>
 <div class="admonition why">
@@ -259,7 +260,7 @@
 <p>This is the single most important sentence of the day. A row context lets you <em>read</em> the current row's values. It does <strong>not</strong> filter other tables. A calculated column in <code>Stores</code> that says <code>SUMX ( Sales, … )</code> sees <em>all</em> sales on every row, not that store's sales. You'll watch this happen in Lab 3.2, Part A, and fix it with context transition.</p>
 </div>
 <h3 id="filter-context">Filter context</h3>
-<p>Every cell in a visual is computed under a <strong>filter context</strong>: the set of filters coming from the visual's rows and columns, slicers, page and report filters, and anything <code>CALCULATE</code> adds. Filters land on dimension tables and <strong>flow along relationships</strong> from the one side to the many side, into the fact table. The measure then aggregates only the fact rows that survive.</p>
+<p>Every cell in a visual is computed under a <strong>filter context</strong>: the filters from the visual's rows and columns, slicers, page and report filters, and anything <code>CALCULATE</code> adds. Filters land on dimension tables and <strong>flow along relationships</strong> from the one side to the many side, into the fact table. The measure then aggregates only the fact rows that survive.</p>
 <figure class="diagram">
 <svg viewBox="0 0 760 300" role="img" aria-label="Four dimension tables, Date, Products, Stores and Members, each carry a filter. The filters flow along relationships into the Sales fact table, and the measure aggregates only the rows that match all four filters.">
 <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
@@ -304,7 +305,7 @@
 <span class="tok-k">RETURN</span>
     <span class="tok-f">DIVIDE</span> ( Profit, Revenue )</code></pre></div>
 <ul>
-<li><strong><code>VAR … RETURN</code></strong> names intermediate results. Each variable is evaluated <strong>once</strong>, in the context where it's defined, which makes formulas faster and much easier to debug. (Swap the <code>RETURN</code> line to <code>RETURN Profit</code> to inspect a step.)</li>
+<li><strong><code>VAR … RETURN</code></strong> names intermediate results. Each variable is evaluated <strong>once</strong>, in the context where it's defined. That makes formulas faster and easier to debug: change the last line to <code>RETURN Profit</code> to inspect a step.</li>
 <li><strong><code>DIVIDE ( a, b )</code></strong> returns BLANK when <code>b</code> is zero or blank instead of an error. Use it for every ratio.</li>
 </ul>
 <h2 id="dax-query-view-your-test-bench">DAX query view: your test bench</h2>
@@ -322,7 +323,7 @@
 <li><strong><code>EVALUATE</code></strong> runs a table expression and shows the result. Every query needs at least one.</li>
 <li><strong><code>DEFINE MEASURE</code></strong> creates a measure that exists only for this query, so you can experiment safely.</li>
 <li><strong><code>SUMMARIZECOLUMNS</code></strong> is the function a table visual uses behind the scenes: group by some columns, compute some measures, drop rows where every measure is blank.</li>
-<li><strong>CodeLens</strong> links appear above each definition: <strong>Update model: Add new measure</strong> (or <strong>Update model: Overwrite measure</strong> if it already exists). Click one to make the measure real. When a block has several new or changed definitions, <strong>Update model with changes</strong> above <code>DEFINE</code> applies them all at once.</li>
+<li><strong>CodeLens</strong> links are the small clickable labels above each definition: <strong>Update model: Add new measure</strong>, or <strong>Update model: Overwrite measure</strong> if it already exists. Click one to make the measure real. <strong>Update model with changes</strong>, above <code>DEFINE</code>, applies every new or changed definition in the block at once.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Quick queries</span></p>
@@ -331,8 +332,8 @@
 <h2 id="calculate-the-context-changer">CALCULATE: the context changer</h2>
 <p><code>CALCULATE</code> evaluates an expression <strong>in a modified filter context</strong>. It's the only function (with its table twin <code>CALCULATETABLE</code>) that can change the filter context, and almost every interesting measure uses it.</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Iced Sales <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">Products</span><span class="tok-col">[Temperature]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Iced&quot;</span> )</code></pre></div>
-<p>The filter argument <code>Products[Temperature] = "Iced"</code> is shorthand. DAX expands it to <code>FILTER ( ALL ( Products[Temperature] ), Products[Temperature] = "Iced" )</code>: <em>remove any existing filter on Temperature, then apply this one.</em> That <strong>replace</strong> behaviour is usually what you want, and occasionally a surprise. Lab 3.2 shows both.</p>
-<table>
+<p>Read it aloud: <em>Net Sales, with the Temperature filter set to Iced.</em> The filter argument <code>Products[Temperature] = "Iced"</code> is shorthand. DAX expands it to <code>FILTER ( ALL ( Products[Temperature] ), Products[Temperature] = "Iced" )</code>: <em>remove any existing filter on Temperature, then apply this one.</em> That <strong>replace</strong> behaviour is usually what you want, and occasionally a surprise. Lab 3.2 shows both.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Modifier</th>
@@ -387,11 +388,11 @@
 <td>Conditions involving several columns or measures</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="context-transition">Context transition</h3>
-<p>When <code>CALCULATE</code> runs <strong>inside a row context</strong>, it turns the current row into an equivalent filter context. That's <strong>context transition</strong>. It happens automatically every time you <strong>reference a measure</strong> inside an iterator or a calculated column, because every measure reference is wrapped in an invisible <code>CALCULATE</code>.</p>
+<p>When <code>CALCULATE</code> runs <strong>inside a row context</strong>, it turns the current row into an equivalent filter. That's <strong>context transition</strong>. You rarely write that <code>CALCULATE</code> yourself: every measure reference is wrapped in an invisible one. So context transition happens whenever you <strong>reference a measure</strong> inside an iterator or a calculated column.</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Lifetime Net <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span></code></pre></div>
-<p>As a calculated column in <code>Stores</code>, this returns each store's own lifetime sales, because <code>[Net Sales]</code> triggers context transition and the store row becomes a filter on <code>Stores</code>, which flows into <code>Sales</code>. The same column written as a raw <code>SUMX ( Sales, … )</code> returns the company total on every row. Context transition is powerful, and it's also why iterating a large table while calling a measure can be slow.</p>
+<p>As a calculated column in <code>Stores</code>, this returns each store's own lifetime sales. Read it aloud: <em>take this store row, turn it into a filter on <code>Stores</code>, let that filter flow into <code>Sales</code>, then compute Net Sales.</em> The same column written as a raw <code>SUMX ( Sales, … )</code> returns the company total on every row. Context transition is powerful. It's also why calling a measure while iterating a large table can be slow.</p>
 <h2 id="time-intelligence">Time intelligence</h2>
 <p>Time intelligence functions (<code>TOTALYTD</code>, <code>SAMEPERIODLASTYEAR</code>, <code>DATEADD</code>, <code>DATESINPERIOD</code> and friends) shift and stretch the dates in the filter context. They're only as good as your date table.</p>
 <p><strong>What the date table must be</strong> (you built it on Day 2):</p>
@@ -405,9 +406,9 @@
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Net Sales FYTD <span class="tok-op">=</span> <span class="tok-f">TOTALYTD</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-s">&quot;6-30&quot;</span> )</code></pre></div>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">The edges of your data</span></p>
-<p>The date table runs to December 2026, but sales stop on 30 June 2026. Ask for "last year" at the <em>Year = 2026</em> level and a naive measure compares six months of 2026 with <strong>all twelve</strong> months of 2025. The YoY looks like a collapse. It's also why FY2025's growth looks spectacular: the data starts in January 2024, so FY2024 holds only six months. Lab 3.3 builds measures that only compare dates that actually have sales, and teaches you to check data coverage before quoting a growth rate.</p>
+<p>The date table runs to December 2026, but sales stop on 30 June 2026. Ask for "last year" at the <em>Year = 2026</em> level and a naive measure compares six months of 2026 with <strong>all twelve</strong> months of 2025. The YoY looks like a collapse. The same edge makes FY2025's growth look spectacular: the data starts in January 2024, so FY2024 holds only six months. Lab 3.3 builds measures that compare only dates that have sales, and teaches you to check coverage before quoting a growth rate.</p>
 </div>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Function</th>
@@ -442,7 +443,7 @@
 <td>A custom window</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">Calendar-based time intelligence (preview)</span></p>
 <p>Power BI is previewing <strong>calendar-based time intelligence</strong>: you define calendars (Gregorian, fiscal, retail 4-4-5, week-based) on the date table, and functions like <code>TOTALYTD</code> take the calendar instead of a date column and year-end string. When you use a calendar, you don't pass a year-end date. It's a preview, so this course teaches the classic pattern, which works everywhere.</p>
@@ -450,7 +451,7 @@
 <h2 id="ranking-functions-and-visual-calculations">Ranking, functions and visual calculations</h2>
 <p>Three tools finish the day, each solving a different "I keep writing the same thing" problem.</p>
 <p><strong>Ranking.</strong> <code>RANKX ( ALL ( Stores[StoreName] ), [Net Sales] )</code> ranks the current store against every store. <code>TOPN ( 1, VALUES ( Products[ProductName] ), [Net Sales] )</code> returns the best-selling product as a table, which <code>CONCATENATEX</code> can turn into text.</p>
-<p><strong>User-defined functions (UDFs).</strong> Since June 2026 you can define your own reusable DAX functions in the model, generally available, at compatibility level 1702 or later. Write the logic once, call it from any measure:</p>
+<p><strong>User-defined functions (UDFs).</strong> You can define your own reusable DAX functions in the model. They've been generally available since June 2026 and need compatibility level 1702 or later. Write the logic once, then call it from any measure:</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">FUNCTION</span> BC.PctChange <span class="tok-op">=</span> ( newValue, oldValue ) <span class="tok-op">=</span><span class="tok-op">&gt;</span>
         <span class="tok-f">IF</span> (
@@ -458,7 +459,7 @@
             <span class="tok-f">DIVIDE</span> ( newValue <span class="tok-op">-</span> oldValue, oldValue )
         )</code></pre></div>
 <p>Function names can contain periods, so prefix your organisation's functions (<code>BC.</code>) to keep them apart from built-ins and from libraries you import.</p>
-<p><strong>Visual calculations</strong> are DAX calculations that live <strong>on a visual</strong>, not in the model. They work on the visual's own grid of rows and columns, with functions like <code>RUNNINGSUM</code>, <code>MOVINGAVERAGE</code> and <code>PREVIOUS</code>. They're the right tool for "running total down this table" or "change versus the previous row" that only one visual needs. They're the wrong tool for business definitions everyone should share, which belong in the model as measures.</p>
+<p><strong>Visual calculations</strong> are DAX calculations that live <strong>on a visual</strong>, not in the model. They work on the visual's own grid of rows and columns, with functions like <code>RUNNINGSUM</code>, <code>MOVINGAVERAGE</code> and <code>PREVIOUS</code>. Use them for presentation arithmetic that only one visual needs, such as "running total down this table" or "change from the previous row". Business definitions everyone should share belong in the model as measures.</p>
 <h2 id="knowledge-check">Knowledge check</h2>
 <details class="question">
 <summary><span class="ttl">1. A colleague adds a calculated column <code>Sales[Line Net]</code> and builds every visual on <em>Sum of Line Net</em>. The numbers are right. What would you change, and why?</span></summary>
@@ -480,12 +481,16 @@
 <summary><span class="ttl">5. You need "% of the stores the user picked in the Region slicer". REMOVEFILTERS or ALLSELECTED?</span></summary>
 <p><code>ALLSELECTED ( Stores )</code>. <code>REMOVEFILTERS ( Stores )</code> ignores the slicer too, giving "% of all stores". <code>ALLSELECTED</code> removes only the filters coming from the visual itself (its rows) and keeps the ones from outside it (the slicer).</p>
 </details>
+<details class="question">
+<summary><span class="ttl">6. <code>Weather</code> has no relationship to <code>Stores</code>. How can Avg High Temp still change when you pick a store?</span></summary>
+<p><code>TREATAS ( VALUES ( Stores[City] ), Weather[City] )</code> takes the cities of the visible stores and applies them as a filter on <code>Weather[City]</code>, as if a relationship existed. Pick Capitol Hill and the measure averages Seattle's weather (Lab 3.3, Part H).</p>
+</details>
 <h2 id="wrap-and-catch-up">Wrap and catch-up</h2>
 <p><strong>Done today:</strong> a <code>_Measures</code> table holding every core measure, organised in display folders, each one tested in DAX query view, plus your first DAX function. Save as <code>BeanCounter_Day3.pbix</code>.</p>
 <p><strong>Behind?</strong> Day 4 needs every Day 3 measure. Download the catch-up script, <strong><a href="downloads/day3-measures.dax">day3-measures.dax</a></strong> (it's also in <code>BeanCounter.zip</code> under <code>extras\</code>):</p>
 <ol>
-<li>Open your Day 2 model (or the Day 2 catch-up) and check that it has an empty <code>_Measures</code> table.</li>
-<li>Open <strong>DAX query view</strong>, paste the whole script, and click <strong>Run</strong> to check that the smoke-test query returns three fiscal years.</li>
+<li>Open your Day 2 model and check that it has a <code>_Measures</code> table. No model yet? Build the minimum described in the <a href="day2.html#wrap-and-catch-up">Day 2 wrap</a>, starting from the clean files in <a href="lab-2-1.html#part-a-pick-your-starting-point-10-min">Lab 2.1, Part A</a>.</li>
+<li>Open <strong>DAX query view</strong>, paste the whole script and click <strong>Run</strong>. The test query at the bottom should return three fiscal years.</li>
 <li>Click <strong>Update model with changes</strong> above <code>DEFINE</code>. Every measure and the <code>BC.PctChange</code> function are added to the model.</li>
 <li>Set formats and display folders as in <a href="lab-3-1.html#part-e-format-and-file-10-min">Lab 3.1, Part E</a>. The script can't set those for you.</li>
 </ol>
@@ -509,6 +514,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

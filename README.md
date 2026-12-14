@@ -21,7 +21,7 @@ content/            the course, one Markdown file per page
 data/               generated CSVs (git-ignored; rebuild with generate_data.py)
 docs/               the built GitHub Pages site (commit this)
 site/assets/        CSS, JS, favicon
-site/downloads/     report theme, DAX catch-up scripts (also packed into BeanCounter.zip)
+site/downloads/     report theme, Day 3 DAX catch-up script (also packed into BeanCounter.zip)
 sql/                optional SQL Server load script (Lab 1.4 track A)
 tools/
   generate_data.py  seeded synthetic data generator: raw (messy) and clean (star schema)

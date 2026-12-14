@@ -3,7 +3,7 @@ title: "Day 5 · The Café"
 nav: Day 5 overview
 tag: "D5"
 kicker: "Day 5 · Publish, secure & scale · Espresso"
-subtitle: "A great roast is wasted if it never leaves the roastery. Today the model goes to work. You'll lock it down so each manager sees only their own region, publish it to the people who need it, keep it fresh without reloading the world every night, and put it under version control. Then you'll present the year to the board."
+subtitle: "A great roast is wasted if it never leaves the roastery. Today you secure the model, share it, keep it fresh, put it in Git, and present FY26 to the board."
 duration: 6.5 hours
 ---
 
@@ -27,16 +27,25 @@ duration: 6.5 hours
 
 By the end of today you can:
 
-- choose the right workspace role, app audience and sharing method for each kind of user, and explain why *Publish to web* isn't a sharing method for internal data
-- build static and dynamic row-level security, test it as another user, and name what it does *not* protect
-- decide whether a refresh needs a gateway, and design a refresh schedule that fits your licence
-- set up incremental refresh, including on a folder of files that can't fold
-- save a model as a Power BI Project (PBIP), read its TMDL, and track changes in Git
-- present an evidence-based story from a model you built yourself
+- build static and dynamic row-level security, test it as another user, and name what it does *not* protect ([Lab 5.1](lab-5-1.html))
+- give each kind of user the right workspace role, app audience or sharing method, and explain why *Publish to web* is never the answer for internal data ([Lab 5.2](lab-5-2.html))
+- decide whether a refresh needs a gateway, and plan a schedule that fits your licence ([Lab 5.2](lab-5-2.html))
+- set up incremental refresh, even on a folder of files that can't fold ([Lab 5.3](lab-5-3.html))
+- save a model as a Power BI Project (PBIP), read its TMDL, and track changes in Git ([Lab 5.3](lab-5-3.html))
+- present an evidence-based story from a model you built yourself ([Capstone](capstone.html))
+
+Today's work moves between four places. Each step in the labs says which one it's in.
+
+| Where | What you do there today | What you need |
+|---|---|---|
+| **Power BI Desktop** | Security roles and *View as* (Lab 5.1), publishing (Lab 5.2), the incremental refresh policy and the PBIP save (Lab 5.3), the capstone | Windows, or your Windows VM |
+| **TMDL view** (inside Desktop) | Object-level security (Lab 5.1) | Desktop |
+| **Power BI service** (a browser) | Role membership, the app, refresh settings, endorsement, subscriptions (Lab 5.2) | A work or school account with Pro, PPU or a trial. No account? Lab 5.2 has a paper track. |
+| **VS Code and Git** | Reading and diffing the model as text (Lab 5.3) | Any computer, including a Mac |
 
 ## Workspaces, apps and sharing
 
-Until now everything has lived in one `.pbix` file on your machine. Publishing moves the **semantic model** and the **report** into a **workspace** in the Power BI service, where other people can use them and the model can refresh on a schedule.
+Until now everything has lived in one `.pbix` file on your machine. Publishing copies the **semantic model** and the **report** into a **workspace**, a shared container in the Power BI service. There, other people can use them, and the model can refresh on a schedule.
 
 ### Workspaces and roles
 
@@ -54,7 +63,7 @@ Until now everything has lived in one `.pbix` file on your machine. Publishing m
 
 ### Apps and audiences
 
-An **app** is the front door. It's a packaged, read-only copy of chosen reports from one workspace, with its own navigation, and you update it deliberately by republishing. Inside one app you can define several **audiences**, each seeing a different subset of the content. For example, *Executives* see every page while *Store Managers* see only the store pages.
+An **app** is the front door: a read-only package of chosen reports from one workspace, with its own navigation. Changes reach readers only when you republish it. One app can have several **audiences**, each seeing a different part of the content. For example, *Executives* see every page while *Store Managers* see only the store pages.
 
 Audiences control **which content** someone sees. **RLS** controls **which rows**. You'll usually need both.
 
@@ -78,7 +87,7 @@ Sharing is where licences bite:
 
 - **Everyone needs a work or school account.** The service doesn't accept personal Gmail or Outlook.com addresses.
 - **Pro** (list price $14 per user per month since April 2025): share and collaborate with other Pro users.
-- **Premium Per User** ($24): Premium features such as more refreshes, deployment pipelines and larger models, shared with other PPU users.
+- **Premium Per User** ($24 per user per month): Premium features such as more refreshes, deployment pipelines and larger models, shared with other PPU users.
 - **Fabric capacity (F SKUs)**: the organisation pays for compute. On **F64 and above**, people with a *free* licence can view content in workspaces on that capacity. Smaller F SKUs still need Pro for viewers.
 
 ### Trust signals: endorsement and labels
@@ -122,9 +131,9 @@ The service runs in Microsoft's cloud. It can't see `C:\BeanCounter` on your lap
 | SQL Server in your own data centre | **Yes** |
 | Files on a local disk or file share (`C:\BeanCounter`, `\\server\share`) | **Yes**, and the gateway machine must be switched on and able to reach the path |
 
-**Standard mode** is the shared, IT-managed gateway, with many users, DirectQuery and many data sources. **Personal mode** runs as one person on their own PC, for import refresh only. It's fine for learning but fragile in production, because the refresh fails when the laptop is closed.
+**Standard mode** is the shared gateway that IT runs. It serves many users and data sources, and supports DirectQuery. **Personal mode** runs as one person on their own PC, for import refresh only. It's fine for learning but fragile in production: the refresh fails whenever the laptop is closed.
 
-Each connection also needs **credentials**, stored in the service, and a **privacy level** (*Private*, *Organizational* or *Public*). Privacy levels stop Power Query sending data from a private source into a query against another source. A `Formula.Firewall` error means two sources with incompatible privacy levels are combined in one query.
+Each connection also needs **credentials**, stored in the service, and a **privacy level** (*Private*, *Organizational* or *Public*). Privacy levels stop Power Query from sending data from a private source into a query against another source. A `Formula.Firewall` error means one query combines two sources whose privacy levels don't allow it.
 
 ### Incremental refresh
 
@@ -137,7 +146,7 @@ The recipe is always the same:
 3. A **policy** on the table, for example *keep 3 years, refresh the last 1 month*.
 4. **Publish.** The first refresh in the service builds the partitions and loads the history. Later refreshes reload only the recent window.
 
-On a database the filter **folds** into a `WHERE` clause, so each partition asks for just its own rows. A query that doesn't fold still works, but each partition then reads *everything* and throws most of it away. Files never fold, so in [Lab 5.3](lab-5-3.html) you'll filter the **file list** by the month in each file name *before* combining. A refresh then opens one file instead of thirty, about {{ans:d5_ir_refresh_pct}} of the rows.
+On a database the filter **folds**: Power Query turns it into a `WHERE` clause, so each partition asks only for its own rows. A query that doesn't fold still works, but each partition then reads *everything* and throws most of it away. Files never fold, so in [Lab 5.3](lab-5-3.html) you'll filter the **file list** by the month in each file name *before* combining. A nightly refresh then opens one file instead of thirty, about {{ans:d5_ir_refresh_pct}} of the rows.
 
 Incremental refresh works on Pro. The optional *real-time DirectQuery partition* needs Premium, PPU or Fabric capacity.
 
@@ -235,14 +244,17 @@ This is Roche's Maxim from Day 1 at organisation scale: clean upstream, model on
     No. Incremental refresh works on queries that don't fold. The warning means the engine can't push the date filter to the source, so each partition might read all of the source. With files there's nothing to fold to, which is why Lab 5.3 filters the **file list** by the month in the name *before* combining. Each partition then opens only its own files.
 
 ??? question "4. The CEO wants the FY26 dashboard on the investor-relations website by Friday, using Publish to web. What do you say?"
-    Publish to web makes the report **public to anyone on the internet**, with no sign-in. It can't use RLS and is usually disabled by admins. Only publish data that's already public, prepared as a separate, deliberately public report built on a model that contains nothing confidential. For investors, prepare a static, approved export, or publish the public figures through the company's normal disclosure process.
+    Publish to web makes the report **public to anyone on the internet**, with no sign-in. It can't use RLS, and admins usually disable it. Use it only for data that's already public, and even then build a separate report on a model with nothing confidential in it. For investors, prepare a static, approved export, or release the figures through the company's normal disclosure process.
 
 ??? question "5. Why save as PBIP rather than PBIX before you put a model in Git?"
     A `.pbix` is a single binary file. Git can store it but can't show what changed or merge two people's edits. A PBIP project is a folder of **text** files (TMDL for the model, PBIR for the report), so changing a measure's format string shows up as a one-line diff you can review, comment on and roll back.
 
+??? question "6. Executive-only pages must be hidden from store managers, and each manager must see only their own region's numbers. Which feature does which?"
+    The app **audience** hides the pages: it decides *which content* someone sees. The **RLS role** limits the rows: it decides *which data* reaches the pages they can open. Neither does the other's job. An audience doesn't filter the numbers on a page a manager can see, and a role doesn't hide a page.
+
 ## Wrap: what to take home
 
-You started the week with dusty sacks of raw files. You end it with a parameterised, documented, secured, versioned model and a report that answers real questions. That's the whole job.
+You started the week with dusty sacks of raw files. You end it with a parameterised, documented, secured and versioned model, and a report that answers real questions. That's the whole job.
 
 **Keep going:**
 

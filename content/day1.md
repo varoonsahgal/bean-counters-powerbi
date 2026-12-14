@@ -3,7 +3,7 @@ title: "Day 1 · Green Beans"
 nav: Day 1 overview
 tag: "D1"
 kicker: "Day 1 · Connect & shape · Unroasted"
-subtitle: "Raw beans arrive in sacks: lumpy, dusty, mislabelled. Today you inspect them, sort them and load them. That means Power BI's moving parts, Get Data, Power Query, and the habit that separates hobby reports from production ones: doing the work in the right place."
+subtitle: "Raw beans arrive lumpy, dusty and mislabelled. Today you meet Power BI's moving parts, then inspect, sort and load the data in Power Query, doing each job in the right place."
 duration: 6.5 hours
 ---
 
@@ -26,12 +26,12 @@ duration: 6.5 hours
 
 By the end of today you can:
 
-- explain what Power BI Desktop, the service, a semantic model, a report, a dashboard and an app each are, and who uses which
-- pick a storage mode deliberately, and explain what you give up with each one
-- connect to files through a parameterised path, combine a folder safely, and spot trap files
-- clean real-world text, dates and duplicates in Power Query, and read the M it writes for you
-- reshape wide data into long data, and separate staging queries from the queries that load
-- explain query folding, check whether it's happening, and say why heavy transformation belongs upstream
+- name Power BI's moving parts (Desktop, the service, semantic model, report, dashboard, app) and say who uses each → [the landscape](#the-power-bi-landscape)
+- choose a storage mode on purpose, and say what each one costs you → [getting data in](#getting-data-in)
+- connect to a folder through a parameter, combine it safely and catch trap files → [Lab 1.1](lab-1-1.html)
+- clean messy text, dates and duplicates in Power Query, and read the M it writes for you → [Lab 1.2](lab-1-2.html)
+- unpivot wide data, reconcile it to the source, and keep staging queries out of the model → [Lab 1.3](lab-1-3.html)
+- predict, prove and fix query folding, and explain why heavy work belongs upstream → [Lab 1.4](lab-1-4.html)
 
 ## The Power BI landscape
 
@@ -100,7 +100,7 @@ A good team builds **few models and many reports**. One well-built `Bean Counter
 
 ### Where Power BI sits in a data platform
 
-In a mature organisation, Power BI is the **semantic and presentation layer**. It isn't the ETL engine. Data is extracted, cleaned and conformed upstream, in a warehouse, lakehouse, dbt project or pipeline. Power BI then models it, adds business logic in DAX, and presents it. That's the theme of today's last session, and it shapes every decision you'll make this week.
+In a mature organisation, Power BI is the **semantic and presentation layer**. It isn't the ETL engine (ETL: *extract, transform, load*, the machinery that moves and cleans data). Data is extracted, cleaned and conformed upstream, in a warehouse, lakehouse, dbt project or pipeline. Power BI then models it, adds business logic in DAX, and presents it. That idea is today's last session, and it shapes every decision you'll make this week.
 
 ## Getting data in
 
@@ -108,7 +108,7 @@ Power BI has hundreds of connectors, but every connection makes the same big cho
 
 | Storage mode | Data lives | Speed | Freshness | Watch out for |
 |---|---|---|---|---|
-| **Import** | Compressed in the model (VertiPaq) | ⚡ Fastest | As of last refresh (up to 8/day on Pro, 48/day on Premium) | Model size limits, refresh windows |
+| **Import** | Compressed in the model's in-memory engine (VertiPaq) | ⚡ Fastest | As of last refresh (up to 8/day on Pro, 48/day on Premium) | Model size limits, refresh windows |
 | **DirectQuery** | Stays in the source; every visual sends a query | Depends on the source | Live | Slow visuals, source load, some DAX limits |
 | **Dual** | Both, and the engine chooses per query | Fast | Mixed | Only for dimension tables in composite models |
 | **Direct Lake** *(Fabric)* | Delta tables in OneLake, read straight into memory | Near-import | Near-live | Fabric only, and the data must already be in Delta format |
@@ -131,7 +131,7 @@ Desktop has five views down its left edge. You'll use all of them this week:
 
 ## Power Query, the shaping engine
 
-Power Query is the **ETL inside Power BI** (also in Excel, Dataflows and Fabric). You click buttons. Power Query records each click as an **applied step**, written in a functional language called **M**.
+Power Query is the **ETL inside Power BI** (it's also in Excel, Dataflows and Fabric). You click buttons, and Power Query records each click as an **applied step**, written in a functional language called **M**.
 
 - Every step is a formula you can see in the **formula bar**, and every query is a `let … in` expression you can see in the **Advanced Editor**.
 - Steps run **top to bottom on every refresh**, not just once. Cleaning in Power Query is repeatable, unlike cleaning in Excel by hand.
@@ -151,11 +151,11 @@ in
 **View → Column quality / Column distribution / Column profile** show valid, error and empty percentages, distinct and unique counts, and value histograms. One trap catches everyone:
 
 !!! pitfall "Profiling looks at the first 1,000 rows by default"
-    The status bar says *"Column profiling based on top 1000 rows"*. Click it and switch to **entire data set** when you need the truth. In Lab 1.1 the guest orders, online orders and ship dates don't spread evenly through the file. A 1,000-row sample tells a very different story from the full 383,088 rows.
+    The status bar says *"Column profiling based on top 1000 rows"*. Click it and switch to **entire data set** when you need the truth. In Lab 1.1 the guest orders, online orders and ship dates don't spread evenly through the file. A 1,000-row sample tells a very different story from the full {{ans:d1_rows_clean}} rows.
 
 ### Types and locale
 
-Every column needs a deliberate **data type**. Power Query auto-adds a *Changed Type* step after promoting headers, but it guesses from the first 200 rows, using **your PC's locale**. A date like `03/04/2025` is the 4th of March in the US and the 3rd of April in the UK. When a source uses a different convention, use **Change Type → Using Locale…** and say what the *source* means.
+Every column needs a deliberate **data type**. Power Query adds a *Changed Type* step after promoting headers, but it guesses the types from the first 200 rows, using **your PC's locale**. A date like `03/04/2025` is the 4th of March in the US and the 3rd of April in the UK. When a source uses a different convention, use **Change Type → Using Locale…** and say what the *source* means.
 
 ## Reshaping
 
@@ -235,7 +235,7 @@ When the source is a database or another queryable system, Power Query tries to 
     The queries contain a hard-coded file path that only exists on the author's machine. The quick fix is **Transform data → Data source settings → Change Source**. The lasting fix is a **`DataFolder` parameter** that every query concatenates paths from, so the path is changed in one place. Better still, store the files somewhere shared (SharePoint, a lakehouse or a database) so that a refresh in the service works too.
 
 ??? question "2. Import or DirectQuery: a 6 GB sales history refreshed nightly, viewed by 400 people every morning?"
-    **Import**, unless policy forbids copying the data. Nightly freshness is fine, it's the fastest option for 400 concurrent users, and it puts no load on the source during business hours. Use incremental refresh (Day 5) to make the nightly refresh cheap.
+    **Import**, unless policy forbids copying the data. Nightly freshness is enough, Import is the fastest option for 400 people at once, and it puts no load on the source during business hours. Incremental refresh (Day 5) keeps the nightly refresh cheap.
 
 ??? question "3. True or false: if *View Native Query* is greyed out on the last step, nothing in the query folded."
     **False.** It means the *last* step isn't folded, or that the connector doesn't expose its query. Earlier steps may have folded perfectly. Walk *up* the steps and find the last one where View Native Query is enabled. Everything from the next step down runs locally.
@@ -248,6 +248,8 @@ When the source is a database or another queryable system, Power Query tries to 
 
 ## Wrap and catch-up
 
-**Done today:** a parameterised Power Query project that loads seven clean tables. Save it as `BeanCounter_Day1.pbix`.
+**Done today:** a parameterised Power Query project that loads seven clean tables, saved as `BeanCounter_Day1.pbix`.
 
-**Behind?** Day 2 starts from the **clean** files. In [Lab 2.1](lab-2-1.html) you point `DataFolder` at `C:\BeanCounter\clean\` and continue from there. Nobody gets left on Day 1.
+**Behind?** Day 2 can start from the **clean** files. [Lab 2.1](lab-2-1.html) shows how: point `DataFolder` at `C:\BeanCounter\clean\` and carry on. Nobody gets left on Day 1.
+
+**Next:** [Day 2 · The Roast](day2.html), where the seven tables become a star schema.

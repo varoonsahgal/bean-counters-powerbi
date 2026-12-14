@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 5 · The Café · Bean Counters</title>
-<meta name="description" content="A great roast is wasted if it never leaves the roastery. Today the model goes to work. You&#39;ll lock it down so each manager sees only their own region, publish it to the people who need it, keep it fresh without reloading the world every night, and put it under version control. Then you&#39;ll present the year to the board.">
+<meta name="description" content="A great roast is wasted if it never leaves the roastery. Today you secure the model, share it, keep it fresh, put it in Git, and present FY26 to the board.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Day 5 · The Café · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 5 · Publish, secure &amp; scale · Espresso</div>
         <h1>Day 5 · The Café</h1>
-        <p class="subtitle">A great roast is wasted if it never leaves the roastery. Today the model goes to work. You&#39;ll lock it down so each manager sees only their own region, publish it to the people who need it, keep it fresh without reloading the world every night, and put it under version control. Then you&#39;ll present the year to the board.</p>
+        <p class="subtitle">A great roast is wasted if it never leaves the roastery. Today you secure the model, share it, keep it fresh, put it in Git, and present FY26 to the board.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6.5 hours</span>
@@ -195,18 +195,50 @@
 
 <p>By the end of today you can:</p>
 <ul>
-<li>choose the right workspace role, app audience and sharing method for each kind of user, and explain why <em>Publish to web</em> isn't a sharing method for internal data</li>
-<li>build static and dynamic row-level security, test it as another user, and name what it does <em>not</em> protect</li>
-<li>decide whether a refresh needs a gateway, and design a refresh schedule that fits your licence</li>
-<li>set up incremental refresh, including on a folder of files that can't fold</li>
-<li>save a model as a Power BI Project (PBIP), read its TMDL, and track changes in Git</li>
-<li>present an evidence-based story from a model you built yourself</li>
+<li>build static and dynamic row-level security, test it as another user, and name what it does <em>not</em> protect (<a href="lab-5-1.html">Lab 5.1</a>)</li>
+<li>give each kind of user the right workspace role, app audience or sharing method, and explain why <em>Publish to web</em> is never the answer for internal data (<a href="lab-5-2.html">Lab 5.2</a>)</li>
+<li>decide whether a refresh needs a gateway, and plan a schedule that fits your licence (<a href="lab-5-2.html">Lab 5.2</a>)</li>
+<li>set up incremental refresh, even on a folder of files that can't fold (<a href="lab-5-3.html">Lab 5.3</a>)</li>
+<li>save a model as a Power BI Project (PBIP), read its TMDL, and track changes in Git (<a href="lab-5-3.html">Lab 5.3</a>)</li>
+<li>present an evidence-based story from a model you built yourself (<a href="capstone.html">Capstone</a>)</li>
 </ul>
+<p>Today's work moves between four places. Each step in the labs says which one it's in.</p>
+<div class="tscroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you do there today</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Power BI Desktop</strong></td>
+<td>Security roles and <em>View as</em> (Lab 5.1), publishing (Lab 5.2), the incremental refresh policy and the PBIP save (Lab 5.3), the capstone</td>
+<td>Windows, or your Windows VM</td>
+</tr>
+<tr>
+<td><strong>TMDL view</strong> (inside Desktop)</td>
+<td>Object-level security (Lab 5.1)</td>
+<td>Desktop</td>
+</tr>
+<tr>
+<td><strong>Power BI service</strong> (a browser)</td>
+<td>Role membership, the app, refresh settings, endorsement, subscriptions (Lab 5.2)</td>
+<td>A work or school account with Pro, PPU or a trial. No account? Lab 5.2 has a paper track.</td>
+</tr>
+<tr>
+<td><strong>VS Code and Git</strong></td>
+<td>Reading and diffing the model as text (Lab 5.3)</td>
+<td>Any computer, including a Mac</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="workspaces-apps-and-sharing">Workspaces, apps and sharing</h2>
-<p>Until now everything has lived in one <code>.pbix</code> file on your machine. Publishing moves the <strong>semantic model</strong> and the <strong>report</strong> into a <strong>workspace</strong> in the Power BI service, where other people can use them and the model can refresh on a schedule.</p>
+<p>Until now everything has lived in one <code>.pbix</code> file on your machine. Publishing copies the <strong>semantic model</strong> and the <strong>report</strong> into a <strong>workspace</strong>, a shared container in the Power BI service. There, other people can use them, and the model can refresh on a schedule.</p>
 <h3 id="workspaces-and-roles">Workspaces and roles</h3>
 <p><em>My workspace</em> is your private sandbox. Never share production content from it: it belongs to one person and leaves with them. Real work goes into a shared <strong>workspace</strong>, and everyone in it has one of four roles:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Role</th>
@@ -251,16 +283,16 @@
 <td>✅ (settings, delete)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Workspace roles are for builders, not readers</span></p>
 <p>Giving fifty store managers the <em>Member</em> role so they can "see the report" also lets them edit and delete it. It also <strong>switches off row-level security for them</strong>: RLS only applies to people with read-only access. Readers belong in the <strong>app</strong>, or at most in the <em>Viewer</em> role.</p>
 </div>
 <h3 id="apps-and-audiences">Apps and audiences</h3>
-<p>An <strong>app</strong> is the front door. It's a packaged, read-only copy of chosen reports from one workspace, with its own navigation, and you update it deliberately by republishing. Inside one app you can define several <strong>audiences</strong>, each seeing a different subset of the content. For example, <em>Executives</em> see every page while <em>Store Managers</em> see only the store pages.</p>
+<p>An <strong>app</strong> is the front door: a read-only package of chosen reports from one workspace, with its own navigation. Changes reach readers only when you republish it. One app can have several <strong>audiences</strong>, each seeing a different part of the content. For example, <em>Executives</em> see every page while <em>Store Managers</em> see only the store pages.</p>
 <p>Audiences control <strong>which content</strong> someone sees. <strong>RLS</strong> controls <strong>which rows</strong>. You'll usually need both.</p>
 <h3 id="ways-to-share-ranked">Ways to share, ranked</h3>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Method</th>
@@ -300,7 +332,7 @@
 <td>⚠️ <strong>Anyone on the internet</strong> can see it, with no sign-in. It doesn't support RLS. Most tenants disable it.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition danger">
 <p class="admonition-title"><span class="ttl">Publish to web is not a sharing feature</span></p>
 <p>It creates a public URL and embed code. Search engines can find it, and people forward it. If an executive asks for "a link I can send to the board", the answer is the app, or an export with a sensitivity label. Never use Publish to web.</p>
@@ -310,7 +342,7 @@
 <ul>
 <li><strong>Everyone needs a work or school account.</strong> The service doesn't accept personal Gmail or Outlook.com addresses.</li>
 <li><strong>Pro</strong> (list price $14 per user per month since April 2025): share and collaborate with other Pro users.</li>
-<li><strong>Premium Per User</strong> ($24): Premium features such as more refreshes, deployment pipelines and larger models, shared with other PPU users.</li>
+<li><strong>Premium Per User</strong> ($24 per user per month): Premium features such as more refreshes, deployment pipelines and larger models, shared with other PPU users.</li>
 <li><strong>Fabric capacity (F SKUs)</strong>: the organisation pays for compute. On <strong>F64 and above</strong>, people with a <em>free</em> licence can view content in workspaces on that capacity. Smaller F SKUs still need Pro for viewers.</li>
 </ul>
 <h3 id="trust-signals-endorsement-and-labels">Trust signals: endorsement and labels</h3>
@@ -330,7 +362,7 @@
 <p><strong>Object-level security (OLS)</strong> hides whole tables or columns from a role. For that role the object behaves as if it doesn't exist, and any visual that uses it shows an error. Desktop has no OLS dialog. You define it in <strong>TMDL view</strong> or with an external tool such as Tabular Editor. Lab 5.1 hides <code>Members[Email]</code> this way.</p>
 <h2 id="keeping-it-fresh">Keeping it fresh</h2>
 <p>An imported model is a snapshot, so it needs a <strong>refresh</strong> to see new data.</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Refresh option</th>
@@ -355,11 +387,11 @@
 <td>Good for "refresh after the warehouse load finishes"</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A refresh that runs too long is cancelled: after <strong>2 hours</strong> on shared (Pro) capacity, or 5 hours on Premium. That's one more reason to make refreshes small.</p>
 <h3 id="gateways">Gateways</h3>
 <p>The service runs in Microsoft's cloud. It can't see <code>C:\BeanCounter</code> on your laptop or a SQL Server in your office. An <strong>on-premises data gateway</strong> is a small Windows service that sits inside your network and carries refresh queries across.</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Source</th>
@@ -384,9 +416,9 @@
 <td><strong>Yes</strong>, and the gateway machine must be switched on and able to reach the path</td>
 </tr>
 </tbody>
-</table>
-<p><strong>Standard mode</strong> is the shared, IT-managed gateway, with many users, DirectQuery and many data sources. <strong>Personal mode</strong> runs as one person on their own PC, for import refresh only. It's fine for learning but fragile in production, because the refresh fails when the laptop is closed.</p>
-<p>Each connection also needs <strong>credentials</strong>, stored in the service, and a <strong>privacy level</strong> (<em>Private</em>, <em>Organizational</em> or <em>Public</em>). Privacy levels stop Power Query sending data from a private source into a query against another source. A <code>Formula.Firewall</code> error means two sources with incompatible privacy levels are combined in one query.</p>
+</table></div>
+<p><strong>Standard mode</strong> is the shared gateway that IT runs. It serves many users and data sources, and supports DirectQuery. <strong>Personal mode</strong> runs as one person on their own PC, for import refresh only. It's fine for learning but fragile in production: the refresh fails whenever the laptop is closed.</p>
+<p>Each connection also needs <strong>credentials</strong>, stored in the service, and a <strong>privacy level</strong> (<em>Private</em>, <em>Organizational</em> or <em>Public</em>). Privacy levels stop Power Query from sending data from a private source into a query against another source. A <code>Formula.Firewall</code> error means one query combines two sources whose privacy levels don't allow it.</p>
 <h3 id="incremental-refresh">Incremental refresh</h3>
 <p>On a big table, reloading every row every night is wasteful, because last year's sales don't change. <strong>Incremental refresh</strong> splits a table into <strong>partitions</strong> by date. Old partitions are kept as they are, and only the recent ones are reloaded.</p>
 <p>The recipe is always the same:</p>
@@ -396,7 +428,7 @@
 <li>A <strong>policy</strong> on the table, for example <em>keep 3 years, refresh the last 1 month</em>.</li>
 <li><strong>Publish.</strong> The first refresh in the service builds the partitions and loads the history. Later refreshes reload only the recent window.</li>
 </ol>
-<p>On a database the filter <strong>folds</strong> into a <code>WHERE</code> clause, so each partition asks for just its own rows. A query that doesn't fold still works, but each partition then reads <em>everything</em> and throws most of it away. Files never fold, so in <a href="lab-5-3.html">Lab 5.3</a> you'll filter the <strong>file list</strong> by the month in each file name <em>before</em> combining. A refresh then opens one file instead of thirty, about 3.7% of the rows.</p>
+<p>On a database the filter <strong>folds</strong>: Power Query turns it into a <code>WHERE</code> clause, so each partition asks only for its own rows. A query that doesn't fold still works, but each partition then reads <em>everything</em> and throws most of it away. Files never fold, so in <a href="lab-5-3.html">Lab 5.3</a> you'll filter the <strong>file list</strong> by the month in each file name <em>before</em> combining. A nightly refresh then opens one file instead of thirty, about 3.7% of the rows.</p>
 <p>Incremental refresh works on Pro. The optional <em>real-time DirectQuery partition</em> needs Premium, PPU or Fabric capacity.</p>
 <h2 id="scaling-up">Scaling up</h2>
 <h3 id="layers-not-one-giant-file">Layers, not one giant file</h3>
@@ -493,14 +525,18 @@
 </details>
 <details class="question">
 <summary><span class="ttl">4. The CEO wants the FY26 dashboard on the investor-relations website by Friday, using Publish to web. What do you say?</span></summary>
-<p>Publish to web makes the report <strong>public to anyone on the internet</strong>, with no sign-in. It can't use RLS and is usually disabled by admins. Only publish data that's already public, prepared as a separate, deliberately public report built on a model that contains nothing confidential. For investors, prepare a static, approved export, or publish the public figures through the company's normal disclosure process.</p>
+<p>Publish to web makes the report <strong>public to anyone on the internet</strong>, with no sign-in. It can't use RLS, and admins usually disable it. Use it only for data that's already public, and even then build a separate report on a model with nothing confidential in it. For investors, prepare a static, approved export, or release the figures through the company's normal disclosure process.</p>
 </details>
 <details class="question">
 <summary><span class="ttl">5. Why save as PBIP rather than PBIX before you put a model in Git?</span></summary>
 <p>A <code>.pbix</code> is a single binary file. Git can store it but can't show what changed or merge two people's edits. A PBIP project is a folder of <strong>text</strong> files (TMDL for the model, PBIR for the report), so changing a measure's format string shows up as a one-line diff you can review, comment on and roll back.</p>
 </details>
+<details class="question">
+<summary><span class="ttl">6. Executive-only pages must be hidden from store managers, and each manager must see only their own region's numbers. Which feature does which?</span></summary>
+<p>The app <strong>audience</strong> hides the pages: it decides <em>which content</em> someone sees. The <strong>RLS role</strong> limits the rows: it decides <em>which data</em> reaches the pages they can open. Neither does the other's job. An audience doesn't filter the numbers on a page a manager can see, and a role doesn't hide a page.</p>
+</details>
 <h2 id="wrap-what-to-take-home">Wrap: what to take home</h2>
-<p>You started the week with dusty sacks of raw files. You end it with a parameterised, documented, secured, versioned model and a report that answers real questions. That's the whole job.</p>
+<p>You started the week with dusty sacks of raw files. You end it with a parameterised, documented, secured and versioned model, and a report that answers real questions. That's the whole job.</p>
 <p><strong>Keep going:</strong></p>
 <ul>
 <li>Rebuild this week's model from the raw files without the lab pages. It's the fastest way to find what you haven't yet made your own.</li>
@@ -528,6 +564,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

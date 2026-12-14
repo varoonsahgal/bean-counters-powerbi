@@ -3,8 +3,8 @@ title: "Capstone · FY26 Year in Review"
 nav: "Capstone: FY26 review"
 tag: "★"
 kicker: "Day 5 · Capstone"
-subtitle: "The fiscal year closed on 30 June 2026. The board meets next week, and the CEO wants the story of FY26 from the model you've built all week: what grew, what didn't, what we got wrong in the plan, and what to do next. Build it, check it, and present it in five minutes."
-duration: 1 h 25 min build + 5 min presentation (full-day version below)
+subtitle: "The books on FY26 are closed and the board meets next week. Build a three-page story of the year from your model, check every number, and present it in five minutes."
+duration: 1 h 25 min build + 5-min presentation
 level: Capstone
 tools: Everything from the week
 mac: Build in your Windows VM; the board questions and answers can be prepared anywhere
@@ -16,6 +16,12 @@ lab: true
     *"FY26 is closed. I don't want forty charts. I want to walk into the board meeting knowing how we did, where the growth really came from, what closing the Loop kiosk cost us, whether North Loop is working, and whether we can trust our own budget. Give me something I can click through in five minutes, and that each region manager can open afterwards and see their own patch."*
     — CEO, Bean Counter Coffee Co.
 
+!!! before "Before you start"
+    - **Open** `BeanCounter_Day5.pbix`, the full-history file from Lab 5.1, and save it as `FY26 Year in Review.pbix`.
+    - **You need** the Day 3 measures, the Day 4 theme and pages, and the `Region Manager` role from Lab 5.1.
+    - **Behind?** Missing measures? Run [`day3-measures.dax`](downloads/day3-measures.dax) in DAX query view and click **Update model with changes**. Only have the Lab 5.3 file? It loads just May–June 2026 in Desktop. Set `RangeStart` back to 1 January 2024 and **Close & Apply** to get all thirty months. Theme missing? Import [`bean-counter-theme.json`](downloads/bean-counter-theme.json).
+    - **Service** Optional. Publish an app (the Lab 5.2 service track), or hand in the Lab 5.2 paper plan instead.
+
 ## The deliverable
 
 A Power BI report called **FY26 Year in Review**, built on *your* week's model, with:
@@ -24,7 +30,7 @@ A Power BI report called **FY26 Year in Review**, built on *your* week's model, 
     - **The year**: how FY26 went against FY25 and against budget, company-wide.
     - **The regions**: where growth came from, including the store openings and the closure.
     - **The plan**: budget accuracy, and the budget-hygiene problem you'll find.
-2. A model that passes the Day 2 checks, with **at least 10 measures** in `_Measures`, all formatted and in display folders.
+2. A model that follows the [Day 2 model hygiene](day2.html#model-hygiene) rules, with **at least 10 measures** in `_Measures`, all formatted and in display folders.
 3. **Dynamic RLS** from Lab 5.1, so each region manager sees only their region.
 4. A **distribution plan**: either published to a workspace and app (Lab 5.2 service track), or the Lab 5.2 paper worksheet completed for this report.
 5. A **five-minute presentation** (see [Presentation format](#presentation-format)).
@@ -43,6 +49,8 @@ A Power BI report called **FY26 Year in Review**, built on *your* week's model, 
 - [ ] Performance Analyzer run on each page, with no visual slower than you can explain
 
 ## Timebox
+
+The in-class build is 1 h 25 min. A full-day version, for a sixth day or a take-home assessment, is in the second tab.
 
 === "In class (Day 5 afternoon)"
 
@@ -71,7 +79,7 @@ A Power BI report called **FY26 Year in Review**, built on *your* week's model, 
 
 ## Questions the board will ask
 
-Answer each from your model *before* opening the answer. If your number differs, the difference is your best clue: a filter you forgot, a relationship pointing the wrong way, or a definition you chose differently. Say which definition you used.
+Answer each from your model *before* opening the answer. If your number differs, the difference is your best clue: a filter you forgot, a relationship pointing the wrong way, or a definition you chose differently. Say which definition you used. Still stuck? Work through [My numbers don't match the checkpoint](troubleshooting.html#checkpoint-mismatch).
 
 ??? hint "Measures you may still need"
     ```dax
@@ -100,7 +108,7 @@ Answer each from your model *before* opening the answer. If your number differs,
 ??? answer "Answer"
     FY26 Net Sales were **{{ans:cap_net_fy26}}**, up **{{ans:cap_yoy_fy26}}** on FY25 ({{ans:cap_net_fy25}}).
 
-    Part of that growth is new cafés, so the board will ask about **like-for-like**. Taking the {{ans:cap_lfl_stores}} stores that traded for the whole of both years (this leaves out Deep Ellum, opened September 2024, the Loop Kiosk, closed, and North Loop, opened April 2025), growth is **{{ans:cap_lfl_yoy}}**. That's the same rule as the `LFL Net Sales` measure from Lab 3.2, so the measure's FY2026 vs FY2025 change should give you this number directly.
+    Part of that growth is new cafés, so the board will ask about **like-for-like** growth. Count only the {{ans:cap_lfl_stores}} stores that traded through the whole of both years. That leaves out Deep Ellum (opened September 2024), the Loop Kiosk (closed) and North Loop (opened April 2025). Like-for-like growth is **{{ans:cap_lfl_yoy}}**. It's the same rule as the `LFL Net Sales` measure from Lab 3.2, so that measure's FY2026 vs FY2025 change gives you this number directly.
 
 ### 2. Which region grew fastest, and which slowest?
 
@@ -161,7 +169,7 @@ Answer each from your model *before* opening the answer. If your number differs,
 ??? answer "Answer"
     Loyalty members drove **{{ans:cap_member_share_fy26}}** of FY26 sales ({{ans:cap_member_sales_fy26}}). Gold and Reserve members make up {{ans:cap_goldres_members_pct}} of the membership and brought in **{{ans:cap_goldres_share}}** of member sales, which is slightly *less* than their share of heads.
 
-    Per member who bought in FY26, spend was {{ans:cap_spend_bean}} for Bean, {{ans:cap_spend_gold}} for Gold and **{{ans:cap_spend_reserve}}** for Reserve. **Tier doesn't track spend.** That's a real finding: the tiers may reward tenure or sign-up offers rather than value, and the loyalty programme deserves a review. It's exactly the kind of insight a board pays attention to.
+    Per member who bought in FY26, spend was {{ans:cap_spend_bean}} for Bean, {{ans:cap_spend_gold}} for Gold and **{{ans:cap_spend_reserve}}** for Reserve. **Tier doesn't track spend.** That's a real finding: the tiers may reward tenure or sign-up offers rather than value, and the loyalty programme deserves a review. It's the kind of insight a board remembers.
 
 ### 8. How big is online?
 
@@ -177,16 +185,18 @@ Answer each from your model *before* opening the answer. If your number differs,
 
 ## Rubric
 
-| Area | Points | What earns full marks |
+Score yourself before you present. Each area lists what full marks look like; take off points for each item you can't show.
+
+| Area | What earns full marks | Score |
 |---|---|---|
-| **Model** | 20 | Clean star schema; correct cardinality and direction; marked date table; inactive ship-date relationship used through `USERELATIONSHIP`; keys hidden; tidy names |
-| **Measures** | 20 | 10 or more explicit, formatted measures in display folders; time intelligence correct; budget measure guarded against meaningless levels |
-| **Accuracy** | 15 | Board-question numbers match the answer key, or differ only because of a stated, sensible definition |
-| **Report design** | 20 | Three focused pages; finding-style titles; consistent theme; drill-through or tooltip; nothing decorative that doesn't inform |
-| **Accessibility & performance** | 5 | Alt text, tab order, contrast, no colour-only meaning; Performance Analyzer run and explained |
-| **Security & distribution** | 10 | Dynamic RLS tested for two managers; email not exposed; app or paper plan with audiences vs roles right |
-| **Presentation** | 10 | Under five minutes; leads with the answer; one memorable finding; handles a question with the model live |
-| **Total** | **100** | |
+| **Model** | Clean star schema; correct cardinality and direction; marked date table; inactive ship-date relationship used through `USERELATIONSHIP`; keys hidden; tidy names | ___ / 20 |
+| **Measures** | 10 or more explicit, formatted measures in display folders; time intelligence correct; budget measure guarded against meaningless levels | ___ / 20 |
+| **Accuracy** | Board-question numbers match the answer key, or differ only because of a stated, sensible definition | ___ / 15 |
+| **Report design** | Three focused pages; finding-style titles; consistent theme; drill-through or tooltip; nothing decorative that doesn't inform | ___ / 20 |
+| **Accessibility & performance** | Alt text, tab order, contrast, no colour-only meaning; Performance Analyzer run and explained | ___ / 5 |
+| **Security & distribution** | Dynamic RLS tested for two managers; email not exposed; app or paper plan with audiences and roles used correctly | ___ / 10 |
+| **Presentation** | Under five minutes; leads with the answer; one memorable finding; handles a question with the model live | ___ / 10 |
+| **Total** | | **___ / 100** |
 
 !!! mac "Marking on a Mac"
     Instructors can check a submitted `.pbix` without Windows. `.venv/bin/python tools/inspect_pbix.py student.pbix --rubric` lists the tables, relationships, measures and column cardinalities, and flags gaps against the course's expected model: a missing date table, a bidirectional relationship, fewer than 10 measures, and so on. It reads the file only. The visuals still need a human eye.
@@ -210,3 +220,7 @@ Five minutes, strictly. Use the report itself, not slides.
 2. **Forecast FY27.** Use the line chart's **Analytics** pane forecast on monthly Net Sales. Is it believable, given North Loop's ramp and the kiosk closure?
 3. **The one-page version.** Build a mobile layout of page 1 for executives reading on their phones.
 4. **Ship it properly.** Save as PBIP, commit to Git, and write a short `README.md` in the repo that explains each measure's business definition.
+
+## Last call
+
+That's the week. You started with thirty months of messy exports and finished with a secured, versioned model and a story a board can act on. For ways to keep the skills sharp, see [what to take home](day5.html#wrap-what-to-take-home). The [DAX reference](ref-dax.html) and [troubleshooting guide](troubleshooting.html) stay online after the course.

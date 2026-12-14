@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 3.3 · The roast log · Bean Counters</title>
-<meta name="description" content="Every roaster keeps a log: this batch compared with the same batch last year. Build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of the data, then reach the ship dates, the budget and the weather.">
+<meta name="description" content="Every roaster logs this batch against last year&#39;s. Build year-over-year, fiscal year-to-date and rolling measures that stay honest at the data&#39;s edges, then reach ship dates, budget and weather.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 3.3 · The roast log · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 3 · Lab 3 of 4</div>
         <h1>Lab 3.3 · The roast log</h1>
-        <p class="subtitle">Every roaster keeps a log: this batch compared with the same batch last year. Build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of the data, then reach the ship dates, the budget and the weather.</p>
+        <p class="subtitle">Every roaster logs this batch against last year&#39;s. Build year-over-year, fiscal year-to-date and rolling measures that stay honest at the data&#39;s edges, then reach ship dates, budget and weather.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>70 min</span>
@@ -183,8 +183,16 @@
 <p><em>"For the board pack I need FY2026 against last year, fiscal year-to-date by month, a rolling four-week trend for the ops team, how online looks by the day orders actually ship, where we landed against budget by region, and something on the weather. Last year's pack said we fell off a cliff in 2026. We didn't."</em>
 — Finance Director</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day3.pbix</code>, saved at the end of Lab 3.2.</li>
+<li><strong>You need</strong> Net Sales, Online Sales and Iced Share from Labs 3.1–3.2, plus the Day 2 relationships to <code>Budget</code> and <code>Weather</code> and the inactive one on <code>Sales[ShipDate]</code>.</li>
+<li><strong>Behind?</strong> Run the <a href="downloads/day3-measures.dax">Day 3 catch-up script</a> in DAX query view and click <strong>Update model with changes</strong>. It holds the final version of every Day 3 measure, so this lab overwrites a few as you go. Missing relationships? See the <a href="day2.html#wrap-and-catch-up">Day 2 wrap</a>.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Folder</th>
@@ -201,12 +209,13 @@
 <td>Budget Amount, Budget Var, Budget Var %, Avg High Temp</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Skills:</strong> <code>SAMEPERIODLASTYEAR</code> · <code>TOTALYTD</code> with a fiscal year end · <code>DATESINPERIOD</code> · guarding against partial periods · <code>USERELATIONSHIP</code> · measures at a different grain (<code>ISINSCOPE</code>) · virtual relationships (<code>TREATAS</code>) · custom format strings</p>
 <h2 id="part-a-check-the-calendar-5-min">Part A · Check the calendar (5 min)</h2>
-<p>Time intelligence silently returns wrong numbers on a bad date table. Thirty seconds of checking saves an afternoon.</p>
+<p>On a bad date table, time intelligence returns wrong numbers without any error. Thirty seconds of checking saves an afternoon.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> In Model view, select <code>Date</code>. Confirm it's <strong>marked as a date table</strong> (<strong>Table tools → Mark as date table</strong> should show it's already marked, with <code>Date</code> as the date column) and that <code>Date[Date]</code> is type <em>Date</em>.</li>
+<li class="task-list-item"><input type="checkbox"/> In Model view, select <code>Date</code>. Open <strong>Table tools → Mark as date table</strong>: it should show the table is already marked, with <code>Date</code> as the date column.</li>
+<li class="task-list-item"><input type="checkbox"/> Check that <code>Date[Date]</code> is type <em>Date</em>.</li>
 <li class="task-list-item"><input type="checkbox"/> Confirm the relationships: <code>Date[Date]</code> → <code>Sales[OrderDate]</code> <strong>active</strong>, <code>Date[Date]</code> → <code>Sales[ShipDate]</code> <strong>inactive</strong> (dashed line), <code>Date[Date]</code> → <code>Budget[MonthStart]</code>, <code>Date[Date]</code> → <code>Weather[Date]</code>.</li>
 <li class="task-list-item"><input type="checkbox"/> In DAX query view, run:</li>
 </ul>
@@ -220,7 +229,7 @@
 )</code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · know your edges</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Item</th>
@@ -241,8 +250,8 @@
 <td>2026-07-03</td>
 </tr>
 </tbody>
-</table>
-<p>The calendar runs six months past the last sale. That's normal (calendars should cover whole years), and it's exactly what trips up the next part.</p>
+</table></div>
+<p>The calendar runs six months past the last sale. That's normal, because calendars should cover whole years. It's also what trips up the next part.</p>
 </div>
 <h2 id="part-b-last-year-the-naive-way-10-min">Part B · Last year, the naive way (10 min)</h2>
 <ul class="task-list">
@@ -261,7 +270,7 @@
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span></code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B · the cliff that wasn't</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Year</th>
@@ -290,15 +299,15 @@
 <td><strong>-50.9%</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>That's last year's board pack: a -50.9% "collapse" in 2026.</p>
 </div>
 <details class="answer">
 <summary><span class="ttl">What went wrong?</span></summary>
-<p>At the <em>Year = 2026</em> level, the filter context holds every date of 2026, including July to December, which haven't happened yet. <code>SAMEPERIODLASTYEAR</code> shifts <strong>all</strong> of them back a year, so the measure compares <strong>six months</strong> of 2026 sales with <strong>twelve months</strong> of 2025. Nothing is wrong with the function. The question it was asked was wrong.</p>
+<p>At the <em>Year = 2026</em> level, the filter context holds every date of 2026, including July to December, which haven't happened yet. <code>SAMEPERIODLASTYEAR</code> shifts <strong>all</strong> of them back a year. So the measure compares <strong>six months</strong> of 2026 sales with <strong>twelve months</strong> of 2025. The function works fine. The question it was asked was wrong.</p>
 <p>Put <code>Date[Year Month]</code> on the rows and you'll also see Net Sales PY showing values for July–December 2026, months that have no sales at all.</p>
 </details>
-<h2 id="part-c-only-compare-dates-that-have-sales-10-min">Part C · Only compare dates that have sales (10 min)</h2>
+<h2 id="part-c-only-compare-dates-that-have-sales-15-min">Part C · Only compare dates that have sales (15 min)</h2>
 <p>The fix: before shifting the dates back a year, keep only the dates up to the last sale.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Run the corrected versions:</li>
@@ -323,12 +332,13 @@
     <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span>
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span></code></pre></div>
+<p>Read Net Sales PY aloud: <em>find the company's last sale date; keep the visible dates up to it; shift those dates back a year; sum Net Sales there.</em> Net Sales YoY adds one more guard: no difference unless both years have sales.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run it, then change <code>'Date'[Year]</code> to <code>'Date'[Fiscal Year]</code> (in both places) and run again.</li>
+<li class="task-list-item"><input type="checkbox"/> Change <code>'Date'[Year]</code> to <code>'Date'[Fiscal Year]</code> (in both places) and run again.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · honest growth</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Period</th>
@@ -357,21 +367,25 @@
 <td><strong>+18.3%</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>2026 now compares January–June with January–June. FY2026 is a complete fiscal year, so it was right all along, and it's the headline number for the board: <strong>+18.3%</strong>, or $180,441.</p>
 </div>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Look hard at FY2025's growth</span></p>
-<p>+149.0% is arithmetically correct and completely misleading. The data starts in January 2024, so FY2024 holds only six months (Jan–Jun 2024). The DAX did its job. The data simply doesn't cover a full prior year. Before quoting any growth rate, ask: <strong>does the comparison period have the same coverage?</strong> If it doesn't, say so on the page, or don't show the number.</p>
+<p>+149.0% is arithmetically correct and completely misleading. The data starts in January 2024, so FY2024 holds only six months (Jan–Jun 2024). The DAX did its job; the data doesn't cover a full prior year. Before quoting any growth rate, ask: <strong>does the comparison period have the same coverage?</strong> If it doesn't, say so on the page, or don't show the number.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>. Format Net Sales PY and Net Sales YoY as currency (0 decimals). For Net Sales YoY %, choose <strong>Custom</strong> format and enter <code>+0.0%;-0.0%;0.0%</code> so growth shows a sign.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Put the three measures in folder <code>6 · Time</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Format Net Sales PY and Net Sales YoY as currency (0 decimals). For Net Sales YoY %, choose <strong>Custom</strong> format and enter <code>+0.0%;-0.0%;0.0%</code> so growth shows a sign.</li>
 </ul>
 <details class="why">
 <summary><span class="ttl">Why <code>REMOVEFILTERS ()</code> inside LastSale?</span></summary>
-<p>You want the <strong>company's</strong> last sale date, whatever the visual is filtered to. With no arguments, <code>REMOVEFILTERS ()</code> clears every filter for that one inner calculation. Without it, a matrix row for, say, March 2025 would compute "last sale in March 2025" and the guard would mean nothing.</p>
+<p>You want the <strong>company's</strong> last sale date, whatever the visual is filtered to. With no arguments, <code>REMOVEFILTERS ()</code> clears every filter for that one inner calculation. Without it, a matrix row for March 2025 would compute "last sale in March 2025", and the guard would mean nothing.</p>
 </details>
 <h2 id="part-d-fiscal-year-to-date-10-min">Part D · Fiscal year to date (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales FYTD]</span> <span class="tok-op">=</span> <span class="tok-f">TOTALYTD</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-s">&quot;6-30&quot;</span> )
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales PYTD]</span> <span class="tok-op">=</span>
@@ -390,12 +404,10 @@
     <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span></code></pre></div>
-<ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run it. The <code>"6-30"</code> tells <code>TOTALYTD</code> that the year ends on 30 June, so the running total restarts every 1 July.</li>
-</ul>
+<p>Read Net Sales FYTD aloud: <em>Net Sales from the most recent 1 July up to the last visible date.</em> The <code>"6-30"</code> tells <code>TOTALYTD</code> that the year ends on 30 June, so the running total restarts every 1 July. Net Sales PYTD reuses the guard from Part C.</p>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · the fiscal year so far</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Year Month</th>
@@ -420,18 +432,21 @@
 <td>$985,408</td>
 </tr>
 </tbody>
-</table>
-<p>The first half of FY2026 was +27.8% ahead of the first half of FY2025, and FYTD at June equals the full fiscal year.</p>
+</table></div>
+<p>The first half of FY2026 was +27.8% ahead of the first half of FY2025, and FYTD at June equals the full fiscal year. FYTD blank or equal to Net Sales on every row? See <a href="troubleshooting.html#ti-blank">Troubleshooting</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">The year-end text is read in your locale</span></p>
 <p><code>"6-30"</code> means 30 June to US-English Desktop. If your locale rejects it, spell the month out (<code>"30 June"</code>). When you move to calendar-based time intelligence (preview), you won't pass a year end at all: the fiscal calendar defines it.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
 </ul>
 <h2 id="part-e-rolling-28-days-5-min">Part E · Rolling 28 days (5 min)</h2>
 <p>Calendar months have different lengths and different numbers of weekends. Ops teams prefer a rolling window of whole weeks.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales 28D]</span> <span class="tok-op">=</span>
         <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">DATESINPERIOD</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-op">-</span><span class="tok-n">28</span>, DAY ) )
@@ -441,9 +456,10 @@
     <span class="tok-f">FILTER</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-k">IN</span> { <span class="tok-f">DATE</span> ( <span class="tok-n">2025</span>, <span class="tok-n">6</span>, <span class="tok-n">30</span> ), <span class="tok-f">DATE</span> ( <span class="tok-n">2026</span>, <span class="tok-n">6</span>, <span class="tok-n">30</span> ) } ),
     <span class="tok-s">&quot;Net Sales 28D&quot;</span>, <span class="tok-m">[Net Sales 28D]</span>
 )</code></pre></div>
+<p>Read it aloud: <em>Net Sales over the 28 days ending on the last date visible here.</em></p>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint E · four weeks to 30 June</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>28 days ending</th>
@@ -460,14 +476,18 @@
 <td>$89,474</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>For comparison, the whole of June 2026 was $95,390.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>. On a monthly visual, the 28-day value is the 28 days ending on the <strong>last day of the month</strong> (<code>MAX ( 'Date'[Date] )</code>). It's most useful on a daily line chart.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
 </ul>
+<p>On a monthly visual, the 28-day value covers the 28 days ending on the <strong>last day of the month</strong> (<code>MAX ( 'Date'[Date] )</code>). It's most useful on a daily line chart.</p>
 <h2 id="part-f-by-the-day-it-ships-5-min">Part F · By the day it ships (5 min)</h2>
 <p>Online orders ship a few days after they're placed (at most 4 days). The warehouse wants sales by <strong>ship date</strong>, which is the inactive relationship from Day 2.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Shipped Sales]</span> <span class="tok-op">=</span>
         <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">USERELATIONSHIP</span> ( <span class="tok-t">Sales</span><span class="tok-col">[ShipDate]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
@@ -478,9 +498,10 @@
     <span class="tok-s">&quot;Online Sales&quot;</span>, <span class="tok-m">[Online Sales]</span>,
     <span class="tok-s">&quot;Shipped Sales&quot;</span>, <span class="tok-m">[Shipped Sales]</span>
 )</code></pre></div>
+<p>Read it aloud: <em>Net Sales, with <code>Sales</code> joined to the calendar by ShipDate instead of OrderDate, for this one measure.</em></p>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint F · June and the July tail</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Month</th>
@@ -500,18 +521,18 @@
 <td>$550</td>
 </tr>
 </tbody>
-</table>
-<p>July 2026 shows $550 shipped across 27 lines, though nothing was <em>sold</em> in July: they're late-June orders that shipped on 1–3 July. That's why the Day 2 date table runs past the last sale. If it stopped on 30 June, those rows would have no date to land on.</p>
+</table></div>
+<p>July 2026 shows $550 shipped across 27 lines, though nothing was <em>sold</em> in July. They're late-June orders that shipped on 1–3 July. That's why the Day 2 date table runs past the last sale: if it stopped on 30 June, those rows would have no date to land on.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">Shipped Sales only ever shows online</span></p>
 <p>Only online lines have a <code>ShipDate</code>. In-store and mobile lines have it blank, so they never match a date when the ship-date relationship is active. Over all dates, Shipped Sales equals Online Sales exactly.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
 </ul>
-<h2 id="part-g-budget-10-min">Part G · Budget (10 min)</h2>
-<p>The budget is set per <strong>store × category × month</strong>. There's no product in it. Day 2 related it to <code>Products</code> on Category (many-to-many, Products filters Budget), to <code>Stores</code> and to <code>Date[Date]</code> via <code>MonthStart</code>.</p>
+<h2 id="part-g-budget-15-min">Part G · Budget (15 min)</h2>
+<p>The budget is set per <strong>store × category × month</strong>, with no product in it. That level of detail is its <strong>grain</strong>. On Day 2 you related it to <code>Products</code> on Category (many-to-many, Products filters Budget), to <code>Stores</code>, and to <code>Date[Date]</code> through <code>MonthStart</code>.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Start with the naive measure, and look at it at product level:</li>
 </ul>
@@ -530,7 +551,7 @@
 )</code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint G1 · a latte with a half-million budget</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Product (FY2026)</th>
@@ -550,8 +571,8 @@
 <td>$464,800</td>
 </tr>
 </tbody>
-</table>
-<p>Every product shows the whole category's budget, because filtering one product filters <code>Budget</code> to that product's <strong>category</strong>. The number isn't a bug in the relationship. The question is below the budget's grain.</p>
+</table></div>
+<p>Every product shows the whole category's budget, because filtering one product filters <code>Budget</code> to that product's <strong>category</strong>. The relationship isn't broken. The question asks for more detail than the budget holds.</p>
 </div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Guard it, so the budget shows only at levels where it means something, and add the variances:</li>
@@ -581,9 +602,10 @@
     ),
     <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
 )</code></pre></div>
+<p>Read Budget Amount aloud: <em>if this visual groups by product, subcategory or day, show nothing; otherwise add up the budget.</em> Budget Var stays blank wherever the budget is blank.</p>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint G2 · FY2026 against budget</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -616,27 +638,30 @@
 <td><strong>-5.2%</strong></td>
 </tr>
 </tbody>
-</table>
-<p>The FY2026 budget was $1,229,700, and Net Sales came in $63,851 short. Every region missed. <strong>Northwest</strong> came closest and <strong>Midwest</strong> missed by the most. Growth of +18.3% <em>and</em> a budget miss can both be true: the budget assumed more.</p>
+</table></div>
+<p>The FY2026 budget was $1,229,700, and Net Sales came in $63,851 short. Every region missed. <strong>Northwest</strong> came closest and <strong>Midwest</strong> missed by the most. Growth of +18.3% <em>and</em> a budget miss can both be true: the budget assumed more growth.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>7 · Budget &amp; weather</code>. Currency for Budget Amount and Budget Var, and <code>+0.0%;-0.0%;0.0%</code> for Budget Var %.</li>
-<li class="task-list-item"><input type="checkbox"/> Put <code>Products[Category]</code> and <code>Products[ProductName]</code> on the rows of a matrix with the budget measures. Category rows show a budget, product rows are blank.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Folder <code>7 · Budget &amp; weather</code>. Currency for Budget Amount and Budget Var, and <code>+0.0%;-0.0%;0.0%</code> for Budget Var %.</li>
+<li class="task-list-item"><input type="checkbox"/> On a report page, build a matrix with <code>Products[Category]</code> and <code>Products[ProductName]</code> on rows and the budget measures in values. Category rows show a budget; product rows are blank.</li>
 </ul>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Why guard Subcategory and Date too?</span></p>
-<p>Anything finer than the budget's grain (store × <strong>category</strong> × <strong>month</strong>) gets the same trap. A Subcategory row would repeat its whole category's budget, and a day-level visual would pile the month's entire budget onto the 1<sup>st</sup>. <code>ISINSCOPE</code> is true only when a visual <em>groups by</em> that column, so monthly, quarterly and yearly totals still show.</p>
+<p>Anything finer than the budget's grain (store × <strong>category</strong> × <strong>month</strong>) falls into the same trap. A Subcategory row would repeat its whole category's budget. A day-level visual would pile the month's entire budget onto the 1<sup>st</sup>. <code>ISINSCOPE</code> is true only when a visual <em>groups by</em> that column, so monthly, quarterly and yearly totals still show.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">A ghost in the budget</span></p>
-<p>The Loop Kiosk closed on 31 October 2025, but its budget runs to December: $8,300 for November–December 2025 with no sales against it. <code>Budget Var</code> shows that as a full miss, because BLANK minus the budget is minus the budget. Whether that's right is a business question (should a closed store's budget be removed?), and you'll meet it again in the capstone.</p>
+<p>The Loop Kiosk closed on 31 October 2025, but its budget runs to December: $8,300 for November–December 2025 with no sales against it. <code>Budget Var</code> shows that as a full miss, because BLANK minus the budget is minus the budget. Whether that's right is a business question: should a closed store's budget be removed? You'll meet it again in the capstone.</p>
 </div>
 <details class="why">
 <summary><span class="ttl">ISINSCOPE only catches the product <em>rows</em></span></summary>
 <p><code>ISINSCOPE ( Products[ProductName] )</code> is true when the visual <strong>groups by</strong> product name. Put product name in a <em>slicer</em> instead, or put <code>Products[Temperature]</code> on the rows, and the category budget leaks through again. Stretch goal 2 has a guard that handles every Products attribute.</p>
 </details>
 <h2 id="part-h-the-weather-5-min">Part H · The weather (5 min)</h2>
-<p><code>Weather</code> has one row per <strong>city</strong> per day. It's related to <code>Date</code>, but not to <code>Stores</code>: a city has several stores (Seattle has 3), so a relationship on City would be many-to-many. Instead, a measure can <strong>apply the stores' cities as a filter</strong> on <code>Weather</code>, as if there were a relationship:</p>
+<p><code>Weather</code> has one row per <strong>city</strong> per day. It's related to <code>Date</code>, but not to <code>Stores</code>: a city has several stores (Seattle has 3), so a relationship on City would be many-to-many. Instead, a measure can <strong>apply the stores' cities as a filter</strong> on <code>Weather</code>, as if there were a relationship.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Avg High Temp]</span> <span class="tok-op">=</span>
         <span class="tok-f">CALCULATE</span> ( <span class="tok-f">AVERAGE</span> ( <span class="tok-t">Weather</span><span class="tok-col">[HighTempF]</span> ), <span class="tok-f">TREATAS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> ), <span class="tok-t">Weather</span><span class="tok-col">[City]</span> ) )
@@ -650,9 +675,10 @@
     <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-m">[Iced Share]</span>
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span></code></pre></div>
+<p>Read Avg High Temp aloud: <em>take the cities of the stores visible here, filter <code>Weather[City]</code> to those cities, then average the daily highs.</em></p>
 <div class="admonition check">
-<p class="admonition-title"><span class="ttl">Checkpoint H · it really does follow the weather</span></p>
-<table>
+<p class="admonition-title"><span class="ttl">Checkpoint H · it does follow the weather</span></p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Store</th>
@@ -681,15 +707,15 @@
 <td>8.7%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>With no store filter, Avg High Temp averages all 8 cities: 65.6°F.</p>
 </div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>7 · Budget &amp; weather</code>, decimal with 1 place.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Folder <code>7 · Budget &amp; weather</code>, decimal with 1 place.</li>
 </ul>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Mind the gaps</span></p>
-<p>On Day 1 you found 26 missing city-days in the weather feed. <code>AVERAGE</code> ignores missing rows, which is what you want for a temperature. A <em>sum</em> (total rainfall, say) would quietly undercount those months. The 185 trace (<code>T</code>) values you turned into 0.00 only affect precipitation, not temperature.</p>
+<p>On Day 1 you found 26 missing city-days in the weather feed. <code>AVERAGE</code> ignores missing rows, which is what you want for a temperature. A <em>sum</em> (total rainfall, say) would undercount those months without any warning. The 185 trace (<code>T</code>) values you turned into 0.00 affect precipitation only, not temperature.</p>
 </div>
 <details class="solution">
 <summary><span class="ttl">All Lab 3.3 measures, final versions</span></summary>
@@ -742,7 +768,7 @@ Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span>
 <ul>
 <li>Show Checkpoint B on the projector <em>before</em> anyone writes the fix, and ask the room to diagnose it. Someone always says "the function is broken". It isn't.</li>
 <li>FY2025's growth figure is the best five-minute data-literacy discussion of the week. Ask: "Would you put this number on a slide?"</li>
-<li>Some people ask why not just hide July–December 2026 with a report filter. That works for one report. A guard in the measure works for every report built on the model.</li>
+<li>Some people ask why not hide July–December 2026 with a report filter. That works for one report. A guard in the measure works for every report built on the model.</li>
 <li>If the budget relationship from Day 2 is missing or bidirectional, Part G gives different numbers. Have the Day 2 catch-up ready.</li>
 </ul>
 </details>
@@ -779,7 +805,7 @@ Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span>
         <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-f">DIVIDE</span> ( <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[@Iced]</span> ), <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[@HotIced]</span> ) )
     )
 <span class="tok-k">ORDER BY</span> <span class="tok-m">[@Band]</span></code></pre></div>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Band</th>
@@ -814,7 +840,7 @@ Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span>
 <td>31.1%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Day 4 turns this relationship into a scatter chart.</p>
 </li>
 <li>
@@ -833,12 +859,13 @@ Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span>
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li><strong>Time intelligence is only as honest as its edges.</strong> You guarded "last year" so that it compares only dates that have sales, and learned to check the coverage of the comparison period before quoting growth.</li>
-<li><strong><code>TOTALYTD</code> with <code>"6-30"</code></strong> gives a fiscal year to date. <code>DATESINPERIOD</code> gives a rolling window.</li>
-<li><strong><code>USERELATIONSHIP</code></strong> switched on an inactive relationship for one measure, and the calendar's extra days had somewhere to put the July shipments.</li>
+<li><strong>Time intelligence is only as honest as its edges.</strong> You guarded "last year" so it compares only dates that have sales. Check the comparison period's coverage before you quote growth.</li>
+<li><strong><code>TOTALYTD</code> with <code>"6-30"</code></strong> gives a fiscal year to date, and <code>DATESINPERIOD</code> a rolling window. Both reshape the dates in the filter context.</li>
+<li><strong><code>USERELATIONSHIP</code></strong> switched on an inactive relationship for one measure. The calendar's extra days gave the July shipments somewhere to land.</li>
 <li><strong>Grain matters.</strong> The budget lives at store × category × month, and the measure refuses to answer below that level.</li>
 <li><strong><code>TREATAS</code></strong> let <code>Stores</code> filter <code>Weather</code> with no relationship at all.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-3-4.html">Lab 3.4 · House specials</a>: ranks, self-writing labels and your first DAX function, built on these measures.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-3-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 3.2 · Dialing in</div></a>
         <a class="next" href="lab-3-4.html"><div class="dir">Next →</div><div class="ttl">Lab 3.4 · House specials</div></a>
@@ -847,7 +874,7 @@ Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-check-the-calendar-5-min" class="lvl2">Part A · Check the calendar (5 min)</a><a href="#part-b-last-year-the-naive-way-10-min" class="lvl2">Part B · Last year, the naive way (10 min)</a><a href="#part-c-only-compare-dates-that-have-sales-10-min" class="lvl2">Part C · Only compare dates that have sales (10 min)</a><a href="#part-d-fiscal-year-to-date-10-min" class="lvl2">Part D · Fiscal year to date (10 min)</a><a href="#part-e-rolling-28-days-5-min" class="lvl2">Part E · Rolling 28 days (5 min)</a><a href="#part-f-by-the-day-it-ships-5-min" class="lvl2">Part F · By the day it ships (5 min)</a><a href="#part-g-budget-10-min" class="lvl2">Part G · Budget (10 min)</a><a href="#part-h-the-weather-5-min" class="lvl2">Part H · The weather (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-check-the-calendar-5-min" class="lvl2">Part A · Check the calendar (5 min)</a><a href="#part-b-last-year-the-naive-way-10-min" class="lvl2">Part B · Last year, the naive way (10 min)</a><a href="#part-c-only-compare-dates-that-have-sales-15-min" class="lvl2">Part C · Only compare dates that have sales (15 min)</a><a href="#part-d-fiscal-year-to-date-10-min" class="lvl2">Part D · Fiscal year to date (10 min)</a><a href="#part-e-rolling-28-days-5-min" class="lvl2">Part E · Rolling 28 days (5 min)</a><a href="#part-f-by-the-day-it-ships-5-min" class="lvl2">Part F · By the day it ships (5 min)</a><a href="#part-g-budget-15-min" class="lvl2">Part G · Budget (15 min)</a><a href="#part-h-the-weather-5-min" class="lvl2">Part H · The weather (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -858,6 +885,6 @@ Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span>
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

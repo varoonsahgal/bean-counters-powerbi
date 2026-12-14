@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 3.4 · House specials · Bean Counters</title>
-<meta name="description" content="Every café has a specials board: what&#39;s selling, who&#39;s on top, what&#39;s hot this week. Build ranks, a top-product measure, labels that write themselves, your first reusable DAX function, and a few calculations that live on a single visual.">
+<meta name="description" content="Every café has a specials board: who&#39;s on top, what&#39;s selling, what&#39;s hot. Build ranks, a top-product label, your first DAX function, and calculations that live on one visual.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 3.4 · House specials · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 3 · Lab 4 of 4</div>
         <h1>Lab 3.4 · House specials</h1>
-        <p class="subtitle">Every café has a specials board: what&#39;s selling, who&#39;s on top, what&#39;s hot this week. Build ranks, a top-product measure, labels that write themselves, your first reusable DAX function, and a few calculations that live on a single visual.</p>
+        <p class="subtitle">Every café has a specials board: who&#39;s on top, what&#39;s selling, what&#39;s hot. Build ranks, a top-product label, your first DAX function, and calculations that live on one visual.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 min (+ stretch)</span>
@@ -183,8 +183,16 @@
 <p><em>"Store managers keep asking 'where do I rank?' and 'what's my best seller?'. I'd like the store report to tell them, with a title that says which store and year they're looking at, so screenshots in emails make sense."</em>
 — Head of Retail Communications</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day3.pbix</code>, saved at the end of Lab 3.3.</li>
+<li><strong>You need</strong> every measure from Labs 3.1–3.3. Part D also needs Power BI Desktop from June 2026 or later, for DAX functions.</li>
+<li><strong>Behind?</strong> Run the <a href="downloads/day3-measures.dax">Day 3 catch-up script</a> in DAX query view and click <strong>Update model with changes</strong>. It already contains this lab's measures and function; build them anyway and overwrite.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Folder</th>
@@ -205,10 +213,13 @@
 <td><code>BC.PctChange</code></td>
 </tr>
 </tbody>
-</table>
-<p>…plus three <strong>visual calculations</strong> on one matrix, and a single DAX query that proves the whole day's work.</p>
+</table></div>
+<p>You'll also add three <strong>visual calculations</strong> to one matrix, and run a single DAX query that proves the whole day's work.</p>
 <p><strong>Skills:</strong> <code>RANKX</code> · ties · <code>TOPN</code> · <code>CONCATENATEX</code> · <code>SWITCH ( TRUE () )</code> · <code>SELECTEDVALUE</code> · <code>ISFILTERED</code> · <code>FORMAT</code> · user-defined functions · <code>RUNNINGSUM</code>, <code>MOVINGAVERAGE</code>, <code>PREVIOUS</code></p>
 <h2 id="part-a-where-do-i-rank-10-min">Part A · Where do I rank? (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In DAX query view, run:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Store Rank]</span> <span class="tok-op">=</span>
         <span class="tok-f">IF</span> (
@@ -226,13 +237,14 @@
     <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
 )
 <span class="tok-k">ORDER BY</span> <span class="tok-m">[Store Rank]</span></code></pre></div>
+<p>Read Store Rank aloud: <em>on a store row that has sales, rank this store's Net Sales against every store name's Net Sales, highest first.</em> <code>DENSE</code> means two stores tied for 3<sup>rd</sup> are followed by 4<sup>th</sup>, not 5<sup>th</sup>.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run it, then <strong>Update model with changes</strong>. Folder <code>8 · Ranking &amp; labels</code>, whole number.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong>. Folder <code>8 · Ranking &amp; labels</code>, whole number.</li>
 <li class="task-list-item"><input type="checkbox"/> On a report page, build a table with <code>Stores[StoreName]</code>, <code>Net Sales</code> and <code>Store Rank</code>, plus slicers on <code>Date[Fiscal Year]</code> and <code>Stores[Region]</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · the league table</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -265,12 +277,12 @@
 <td>15</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Now select <strong>Mountain</strong> in the Region slicer. LoDo's rank becomes <strong>1</strong>.</p>
 </div>
 <details class="answer">
 <summary><span class="ttl">Why does the rank change with the Region slicer, when the measure says ALL ( Stores[StoreName] )?</span></summary>
-<p><code>ALL ( Stores[StoreName] )</code> removes the filter on the <strong>store name column only</strong>. The slicer filters <code>Stores[Region]</code>, which stays in place. So <code>RANKX</code> iterates all 14 names, but <code>[Net Sales]</code> is blank for every store outside Mountain, and blanks rank last. The effect: a rank <em>within the selected region</em>. Usually that's what a store manager wants. If you need "rank in the whole company, whatever the slicer says", use <code>ALL ( Stores )</code>, or <code>ALLSELECTED ( Stores[StoreName] )</code> to rank only among stores visible after the slicers.</p>
+<p><code>ALL ( Stores[StoreName] )</code> removes the filter on the <strong>store name column only</strong>. The slicer filters <code>Stores[Region]</code>, which stays in place. So <code>RANKX</code> iterates all 14 names, but <code>[Net Sales]</code> is blank for every store outside Mountain, and blanks rank last. The effect is a rank <em>within the selected region</em>, which is usually what a store manager wants. For "rank in the whole company, whatever the slicer says", use <code>ALL ( Stores )</code>. To rank only among the stores left after the slicers, use <code>ALLSELECTED ( Stores[StoreName] )</code>.</p>
 </details>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">The two guards</span></p>
@@ -278,10 +290,12 @@
 <li><code>ISINSCOPE ( Stores[StoreName] )</code> hides the rank on the total row, where "rank of all stores" means nothing.</li>
 <li><code>NOT ISBLANK ( [Net Sales] )</code> stops stores with no sales (North Loop in 2024, before it opened) appearing at the bottom with a rank of their own.</li>
 </ul>
-<p><code>DENSE</code> means two stores tied for 3<sup>rd</sup> are followed by 4<sup>th</sup>, not 5<sup>th</sup>.</p>
 </div>
 <h2 id="part-b-whats-my-best-seller-8-min">Part B · What's my best seller? (8 min)</h2>
 <p><code>TOPN</code> returns a <strong>table</strong>: the top <em>n</em> rows by an expression. <code>CONCATENATEX</code> turns a table into text.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Top Product]</span> <span class="tok-op">=</span>
         <span class="tok-f">IF</span> (
@@ -296,13 +310,14 @@
 <span class="tok-k">EVALUATE</span>
 <span class="tok-f">SUMMARIZECOLUMNS</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;Top Product&quot;</span>, <span class="tok-m">[Top Product]</span> )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<p>Read it aloud: <em>if anything sold here, find the product with the highest Net Sales and write its name. If several tie, write them all, A to Z, joined by " &amp; ".</em></p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run, then <strong>Update model with changes</strong> (folder <code>8 · Ranking &amp; labels</code>).</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong> (folder <code>8 · Ranking &amp; labels</code>).</li>
 <li class="task-list-item"><input type="checkbox"/> Add <code>Top Product</code> to your store table, and build a small matrix of <code>Date[Year Month]</code> by <code>Top Product</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B · the specials board</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Context</th>
@@ -339,15 +354,15 @@
 <td>Iced Latte</td>
 </tr>
 </tbody>
-</table>
-<p>The kiosk's Iced Latte beat Latte by just $0.86. With an exact tie, <code>TOPN</code> returns both rows and the measure shows both names joined by <code>&amp;</code>, sorted A–Z.</p>
+</table></div>
+<p>The kiosk's Iced Latte beat Latte by only $0.86. With an exact tie, <code>TOPN</code> returns both rows and the measure shows both names joined by <code>&amp;</code>, sorted A–Z.</p>
 </div>
 <details class="why">
 <summary><span class="ttl">Why the NOT ISBLANK guard?</span></summary>
 <p>For a month with no sales (say, August 2026), every product's Net Sales is blank, so every product ties for first and <code>TOPN</code> returns all of them. Without the guard you'd get a list of every product on the menu.</p>
 </details>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Use <code>TOPN</code> as a table in DAX query view for "top three this year":</li>
+<li class="task-list-item"><input type="checkbox"/> <code>TOPN</code> also works as a query on its own. Run this for "top three this year":</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
 <span class="tok-f">CALCULATETABLE</span> (
@@ -357,7 +372,7 @@
 <span class="tok-k">ORDER BY</span> <span class="tok-m">[@Net]</span> <span class="tok-k">DESC</span></code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B2 · top three, FY2026</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -382,11 +397,14 @@
 <td>$53,889</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Together, 15.1% of FY2026 net sales.</p>
 </div>
-<h2 id="part-c-labels-that-write-themselves-8-min">Part C · Labels that write themselves (8 min)</h2>
-<p><code>SWITCH ( TRUE (), … )</code> checks conditions in order and returns the first match. It's DAX's readable answer to nested <code>IF</code>s.</p>
+<h2 id="part-c-labels-that-write-themselves-7-min">Part C · Labels that write themselves (7 min)</h2>
+<p><code>SWITCH ( TRUE (), … )</code> checks conditions in order and returns the result for the first one that's true. It's DAX's readable answer to nested <code>IF</code>s.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Store Status]</span> <span class="tok-op">=</span>
         <span class="tok-k">VAR</span> Growth <span class="tok-op">=</span> <span class="tok-m">[Net Sales YoY %]</span>
@@ -418,13 +436,14 @@
     <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
 )</code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run, then <strong>Update model with changes</strong> (folder <code>8 · Ranking &amp; labels</code>).</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong> (folder <code>8 · Ranking &amp; labels</code>).</li>
 <li class="task-list-item"><input type="checkbox"/> Add <code>Store Status</code> to the store table.</li>
-<li class="task-list-item"><input type="checkbox"/> Add a <strong>card</strong> with <code>Report Title</code>. In the card's format pane, turn off the category label so only the text shows. Click a store in the table and a fiscal year in the slicer and watch the title change.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>card</strong> with <code>Report Title</code>. In the card's format pane, turn off the category label so only the text shows.</li>
+<li class="task-list-item"><input type="checkbox"/> Click a store in the table and pick a fiscal year in the slicer. The title changes to match.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · status board and title</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Store Status, FY2026</th>
@@ -449,8 +468,8 @@
 <td>1: The Loop Kiosk</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Selection</th>
@@ -467,17 +486,17 @@
 <td><code>Capitol Hill · FY2026 · $125,756 net sales</code></td>
 </tr>
 </tbody>
-</table>
-<p>Look at who's on a "Hot streak": the two stores that opened partway through FY2025, so their prior year is short. The labels are only as smart as the measure under them. That's the LFL lesson from Lab 3.2 again.</p>
+</table></div>
+<p>Look at who's on a "Hot streak": the two stores that opened partway through FY2025, so their prior year is short. A label is only as smart as the measure under it. That's the LFL lesson from Lab 3.2 again.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Titles from measures</span></p>
 <p>Most visuals let you bind their <strong>title</strong> to a measure: in the format pane, <strong>Title → Text → fx</strong> (conditional formatting), then pick <code>Report Title</code>. Day 4 uses this so every screenshot explains itself.</p>
 </div>
-<h2 id="part-d-your-first-dax-function-8-min">Part D · Your first DAX function (8 min)</h2>
-<p>You've written "percent change, but blank if either side is blank" once. Next week someone will need it for orders, members and margin. Write it once, as a <strong>user-defined function</strong>, and call it everywhere.</p>
+<h2 id="part-d-your-first-dax-function-7-min">Part D · Your first DAX function (7 min)</h2>
+<p>You've written "percent change, but blank if either side is blank" once. Next week someone will need it for orders, members and margin. Write it once as a <strong>user-defined function</strong>, then call it everywhere.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> In a new DAX query tab:</li>
+<li class="task-list-item"><input type="checkbox"/> Open a new query tab in DAX query view and paste:</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
     <span class="tok-k">FUNCTION</span> BC.PctChange <span class="tok-op">=</span> ( newValue, oldValue ) <span class="tok-op">=</span><span class="tok-op">&gt;</span>
@@ -490,12 +509,13 @@
 <span class="tok-f">SUMMARIZECOLUMNS</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span> )
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run it. Above <code>FUNCTION</code>, CodeLens offers <strong>Update model: Add new function</strong>. Above the measure it offers <strong>Update model: Overwrite measure</strong>. Click <strong>Update model with changes</strong> to do both.</li>
+<li class="task-list-item"><input type="checkbox"/> Run it. Above <code>FUNCTION</code>, CodeLens offers <strong>Update model: Add new function</strong>. Above the measure it offers <strong>Update model: Overwrite measure</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Update model with changes</strong> to do both at once.</li>
 <li class="task-list-item"><input type="checkbox"/> Find <code>BC.PctChange</code> in the Model explorer (Model view). The measure that uses it keeps its format string.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · same answer, reusable logic</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -516,29 +536,30 @@
 <td>blank (no prior year in the data)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">About DAX functions</span></p>
 <ul>
 <li><strong>Generally available since June 2026.</strong> Functions need a model at <strong>compatibility level 1702</strong> or later. If Desktop reports that your model is too old for functions, follow its prompt to upgrade.</li>
-<li><strong>Parameters</strong> can have optional type hints (for example <code>newValue : NUMERIC</code>) and a passing mode: values are evaluated once, before the call, unless you ask for an expression to be evaluated inside the function. We left the hints off to keep the first function minimal.</li>
+<li><strong>Parameters</strong> can have optional type hints (for example <code>newValue : NUMERIC</code>) and a passing mode. By default, values are evaluated once, before the call; you can instead ask for an expression to be evaluated inside the function. We left the hints off to keep the first function minimal.</li>
 <li><strong>Names</strong> may contain periods. Use a prefix (<code>BC.</code>) so your functions can't collide with built-in functions or with function libraries you import later.</li>
 <li><strong>Where they live:</strong> in the model, alongside tables and measures, so they're saved in the <code>.pbix</code>, appear in TMDL (Day 5) and travel with the semantic model.</li>
 </ul>
 </div>
-<h2 id="part-e-calculations-on-a-visual-6-min">Part E · Calculations on a visual (6 min)</h2>
+<h2 id="part-e-calculations-on-a-visual-5-min">Part E · Calculations on a visual (5 min)</h2>
 <p>Some calculations only make sense on one visual: "running total down <em>this</em> table", "change from the row above". <strong>Visual calculations</strong> are DAX that runs on the visual's own grid, after the model has done its work.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Build a <strong>matrix</strong> with <code>Date[Year Month]</code> on rows and <code>Net Sales</code> in values. In the Filters pane, set <code>Date[Fiscal Year]</code> to <strong>FY2026</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Select the matrix and choose <strong>New visual calculation</strong> on the Home ribbon. The visual calculation editor opens with a formula bar. Add these three, one at a time:</li>
+<li class="task-list-item"><input type="checkbox"/> Select the matrix and choose <strong>New visual calculation</strong> on the Home ribbon. The visual calculation editor opens with a formula bar.</li>
+<li class="task-list-item"><input type="checkbox"/> Add these three, one at a time:</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Running Net <span class="tok-op">=</span> <span class="tok-f">RUNNINGSUM</span> ( <span class="tok-m">[Net Sales]</span> )</code></pre></div>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Moving Avg 3M <span class="tok-op">=</span> <span class="tok-f">MOVINGAVERAGE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-n">3</span> )</code></pre></div>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>vs Prev Month <span class="tok-op">=</span> <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-f">PREVIOUS</span> ( <span class="tok-m">[Net Sales]</span> ) ), <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> <span class="tok-f">PREVIOUS</span> ( <span class="tok-m">[Net Sales]</span> ) )</code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint E · the visual does the arithmetic</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Row</th>
@@ -563,14 +584,17 @@
 <td>−$5,813 (May was $101,203)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Visual calculation or measure?</span></p>
-<p><code>[Net Sales]</code> inside a visual calculation means <em>the Net Sales value in this cell of the visual</em>. Visual calculations can't be reused by other visuals, and they depend on the visual's sort order and axis. That's perfect for presentation arithmetic like running totals and moving averages. Anything the business would call a definition (FYTD, YoY, budget variance) belongs in the model as a measure, where every report gets the same answer.</p>
+<p><code>[Net Sales]</code> inside a visual calculation means <em>the Net Sales value in this cell of the visual</em>. Other visuals can't reuse a visual calculation, and it depends on the visual's sort order and axis. That's fine for presentation arithmetic like running totals and moving averages. Anything the business would call a definition (FYTD, YoY, budget variance) belongs in the model as a measure, where every report gets the same answer.</p>
 </div>
 <h2 id="part-f-the-proof-query-3-min">Part F · The proof query (3 min)</h2>
-<p>One query to show your instructor, or your future self, that the day's work hangs together:</p>
+<p>One query shows your instructor, or your future self, that the day's work hangs together.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run it:</li>
+</ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
 <span class="tok-f">SUMMARIZECOLUMNS</span> (
     <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>,
@@ -583,7 +607,7 @@
 <span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint F · the whole day on one ticket</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Fiscal Year</th>
@@ -620,8 +644,8 @@
 <td>Latte</td>
 </tr>
 </tbody>
-</table>
-<p>No FY2027 row: every measure is blank there, including the guarded ones, so <code>SUMMARIZECOLUMNS</code> leaves it out. If an FY2027 row appears, one of your measures isn't guarded. (Top Product is the usual suspect.)</p>
+</table></div>
+<p>No FY2027 row: every measure is blank there, including the guarded ones, so <code>SUMMARIZECOLUMNS</code> leaves it out. If an FY2027 row appears, one of your measures isn't guarded. Top Product is the usual suspect.</p>
 </div>
 <details class="instructor">
 <summary><span class="ttl">Teaching notes</span></summary>
@@ -639,7 +663,7 @@
 <li><strong>Top product's share.</strong> Write a measure returning the top product's share of the current Net Sales, using <code>TOPN</code> inside <code>CALCULATE</code> as a filter.</li>
 </ol>
 <h2 id="the-full-day-3-script">The full Day 3 script</h2>
-<p>This is the same file as <a href="downloads/day3-measures.dax">day3-measures.dax</a>: every Day 3 measure in its final form, plus the function and the proof query. Paste it into DAX query view and click <strong>Update model with changes</strong> to catch up.</p>
+<p>This is the same file as <a href="downloads/day3-measures.dax">day3-measures.dax</a>: every Day 3 measure in its final form, plus the function and the proof query. To catch up, paste it into DAX query view and click <strong>Update model with changes</strong>.</p>
 <details class="solution">
 <summary><span class="ttl">Show the full script</span></summary>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// Bean Counters · Day 3 catch-up script</span>
@@ -801,12 +825,13 @@
 </details>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li><strong>Ranks</strong> with <code>RANKX</code> respond to slicers in ways you now understand: <code>ALL</code> on one column removes only that column's filter.</li>
+<li><strong>Ranks follow the slicers.</strong> <code>ALL</code> on one column removes only that column's filter, so a Region slicer turns a company rank into a regional one.</li>
 <li><strong><code>TOPN</code> + <code>CONCATENATEX</code></strong> turned a table into a label, with a guard for empty periods and a rule for ties.</li>
-<li><strong>Text measures</strong> (<code>SWITCH ( TRUE () )</code>, <code>SELECTEDVALUE</code>, <code>FORMAT</code>) made the report describe its own context.</li>
+<li><strong>Text measures</strong> (<code>SWITCH ( TRUE () )</code>, <code>SELECTEDVALUE</code>, <code>FORMAT</code>) let the report describe its own context, so screenshots explain themselves.</li>
 <li><strong>A DAX function</strong> packaged logic once for every measure that needs it.</li>
 <li><strong>Visual calculations</strong> handled presentation arithmetic on one visual without adding anything to the model.</li>
 </ul>
+<p><strong>Next:</strong> <a href="day4.html">Day 4 · The Pour</a>, where these measures go onto report pages people will use.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-3-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 3.3 · The roast log</div></a>
         <a class="next" href="day4.html"><div class="dir">Next →</div><div class="ttl">Day 4 · The Pour</div></a>
@@ -815,7 +840,7 @@
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-where-do-i-rank-10-min" class="lvl2">Part A · Where do I rank? (10 min)</a><a href="#part-b-whats-my-best-seller-8-min" class="lvl2">Part B · What&#39;s my best seller? (8 min)</a><a href="#part-c-labels-that-write-themselves-8-min" class="lvl2">Part C · Labels that write themselves (8 min)</a><a href="#part-d-your-first-dax-function-8-min" class="lvl2">Part D · Your first DAX function (8 min)</a><a href="#part-e-calculations-on-a-visual-6-min" class="lvl2">Part E · Calculations on a visual (6 min)</a><a href="#part-f-the-proof-query-3-min" class="lvl2">Part F · The proof query (3 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#the-full-day-3-script" class="lvl2">The full Day 3 script</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-where-do-i-rank-10-min" class="lvl2">Part A · Where do I rank? (10 min)</a><a href="#part-b-whats-my-best-seller-8-min" class="lvl2">Part B · What&#39;s my best seller? (8 min)</a><a href="#part-c-labels-that-write-themselves-7-min" class="lvl2">Part C · Labels that write themselves (7 min)</a><a href="#part-d-your-first-dax-function-7-min" class="lvl2">Part D · Your first DAX function (7 min)</a><a href="#part-e-calculations-on-a-visual-5-min" class="lvl2">Part E · Calculations on a visual (5 min)</a><a href="#part-f-the-proof-query-3-min" class="lvl2">Part F · The proof query (3 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#the-full-day-3-script" class="lvl2">The full Day 3 script</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -826,6 +851,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

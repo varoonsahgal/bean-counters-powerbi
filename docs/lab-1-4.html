@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 1.4 · Folding detective · Bean Counters</title>
-<meta name="description" content="Query folding is invisible when it works and expensive when it doesn&#39;t. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it the professional way: upstream.">
+<meta name="description" content="Query folding is invisible when it works and expensive when it doesn&#39;t. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it upstream.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 1.4 · Folding detective · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 1 · Lab 4 of 4</div>
         <h1>Lab 1.4 · Folding detective</h1>
-        <p class="subtitle">Query folding is invisible when it works and expensive when it doesn&#39;t. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it the professional way: upstream.</p>
+        <p class="subtitle">Query folding is invisible when it works and expensive when it doesn&#39;t. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it upstream.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
@@ -183,7 +183,16 @@
 <p><em>"The nightly refresh used to take four minutes. Now it takes forty, and it's getting worse every month. Nobody changed anything."</em>
 — Every data team, eventually</p>
 </div>
-<p>Someone <em>did</em> change something, months ago, and it only hurt once the data grew. This lab trains your eye to spot it.</p>
+<p>Someone <em>did</em> change something, months ago, and it only hurt once the data grew. <strong>Query folding</strong> is Power Query translating your steps into one query the source runs. When a step can't be translated, it and every step after it run on your machine instead. This lab trains your eye to spot that moment.</p>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> a <strong>new</strong>, blank Power BI file. This lab doesn't change <code>BeanCounter_Day1.pbix</code>.</li>
+<li><strong>Pick a track</strong> after the warm-up: <strong>A</strong> (SQL Server), <strong>B</strong> (internet only) or <strong>C</strong> (Mac or browser).</li>
+<li><strong>Track A</strong> needs SQL Server (Express or Developer, both free) and <code>C:\BeanCounter\extras\load_beancounter.sql</code> from the course zip.</li>
+<li><strong>Behind?</strong> This lab stands alone, whatever state your Day 1 file is in. Day 2 can start from the clean files.</li>
+</ul>
+</div>
 <h2 id="warm-up-predict-the-fold-everyone-10-min">Warm-up · Predict the fold (everyone, 10 min)</h2>
 <p>Each query below reads <code>dbo.Sales</code> from SQL Server. For each one, write down <strong>the first step that does not fold</strong>, or "all fold". Then open the answer.</p>
 <p><strong>Q1</strong>
@@ -209,7 +218,7 @@
     FY26</code></pre></div></p>
 <details class="answer">
 <summary><span class="ttl">Answer Q2</span></summary>
-<p><strong><code>Indexed</code> breaks folding</strong>, so the date filter after it runs locally too. Power Query reads <em>all</em> 383,088 rows to keep the FY26 ones. Moving the index <em>after</em> the filter would fold the filter, and only the index would run locally.</p>
+<p><strong><code>Indexed</code> breaks folding</strong>, so the date filter after it runs locally too. Power Query reads <em>all</em> 383,088 rows to keep the FY26 ones. Move the index <em>after</em> the filter and the filter folds. Only the index runs locally.</p>
 </details>
 <p><strong>Q3</strong>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
@@ -222,7 +231,7 @@
     Pretty</code></pre></div></p>
 <details class="answer">
 <summary><span class="ttl">Answer Q3</span></summary>
-<p><code>Net</code> folds (arithmetic becomes a computed column in SQL). <code>Loud</code> folds (<code>Text.Upper</code> → <code>UPPER()</code>). <strong><code>Pretty</code> breaks folding</strong>, because T-SQL has no proper-case function. One innocent-looking text function turns the whole query local.</p>
+<p><code>Net</code> folds (arithmetic becomes a computed column in SQL). <code>Loud</code> folds (<code>Text.Upper</code> → <code>UPPER()</code>). <strong><code>Pretty</code> breaks folding</strong>, because T-SQL has no proper-case function. One innocent-looking text function turns the rest of the query local.</p>
 </details>
 <p><strong>Q4</strong>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
@@ -234,7 +243,7 @@
     Joined</code></pre></div></p>
 <details class="answer">
 <summary><span class="ttl">Answer Q4</span></summary>
-<p><strong><code>Joined</code> breaks folding.</strong> One side of the merge is an Excel file, and SQL Server can't join to a file on your laptop. (This file doesn't exist in the course zip. The point is the pattern.) Bring the targets into the database, or merge in the model with a relationship instead.</p>
+<p><strong><code>Joined</code> breaks folding.</strong> One side of the merge is an Excel file, and SQL Server can't join to a file on your laptop. (This file isn't in the course zip. The point is the pattern.) Bring the targets into the database, or relate them in the model instead of merging.</p>
 </details>
 <p><strong>Q5</strong>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
@@ -247,34 +256,36 @@
     Recent</code></pre></div></p>
 <details class="answer">
 <summary><span class="ttl">Answer Q5</span></summary>
-<p><code>Daily</code> folds into a <code>GROUP BY</code>. <strong><code>Buffered</code> breaks folding</strong>, because <code>Table.Buffer</code> exists to pull data into memory. The filter after it runs locally. Better: filter first, group second, and only buffer when a real performance problem calls for it.</p>
+<p><code>Daily</code> folds into a <code>GROUP BY</code>. <strong><code>Buffered</code> breaks folding</strong>, because <code>Table.Buffer</code> exists to pull data into memory. The filter after it runs locally. Better: filter first, group second, and buffer only when a real performance problem calls for it.</p>
 </details>
 <h2 id="track-a-sql-server-25-min">Track A · SQL Server (25 min)</h2>
-<p>Use this track if your machine or classroom VM has SQL Server (Express and Developer editions are free).</p>
+<p>Use this track if your machine or classroom VM has SQL Server.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run <code>C:\BeanCounter\extras\load_beancounter.sql</code> in SSMS or VS Code. The smoke-test query at the end should report <strong>383,088</strong> Sales rows.</li>
-<li class="task-list-item"><input type="checkbox"/> In a <strong>new</strong> Power BI file: <strong>Get data → SQL Server</strong> → Server <code>localhost</code> (or <code>.\SQLEXPRESS</code>), Database <code>BeanCounter</code>, mode <strong>Import</strong> → <strong>OK</strong>. Select <code>dbo.Sales</code> → <strong>Transform Data</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Run <code>C:\BeanCounter\extras\load_beancounter.sql</code> in SQL Server Management Studio (SSMS) or VS Code. The smoke-test query at the end should report <strong>383,088</strong> Sales rows.</li>
+<li class="task-list-item"><input type="checkbox"/> In your new Power BI file: <strong>Get data → SQL Server</strong> → Server <code>localhost</code> (or <code>.\SQLEXPRESS</code>), Database <code>BeanCounter</code>, mode <strong>Import</strong> → <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select <code>dbo.Sales</code> → <strong>Transform Data</strong>.</li>
 </ul>
 <p><strong>Step 1: watch SQL being written</strong></p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Filter <strong>OrderDate</strong> → <em>is after or equal to</em> <code>1/7/2025</code> (1 July 2025 in your locale's format).</li>
-<li class="task-list-item"><input type="checkbox"/> Right-click the new <strong>Filtered Rows</strong> step → <strong>View Native Query</strong>. You'll see a <code>select … from [dbo].[Sales] … where [_].[OrderDate] &gt;= …</code>.</li>
-<li class="task-list-item"><input type="checkbox"/> Remove the columns <code>OrderTime</code>, <code>ShipDate</code>, <code>OrderLine</code>. View Native Query again: the <code>select</code> list shrank.</li>
+<li class="task-list-item"><input type="checkbox"/> Filter <strong>OrderDate</strong> → <em>is after or equal to</em> 1 July 2025. Type the date in your PC's format: <code>7/1/2025</code> on a US PC, <code>1/7/2025</code> on a UK one.</li>
+<li class="task-list-item"><input type="checkbox"/> Right-click the new <strong>Filtered Rows</strong> step → <strong>View Native Query</strong>. You'll see <code>select … from [dbo].[Sales] … where [_].[OrderDate] &gt;= …</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Remove the columns <code>OrderTime</code>, <code>ShipDate</code> and <code>OrderLine</code>. View Native Query again: the <code>select</code> list shrank.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Group By</strong> <code>StoreID</code>, new column <code>Units</code> = <strong>Sum</strong> of <code>Quantity</code>. View Native Query shows a <code>group by</code>.</li>
 </ul>
 <p><strong>Step 2: break it</strong></p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Click the step <em>before</em> Group By, then <strong>Add Column → Index Column → From 1</strong> (insert the step there).</li>
-<li class="task-list-item"><input type="checkbox"/> Right-click Group By → <strong>View Native Query</strong> is <strong>greyed out</strong>. Click back up the steps until it's enabled again. The last enabled step is where folding stopped.</li>
+<li class="task-list-item"><input type="checkbox"/> Click the step <em>before</em> Group By, then <strong>Add Column → Index Column → From 1</strong>. When Power Query asks whether to insert the step there, click <strong>Insert</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Right-click Group By: <strong>View Native Query</strong> is <strong>greyed out</strong>. Click back up the steps until it's enabled again. The last enabled step is where folding stopped.</li>
 </ul>
 <p><strong>Step 3: prove it with Query Diagnostics</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Select the last step → <strong>Tools → Diagnose Step</strong>. Two diagnostic queries appear (<em>Detailed</em> and <em>Aggregated</em>).</li>
-<li class="task-list-item"><input type="checkbox"/> In the <strong>Aggregated</strong> diagnostic, find the <strong>Data Source Query</strong> column. With the index in place, the query sent to SQL Server has <strong>no <code>where</code> clause</strong>: every row is pulled. Delete the index step, diagnose again, and the <code>where</code> and <code>group by</code> are back.</li>
+<li class="task-list-item"><input type="checkbox"/> In the <strong>Aggregated</strong> diagnostic, find the <strong>Data Source Query</strong> column. With the index in place, the query sent to SQL Server has <strong>no <code>where</code> clause</strong>: every row is pulled.</li>
+<li class="task-list-item"><input type="checkbox"/> Delete the index step and diagnose again. The <code>where</code> and <code>group by</code> are back.</li>
 </ul>
 <p><strong>Step 4: fix it upstream</strong></p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> The script created a view, <code>dbo.vw_DailyStoreSales</code>, that does the grouping <em>in the database</em>. Connect to it instead (<strong>Get data → SQL Server → BeanCounter → vw_DailyStoreSales</strong>) and filter it to FY26. Everything folds, and the SQL is simple enough for a DBA to index.</li>
+<li class="task-list-item"><input type="checkbox"/> The script created a view, <code>dbo.vw_DailyStoreSales</code>, that does the grouping <em>in the database</em>. Connect to it instead (<strong>Get data → SQL Server → BeanCounter → vw_DailyStoreSales</strong>) and filter it to FY26. Everything folds, and the SQL is simple enough for a database administrator to index.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A</span></p>
@@ -294,30 +305,31 @@
     FY26 <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Lines, <span class="tok-k">each</span> <span class="tok-col">[OrderDate]</span> <span class="tok-op">&gt;=</span> <span class="tok-f">#date</span>(<span class="tok-n">2025</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span>))
 <span class="tok-k">in</span>
     FY26</code></pre></div>
-View Native Query on <code>FY26</code> shows your SQL wrapped in a sub-query with the <code>where</code> added outside it.</p>
+View Native Query on <code>FY26</code> shows your SQL wrapped in a sub-query, with the <code>where</code> added outside it.</p>
 </details>
 <h2 id="track-b-public-odata-feed-25-min">Track B · Public OData feed (25 min)</h2>
-<p>No database? An <strong>OData</strong> feed is a queryable web API, and Power Query folds filters and column choices into its URL. This track uses Microsoft's long-running public Northwind sample service.</p>
+<p>No database? An <strong>OData</strong> feed is a web API you can query, and Power Query folds filters and column choices into its URL. This track uses Microsoft's long-running public Northwind sample service.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Get data → OData feed</strong> → <code>https://services.odata.org/V4/Northwind/Northwind.svc/</code> → <strong>OK</strong> → <em>Anonymous</em>. Select <strong>Orders</strong> → <strong>Transform Data</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Filter <strong>ShipCountry</strong> = <code>Germany</code>. Remove all columns except <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code>, <code>ShipCity</code>, <code>Freight</code>.</li>
-<li class="task-list-item"><input type="checkbox"/> Select the last step → <strong>Tools → Diagnose Step</strong>. In the diagnostic, find the request URL (the <em>Data Source Query</em> column). It contains <code>$filter=ShipCountry eq 'Germany'</code> and a <code>$select=</code> list. The service did the filtering.</li>
-<li class="task-list-item"><input type="checkbox"/> Now add <strong>Add Column → Custom Column</strong> <code>CityLabel = Text.Proper([ShipCity]) &amp; " (DE)"</code>, then filter <strong>Freight</strong> &gt; 50 <em>after</em> it.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Get data → OData feed</strong> → <code>https://services.odata.org/V4/Northwind/Northwind.svc/</code> → <strong>OK</strong>. Choose <em>Anonymous</em> access if asked.</li>
+<li class="task-list-item"><input type="checkbox"/> Select <strong>Orders</strong> → <strong>Transform Data</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Filter <strong>ShipCountry</strong> = <code>Germany</code>. Remove all columns except <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code>, <code>ShipCity</code> and <code>Freight</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select the last step → <strong>Tools → Diagnose Step</strong>. In the diagnostic, find the request URL (the <em>Data Source Query</em> column). It contains <code>$filter=ShipCountry eq 'Germany'</code> and a <code>$select=</code> list: the service did the filtering.</li>
+<li class="task-list-item"><input type="checkbox"/> Add <strong>Add Column → Custom Column</strong> <code>CityLabel = Text.Proper([ShipCity]) &amp; " (DE)"</code>. Then filter <strong>Freight</strong> &gt; 50 <em>after</em> it.</li>
 <li class="task-list-item"><input type="checkbox"/> Diagnose again. The <code>Freight</code> filter is <strong>not</strong> in the URL. Once the custom column was added, everything after it ran locally.</li>
-<li class="task-list-item"><input type="checkbox"/> Fix: drag the Freight filter step <em>above</em> the custom column (or delete and redo it there). Diagnose: <code>Freight gt 50</code> is back in the URL.</li>
+<li class="task-list-item"><input type="checkbox"/> Fix it: drag the Freight filter step <em>above</em> the custom column (or delete it and redo it there). Diagnose once more: <code>Freight gt 50</code> is back in the URL.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">View Native Query and OData</span></p>
-<p>For OData, <em>View Native Query</em> is often greyed out <strong>even when folding works</strong>. The connector doesn't expose a "native query" in that dialog. That's why Query Diagnostics is the more reliable tool. It records what was actually sent.</p>
+<p>For OData, <em>View Native Query</em> is often greyed out <strong>even when folding works</strong>, because the connector doesn't show its query in that dialog. Query Diagnostics is the more reliable tool: it records what was actually sent.</p>
 </div>
-<h2 id="track-c-mac-or-browser-folding-indicators-20-min">Track C · Mac or browser: folding indicators (20 min)</h2>
+<h2 id="track-c-mac-or-browser-folding-indicators-25-min">Track C · Mac or browser: folding indicators (25 min)</h2>
 <div class="admonition mac">
 <p class="admonition-title"><span class="ttl">Power Query Online shows folding at a glance</span></p>
-<p>If you have a work account with Power BI access, open the service → a workspace → <strong>New item → Dataflow Gen2</strong> (Fabric) or <strong>semantic model editing on the web</strong>, then <strong>Get data → OData</strong> with the Northwind URL above. Power Query Online shows a <strong>step folding indicator</strong> beside each applied step: one icon for <em>folded</em>, another for <em>not folded</em>. Repeat Track B's steps and watch the indicators flip when you add <code>Text.Proper</code>, then flip back when you reorder. No Windows needed.</p>
-<p>No account? Do the warm-up thoroughly and pair with someone on Track A for Steps 2–3.</p>
+<p>If you have a work account with Power BI access, open the service → a workspace → <strong>New item → Dataflow Gen2</strong> (Fabric) or <strong>semantic model editing on the web</strong>. Then <strong>Get data → OData</strong> with the Northwind URL above. Power Query Online shows a <strong>step folding indicator</strong> beside each applied step: one icon for <em>folded</em>, another for <em>not folded</em>. Repeat Track B's steps and watch the indicators flip when you add <code>Text.Proper</code>, then flip back when you reorder. No Windows needed.</p>
+<p>No account? Work through the warm-up thoroughly, then pair with someone on Track A for Steps 2–3.</p>
 </div>
-<h2 id="debrief">Debrief</h2>
-<table>
+<h2 id="debrief-10-min">Debrief (10 min)</h2>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Habit</th>
@@ -343,14 +355,15 @@ View Native Query on <code>FY26</code> shows your SQL wrapped in a sub-query wit
 </tr>
 <tr>
 <td><strong>Files never fold</strong></td>
-<td>For CSV and Excel, keep Power Query light and push big files into a database or lakehouse</td>
+<td>For CSV and Excel, keep Power Query light and move big files into a database or lakehouse</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition service">
 <p class="admonition-title"><span class="ttl">Why this matters on Day 5</span></p>
-<p><strong>Incremental refresh</strong> filters each partition with <code>RangeStart</code> and <code>RangeEnd</code>. If that filter folds, refreshing the last 10 days reads 10 days of data. If it doesn't, <em>every</em> refresh reads <em>all</em> history and then throws most of it away. Folding is the difference between a cheap refresh and a slow, expensive one.</p>
+<p><strong>Incremental refresh</strong> filters each partition with <code>RangeStart</code> and <code>RangeEnd</code>. If that filter folds, refreshing the last 10 days reads 10 days of data. If it doesn't, <em>every</em> refresh reads <em>all</em> history and throws most of it away. Folding is the difference between a cheap refresh and a slow, expensive one.</p>
 </div>
+<p><strong>Next:</strong> <a href="day2.html">Day 2 · The Roast</a>, where the seven tables from Labs 1.1–1.3 become a star schema.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-1-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 1.3 · The sideways budget</div></a>
         <a class="next" href="day2.html"><div class="dir">Next →</div><div class="ttl">Day 2 · The Roast</div></a>
@@ -359,7 +372,7 @@ View Native Query on <code>FY26</code> shows your SQL wrapped in a sub-query wit
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#warm-up-predict-the-fold-everyone-10-min" class="lvl2">Warm-up · Predict the fold (everyone, 10 min)</a><a href="#track-a-sql-server-25-min" class="lvl2">Track A · SQL Server (25 min)</a><a href="#track-b-public-odata-feed-25-min" class="lvl2">Track B · Public OData feed (25 min)</a><a href="#track-c-mac-or-browser-folding-indicators-20-min" class="lvl2">Track C · Mac or browser: folding indicators (20 min)</a><a href="#debrief" class="lvl2">Debrief</a>
+    <a href="#warm-up-predict-the-fold-everyone-10-min" class="lvl2">Warm-up · Predict the fold (everyone, 10 min)</a><a href="#track-a-sql-server-25-min" class="lvl2">Track A · SQL Server (25 min)</a><a href="#track-b-public-odata-feed-25-min" class="lvl2">Track B · Public OData feed (25 min)</a><a href="#track-c-mac-or-browser-folding-indicators-25-min" class="lvl2">Track C · Mac or browser: folding indicators (25 min)</a><a href="#debrief-10-min" class="lvl2">Debrief (10 min)</a>
   </aside>
 </div>
 
@@ -370,6 +383,6 @@ View Native Query on <code>FY26</code> shows your SQL wrapped in a sub-query wit
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

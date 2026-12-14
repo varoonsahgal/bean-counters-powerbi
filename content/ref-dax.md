@@ -3,10 +3,12 @@ title: "DAX cookbook"
 nav: DAX cookbook
 tag: "REF"
 kicker: "Reference · DAX"
-subtitle: "The patterns you'll reach for again and again, organised by the problem you're trying to solve. Each one is written against the Bean Counter model, explains the gotcha, and links to the lab that teaches it properly."
+subtitle: "The DAX patterns you'll reach for again and again, sorted by the problem they solve, each with its gotcha and the lab that teaches it."
 ---
 
-Every snippet on this page uses the course model (`Sales`, `Products`, `Stores`, `Members`, `'Date'`, `Budget`, `Weather`) and the canonical measure names from Day 3. Copy, paste and adapt. Put measures in the `_Measures` table, and test them in **DAX query view** before you add them (see [the testing template](#testing-in-dax-query-view)).
+Every snippet uses the course model and the measure names from Day 3. Put measures in the `_Measures` table, and test them in **DAX query view** first ([testing templates](#testing-in-dax-query-view)).
+
+**Jump to:** [Context](#evaluation-context-in-one-table) · [Base measures](#base-measures) · [Filtered](#filtered-measure) · [Ratio of total](#ratio-of-total) · [Ignore a filter](#ignore-a-filter) · [Keep a filter](#keep-a-filter) · [Time intelligence](#time-intelligence) · [Inactive](#inactive-relationship) · [TREATAS](#virtual-relationship-treatas) · [Blank below](#show-blank-below-a-level) · [Ranking](#ranking-and-top-n) · [Segments](#segmentation) · [Titles](#dynamic-titles) · [Distinct counts](#distinct-count-with-conditions) · [New vs returning](#new-vs-returning-members) · [Running total](#running-total) · [Functions](#user-defined-functions) · [Visual calcs](#visual-calculations) · [Testing](#testing-in-dax-query-view) · [Quick reference](#function-quick-reference) · [Errors](#common-errors-decoded) · [Conventions](#formatting-conventions)
 
 ## Evaluation context in one table
 
@@ -15,7 +17,7 @@ Every snippet on this page uses the course model (`Sales`, `Products`, `Stores`,
 | **What it is** | "The current row." Lets an expression read a column's value for that row. | The set of filters active when a measure is evaluated |
 | **Created by** | Calculated columns, and iterators: `SUMX`, `AVERAGEX`, `FILTER`, `ADDCOLUMNS`, `RANKX`… | Visual rows, columns and axes, slicers, the filter pane, `CALCULATE` arguments, RLS |
 | **Does it filter anything?** | **No.** On its own it filters nothing. | **Yes.** It filters tables and flows across relationships from the one side to the many side. |
-| **Typical mistake** | Expecting a calculated column like `= SUM ( Sales[Quantity] )` to give the row's quantity (it gives the grand total on every row) | Forgetting that a measure in a matrix cell is re-evaluated with *that cell's* filters, so totals aren't sums of rows |
+| **Typical mistake** | Expecting a calculated column like `= SUM ( Sales[Quantity] )` to give the row's quantity. It gives the grand total on every row. | Forgetting that each matrix cell is evaluated with *that cell's* filters, so totals aren't sums of rows |
 | **Bridge** | **Context transition**: `CALCULATE`, or any measure reference (which wraps an implicit `CALCULATE`), turns the current row into filters | |
 
 **What `CALCULATE` does, in order:**
@@ -26,11 +28,11 @@ Every snippet on this page uses the course model (`Sales`, `Products`, `Stores`,
 4. Applies the filter arguments. Each one **replaces** existing filters on the same columns, unless it's wrapped in `KEEPFILTERS`, which intersects instead. Explicit filters override filters that came from context transition.
 5. Evaluates the expression in the new filter context.
 
-Taught in [Lab 3.1](lab-3-1.html) (row context and iterators) and [Lab 3.2](lab-3-2.html) (CALCULATE).
+**Taught in** [Lab 3.1 · Part B](lab-3-1.html) (row context and iterators) and [Lab 3.2 · Part A](lab-3-2.html) (context transition).
 
 ## Base measures
 
-These are the measures every pattern builds on. One definition each, reused everywhere.
+Everything else builds on these.
 
 ```dax
 Gross Sales = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
@@ -44,6 +46,8 @@ Gross Profit = [Net Sales] - [COGS]
 Gross Margin % = DIVIDE ( [Gross Profit], [Net Sales] )
 ```
 
+*Read `Gross Sales` aloud:* for each sales line, multiply quantity by price, then add up the results.
+
 !!! check "Sanity ticket"
     | Measure | All time |
     |---|---|
@@ -52,11 +56,16 @@ Gross Margin % = DIVIDE ( [Gross Profit], [Net Sales] )
     | Avg Ticket | {{ans:core_avg_ticket}} |
     | Gross Margin % | {{ans:core_gm}} |
 
-**Gotcha:** `SUMX` with `RELATED` walks from the many side (`Sales`) to the one side (`Products`). Going the other way needs `RELATEDTABLE`. **Always use `DIVIDE`** for ratios: it returns blank instead of an error when the denominator is zero or blank. [Lab 3.1](lab-3-1.html)
+**Gotchas:**
+
+- `SUMX` with `RELATED` walks from the many side (`Sales`) to the one side (`Products`). Going the other way needs `RELATEDTABLE`.
+- **Always use `DIVIDE`** for ratios. It returns blank instead of an error when the denominator is zero or blank.
+
+**Taught in** [Lab 3.1 · Part C](lab-3-1.html).
 
 ## Filtered measure
 
-*"Net sales, but only iced drinks."* Add a filter inside `CALCULATE`.
+*"Net sales, but only iced drinks."* Add a filter inside `CALCULATE`, wrapped in `KEEPFILTERS`.
 
 ```dax
 Iced Sales = CALCULATE ( [Net Sales], KEEPFILTERS ( Products[Temperature] = "Iced" ) )
@@ -67,7 +76,14 @@ Mobile Share =
 DIVIDE ( CALCULATE ( [Net Sales], KEEPFILTERS ( Sales[Channel] = "Mobile Order" ) ), [Net Sales] )
 ```
 
-**Gotcha:** without `KEEPFILTERS`, a boolean filter like `Products[Temperature] = "Iced"` *replaces* any existing filter on that column. Put `Temperature` on the rows of a matrix and the bare version shows the iced total on the **Hot** row too. `KEEPFILTERS` intersects instead, so the Hot row shows blank. See [Keep a filter](#keep-a-filter). Filter on the narrowest column you can: a filter on a whole table (`FILTER ( Products, … )`) is slower and has different semantics. [Lab 3.2](lab-3-2.html)
+*Read `Iced Sales` aloud:* net sales, keeping only the iced rows of whatever is already selected.
+
+**Gotchas:**
+
+- Without `KEEPFILTERS`, the filter *replaces* any existing filter on `Products[Temperature]`. See [Keep a filter](#keep-a-filter).
+- Filter on the narrowest column you can. A filter on a whole table, `FILTER ( Products, … )`, is slower and behaves differently.
+
+**Taught in** [Lab 3.2 · Parts B–C](lab-3-2.html).
 
 ## Ratio of total
 
@@ -78,14 +94,13 @@ DIVIDE ( CALCULATE ( [Net Sales], KEEPFILTERS ( Sales[Channel] = "Mobile Order" 
 DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], REMOVEFILTERS ( Stores ) ) )
 
 % of Category =
-DIVIDE (
-    [Net Sales],
-    CALCULATE ( [Net Sales], REMOVEFILTERS ( Products ), VALUES ( Products[Category] ) )
-)
+DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], REMOVEFILTERS ( Products ), VALUES ( Products[Category] ) ) )
 
 % of Selected =
 DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED ( Stores ) ) )
 ```
+
+*Read `% of All Stores` aloud:* this row's net sales, divided by net sales with every store filter removed.
 
 | Want the denominator to… | Use |
 |---|---|
@@ -94,11 +109,13 @@ DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED ( Stores ) ) )
 | respect the slicer, ignore the visual's own rows | `ALLSELECTED ( Stores )` |
 | ignore everything except one column | `ALLEXCEPT ( Stores, Stores[Region] )` |
 
-**Gotcha:** `REMOVEFILTERS ( Stores[StoreName] )` only clears that one column. If the visual groups by `Stores[City]`, the city filter survives and the "total" is the city's. Remove filters from the whole table unless you mean a single column. [Lab 3.2](lab-3-2.html)
+**Gotcha:** `REMOVEFILTERS ( Stores[StoreName] )` clears that one column only. If the visual groups by `Stores[City]`, the city filter survives, and the "total" is the city's. Remove filters from the whole table unless you mean a single column.
+
+**Taught in** [Lab 3.2 · Part D](lab-3-2.html).
 
 ## Ignore a filter
 
-*"Show the chain total on every row," "compare each store to the chain average."*
+*"Show the chain total on every row."* *"Compare each store with the chain average."*
 
 ```dax
 Chain Avg Ticket = CALCULATE ( [Avg Ticket], REMOVEFILTERS ( Stores ) )
@@ -106,43 +123,64 @@ Chain Avg Ticket = CALCULATE ( [Avg Ticket], REMOVEFILTERS ( Stores ) )
 Ticket vs Chain = DIVIDE ( [Avg Ticket] - [Chain Avg Ticket], [Chain Avg Ticket] )
 ```
 
-**Gotcha:** `ALL` used as a *table function* (`FILTER ( ALL ( Stores ), … )`) and `REMOVEFILTERS` as a *modifier* both clear filters, but only `ALL` returns a table. Use `REMOVEFILTERS` inside `CALCULATE` when all you mean is "ignore"; it says what it does. [Lab 3.2](lab-3-2.html)
+**Gotcha:** `ALL` and `REMOVEFILTERS` both clear filters inside `CALCULATE`. Only `ALL` also works as a *table function*, as in `FILTER ( ALL ( Stores ), … )`. To say "ignore", use `REMOVEFILTERS`: the name says it.
+
+**Taught in** [Lab 3.2 · Part D](lab-3-2.html).
 
 ## Keep a filter
 
-*"Iced sales, but blank when the user has selected Hot."* Wrap the filter in `KEEPFILTERS` to **intersect** with what's already there instead of replacing it.
+*"Iced sales, but blank when the user has selected Hot."* By default, a filter argument in `CALCULATE` **replaces** any existing filter on the same column. `KEEPFILTERS` **intersects** with it instead. Compare a plain version with the course's [`Iced Sales`](#filtered-measure):
 
 ```dax
-Iced Sales Strict =
-CALCULATE ( [Net Sales], KEEPFILTERS ( Products[Temperature] = "Iced" ) )
+Iced Sales Plain = CALCULATE ( [Net Sales], Products[Temperature] = "Iced" )
 ```
 
-| Matrix row (Temperature) | `Iced Sales` | `Iced Sales Strict` |
+| Matrix row (Temperature) | `Iced Sales Plain` | `Iced Sales` (with `KEEPFILTERS`) |
 |---|---|---|
-| Hot | iced total (filter replaced) | blank (Hot ∩ Iced = nothing) |
+| Hot | iced total (the Hot filter is replaced) | blank (Hot ∩ Iced is nothing) |
 | Iced | iced total | iced total |
 | N/A | iced total | blank |
 
-**Gotcha:** neither is "right". Pick the behaviour your visual needs and name the measure so the next person knows. [Lab 3.2](lab-3-2.html)
+**Gotcha:** neither is "right". Use `KEEPFILTERS` for "the iced part of what's on screen". Leave it off for "iced, whatever is on screen". Name it so the next person knows which.
+
+**Taught in** [Lab 3.2 · Part B](lab-3-2.html).
 
 ## Time intelligence
 
-Prerequisites: a Date table with **one row per day, no gaps, whole years**, **marked as a date table**, related to `Sales[OrderDate]`. Turn **Auto date/time** off. All of this is done in [Lab 2.1](lab-2-1.html).
+**Prerequisites:** a Date table with **one row per day, no gaps, whole years**, **marked as a date table** and related to `Sales[OrderDate]`, with **Auto date/time** off. [Lab 2.1](lab-2-1.html) sets all of this up.
+
+Sales stop on {{ans:d1_last_order_date}}, but the Date table runs to December 2026. So the course's `Net Sales PY` keeps only the dates up to the last sale before it shifts them back a year:
 
 ```dax
-Net Sales PY = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
-Net Sales YoY = [Net Sales] - [Net Sales PY]
-Net Sales YoY % = DIVIDE ( [Net Sales YoY], [Net Sales PY] )
+Net Sales PY =
+VAR LastSale = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+VAR DatesWithSales = FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= LastSale )
+RETURN
+    CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( DatesWithSales ) )
 
-Net Sales FYTD = TOTALYTD ( [Net Sales], 'Date'[Date], "6/30" )
-Net Sales PYTD = CALCULATE ( [Net Sales FYTD], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+Net Sales YoY =
+VAR Cur = [Net Sales]
+VAR Prev = [Net Sales PY]
+RETURN
+    IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), Cur - Prev )
+
+Net Sales YoY % = BC.PctChange ( [Net Sales], [Net Sales PY] )
+
+Net Sales FYTD = TOTALYTD ( [Net Sales], 'Date'[Date], "6-30" )
+
+Net Sales PYTD =
+VAR LastSale = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+VAR DatesWithSales = FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= LastSale )
+RETURN
+    CALCULATE ( [Net Sales FYTD], SAMEPERIODLASTYEAR ( DatesWithSales ) )
 
 Net Sales 28D =
-CALCULATE (
-    [Net Sales],
-    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -28, DAY )
-)
+CALCULATE ( [Net Sales], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -28, DAY ) )
 ```
+
+*Read `Net Sales PY` aloud:* keep the dates in context up to the last sale, shift them back a year, and compute net sales there.
+
+`BC.PctChange` is the course's own function, built in Lab 3.4 ([below](#user-defined-functions)). Until then, `DIVIDE ( [Net Sales YoY], [Net Sales PY] )` returns the same numbers.
 
 !!! check "Check your measures against these"
     | Fiscal year | Net Sales | YoY % |
@@ -152,21 +190,14 @@ CALCULATE (
 
 **Gotchas:**
 
-- The `"6/30"` argument is the **fiscal year-end**. Leave it out and `TOTALYTD` resets on 1 January.
-- **Partial history.** Data starts in January 2024, so FY2024 is only six months. FY2025's YoY % compares twelve months with six and looks spectacular. Say so on the report, or start YoY at FY2026.
-- **Future dates.** The Date table runs to December 2026, past the last sale. FY2027 shows a YoY of −100% and the 28-day rolling total trails off into July. Guard against it:
+- The `"6-30"` argument is the fiscal **year-end**. Leave it out and `TOTALYTD` restarts on 1 January. If your locale rejects `"6-30"`, write `"30 June"`.
+- **The naive version**, `CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )`, shifts all of 2026 on a `2026` row, including months with no sales yet. Six months get compared with twelve ([Lab 3.3 · Part B](lab-3-3.html)).
+- **Partial history.** Data starts in January 2024, so FY2024 has only six months. FY2025's YoY % compares twelve months with six and looks spectacular. Say so on the report, or start YoY at FY2026.
+- **Future dates.** The guard keeps `Net Sales PY` and `Net Sales YoY` blank after the last sale, not −100%. `Net Sales 28D` still trails off into July.
+- `DATEADD ( 'Date'[Date], -1, YEAR )` behaves like `SAMEPERIODLASTYEAR`, and can also shift by `QUARTER`, `MONTH` or `DAY`.
+- **Calendar-based time intelligence** (calendars defined on the model, so functions understand fiscal and retail weeks) is **in preview** in late 2026. The course uses the classic functions above.
 
-```dax
-Net Sales YoY % Guarded =
-VAR _lastSale = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
-RETURN
-    IF ( MIN ( 'Date'[Date] ) <= _lastSale, DIVIDE ( [Net Sales YoY], [Net Sales PY] ) )
-```
-
-- `DATEADD ( 'Date'[Date], -1, YEAR )` behaves like `SAMEPERIODLASTYEAR` and also works for `QUARTER`, `MONTH` and `DAY` shifts.
-- **Calendar-based time intelligence** (defining calendars on the model so functions understand fiscal and retail weeks) is **in preview** in late 2026. The classic functions above are what the course uses.
-
-Taught in [Lab 3.3](lab-3-3.html).
+**Taught in** [Lab 3.3 · Parts B–E](lab-3-3.html).
 
 ## Inactive relationship
 
@@ -177,6 +208,8 @@ Shipped Sales =
 CALCULATE ( [Net Sales], USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] ) )
 ```
 
+*Read it aloud:* net sales, with the Date table filtering by ship date instead of order date.
+
 !!! check "Proof it works"
     | Month | Net Sales | Shipped Sales |
     |---|---|---|
@@ -184,28 +217,39 @@ CALCULATE ( [Net Sales], USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] ) )
 
     Online orders placed at the end of June 2026 ship in July.
 
-**Gotchas:** `USERELATIONSHIP` only works on a relationship that already exists in the model, and only inside `CALCULATE`. While it's active, the `OrderDate` relationship is off, for that calculation only. Microsoft's docs also warn that it can fail when row-level security is defined on a table in that relationship. [Lab 3.3](lab-3-3.html)
+**Gotchas:**
+
+- `USERELATIONSHIP` works only on a relationship that already exists in the model, and only inside `CALCULATE`.
+- While it's active, the `OrderDate` relationship is off, for that calculation only.
+- Microsoft's docs also warn that it can fail when row-level security is defined on a table in that relationship.
+
+**Taught in** [Lab 3.3 · Part F](lab-3-3.html).
 
 ## Virtual relationship (TREATAS)
 
-*"Average temperature where the selected stores are."* `Weather` isn't related to `Stores`: City isn't unique per store (Seattle has three). `TREATAS` applies the store filter's cities to `Weather[City]` on the fly:
+*"Average temperature where the selected stores are."* `Weather` isn't related to `Stores`, because City isn't unique per store (Seattle has three). `TREATAS` applies the store filter's cities to `Weather[City]` on the fly:
 
 ```dax
 Avg High Temp =
-CALCULATE (
-    AVERAGE ( Weather[HighTempF] ),
-    TREATAS ( VALUES ( Stores[City] ), Weather[City] )
-)
+CALCULATE ( AVERAGE ( Weather[HighTempF] ), TREATAS ( VALUES ( Stores[City] ), Weather[City] ) )
 ```
+
+*Read it aloud:* treat the cities of the stores in context as a filter on `Weather[City]`, then average the highs.
 
 !!! check "Spot check"
     Filter to **South Congress** (Austin) and **July 2025**: `Avg High Temp` = {{ans:ref_austin_jul25_high}} °F. Without `TREATAS` you'd get the eight-city average whatever store is selected.
 
-**Gotchas:** the Date filter reaches `Weather` through its own relationship, so time slicers work as normal. The online shop's city is Seattle, so it borrows Seattle's weather. Missing city-days are simply left out of the average. [Lab 3.3](lab-3-3.html)
+**Gotchas:**
+
+- The Date filter reaches `Weather` through its own relationship, so time slicers work as normal.
+- The online shop's city is Seattle, so it borrows Seattle's weather.
+- Missing city-days are left out of the average.
+
+**Taught in** [Lab 3.3 · Part H](lab-3-3.html).
 
 ## Show blank below a level
 
-*"Budget is planned by category and month. Don't pretend we know it per product or per day."* Because `Budget` relates to `Products` on Category, a product row would show its **whole category's** budget, and a day row would show the whole month's budget on the 1st. Blank them out:
+*"Budget is planned by category and month. Don't pretend we know it per product or per day."* `Budget` relates to `Products` on Category. So a product row would show its **whole category's** budget, and a day row would show the whole month's budget on the 1st. Blank them out:
 
 ```dax
 Budget Amount =
@@ -225,7 +269,14 @@ RETURN
 Budget Var % = DIVIDE ( [Budget Var], [Budget Amount] )
 ```
 
-**Gotcha:** guard the variance too. `[Net Sales] - BLANK()` is just `[Net Sales]`, so an unguarded `Budget Var` would report a product's whole sales as "variance". `ISINSCOPE` is true when the visual *groups by* that column. A **slicer** on one product doesn't group, so it slips through. Use `ISFILTERED ( Products[ProductName] )` if you need to catch slicers too. [Lab 3.3](lab-3-3.html)
+*Read `Budget Amount` aloud:* if the visual groups by product, subcategory or day, show nothing; otherwise add up the budget.
+
+**Gotchas:**
+
+- Guard the variance too. `[Net Sales] - BLANK()` is just `[Net Sales]`, so an unguarded `Budget Var` would report a product's whole sales as "variance".
+- `ISINSCOPE` is true when the visual *groups by* that column. A **slicer** on one product doesn't group, so it slips through. Use `ISFILTERED ( Products[ProductName] )` if you need to catch slicers too.
+
+**Taught in** [Lab 3.3 · Part G](lab-3-3.html).
 
 ## Ranking and top N
 
@@ -251,29 +302,35 @@ IF (
 )
 
 Top Product =
-CONCATENATEX (
-    TOPN ( 1, VALUES ( Products[ProductName] ), [Net Sales] ),
-    Products[ProductName],
-    ", "
+IF (
+    NOT ISBLANK ( [Net Sales] ),
+    CONCATENATEX (
+        TOPN ( 1, VALUES ( Products[ProductName] ), [Net Sales] ),
+        Products[ProductName],
+        " & ",
+        Products[ProductName], ASC
+    )
 )
 ```
+
+*Read `Store Rank` aloud:* on a store row with sales, rank its net sales against all stores, highest first.
 
 !!! check "Spot check"
     In a table of stores filtered to **FY2026**, `Store Rank` = 1 is **{{ans:ref_top_store_fy26}}** with {{ans:ref_top_store_fy26_net}}.
 
 **Gotchas:**
 
-- `ALL` ranks against every store; `ALLSELECTED` ranks against the stores the user left in the slicer. Pick on purpose.
-- Without the `ISINSCOPE` guard, the **total row** gets rank 1 (it beats every store).
-- Closed and not-yet-open stores have blank sales and rank last. Filter them out of the visual, or wrap the rank in `IF ( NOT ISBLANK ( [Net Sales] ), … )`.
-- `TOPN` returns **ties**, so `Top Product` may list two names. That's why it uses `CONCATENATEX` and not `MAXX`.
-- For a simple "top 5" visual, the visual-level **Top N filter** in the filter pane is easier than DAX.
+- `ALL` ranks against every store; `ALLSELECTED`, against the stores left in the slicer. Pick on purpose.
+- Without the `ISINSCOPE` guard, the **total row** gets rank 1, because it beats every store.
+- `NOT ISBLANK ( [Net Sales] )` gives closed and unopened stores no rank, instead of last place.
+- `TOPN` returns **ties**, so `Top Product` may list two names. That's why it uses `CONCATENATEX`, not `MAXX`.
+- For a plain "top 5" visual, the filter pane's **Top N** filter is easier.
 
-[Lab 3.4](lab-3-4.html)
+**Taught in** [Lab 3.4 · Parts A–B](lab-3-4.html).
 
 ## Segmentation
 
-**Static** segments that never change with filters belong in a column, ideally in Power Query. In DAX:
+**Static** segments, which never change with filters, belong in a column, ideally built in Power Query. In DAX:
 
 ```dax
 Price Band =
@@ -285,7 +342,7 @@ SWITCH (
 )
 ```
 
-**Dynamic** segments that depend on the filters, like "members by how much they spent *in the selected period*", need a small disconnected table of bands and a measure:
+**Dynamic** segments depend on the filters ("members by spend *in the selected period*"). They need a small disconnected table of bands, and a measure:
 
 ```dax
 Spend Bands =
@@ -311,13 +368,23 @@ RETURN
     )
 ```
 
-Put `'Spend Bands'[Band]` on an axis and `Members in Band` as the value. **Gotcha:** `SWITCH ( TRUE (), … )` tests conditions top to bottom and stops at the first true one, so order matters. Sort the `Band` column by a band-order column, or the bands sort alphabetically. [Lab 3.4](lab-3-4.html)
+Put `'Spend Bands'[Band]` on an axis and `Members in Band` in the values.
+
+**Gotchas:**
+
+- `SWITCH ( TRUE (), … )` tests conditions top to bottom and stops at the first true one, so order matters.
+- Sort the `Band` column by a band-order column, or the bands sort alphabetically.
+
+**Related:** `SWITCH ( TRUE (), … )` also drives `Store Status` in [Lab 3.4 · Part C](lab-3-4.html).
 
 ## Dynamic titles
 
-*"The title should say what's selected."* Make a text measure, then use it in the visual's title: **Format visual → General → Title**, then the **fx** button next to the title text, and pick the measure as the field value.
+*"The title should say what's selected."* Write a text measure, then use it as the visual's title:
 
-Lab 3.4 builds a simpler `Report Title`. This richer pattern lists up to three selected stores by name:
+1. **Format visual → General → Title**.
+2. Click the **fx** button next to the title text, and pick the measure as the field value.
+
+Lab 3.4 builds a simpler `Report Title`. This richer version lists up to three selected stores by name:
 
 ```dax
 Selection Title =
@@ -334,7 +401,9 @@ RETURN
     "Net Sales · " & _stores & " · " & _year
 ```
 
-**Gotcha:** `SELECTEDVALUE` returns its fallback when *several* values are selected, not only when nothing is. `ISFILTERED` tells "nothing selected" apart from "several selected". [Lab 3.4](lab-3-4.html)
+**Gotcha:** `SELECTEDVALUE` returns its fallback when *several* values are selected, not only when none are. `ISFILTERED` tells "nothing selected" apart from "several selected".
+
+**Taught in** [Lab 3.4 · Part C](lab-3-4.html).
 
 ## Distinct count with conditions
 
@@ -353,7 +422,11 @@ COUNTROWS (
 )
 ```
 
-`Regulars` counts members with ten or more tickets in the current context. All time, that's {{ans:ref_regulars}}. **Gotcha:** `[Orders]` inside `FILTER` is a measure reference, so it triggers context transition and is evaluated *per member*. Write `DISTINCTCOUNT ( Sales[OrderID] )` there instead and you get the grand total for every member, and a wrong answer. [Lab 3.1](lab-3-1.html)
+`Regulars` counts members with ten or more tickets in the current context. All time, that's {{ans:ref_regulars}}.
+
+**Gotcha:** `[Orders]` inside `FILTER` is a measure reference. It triggers context transition, so it's evaluated *per member*. Write `DISTINCTCOUNT ( Sales[OrderID] )` there instead and you get the grand total for every member, and a wrong answer.
+
+**Builds on** [Lab 3.1 · Part D](lab-3-1.html) (members) and [Lab 3.2 · Part A](lab-3-2.html) (context transition).
 
 ## New vs returning members
 
@@ -373,7 +446,12 @@ RETURN
 Returning Members = [Buying Members] - [New Members]
 ```
 
-**Gotchas:** `REMOVEFILTERS ( 'Date' )` looks back over all time for each member's first purchase, but other filters stay. With a store selected, "new" means *new to that store*. To mean "new to Bean Counter", also remove the store filter: `REMOVEFILTERS ( 'Date', Stores )`. For "joined the programme in the period", use `Members[JoinDate]` with `TREATAS ( VALUES ( 'Date'[Date] ), Members[JoinDate] )`. [Lab 3.2](lab-3-2.html)
+**Gotchas:**
+
+- `REMOVEFILTERS ( 'Date' )` looks back over all time for each member's first purchase, but other filters stay. With a store selected, "new" means *new to that store*. To mean "new to Bean Counter", remove the store filter too: `REMOVEFILTERS ( 'Date', Stores )`.
+- For "joined the programme in the period", use `Members[JoinDate]` with `TREATAS ( VALUES ( 'Date'[Date] ), Members[JoinDate] )`.
+
+**Builds on** [Lab 3.2](lab-3-2.html).
 
 ## Running total
 
@@ -384,28 +462,37 @@ RETURN
     CALCULATE ( [Net Sales], FILTER ( ALL ( 'Date' ), 'Date'[Date] <= _last ) )
 ```
 
-**Gotcha:** this runs from the very first date in the model. To restart every fiscal year, use `Net Sales FYTD`. For a running total that exists only on one visual, a visual calculation is simpler (below). [Lab 3.3](lab-3-3.html)
+**Gotcha:** this runs from the very first date in the model. To restart every fiscal year, use `Net Sales FYTD`. For a running total on one visual only, a visual calculation is simpler ([below](#visual-calculations)).
+
+**Related:** [Lab 3.3 · Part D](lab-3-3.html) (fiscal YTD) and [Lab 3.4 · Part E](lab-3-4.html) (`RUNNINGSUM`).
 
 ## User-defined functions
 
-DAX **user-defined functions** became generally available in June 2026 (the model needs compatibility level 1702 or later). Write the logic once and call it from any measure. Define and test it in DAX query view:
+DAX **user-defined functions** became generally available in June 2026. The model needs compatibility level 1702 or later. Write the logic once, then call it from any measure. Define and test it in DAX query view:
 
 ```dax
 DEFINE
-    FUNCTION BC.PctChange = ( newValue : NUMERIC, oldValue : NUMERIC ) =>
-        DIVIDE ( newValue - oldValue, oldValue )
+    FUNCTION BC.PctChange = ( newValue, oldValue ) =>
+        IF (
+            NOT ISBLANK ( newValue ) && NOT ISBLANK ( oldValue ),
+            DIVIDE ( newValue - oldValue, oldValue )
+        )
 
 EVALUATE
     { BC.PctChange ( 110, 100 ) }
 ```
 
-The query returns `0.1`. Click the CodeLens **Update model: Add new function** above the definition to save it to the model. Then use it like any built-in function:
+The query returns `0.1`. Click the CodeLens **Update model: Add new function** above the definition to save it. Then call it like a built-in function, as `Net Sales YoY %` does in [Time intelligence](#time-intelligence).
 
-```dax
-Net Sales YoY % via UDF = BC.PctChange ( [Net Sales], [Net Sales PY] )
-```
+**Gotchas:**
 
-**Gotchas:** names may contain periods, so prefix your functions (`BC.`) to keep them apart from built-ins. Parameters are evaluated in the caller's filter context before the call by default, just as a `VAR` would be. In TMDL a function looks like `function BC.PctChange = (newValue : NUMERIC, oldValue : NUMERIC) => …`. [Lab 3.4](lab-3-4.html)
+- Names may contain periods, so prefix your functions (`BC.`) to keep them apart from built-ins.
+- The guard returns blank when either value is missing, instead of −100% for a period with no sales.
+- By default, parameters are evaluated in the caller's filter context before the call, just as a `VAR` would be.
+- You can declare parameter types, for example `( newValue : NUMERIC, oldValue : NUMERIC )`.
+- In TMDL, a function looks like `function BC.PctChange = (newValue, oldValue) => …`.
+
+**Taught in** [Lab 3.4 · Part D](lab-3-4.html).
 
 ## Visual calculations
 
@@ -417,7 +504,13 @@ Moving Avg 3M = MOVINGAVERAGE ( [Net Sales], 3 )
 vs Prior Period = [Net Sales] - PREVIOUS ( [Net Sales] )
 ```
 
-**Gotchas:** they live in that one visual and can't be reused elsewhere. They only see what's on the visual, so "previous" means the previous row *on the visual*, which is the previous month only if the axis is months and none are missing. If you don't see the button, check **File → Options and settings → Options → Preview features** in your version. [Lab 3.4](lab-3-4.html)
+**Gotchas:**
+
+- They live in that one visual and can't be reused elsewhere.
+- They see only the visual. "Previous" is the previous row *on the visual*: the previous month only if the axis is months, none missing.
+- No button? Check **File → Options and settings → Options → Preview features** in your version.
+
+**Taught in** [Lab 3.4 · Part E](lab-3-4.html).
 
 ## Testing in DAX query view
 
@@ -442,15 +535,15 @@ You should get {{ans:ref_fy_rows}} rows: FY2024 ({{ans:core_net_fy24}}, six mont
 
 ```dax
 DEFINE
-    MEASURE '_Measures'[Net Sales PY] =
-        CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+    MEASURE '_Measures'[Discount Rate] =
+        DIVIDE ( [Discounts], [Gross Sales] )
 
 EVALUATE
     SUMMARIZECOLUMNS (
         'Date'[Fiscal Year],
         TREATAS ( { "FY2025", "FY2026" }, 'Date'[Fiscal Year] ),
         "Net Sales", [Net Sales],
-        "Net Sales PY", [Net Sales PY]
+        "Discount Rate", [Discount Rate]
     )
 ```
 
@@ -467,7 +560,9 @@ EVALUATE
     }
 ```
 
-Expect `0`, {{ans:d1_rows_clean}} and `0`. (`COUNTROWS` of an empty table is blank, not zero, hence the `+ 0`.) Save these queries in the file: DAX query view keeps its tabs with the report. To list what's in the model, `EVALUATE INFO.VIEW.MEASURES ()` returns every measure with its expression.
+Expect `0`, {{ans:d1_rows_clean}} and `0`. (`COUNTROWS` of an empty table is blank, not zero, hence the `+ 0`.)
+
+DAX query view keeps its tabs with the report, so save these queries in the file. To list what's in the model, `EVALUATE INFO.VIEW.MEASURES ()` returns every measure with its expression.
 
 ## Function quick reference
 
@@ -490,13 +585,13 @@ Expect `0`, {{ans:d1_rows_clean}} and `0`. (`COUNTROWS` of an empty table is bla
 
 | You see… | It means | Fix |
 |---|---|---|
-| *A table of multiple values was supplied where a single value was expected.* | Something that returns a table (a column reference, `VALUES`, `FILTER`) is used where one value is needed, and the current context has more than one row | Aggregate it (`MAX`, `SUM`), use `SELECTEDVALUE ( col, fallback )`, or `CONCATENATEX` to list values |
+| *A table of multiple values was supplied where a single value was expected.* | Something that returns a table (a column reference, `VALUES`, `FILTER`) is used where one value is needed, and the context has more than one row | Aggregate it (`MAX`, `SUM`), use `SELECTEDVALUE ( col, fallback )`, or list the values with `CONCATENATEX` |
 | *A single value for column … cannot be determined.* | A **measure** refers to a bare column, `Sales[Quantity]`, with no row context to pick a row | Wrap it in an aggregation or an iterator |
-| *A circular dependency was detected.* | Usually two calculated columns in one table that use `CALCULATE` (context transition) and so depend on each other, or a relationship built on a calculated column that refers to the other table | Move the column to Power Query, or restrict what the transition sees with `REMOVEFILTERS` on the other column |
-| *The column … either doesn't exist or doesn't have a relationship to any table available in the current context.* | `RELATED` with no relationship, or across a relationship in the wrong direction (from the one side to the many side), or a typo | Check the relationship exists and is active, or use `RELATEDTABLE` / `LOOKUPVALUE` |
-| Time-intelligence measure returns **blank** | Date table not marked, the relationship isn't to the Date table you're filtering, or the visual uses a date column from `Sales` instead of `'Date'` | Mark the table, relate it, and always slice by `'Date'` columns |
-| Totals don't equal the sum of the rows | Not an error. The total cell is evaluated with *its own* filter context (all rows at once). Ratios and distinct counts never add up. | If you need sum-of-rows, iterate: `SUMX ( VALUES ( Stores[StoreName] ), [Your Measure] )` |
-| Measure is **slow** | Iterating a big table with a complex expression inside, `FILTER` on whole tables, or `IF` branches evaluated for millions of rows | Filter columns, not tables. Use `VAR` to compute once. Check with Performance Analyzer and DAX query view. See [Lab 4.4](lab-4-4.html). |
+| *A circular dependency was detected.* | Usually two calculated columns in one table that use `CALCULATE` and so depend on each other. Or a relationship built on a calculated column that refers to the other table. | Move the column to Power Query, or limit what the transition sees with `REMOVEFILTERS` on the other column |
+| *The column … either doesn't exist or doesn't have a relationship to any table available in the current context.* | `RELATED` with no relationship, or used from the one side towards the many side, or a typo | Check the relationship exists and is active, or use `RELATEDTABLE` / `LOOKUPVALUE` |
+| Time-intelligence measure returns **blank** | Date table not marked, no relationship to the Date table you're filtering, or the visual uses a date column from `Sales` instead of `'Date'` | Mark the table, relate it, and always slice by `'Date'` columns |
+| Totals don't equal the sum of the rows | Not an error. The total cell has *its own* filter context (all rows at once). Ratios and distinct counts never add up. | If you need sum-of-rows, iterate: `SUMX ( VALUES ( Stores[StoreName] ), [Your Measure] )` |
+| Measure is **slow** | A big table iterated with a complex expression inside, `FILTER` on whole tables, or `IF` branches evaluated for millions of rows | Filter columns, not tables. Use `VAR` to compute once. Check with Performance analyzer and DAX query view ([Lab 4.4](lab-4-4.html)). |
 
 More symptoms and fixes: [Troubleshooting](troubleshooting.html#dax).
 
@@ -505,10 +600,10 @@ More symptoms and fixes: [Troubleshooting](troubleshooting.html#dax).
 The course follows these. Pick a house style and stick to it.
 
 - **Measures have no table prefix; columns always do.** `[Net Sales]` is a measure and `Sales[Quantity]` is a column, readable at a glance. Never write `Sales[Net Sales]`.
-- **Measure names are business words in Title Case**, with units where it helps: `Gross Margin %`, `Net Sales 28D`. No prefixes like `m_` or `Measure1`.
-- **One home for measures.** Keep them in a `_Measures` table, grouped with **display folders** (`Sales`, `Time intelligence`, `Budget`). Write a **description** for each; it shows as a tooltip in the field list.
-- **Variables start with an underscore** (`_lastSale`) so they can't be mistaken for measures or columns. Use them for anything used twice and for readability.
-- **Layout:** one function argument per line once a formula gets long, closing parenthesis aligned with the function name, spaces inside parentheses. Paste messy DAX into a formatter (DAX query view has **Format query**).
-- **Set the format string on the measure** (currency, percentage, thousands separator) so every visual inherits it.
+- **Measure names are business words in Title Case**, with units where it helps: `Gross Margin %`, `Net Sales 28D`. No prefixes like `m_`, and no `Measure1`.
+- **One home for measures:** a `_Measures` table, grouped into **display folders** (`1 · Sales` to `8 · Ranking & labels`). Give each measure a **description**; it shows as a tooltip in the field list.
+- **Name variables clearly.** The labs use plain names (`LastSale`). Some patterns here use an underscore (`_lastSale`), so variables can't be mistaken for measures. Pick one style per model.
+- **Layout:** one function argument per line once a formula gets long, closing parenthesis aligned with the function name, spaces inside parentheses. DAX query view has **Format query** for messy DAX.
+- **Set the format string on the measure** (currency, percentage, thousands separator), so every visual inherits it.
 - **Comment the why, not the what:** `// fiscal year ends 30 June` beats `// TOTALYTD`.
 - **Hide what report authors shouldn't use:** key columns, and the columns that measures already summarise.

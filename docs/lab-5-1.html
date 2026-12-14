@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 5.1 · Staff only · Bean Counters</title>
-<meta name="description" content="Five regional managers are about to get the report. Each of them should see their own cafés and nothing else, and the loyalty list shouldn&#39;t leak to anyone. Build row-level security two ways, test it as each manager, then find the hole RLS leaves open.">
+<meta name="description" content="Five regional managers get the report on Monday. Make sure each one sees only their own cafés, prove it as each of them, then plug the hole RLS leaves open.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 5.1 · Staff only · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 5 · Lab 1 of 3</div>
         <h1>Lab 5.1 · Staff only</h1>
-        <p class="subtitle">Five regional managers are about to get the report. Each of them should see their own cafés and nothing else, and the loyalty list shouldn&#39;t leak to anyone. Build row-level security two ways, test it as each manager, then find the hole RLS leaves open.</p>
+        <p class="subtitle">Five regional managers get the report on Monday. Make sure each one sees only their own cafés, prove it as each of them, then plug the hole RLS leaves open.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>55 min</span>
@@ -183,12 +183,21 @@
 <p><em>"Region managers get the store report from Monday. Avery runs the Northwest and doesn't need to see Denver's numbers, and none of them should be browsing the member list. Can you lock it down before the app goes out?"</em>
 — Head of Operations</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> your Day 4 file. Part A saves it as <code>BeanCounter_Day5.pbix</code>.</li>
+<li><strong>You need</strong> the <code>Net Sales</code> and <code>Budget Amount</code> measures, the <code>Stores</code> → <code>Budget</code> relationship, and the <code>RegionManagers</code> table from Lab 1.3. No Day 4 visuals are needed.</li>
+<li><strong>Behind?</strong> Missing measures? Run <a href="downloads/day3-measures.dax"><code>day3-measures.dax</code></a> in DAX query view and click <strong>Update model with changes</strong>. No working model? Rebuild one from the clean files: the catch-up tab in <a href="lab-2-1.html">Lab 2.1</a> Part A (it loads <code>RegionManagers</code> too), that lab's Date table and relationships, and the budget relationships in <a href="lab-2-2.html">Lab 2.2</a> Part B. Then run the script.</li>
+<li><strong>Service</strong> Not needed. Everything here happens in Desktop. Lab 5.2 puts real people into the roles in the service.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <ul>
 <li>two <strong>static</strong> roles (<code>Northwest</code>, <code>Mountain</code>) that filter <code>Stores</code> by region</li>
 <li>one <strong>dynamic</strong> role, <code>Region Manager</code>, driven by the <code>RegionManagers</code> security table and <code>USERPRINCIPALNAME()</code></li>
-<li>a small <strong>security test page</strong> that shows exactly what the current viewer can see</li>
-<li>an <strong>object-level security</strong> rule that hides <code>Members[Email]</code></li>
+<li>a small <strong>security test page</strong> that shows what the current viewer can see</li>
+<li>an <strong>object-level security</strong> (OLS) rule that hides <code>Members[Email]</code></li>
 </ul>
 <p><strong>Skills:</strong> Manage roles · DAX role filters · security tables · <code>USERPRINCIPALNAME()</code> · View as (role and other user) · filter flow and its limits · OLS in TMDL view</p>
 <figure class="diagram">
@@ -228,7 +237,7 @@
 <h2 id="part-a-a-test-page-first-10-min">Part A · A test page first (10 min)</h2>
 <p>Before you secure anything, build a page that will tell you what a viewer can see. You'll use it after every change.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Open your Day 4 file and save a copy as <code>BeanCounter_Day5.pbix</code>. (Behind? Use the Day 3 catch-up script on any Day 2 model. See <a href="lab-3-1.html">Lab 3.1</a>.)</li>
+<li class="task-list-item"><input type="checkbox"/> In Desktop, open your Day 4 file and save a copy as <code>BeanCounter_Day5.pbix</code>.</li>
 <li class="task-list-item"><input type="checkbox"/> Add four helper measures to <code>_Measures</code>. In <strong>DAX query view</strong>, run this and click <strong>Update model: Add new measure</strong> on each one (or create them with <strong>New measure</strong>):</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
@@ -239,7 +248,7 @@
 <span class="tok-k">EVALUATE</span>
 { ( <span class="tok-m">[Visible Stores]</span>, <span class="tok-m">[Visible Members]</span>, <span class="tok-m">[Visible Products]</span>, <span class="tok-m">[Signed In As]</span> ) }</code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a new page called <strong>Security test</strong>. On it, add:<ol>
+<li class="task-list-item"><input type="checkbox"/> In Report view, add a new page called <strong>Security test</strong>. On it, add:<ol>
 <li>A <strong>slicer</strong> on <code>Date[Fiscal Year]</code>, set to <code>FY2026</code>.</li>
 <li>A <strong>table</strong> with <code>Stores[Region]</code>, <code>Net Sales</code>, <code>Budget Amount</code> and <code>Visible Stores</code>.</li>
 <li>A <strong>card</strong> (or multi-row card) with <code>Signed In As</code>, <code>Visible Members</code> and <code>Visible Products</code>.</li>
@@ -249,7 +258,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · unsecured baseline (FY2026)</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -296,12 +305,12 @@
 <td><strong>14</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Visible Members = 5,001 (the members plus the <code>GUEST</code> row). Visible Products = 42.</p>
 </div>
 <details class="hint">
 <summary><span class="ttl">Budget Amount is blank, or the same on every row</span></summary>
-<p>Check the Day 2 relationship <strong>Stores → Budget</strong> on <code>StoreID</code>. Without it, nothing filters <code>Budget</code> by store or region, so every row shows the grand total. If the measure doesn't exist yet, it's <code>Budget Amount = SUM ( Budget[BudgetAmount] )</code>.</p>
+<p>Check the Day 2 relationship <strong>Stores → Budget</strong> on <code>StoreID</code>. Without it, nothing filters <code>Budget</code> by store or region, so every row shows the grand total. If the measure is missing, run the catch-up script from <em>Before you start</em>. It adds the full Day 3 version of <code>Budget Amount</code>.</p>
 </details>
 <h2 id="part-b-static-roles-10-min">Part B · Static roles (10 min)</h2>
 <ul class="task-list">
@@ -318,7 +327,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B · viewing as Northwest</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>What</th>
@@ -351,7 +360,7 @@
 <td>42</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>Budget</code> is filtered because <code>Stores</code> filters it. <code>Members</code> isn't, which you'll fix in Part E.</p>
 </div>
 <div class="admonition why">
@@ -367,21 +376,23 @@
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// Role: Region Manager · table: RegionManagers</span>
 <span class="tok-col">[ManagerEmail]</span> <span class="tok-op">=</span> <span class="tok-f">USERPRINCIPALNAME</span> ()</code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Save.</strong> Here's what happens for a signed-in user: the filter keeps the one <code>RegionManagers</code> row whose email matches, that row's region filters <code>Stores</code>, and <code>Stores</code> filters <code>Sales</code> and <code>Budget</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Save.</strong></li>
 </ul>
+<p>For a signed-in user, the filter keeps the one <code>RegionManagers</code> row whose email matches. That row's region filters <code>Stores</code>, and <code>Stores</code> filters <code>Sales</code> and <code>Budget</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">USERPRINCIPALNAME, not USERNAME</span></p>
 <p>In the service both return the sign-in name (<code>avery.lindqvist@beancounter.example</code>). In Desktop, <code>USERNAME()</code> returns <code>DOMAIN\user</code> and <code>USERPRINCIPALNAME()</code> returns the email-style name, so only <code>USERPRINCIPALNAME()</code> behaves the same in both places. Sign-in names compare case-insensitively in DAX, but keep the security table lower-case anyway. It's tidier, and other tools may be stricter.</p>
 </div>
 <h2 id="part-d-test-as-each-manager-10-min">Part D · Test as each manager (10 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → View as</strong>. Tick <strong>Other user</strong> and type <code>avery.lindqvist@beancounter.example</code>. Also tick the <strong>Region Manager</strong> role. Both boxes matter: <em>Other user</em> sets what <code>USERPRINCIPALNAME()</code> returns, and the role tick applies the filter. Click <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → View as</strong>. Tick <strong>Other user</strong> and type <code>avery.lindqvist@beancounter.example</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Also tick the <strong>Region Manager</strong> role, then click <strong>OK</strong>. Both ticks matter: <em>Other user</em> sets what <code>USERPRINCIPALNAME()</code> returns, and the role applies the filter.</li>
 <li class="task-list-item"><input type="checkbox"/> Check that <code>Signed In As</code> shows Avery's email and the table shows only the Northwest.</li>
 <li class="task-list-item"><input type="checkbox"/> Repeat for each manager in <code>RegionManagers</code>, then once with <strong>your own</strong> email.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · one model, five views (FY2026)</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Other user</th>
@@ -428,21 +439,21 @@
 <td><em>(blank)</em></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The five rows add up to $1,165,849, so no store is in two regions and none is missing. Jordan sees <strong>3</strong> stores, because the closed Loop Kiosk is still a row in <code>Stores</code>.</p>
 </div>
 <details class="question">
 <summary><span class="ttl">Why does your own email see nothing at all? Isn't that a bug?</span></summary>
 <p>It's the most important property of RLS: <strong>once someone is in a role, they see only the rows the role allows</strong>. Your email matches no row in <code>RegionManagers</code>, so no region passes the filter, and every visual is empty. That's the safe failure. The unsafe version is a role filter that returns TRUE when it can't find the user, for example one that handles a blank with <code>OR</code>. Never write a "default to everything" branch into a role.</p>
 </details>
-<details class="instructor">
-<summary><span class="ttl">If View as shows everything</span></summary>
-<p>The usual causes, in order: (1) only <em>Other user</em> was ticked, not the role; (2) the relationship is missing or points the wrong way (Stores → RegionManagers), so the filter doesn't reach <code>Stores</code>; (3) the role filter was put on <code>Stores</code> with a column name that doesn't exist there. The Security test page makes all three obvious within seconds, which is why it comes first.</p>
+<details class="hint">
+<summary><span class="ttl">View as still shows every region</span></summary>
+<p>The usual causes, in order: (1) you ticked <em>Other user</em> but not the role; (2) the relationship is missing or points the wrong way (Stores → RegionManagers), so the filter doesn't reach <code>Stores</code>; (3) the role filter sits on <code>Stores</code> and uses a column that doesn't exist there. The Security test page shows all three within seconds, which is why you built it first. More causes: <a href="troubleshooting.html#rls">Troubleshooting · RLS doesn't hide anything</a>.</p>
 </details>
 <h2 id="part-e-what-rls-doesnt-protect-10-min">Part E · What RLS doesn't protect (10 min)</h2>
-<p>View as Avery again and look at <strong>Visible Members</strong>: 5,001. Avery can't see Denver's sales, but a table visual on <code>Members</code> would list every loyalty member in the company, <strong>with email addresses</strong>. Filters only travel one way, from <code>Members</code> to <code>Sales</code>, never back.</p>
+<p>View as Avery again and look at <strong>Visible Members</strong>: 5,001. Avery can't see Denver's sales, but a table visual on <code>Members</code> would list every loyalty member in the company, <strong>with email addresses</strong>. Filters travel one way, from <code>Members</code> to <code>Sales</code>, never back.</p>
 <p>You have three options. Think about each before you read the verdict.</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -467,9 +478,11 @@
 <td>✅ The least-privilege answer. Data nobody can see can't leak.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p>Object-level security hides whole tables or columns from a role. Desktop has no dialog for it, so you'll write it in TMDL, the model's text format.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Use object-level security to hide the column from the <code>Region Manager</code> role. Open <strong>TMDL view</strong>, start a new tab, paste the script below, and click <strong>Apply</strong>:</li>
+<li class="task-list-item"><input type="checkbox"/> Open <strong>TMDL view</strong> (the icon in Desktop's left rail) and start a new tab.</li>
+<li class="task-list-item"><input type="checkbox"/> Paste the script below and click <strong>Apply</strong>:</li>
 </ul>
 <div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">createOrReplace</span>
 
@@ -483,7 +496,7 @@
             columnPermission Email
                 metadataPermission: none</code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> View as Avery with the Region Manager role. Any visual that uses <code>Members[Email]</code> now shows an error instead of data, and the column is gone from the Data pane. Everything else still works.</li>
+<li class="task-list-item"><input type="checkbox"/> View as Avery with the Region Manager role. Any visual that uses <code>Members[Email]</code> now shows an error instead of data, and the column disappears from the Data pane. Everything else still works.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title"><span class="ttl">OLS breaks visuals on purpose</span></p>
@@ -519,7 +532,7 @@ Once you've confirmed the dynamic role works, delete the two static roles. A mod
 </div>
 <div class="admonition mac">
 <p class="admonition-title"><span class="ttl">On a Mac</span></p>
-<p>RLS needs Desktop (or web modelling with a work account). Without either, work through the checkpoints as a reasoning exercise: for each manager, trace the filter from <code>RegionManagers</code> to <code>Stores</code> to <code>Sales</code>, and explain each number in Checkpoint D. The answer key was computed from the same data on a Mac by the course's test kitchen.</p>
+<p>RLS needs Desktop, or web modelling with a work account. Without either, work through the checkpoints as a reasoning exercise. For each manager, trace the filter from <code>RegionManagers</code> to <code>Stores</code> to <code>Sales</code>, and explain each number in Checkpoint D. The course's test kitchen computed the answer key from the same data, on a Mac.</p>
 </div>
 <h2 id="stretch-goals">Stretch goals</h2>
 <ol>
@@ -548,11 +561,12 @@ Once you've confirmed the dynamic role works, delete the two static roles. A mod
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>RLS is <strong>just a filter</strong>, applied before anything else and impossible for a viewer to remove. It obeys the same relationship rules you learned on Day 2.</li>
-<li>A <strong>security table</strong> turns access control into data: a reorganisation becomes an edit to a CSV, not a model change.</li>
-<li><strong>Test as someone else, every time.</strong> The developer always sees everything.</li>
-<li>RLS protects rows of data along relationships. It does <strong>not</strong> hide tables that sit upstream, or sensitive columns. Least privilege means not exposing those at all.</li>
+<li><strong>RLS is a filter in the model.</strong> It runs before any measure, and no viewer can clear it. It follows the same one-way relationship rules you learned on Day 2.</li>
+<li><strong>A security table turns access into data.</strong> A reorganisation becomes an edit to a CSV, not a change to the model.</li>
+<li><strong>Test as someone else, every time.</strong> You, the developer, always see everything, so your own view proves nothing.</li>
+<li><strong>RLS protects rows, not columns.</strong> It doesn't hide upstream tables or sensitive columns. Least privilege means not exposing those at all, with OLS as the safety net.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-5-2.html">Lab 5.2 · Opening the doors</a> publishes this secured model and puts real people into the <code>Region Manager</code> role.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="day5.html"><div class="dir">← Previous</div><div class="ttl">Day 5 · The Café</div></a>
         <a class="next" href="lab-5-2.html"><div class="dir">Next →</div><div class="ttl">Lab 5.2 · Opening the doors</div></a>
@@ -572,6 +586,6 @@ Once you've confirmed the dynamic role works, delete the two static roles. A mod
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

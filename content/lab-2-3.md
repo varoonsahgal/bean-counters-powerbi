@@ -3,7 +3,7 @@ title: "Lab 2.3 · The VertiPaq diet"
 nav: The VertiPaq diet
 tag: "2.3"
 kicker: "Day 2 · Lab 3 of 4"
-subtitle: "Before anyone deletes columns at random, weigh the model. Find out where the memory really goes, count the distinct values that drive it, add the one column Day 4 needs, and decide (with evidence) what stays."
+subtitle: "Someone wants to drop half the columns. Weigh the model first: find where the memory goes, add the one column Day 4 needs, and cut only with evidence."
 duration: 45 min
 level: Core
 tools: Power BI Desktop · DAX query view · DAX Studio (optional)
@@ -14,6 +14,11 @@ lab: true
 !!! story "The ticket"
     *"Someone said the model is 'too big' and suggested we drop half the columns. I'd rather not find out on Monday which half the store managers needed. Can you tell us where the weight actually is?"*
     — Head of Data, Bean Counter Coffee Co.
+
+!!! before "Before you start"
+    - **Open** `BeanCounter_Day2.pbix`, saved at the end of Lab 2.2.
+    - **You need** a loaded model. The checkpoints compare *rankings*, so it needn't be perfect.
+    - **Behind?** Any model with the seven tables will do, even one fresh from the *Catch-up* tab in [Lab 2.1, Part A](lab-2-1.html#part-a-pick-your-starting-point-10-min). Don't skip Part C here, though: Day 4 needs `Order Hour`.
 
 ## What you'll build
 
@@ -66,24 +71,24 @@ Pick whichever tab matches your setup. All three read the same numbers out of th
 
 === "Mac: pbix inspector"
 
-    If you have a saved `.pbix` (from a VM, a classmate, or the instructor), the course's inspector reads the VertiPaq statistics straight from the file, with no Windows needed:
+    Have a saved `.pbix` from a VM, a classmate or the instructor? The course's inspector (`extras/inspect_pbix.py` in the course zip) reads the VertiPaq statistics straight from the file. No Windows needed:
 
     ```bash
-    .venv/bin/python tools/inspect_pbix.py BeanCounter_Day2.pbix
+    ~/pbix-tools/bin/python inspect_pbix.py BeanCounter_Day2.pbix
     ```
 
-    It lists every table's row count and every column's cardinality and size, plus relationships and measures. Add `--json` for machine-readable output. See [Mac test kitchen](mac.html) for setup.
+    It lists every table's row count and every column's cardinality and size, plus relationships and measures. Add `--json` for machine-readable output. The one-time setup is on the [Mac test kitchen](mac.html) page, under *Self-check a .pbix on your Mac*.
 
 !!! check "Checkpoint A · where's the weight?"
     Whichever tool you used, you should find:
 
     - `Sales` holds almost all of the model. The dimensions are crumbs.
     - The heaviest single column is **`Sales[OrderID]`**: {{ans:d2_distinct_orderid}} distinct text values, each stored in full in its dictionary.
-    - High-cardinality columns (`OrderTime`, `Sales[MemberID]`, and `Members[Email]` and `Members[FullName]`) rank well above columns with hundreds of thousands of *rows* but few *values*, like `Quantity`.
+    - High-cardinality columns, the ones with many distinct values (`OrderTime`, `Sales[MemberID]`, `Members[Email]`, `Members[FullName]`), rank well above columns with hundreds of thousands of *rows* but few *values*, like `Quantity`.
 
 ## Part B · A cardinality census (10 min)
 
-Cardinality predicts size, so measure it directly.
+*Cardinality* is the number of distinct values in a column. It predicts size, so measure it directly.
 
 - [ ] In DAX query view, open a new query tab and run:
 
@@ -137,7 +142,7 @@ Day 4 needs sales by hour of day for a tooltip. That's a {{ans:d2_distinct_order
 = Table.AddColumn(#"Replaced Value", "Order Hour", each Time.Hour([OrderTime]), Int64.Type)
 ```
 
-(Your previous step name may differ. If you did Lab 1.1's stretch goal and already have `OrderHour`, just rename it to `Order Hour`.)
+(Your previous step name may differ. If Lab 1.1's stretch goal already gave you `OrderHour`, rename it to `Order Hour` instead.)
 
 - [ ] **Close & Apply.** Then add `"Order Hour", DISTINCTCOUNT ( Sales[Order Hour] ),` to your census query and run it again.
 
@@ -154,7 +159,7 @@ Day 4 needs sales by hour of day for a tooltip. That's a {{ans:d2_distinct_order
 You don't cut a production model on instinct. Try each option on a **copy**, measure it, and then decide.
 
 - [ ] **File → Save as** `BeanCounter_DietTest.pbix`. Work in this copy until Part E.
-- [ ] Try one or more of these in Power Query. After each, **Close & Apply**, re-run your Part A size query, and note the change.
+- [ ] Try one or more of these in Power Query. After each one, **Close & Apply**, re-run your Part A size query and note the change.
 
 | Experiment | How (in Power Query, on `Sales`) | Cardinality after |
 |---|---|---|
@@ -175,7 +180,7 @@ You don't cut a production model on instinct. Try each option on a **copy**, mea
 !!! why "Why does experiment 3 help if the count doesn't change?"
     A text column always needs a dictionary: every one of the {{ans:d2_distinct_orderid}} receipt numbers stored as a string. A whole-number column in a tight range can use **value encoding**: no dictionary at all, just arithmetic. Same information, different storage. `DISTINCTCOUNT` works on either.
 
-Now decide. Here's what this course's model keeps, and why. You may reasonably disagree on a real project:
+Now decide. Here's what this course's model keeps, and why. On a real project you might reasonably disagree:
 
 | Column | Decision | Reason |
 |---|---|---|
@@ -204,7 +209,7 @@ Small settings, big difference to whoever builds the reports.
     - `_Measures` sits at the top of the Data pane
 
 !!! mac "On a Mac"
-    No VM? You can still do the thinking. Use the census numbers in Checkpoint B and the inspector output from the instructor's file to fill in the decision table, and argue for one change you'd make that this course didn't.
+    No VM? You can still do the thinking. Fill in the decision table from the census in Checkpoint B and the inspector's output on the instructor's file. Then argue for one change you'd make that this course didn't.
 
 ??? instructor "Facilitation notes"
     - DAX Studio may not be installed on locked-down lab machines. DAX query view needs nothing extra and is enough for this lab.
@@ -219,7 +224,9 @@ Small settings, big difference to whoever builds the reports.
 
 ## What just happened
 
-- You **measured before cutting**, and found the weight where cardinality predicted: a near-unique text key and a time with seconds.
-- **Cardinality, not row count, is the bill.** Columns with a handful of values cost almost nothing, whatever the row count.
-- You added a cheap column (`Order Hour`) that serves a known need, and kept an expensive one (`OrderTime`) for a stated reason. Diet decisions are trade-offs you can explain.
-- The hygiene pass makes the model harder to misuse. That pays off every time someone builds a visual on it.
+- **Measure before you cut.** The weight sat where cardinality predicted: a near-unique text key and a time with seconds.
+- **Cardinality, not row count, is the bill.** A column with a handful of values costs almost nothing, however many rows it has.
+- **Diet decisions are trade-offs you can explain.** You added a cheap column (`Order Hour`) for a known need, and kept an expensive one (`OrderTime`) for a stated reason.
+- **Hygiene makes a model hard to misuse.** That pays off every time someone builds a visual on it.
+
+**Next:** [Lab 2.4 · Sabotage & swap](lab-2-4.html) breaks a copy of this model on purpose, so you learn to read the symptoms.

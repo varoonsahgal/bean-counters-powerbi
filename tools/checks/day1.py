@@ -103,6 +103,11 @@ def answers(con):
     a["d1_optin_pct"] = (m["EmailOptIn"].mean(), "pct1")
     a["d1_members_blank_birthyear"] = ((m["Birth Year"] == "").sum(), "int")
     a["d1_join_example"] = ("13/03/2024 = 13 March 2024", "text")
+    # Lab 1.2, Part C: a member listed twice (after exact de-dupe), with a stale @example.net row
+    dd = pd.read_csv(RAW / "loyalty_members.csv", dtype=str, keep_default_na=False).drop_duplicates()
+    counts = dd["Member ID"].value_counts()
+    stale_net = set(dd.loc[dd["Email"].str.endswith("@example.net"), "Member ID"])
+    a["d1_dupe_example"] = (min(i for i in counts[counts > 1].index if i in stale_net), "text")
 
     # budget
     b = pd.read_csv(RAW / "budget_wide.csv", dtype=str, keep_default_na=False)

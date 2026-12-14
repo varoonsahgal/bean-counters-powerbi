@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 1.2 · Sorting the beans · Bean Counters</title>
-<meta name="description" content="The menu file stores prices as text with a dollar sign, and the loyalty CRM export is a museum of bad data: SHOUTED names, UK dates, fifteen spellings of three tiers, and members who appear twice. Clean both, repeatably.">
+<meta name="description" content="The menu stores prices as text. The loyalty CRM is worse: SHOUTED names, UK dates, fifteen spellings of three tiers and members listed twice. Clean both, repeatably.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 1.2 · Sorting the beans · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 1 · Lab 2 of 4</div>
         <h1>Lab 1.2 · Sorting the beans</h1>
-        <p class="subtitle">The menu file stores prices as text with a dollar sign, and the loyalty CRM export is a museum of bad data: SHOUTED names, UK dates, fifteen spellings of three tiers, and members who appear twice. Clean both, repeatably.</p>
+        <p class="subtitle">The menu stores prices as text. The loyalty CRM is worse: SHOUTED names, UK dates, fifteen spellings of three tiers and members listed twice. Clean both, repeatably.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>75 min</span>
@@ -183,25 +183,34 @@
 <p><em>"Marketing wants to email Gold and Reserve members about the new single-origin beans. The CRM export says we have 5,150 members. I'm pretty sure we don't."</em>
 — Loyalty Programme Manager</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day1.pbix</code>, saved at the end of Lab 1.1.</li>
+<li><strong>You need</strong> the <code>DataFolder</code> parameter. This lab doesn't touch <code>Sales</code>.</li>
+<li><strong>Behind?</strong> Create the parameter (<a href="lab-1-1.html#part-a-a-parameter-for-the-folder-5-min">Lab 1.1, Part A</a>, five minutes) and start here. Finish Lab 1.1 later.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <ul>
-<li><code>Products</code>: 42 menu items with real numeric prices and exactly <strong>five</strong> categories</li>
+<li><code>Products</code>: 42 menu items with numeric prices and exactly <strong>five</strong> categories</li>
 <li><code>Members</code>: one row per loyalty member (the <em>newest</em> version of each), plus a <code>GUEST</code> row for walk-ins</li>
 </ul>
 <p><strong>Skills:</strong> Trim and Clean · Replace Values · conditional columns · split by delimiter · Capitalize Each Word · change type <em>using locale</em> · Remove Duplicates · Group By with a custom aggregation · <code>#table</code> · reading the M the UI writes</p>
 <h2 id="part-a-products-20-min">Part A · Products (20 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> In Power Query: <strong>Home → New Source → Text/CSV</strong> → <code>C:\BeanCounter\raw\products.csv</code> → <strong>OK</strong>. Rename the query <code>Products</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> In Power Query: <strong>Home → New Source → Text/CSV</strong> → <code>C:\BeanCounter\raw\products.csv</code> → <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the query <code>Products</code>.</li>
 <li class="task-list-item"><input type="checkbox"/> Point it at the parameter. In the <strong>Source</strong> step, change the path to <code>DataFolder &amp; "products.csv"</code>:</li>
 </ul>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Csv.Document</span>(<span class="tok-f">File.Contents</span>(DataFolder <span class="tok-op">&amp;</span> <span class="tok-s">&quot;products.csv&quot;</span>), <span class="tok-col">[Delimiter = &quot;,&quot;, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]</span>)</code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Rename the columns to remove spaces: <code>ProductID</code>, <code>ProductName</code>, <code>SeasonMonths</code>, <code>LaunchDate</code>, <code>UnitCost</code>, <code>ListPrice</code>. Double-click each header.</li>
-<li class="task-list-item"><input type="checkbox"/> Turn on <strong>View → Column distribution</strong>. Look at <strong>Category</strong>: how many distinct values does it show?</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the columns to remove spaces: <code>ProductID</code>, <code>ProductName</code>, <code>SeasonMonths</code>, <code>LaunchDate</code>, <code>UnitCost</code>, <code>ListPrice</code>. Double-click each header to rename it.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn on <strong>View → Column distribution</strong> and look at <strong>Category</strong>. How many distinct values does it show?</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A1 · how many categories?</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Column</th>
@@ -214,12 +223,12 @@
 <td>8</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The menu has five categories. Where do the other three come from?</p>
 </div>
 <details class="hint">
 <summary><span class="ttl">Look closely</span></summary>
-<p>Select the <strong>Category</strong> column → <strong>Transform → Format → Trim</strong>. Trailing spaces make <code>"Bakery "</code> and <code>"Bakery"</code> different values. In a chart they'd be two bars with the same label.</p>
+<p>Select the <strong>Category</strong> column → <strong>Transform → Format → Trim</strong>. A trailing space makes <code>"Bakery "</code> and <code>"Bakery"</code> different values. In a chart they'd be two bars with the same label.</p>
 </details>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>Category → Transform → Format → Trim.</strong> Distinct values drop to 5.</li>
@@ -229,11 +238,11 @@
 </ul>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Why strip the $ instead of letting Power Query convert it?</span></p>
-<p>On a US-locale PC, Power Query <em>may</em> convert <code>$5.30</code> to a number. On a UK or German PC the same file fails or produces errors. Removing the symbol explicitly makes the query behave the same on every machine and in the service, which runs in its own locale.</p>
+<p>On a US-locale PC, Power Query <em>may</em> convert <code>$5.30</code> to a number. On a UK or German PC the same file fails or produces errors. Removing the symbol yourself makes the query behave the same on every machine, including the service, which has its own locale.</p>
 </div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A2 · Products</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -258,17 +267,22 @@
 <td>$42.00</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
-<h2 id="part-b-the-loyalty-crm-export-40-min">Part B · The loyalty CRM export (40 min)</h2>
+<h2 id="part-b-clean-the-loyalty-crm-export-35-min">Part B · Clean the loyalty CRM export (35 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <strong>New Source → Text/CSV</strong> → <code>loyalty_members.csv</code>. Rename the query <code>Members</code>, and switch its Source path to <code>DataFolder &amp; "loyalty_members.csv"</code>, as before.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>New Source → Text/CSV</strong> → <code>loyalty_members.csv</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the query <code>Members</code> and switch its Source path to <code>DataFolder &amp; "loyalty_members.csv"</code>, as before.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Delete the automatic <em>Changed Type</em> step</strong> (click the ✕ next to it in Applied Steps). You'll set every type deliberately.</li>
-<li class="task-list-item"><input type="checkbox"/> Note the row count in the status bar, then set column profiling to <strong>entire data set</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Set column profiling to <strong>entire data set</strong> (click the status-bar text, bottom-left).</li>
 </ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Counting rows over 999</span></p>
+<p>The status bar only counts the preview, so big tables show <strong>999+ rows</strong>. For the real total, turn on <strong>View → Column profile</strong> and select any column. <strong>Count</strong> in its statistics is the row count.</p>
+</div>
 <div class="admonition check">
-<p class="admonition-title"><span class="ttl">Checkpoint B1 · as delivered</span></p>
-<table>
+<p class="admonition-title"><span class="ttl">Checkpoint B · as delivered</span></p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -285,13 +299,13 @@
 <td>15</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <h3 id="b1-exact-duplicates">B1. Exact duplicates</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Select <strong>all columns</strong> (click the first header, then <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-a">A</kbd></span>) → <strong>Home → Remove Rows → Remove Duplicates</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Click any column header and press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-a">A</kbd></span> to select all columns. Then <strong>Home → Remove Rows → Remove Duplicates</strong>.</li>
 </ul>
-<p>The export ran twice for one batch, so 30 rows were byte-for-byte copies. You now have 5,120 rows. <strong>That still isn't one row per member.</strong> Keep going.</p>
+<p>The export ran twice for one batch, so 30 rows were byte-for-byte copies. You now have 5,120 rows. <strong>That still isn't one row per member.</strong> Part C finishes the job.</p>
 <h3 id="b2-tier-fifteen-spellings-of-three-things">B2. Tier: fifteen spellings of three things</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Select <strong>Tier</strong> → <strong>Transform → Format → Trim</strong>, then <strong>Format → Capitalize Each Word</strong>.</li>
@@ -301,17 +315,19 @@
 <p><code>Member Name</code> looks like <code>HOWARD, Layla</code>, <code>garcia, luis</code> or <code>Nguyen, Mei</code>: <em>last, first</em>, in any case.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Select <strong>Member Name</strong> → <strong>Home → Split Column → By Delimiter</strong> → <em>Custom</em> <code>,</code> (comma <strong>and</strong> space) → <em>Left-most delimiter</em> → <strong>OK</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Rename the two new columns <code>LastName</code> and <code>FirstName</code>. Select both → <strong>Transform → Format → Capitalize Each Word</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the two new columns <code>LastName</code> and <code>FirstName</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select both → <strong>Transform → Format → Capitalize Each Word</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> Split <strong>Location</strong> (<code>Austin, TX</code>) the same way into <code>City</code> and <code>State</code>.</li>
 </ul>
 <h3 id="b4-dates-that-mean-the-13th-month">B4. Dates that mean the 13<sup>th</sup> month</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Look at <strong>Joined</strong>: values like <code>28/09/2023</code> and <code>12/10/2025</code>. The CRM is set to UK format: day, then month.</li>
-<li class="task-list-item"><input type="checkbox"/> Right-click <strong>Joined</strong> → <strong>Change Type → Using Locale…</strong> → Data type <strong>Date</strong>, Locale <strong>English (United Kingdom)</strong> → <strong>OK</strong>. Rename the column <code>JoinDate</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Look at <strong>Joined</strong>: values like <code>28/09/2023</code> and <code>12/10/2025</code>. The CRM uses UK format: day first, then month.</li>
+<li class="task-list-item"><input type="checkbox"/> Right-click <strong>Joined</strong> → <strong>Change Type → Using Locale…</strong> → Data type <strong>Date</strong>, Locale <strong>English (United Kingdom)</strong> → <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the column <code>JoinDate</code>.</li>
 </ul>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Why not just <em>Change Type → Date</em>?</span></p>
-<p>On a US-locale PC, <code>28/09/2023</code> becomes an <strong>Error</strong>, since there's no month 28. Worse, <code>12/10/2025</code> <em>succeeds</em> as <strong>December 10</strong>, not 12 October. Half your dates are wrong and nothing tells you. <em>Using Locale</em> states what the <strong>source</strong> means, whatever your PC's settings.</p>
+<p>On a US-locale PC, <code>28/09/2023</code> becomes an <strong>Error</strong>, since there's no month 28. Worse, <code>12/10/2025</code> <em>succeeds</em> as <strong>10 December</strong>, not 12 October. Some rows error, others load with day and month swapped, and nothing warns you. <em>Using Locale</em> states what the <strong>source</strong> means, whatever your PC's settings.</p>
 </div>
 <h3 id="b5-opt-in-y-yes-true-1">B5. Opt-in: Y, yes, TRUE, 1…</h3>
 <ul class="task-list">
@@ -321,20 +337,24 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Set <strong>EmailOptIn</strong> to type <em>True/False</em>, then remove the original <strong>Email Opt-In</strong> column.</li>
 </ul>
-<h3 id="b6-keep-the-newest-version-of-each-member">B6. Keep the newest version of each member</h3>
-<p>Search the <strong>Member ID</strong> column for <code>M10001</code>. Some members appear <strong>twice</strong>: an older row, often with an <code>@example.net</code> email and a lower tier, and a newer one. <strong>Last Updated</strong> tells you which is current.</p>
+<h2 id="part-c-one-row-per-member-20-min">Part C · One row per member (20 min)</h2>
+<p>Some members appear <strong>twice</strong>: an older row, often with an <code>@example.net</code> email or a lower tier, and a newer one. <strong>Last Updated</strong> says which is current.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> See one: filter <strong>Member ID</strong> to <code>M10006</code>. Two rows, years apart, with different emails. Then delete the filter step.</li>
+</ul>
+<h3 id="c1-keep-the-newest-version">C1. Keep the newest version</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Set <strong>Last Updated</strong> to type <em>Date/Time</em>.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Home → Group By</strong> → <em>Basic</em> → Group by <strong>Member ID</strong> → New column name <code>Latest</code>, Operation <strong>All Rows</strong> → <strong>OK</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Now teach the step a better trick. In the formula bar, replace <code>each _, type table […]</code> (the end of the step) with <code>each Table.Max(_, "Last Updated"), type record</code>, so the step reads:</li>
+<li class="task-list-item"><input type="checkbox"/> Now make the step keep only each member's newest row. In the formula bar, replace <code>each _, type table […]</code> at the end of the step with <code>each Table.Max(_, "Last Updated"), type record</code>. The step now reads:</li>
 </ul>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.Group</span>(<span class="tok-id">#&quot;Changed Type1&quot;</span>, {<span class="tok-s">&quot;Member ID&quot;</span>}, {{<span class="tok-s">&quot;Latest&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Table.Max</span>(_, <span class="tok-s">&quot;Last Updated&quot;</span>), <span class="tok-k">type</span> record}})</code></pre></div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Click the expand icon on <strong>Latest</strong> → untick <strong>Member ID</strong> and <strong>Use original column name as prefix</strong> → <strong>OK</strong>.</li>
 </ul>
 <div class="admonition check">
-<p class="admonition-title"><span class="ttl">Checkpoint B6 · one row per member</span></p>
-<table>
+<p class="admonition-title"><span class="ttl">Checkpoint C1 · one row per member</span></p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -359,23 +379,25 @@
 <td>5,000</td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<p>Different count? Check that profiling covers the <strong>entire data set</strong>, and that the exact-duplicate step (B1) still sits above the Group By. More in <a href="troubleshooting.html#checkpoint-mismatch">My numbers don't match the checkpoint</a>.</p>
 </div>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Why not <em>sort by Last Updated descending, then Remove Duplicates</em>?</span></p>
-<p>It's the most common answer online, and it's <strong>not guaranteed</strong>. Power Query doesn't promise that Remove Duplicates keeps the first row of a sort, because the engine may reorder rows (people add <code>Table.Buffer</code> to force it). <code>Table.Max</code> inside a Group By states the intent directly: <em>for each member, the row with the largest Last Updated</em>. It's correct by construction.</p>
+<p>It's the most common answer online, and it's <strong>not guaranteed</strong>. Power Query doesn't promise that Remove Duplicates keeps the first row of a sort, because the engine may reorder rows (people add <code>Table.Buffer</code> to force it). <code>Table.Max</code> inside a Group By states the intent directly: <em>for each member, the row with the latest Last Updated</em>. It's correct by construction.</p>
 </div>
-<h3 id="b7-tidy-type-and-add-the-guest">B7. Tidy, type and add the guest</h3>
+<h3 id="c2-tidy-type-and-add-the-guest">C2. Tidy, type and add the guest</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Rename: <code>Member ID</code> → <code>MemberID</code>, <code>Birth Year</code> → <code>BirthYear</code>, <code>Home Store</code> → <code>HomeStoreID</code>. Remove <strong>Last Updated</strong> (it has done its job).</li>
-<li class="task-list-item"><input type="checkbox"/> Types: <strong>BirthYear</strong> → <em>Whole number</em> (blanks become null, which is correct: unknown), <strong>JoinDate</strong> → <em>Date</em>.</li>
-<li class="task-list-item"><input type="checkbox"/> Add the walk-in customer. Click <strong>fx</strong> next to the formula bar to add a step, and enter (use your last step's name):</li>
+<li class="task-list-item"><input type="checkbox"/> Rename: <code>Member ID</code> → <code>MemberID</code>, <code>Birth Year</code> → <code>BirthYear</code>, <code>Home Store</code> → <code>HomeStoreID</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Remove <strong>Last Updated</strong>. It has done its job.</li>
+<li class="task-list-item"><input type="checkbox"/> Types: <strong>BirthYear</strong> → <em>Whole number</em> (blanks become null, which is correct: unknown). <strong>JoinDate</strong> → <em>Date</em>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add the walk-in customer. Click <strong>fx</strong> next to the formula bar to add a step, and enter this (use your last step's name):</li>
 </ul>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.Combine</span>({<span class="tok-id">#&quot;Changed Type2&quot;</span>, <span class="tok-f">#table</span>(<span class="tok-k">type</span> table <span class="tok-col">[MemberID = text, FirstName = text, LastName = text, Tier = text, EmailOptIn = logical]</span>, {{<span class="tok-s">&quot;GUEST&quot;</span>, <span class="tok-s">&quot;Guest&quot;</span>, <span class="tok-s">&quot;Customer&quot;</span>, <span class="tok-s">&quot;Guest&quot;</span>, <span class="tok-k">false</span>}})})</code></pre></div>
-<p><code>Table.Combine</code> appends two tables. Columns the guest row doesn't have (Email, City…) are filled with null.</p>
+<p><code>#table</code> builds a one-row table by hand, and <code>Table.Combine</code> appends it. Columns the guest row doesn't have (Email, City…) are filled with null.</p>
 <div class="admonition check">
-<p class="admonition-title"><span class="ttl">Checkpoint B7 · the members ticket</span></p>
-<table>
+<p class="admonition-title"><span class="ttl">Checkpoint C2 · the members ticket</span></p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -408,8 +430,8 @@
 <td>57.6%</td>
 </tr>
 </tbody>
-</table>
-<p>So the answer to the Loyalty Manager is <strong>5,000</strong> members, not 5,150. Marketing's Gold + Reserve list is 1,167 + 349 people. Before anyone hits send, filter to <code>EmailOptIn = true</code>.</p>
+</table></div>
+<p>So the answer for the Loyalty Manager is <strong>5,000</strong> members, not 5,150. Marketing's Gold + Reserve list is 1,167 + 349 people. Before anyone hits send, filter to <code>EmailOptIn = true</code>.</p>
 </div>
 <details class="solution">
 <summary><span class="ttl">Full M · Products</span></summary>
@@ -452,16 +474,17 @@
 <h2 id="stretch-goals">Stretch goals</h2>
 <ol>
 <li><strong>Full name.</strong> Add <code>FullName = [FirstName] &amp; " " &amp; [LastName]</code>. Day 4 uses it in tooltips.</li>
-<li><strong>Age band.</strong> From <code>BirthYear</code>, add <code>AgeBand</code> with values <code>Under 25</code>, <code>25–39</code>, <code>40–59</code>, <code>60+</code> and <code>Unknown</code>. Do it with <strong>Add Column → Conditional Column</strong>, then read the M it wrote.</li>
+<li><strong>Age band.</strong> From <code>BirthYear</code>, add <code>AgeBand</code> with values <code>Under 25</code>, <code>25–39</code>, <code>40–59</code>, <code>60+</code> and <code>Unknown</code>. Build it with <strong>Add Column → Conditional Column</strong>, then read the M it wrote.</li>
 <li><strong>Prove the de-dupe.</strong> Before the Group By, add a temporary step <code>= Table.RowCount(Table.Distinct(Table.SelectColumns(#"Changed Type1", {"Member ID"})))</code>. It should return 5,000. Delete the step afterwards (it returns a number, not a table).</li>
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li><strong>Trim, Capitalize and Replace</strong> fixed values that <em>looked</em> identical but weren't. This is the most common source of "why are there two bars for Bakery?".</li>
-<li><strong>Locale</strong> belongs to the <em>data</em>, not to your PC. Say what the source means.</li>
-<li><strong>De-duplication has two layers.</strong> Exact duplicates were a technical glitch. Multiple <em>versions</em> of a member were a business rule ("newest wins") that you had to state explicitly.</li>
-<li>You read and edited M in the formula bar. You don't need to <em>write</em> M from scratch, but being able to adjust what the UI wrote is a superpower.</li>
+<li><strong>Trim, Capitalize and Replace fixed values that only <em>looked</em> identical.</strong> Invisible differences are the top cause of "why are there two bars for Bakery?".</li>
+<li><strong>Locale belongs to the data, not your PC.</strong> <em>Using Locale</em> says what the source means, so the query works on any machine and in the service.</li>
+<li><strong>De-duplication had two layers.</strong> Exact copies were a technical glitch. Several <em>versions</em> of one member needed a business rule, "newest wins", written into the query.</li>
+<li><strong>You edited the M the UI wrote.</strong> You don't need to write M from scratch, but adjusting a generated step, like the Group By, is a superpower.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-1-3.html">Lab 1.3 · The sideways budget</a>, which adds Finance's budget and the weather feed to the same project.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-1-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 1.1 · The receiving dock</div></a>
         <a class="next" href="lab-1-3.html"><div class="dir">Next →</div><div class="ttl">Lab 1.3 · The sideways budget</div></a>
@@ -470,7 +493,7 @@
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-products-20-min" class="lvl2">Part A · Products (20 min)</a><a href="#part-b-the-loyalty-crm-export-40-min" class="lvl2">Part B · The loyalty CRM export (40 min)</a><a href="#b1-exact-duplicates" class="lvl3">B1. Exact duplicates</a><a href="#b2-tier-fifteen-spellings-of-three-things" class="lvl3">B2. Tier: fifteen spellings of three things</a><a href="#b3-names-and-locations" class="lvl3">B3. Names and locations</a><a href="#b4-dates-that-mean-the-13th-month" class="lvl3">B4. Dates that mean the 13th month</a><a href="#b5-opt-in-y-yes-true-1" class="lvl3">B5. Opt-in: Y, yes, TRUE, 1…</a><a href="#b6-keep-the-newest-version-of-each-member" class="lvl3">B6. Keep the newest version of each member</a><a href="#b7-tidy-type-and-add-the-guest" class="lvl3">B7. Tidy, type and add the guest</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-products-20-min" class="lvl2">Part A · Products (20 min)</a><a href="#part-b-clean-the-loyalty-crm-export-35-min" class="lvl2">Part B · Clean the loyalty CRM export (35 min)</a><a href="#b1-exact-duplicates" class="lvl3">B1. Exact duplicates</a><a href="#b2-tier-fifteen-spellings-of-three-things" class="lvl3">B2. Tier: fifteen spellings of three things</a><a href="#b3-names-and-locations" class="lvl3">B3. Names and locations</a><a href="#b4-dates-that-mean-the-13th-month" class="lvl3">B4. Dates that mean the 13th month</a><a href="#b5-opt-in-y-yes-true-1" class="lvl3">B5. Opt-in: Y, yes, TRUE, 1…</a><a href="#part-c-one-row-per-member-20-min" class="lvl2">Part C · One row per member (20 min)</a><a href="#c1-keep-the-newest-version" class="lvl3">C1. Keep the newest version</a><a href="#c2-tidy-type-and-add-the-guest" class="lvl3">C2. Tidy, type and add the guest</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -481,6 +504,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

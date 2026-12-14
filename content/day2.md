@@ -3,7 +3,7 @@ title: "Day 2 · The Roast"
 nav: Day 2 overview
 tag: "D2"
 kicker: "Day 2 · Model · Light roast"
-subtitle: "Roasting is where green beans turn into something you'd want to drink. Today the seven clean tables from Day 1 become a semantic model: a star with a Date table, relationships that filter the right way, two extra facts at different grains, and a lean VertiPaq footprint. Then you break a classmate's model on purpose."
+subtitle: "Roasting turns green beans into something worth drinking. Today Day 1's seven clean tables become a lean star schema with a fiscal calendar. Then you break a classmate's model on purpose."
 duration: 6.5 hours
 ---
 
@@ -27,12 +27,12 @@ duration: 6.5 hours
 
 By the end of today you can:
 
-- state the grain of a fact table in one sentence, and tell a fact from a dimension
-- build a star schema with a proper Date table, and explain why it beats one wide table
-- choose cardinality and cross-filter direction deliberately, and spot an ambiguous path before Desktop does
-- connect a second and third fact table at a coarser grain without double counting
-- read a model's size in terms of cardinality, and make it smaller without losing anything people need
-- diagnose a broken model from its symptoms: (Blank) rows, repeated totals, odd sort orders
+- build a star schema around a marked, fiscal `Date` table, and explain why it beats one wide table ([Lab 2.1](lab-2-1.html))
+- choose cardinality and cross-filter direction on purpose, and spot an ambiguous path before Desktop does ([Lab 2.1](lab-2-1.html))
+- state the grain of a fact table in one sentence, and connect facts at a coarser grain without double counting ([Lab 2.2](lab-2-2.html))
+- name the questions a coarse fact can't answer, and recognise Power BI answering them anyway ([Lab 2.2](lab-2-2.html))
+- explain a model's size in terms of cardinality, and make it smaller without losing anything people need ([Lab 2.3](lab-2-3.html))
+- diagnose a broken model from its symptoms: (Blank) rows, repeated totals, odd sort orders ([Lab 2.4](lab-2-4.html))
 
 ## Why a model at all?
 
@@ -124,9 +124,11 @@ A relationship says: *"this column in one table matches that column in another."
 
 ### The four properties of every relationship
 
+*Cardinality* says how many rows can match on each side. *Cross-filter direction* says which way filters travel.
+
 | Property | Options | Bean Counter default |
 |---|---|---|
-| **Cardinality** | One-to-many (\*:1), one-to-one, many-to-many | Many-to-one: dimension key is unique, fact key repeats |
+| **Cardinality** | Many-to-one (\*:1), one-to-one (1:1), many-to-many (\*:\*) | Many-to-one: dimension key is unique, fact key repeats |
 | **Cross-filter direction** | Single, Both | **Single**: dimension filters fact, never the reverse |
 | **Active** | Active (solid line) or inactive (dashed) | One active path between any two tables |
 | **Columns** | Must have compatible data types | Text keys to text keys, dates to dates |
@@ -142,7 +144,7 @@ Filters flow from the **one** side to the **many** side: Products filters Sales,
 3. **Slower queries.** Every bidirectional relationship gives the engine more filter paths to resolve.
 
 !!! tip "Rule of thumb"
-    Start every relationship as single-direction. Switch one to Both only when you can name the business question that needs it, and even then, prefer doing it inside one measure with `CROSSFILTER` (Day 3) so the rest of the model stays predictable.
+    Start every relationship as single-direction. Switch one to Both only when you can name the business question that needs it. Even then, prefer `CROSSFILTER` inside one measure (Day 3), so the rest of the model stays predictable.
 
 ### Active and inactive
 
@@ -152,7 +154,7 @@ Filters flow from the **one** side to the **many** side: Products filters Sales,
 
 What happens when a sales line has a `ProductID` that isn't in `Products`? Power BI doesn't drop the row. It adds a hidden **blank row** to `Products`, and every unmatched sales line attaches to it. In visuals, that row shows as **(Blank)**.
 
-A (Blank) in a slicer or on an axis is the model telling you something: *some facts point at keys that don't exist*. Day 1's test kitchen checks that every `ProductID`, `StoreID` and `MemberID` in Sales has a partner, which is why you added the `GUEST` member instead of leaving blanks. In Lab 2.4 you'll break this on purpose and watch the (Blank) row appear.
+A (Blank) in a slicer or on an axis is the model telling you something: *some facts point at keys that don't exist*. That's why Day 1 gave walk-in customers a real `GUEST` member instead of a blank key. Every `ProductID`, `StoreID` and `MemberID` in Sales now has a partner. In Lab 2.4 you'll break this on purpose and watch the (Blank) row appear.
 
 ## Date tables
 
@@ -160,7 +162,7 @@ Almost every report slices by time, and time is where DIY models go wrong most o
 
 ### Turn off auto date/time
 
-By default, Power BI Desktop quietly creates a **hidden date table for every date column** that isn't on the many side of a relationship. That's what gives you the automatic Year › Quarter › Month › Day hierarchy when you drag in a date.
+By default, Power BI Desktop creates a **hidden date table for every date column** that isn't on the many side of a relationship. That's what gives you the automatic Year › Quarter › Month › Day hierarchy when you drag in a date.
 
 Your Day 1 file, before any relationships existed, had {{ans:d2_autodate_tables}} date columns (`OrderDate`, `ShipDate`, `LaunchDate`, `OpenDate`, `CloseDate`, `JoinDate`, `MonthStart` and Weather's `Date`). Each hidden table spans full calendar years, so together they hold **{{ans:d2_autodate_rows}} rows** you never asked for. They can't be shared between tables, can't hold a fiscal year, and can't be referenced in DAX. Turn the feature off and build one proper `Date` table instead.
 
@@ -179,7 +181,7 @@ Your Day 1 file, before any relationships existed, had {{ans:d2_autodate_tables}
 | **Power Query** (M) | Lives with your other queries, refreshes with them, can fold or come from a file | More typing for each column |
 | **DAX** calculated table | Fast to write, easy to read, easy to tweak live | Model-only; recalculated on refresh |
 
-Roche's Maxim from Day 1 applies: warehouse first if you have one. In this course you'll write it in DAX, because it's quick to read and change, and the lab includes the Power Query version too.
+Roche's Maxim from Day 1 (shape data as far upstream as possible) applies: warehouse first if you have one. In this course you'll write it in DAX, because it's quick to read and change, and the lab includes the Power Query version too.
 
 !!! pitfall "Why not `CALENDARAUTO()`?"
     `CALENDARAUTO()` scans *every* date column in the model and builds a calendar wide enough for all of them. In this model the earliest date is a store opening on {{ans:d2_earliest_date}}, so it would start on {{ans:d2_calendarauto_first}} and produce {{ans:d2_calendarauto_rows}} rows, mostly years with no sales. State the range explicitly with `CALENDAR`.
@@ -188,7 +190,7 @@ Roche's Maxim from Day 1 applies: warehouse first if you have one. In this cours
     Sales stop on 30 June 2026, but {{ans:d2_ship_after_june}} online orders ship in early July, up to {{ans:d2_max_ship}}. A calendar that stops on 30 June sends those lines to (Blank) the moment someone analyses ship dates. Bean Counter's calendar runs to **31 December 2026**: full calendar years, and room for whatever comes next.
 
 !!! note "Calendar-based time intelligence (preview)"
-    Power BI is previewing *calendars* defined on the date table, which let time-intelligence functions understand fiscal and retail (4-4-5) calendars directly. It's promising but still preview in late 2026, so this course uses the classic, generally available approach: fiscal columns in the Date table plus a year-end argument in functions like `TOTALYTD` (Day 3).
+    Power BI is previewing *calendars* defined on the date table, which let time-intelligence functions understand fiscal and retail (4-4-5) calendars directly. It's promising but still in preview in late 2026. This course uses the classic, generally available approach: fiscal columns in the Date table, plus a year-end argument in functions like `TOTALYTD` (Day 3).
 
 ## Several facts, different grains
 
@@ -274,13 +276,14 @@ A model is a product. Its users are report authors, analysts using *Analyze in E
     Grain isn't a row count. It's **what one row represents**: one line of one order. Stating the grain tells you which questions the table can answer and how it can be compared with other facts. Budget's grain (store × category × month) is coarser, so the two meet only at store, category and month.
 
 ??? question "2. Every row of a table visual shows {{ans:d1_budget_total}} next to each member tier. What's wrong, and is the number itself wrong?"
-    The **repeating number**: `Members` has no relationship to `Budget`, so the tier can't filter the budget and every row shows the grand total. The number is correct, just useless. The fix isn't a relationship (budget isn't set per tier): it's not putting those two fields in the same visual, or a measure that returns BLANK when the tier is filtered.
+    The **repeating number**: `Members` has no relationship to `Budget`, so the tier can't filter the budget and every row shows the grand total. The number is correct, but useless. The fix isn't a relationship, because budget isn't set per tier. Keep those two fields out of the same visual, or use a measure that returns BLANK when the tier is filtered.
 
 ??? question "3. Why does Sales → Date use OrderDate as the active relationship and ShipDate as inactive, rather than both active?"
     Two active relationships between the same pair of tables would be **ambiguous**: a filter on `Date` could reach `Sales` two ways. The business mostly reports by order date, so that one is active. Measures that need ship date activate the other with `USERELATIONSHIP` for that calculation only.
 
 ??? question "4. A Category slicer suddenly has a (Blank) item. Name two possible causes."
-    Either **Sales holds a ProductID that isn't in Products** (a product was removed or renamed upstream, or a new product arrived in Sales before the product file), so unmatched rows attach to the blank row; or **a product row has an empty Category** in the source. The first is a referential-integrity problem. Reconcile the keys.
+    1. **Sales holds a ProductID that isn't in Products**, so the unmatched lines attach to the blank row. Typically a product was removed or renamed upstream, or reached the tills before the product file. That's a referential-integrity problem: reconcile the keys.
+    2. **A product row has an empty Category** in the source. Fix it at the source, or in Power Query.
 
 ??? question "5. Which costs more memory: the {{ans:d1_rows_clean}}-row Quantity column with {{ans:d2_distinct_quantity}} distinct values, or the {{ans:d2_members_rows}}-row Email column with {{ans:d1_members_final}} distinct values?"
     Almost certainly the **Email column**, despite having far fewer rows. Quantity's dictionary has {{ans:d2_distinct_quantity}} entries and compresses to almost nothing. Every email is a unique string that must be stored in full in the dictionary. Cardinality, and the length of the values, are the bill, not row count.
@@ -289,4 +292,10 @@ A model is a product. Its users are report authors, analysts using *Analyze in E
 
 **Done today:** a star schema with {{ans:d2_tables}} tables, {{ans:d2_rel_total}} relationships ({{ans:d2_rel_active}} active, {{ans:d2_rel_inactive}} inactive), a marked fiscal Date table, two extra fact tables and a tidier, leaner model. Save it as `BeanCounter_Day2.pbix`.
 
-**Behind?** Day 3 is all DAX, and it needs a working model rather than a perfect one. The minimum is Lab 2.1 (Date table and the five Sales relationships) plus Part B of Lab 2.2 (the three Budget relationships). If you're short of time, do those, skip the traps and the diet, and catch up on the rest from the solutions tonight.
+**Behind?** Day 3 is all DAX, and it needs a working model, not a perfect one. The minimum:
+
+- [Lab 2.1](lab-2-1.html): the `Date` table, the five `Sales` relationships and `Line Count`.
+- [Lab 2.2](lab-2-2.html): Part B (the three `Budget` relationships) and the first step of Part D (`Weather[Date]` → `Date[Date]`).
+- [Lab 2.3, Part C](lab-2-3.html#part-c-add-order-hour-10-min): the `Order Hour` column. Day 4's tooltips need it.
+
+Skip the traps, the diet experiments and the sabotage if you must, and read them tonight.

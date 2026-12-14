@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Day 2 · The Roast · Bean Counters</title>
-<meta name="description" content="Roasting is where green beans turn into something you&#39;d want to drink. Today the seven clean tables from Day 1 become a semantic model: a star with a Date table, relationships that filter the right way, two extra facts at different grains, and a lean VertiPaq footprint. Then you break a classmate&#39;s model on purpose.">
+<meta name="description" content="Roasting turns green beans into something worth drinking. Today Day 1&#39;s seven clean tables become a lean star schema with a fiscal calendar. Then you break a classmate&#39;s model on purpose.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Day 2 · The Roast · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 2 · Model · Light roast</div>
         <h1>Day 2 · The Roast</h1>
-        <p class="subtitle">Roasting is where green beans turn into something you&#39;d want to drink. Today the seven clean tables from Day 1 become a semantic model: a star with a Date table, relationships that filter the right way, two extra facts at different grains, and a lean VertiPaq footprint. Then you break a classmate&#39;s model on purpose.</p>
+        <p class="subtitle">Roasting turns green beans into something worth drinking. Today Day 1&#39;s seven clean tables become a lean star schema with a fiscal calendar. Then you break a classmate&#39;s model on purpose.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6.5 hours</span>
@@ -195,12 +195,12 @@
 
 <p>By the end of today you can:</p>
 <ul>
-<li>state the grain of a fact table in one sentence, and tell a fact from a dimension</li>
-<li>build a star schema with a proper Date table, and explain why it beats one wide table</li>
-<li>choose cardinality and cross-filter direction deliberately, and spot an ambiguous path before Desktop does</li>
-<li>connect a second and third fact table at a coarser grain without double counting</li>
-<li>read a model's size in terms of cardinality, and make it smaller without losing anything people need</li>
-<li>diagnose a broken model from its symptoms: (Blank) rows, repeated totals, odd sort orders</li>
+<li>build a star schema around a marked, fiscal <code>Date</code> table, and explain why it beats one wide table (<a href="lab-2-1.html">Lab 2.1</a>)</li>
+<li>choose cardinality and cross-filter direction on purpose, and spot an ambiguous path before Desktop does (<a href="lab-2-1.html">Lab 2.1</a>)</li>
+<li>state the grain of a fact table in one sentence, and connect facts at a coarser grain without double counting (<a href="lab-2-2.html">Lab 2.2</a>)</li>
+<li>name the questions a coarse fact can't answer, and recognise Power BI answering them anyway (<a href="lab-2-2.html">Lab 2.2</a>)</li>
+<li>explain a model's size in terms of cardinality, and make it smaller without losing anything people need (<a href="lab-2-3.html">Lab 2.3</a>)</li>
+<li>diagnose a broken model from its symptoms: (Blank) rows, repeated totals, odd sort orders (<a href="lab-2-4.html">Lab 2.4</a>)</li>
 </ul>
 <h2 id="why-a-model-at-all">Why a model at all?</h2>
 <p>On Day 1 you loaded seven tidy tables. You <em>could</em> merge them into one enormous table, with store name, city, product name, category and member tier written out on every one of the 383,088 sales lines. Many first reports start that way. It breaks down quickly:</p>
@@ -211,7 +211,7 @@
 </ul>
 <p>A <strong>semantic model</strong> keeps each kind of thing in its own table and connects them with relationships. The shape that works best for Power BI is the <strong>star schema</strong>.</p>
 <h3 id="facts-and-dimensions">Facts and dimensions</h3>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th></th>
@@ -246,7 +246,7 @@
 <td>Goes on axes, rows, slicers and filters</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="grain-the-first-question-about-any-fact-table">Grain: the first question about any fact table</h3>
 <p>The <strong>grain</strong> is what one row represents. Say it out loud before you build anything:</p>
 <ul>
@@ -313,7 +313,8 @@
 <h2 id="relationships-and-filter-flow">Relationships and filter flow</h2>
 <p>A relationship says: <em>"this column in one table matches that column in another."</em> Filters then <strong>flow</strong> along it. Pick <code>Seattle</code> in a Stores slicer and the filter travels to <code>Sales</code> along <code>StoreID</code>, so every sales visual shows Seattle only.</p>
 <h3 id="the-four-properties-of-every-relationship">The four properties of every relationship</h3>
-<table>
+<p><em>Cardinality</em> says how many rows can match on each side. <em>Cross-filter direction</em> says which way filters travel.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Property</th>
@@ -324,7 +325,7 @@
 <tbody>
 <tr>
 <td><strong>Cardinality</strong></td>
-<td>One-to-many (*:1), one-to-one, many-to-many</td>
+<td>Many-to-one (*:1), one-to-one (1:1), many-to-many (*:*)</td>
 <td>Many-to-one: dimension key is unique, fact key repeats</td>
 </tr>
 <tr>
@@ -343,7 +344,7 @@
 <td>Text keys to text keys, dates to dates</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3 id="direction-filters-flow-downhill">Direction: filters flow downhill</h3>
 <p>Filters flow from the <strong>one</strong> side to the <strong>many</strong> side: Products filters Sales, never Sales filters Products. That's what you want almost every time. "Which products sold in Ballard?" is answered by <em>filtering Sales</em> and looking at the products that remain, which every visual does automatically.</p>
 <p><strong>Both</strong> (bidirectional) lets filters flow back uphill. It sounds generous, and it causes three kinds of trouble:</p>
@@ -354,17 +355,17 @@
 </ol>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Rule of thumb</span></p>
-<p>Start every relationship as single-direction. Switch one to Both only when you can name the business question that needs it, and even then, prefer doing it inside one measure with <code>CROSSFILTER</code> (Day 3) so the rest of the model stays predictable.</p>
+<p>Start every relationship as single-direction. Switch one to Both only when you can name the business question that needs it. Even then, prefer <code>CROSSFILTER</code> inside one measure (Day 3), so the rest of the model stays predictable.</p>
 </div>
 <h3 id="active-and-inactive">Active and inactive</h3>
 <p><code>Sales</code> has two dates: <code>OrderDate</code> and <code>ShipDate</code>. Both could relate to <code>Date</code>, but only one relationship can be <strong>active</strong>, because two active routes from Date to Sales would be ambiguous. The active one (<code>OrderDate</code>) is used by every visual. The inactive one (dashed in Model view) sleeps until a measure wakes it with <code>USERELATIONSHIP</code> (Day 3, <em>Shipped Sales</em>).</p>
 <h3 id="the-blank-row-and-referential-integrity">The blank row and referential integrity</h3>
 <p>What happens when a sales line has a <code>ProductID</code> that isn't in <code>Products</code>? Power BI doesn't drop the row. It adds a hidden <strong>blank row</strong> to <code>Products</code>, and every unmatched sales line attaches to it. In visuals, that row shows as <strong>(Blank)</strong>.</p>
-<p>A (Blank) in a slicer or on an axis is the model telling you something: <em>some facts point at keys that don't exist</em>. Day 1's test kitchen checks that every <code>ProductID</code>, <code>StoreID</code> and <code>MemberID</code> in Sales has a partner, which is why you added the <code>GUEST</code> member instead of leaving blanks. In Lab 2.4 you'll break this on purpose and watch the (Blank) row appear.</p>
+<p>A (Blank) in a slicer or on an axis is the model telling you something: <em>some facts point at keys that don't exist</em>. That's why Day 1 gave walk-in customers a real <code>GUEST</code> member instead of a blank key. Every <code>ProductID</code>, <code>StoreID</code> and <code>MemberID</code> in Sales now has a partner. In Lab 2.4 you'll break this on purpose and watch the (Blank) row appear.</p>
 <h2 id="date-tables">Date tables</h2>
 <p>Almost every report slices by time, and time is where DIY models go wrong most often.</p>
 <h3 id="turn-off-auto-datetime">Turn off auto date/time</h3>
-<p>By default, Power BI Desktop quietly creates a <strong>hidden date table for every date column</strong> that isn't on the many side of a relationship. That's what gives you the automatic Year › Quarter › Month › Day hierarchy when you drag in a date.</p>
+<p>By default, Power BI Desktop creates a <strong>hidden date table for every date column</strong> that isn't on the many side of a relationship. That's what gives you the automatic Year › Quarter › Month › Day hierarchy when you drag in a date.</p>
 <p>Your Day 1 file, before any relationships existed, had 8 date columns (<code>OrderDate</code>, <code>ShipDate</code>, <code>LaunchDate</code>, <code>OpenDate</code>, <code>CloseDate</code>, <code>JoinDate</code>, <code>MonthStart</code> and Weather's <code>Date</code>). Each hidden table spans full calendar years, so together they hold <strong>10,594 rows</strong> you never asked for. They can't be shared between tables, can't hold a fiscal year, and can't be referenced in DAX. Turn the feature off and build one proper <code>Date</code> table instead.</p>
 <h3 id="what-a-good-date-table-needs">What a good Date table needs</h3>
 <ul>
@@ -374,7 +375,7 @@
 <li><strong>Marked as a date table</strong> (<em>Table tools → Mark as date table</em>). That tells Power BI which column is the calendar, checks it's unique and gap-free, and switches off the hidden hierarchy for that table.</li>
 </ul>
 <h3 id="where-to-build-it">Where to build it</h3>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -399,8 +400,8 @@
 <td>Model-only; recalculated on refresh</td>
 </tr>
 </tbody>
-</table>
-<p>Roche's Maxim from Day 1 applies: warehouse first if you have one. In this course you'll write it in DAX, because it's quick to read and change, and the lab includes the Power Query version too.</p>
+</table></div>
+<p>Roche's Maxim from Day 1 (shape data as far upstream as possible) applies: warehouse first if you have one. In this course you'll write it in DAX, because it's quick to read and change, and the lab includes the Power Query version too.</p>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Why not <code>CALENDARAUTO()</code>?</span></p>
 <p><code>CALENDARAUTO()</code> scans <em>every</em> date column in the model and builds a calendar wide enough for all of them. In this model the earliest date is a store opening on 2019-03-02, so it would start on 2019-01-01 and produce 2,922 rows, mostly years with no sales. State the range explicitly with <code>CALENDAR</code>.</p>
@@ -411,11 +412,11 @@
 </div>
 <div class="admonition note">
 <p class="admonition-title"><span class="ttl">Calendar-based time intelligence (preview)</span></p>
-<p>Power BI is previewing <em>calendars</em> defined on the date table, which let time-intelligence functions understand fiscal and retail (4-4-5) calendars directly. It's promising but still preview in late 2026, so this course uses the classic, generally available approach: fiscal columns in the Date table plus a year-end argument in functions like <code>TOTALYTD</code> (Day 3).</p>
+<p>Power BI is previewing <em>calendars</em> defined on the date table, which let time-intelligence functions understand fiscal and retail (4-4-5) calendars directly. It's promising but still in preview in late 2026. This course uses the classic, generally available approach: fiscal columns in the Date table, plus a year-end argument in functions like <code>TOTALYTD</code> (Day 3).</p>
 </div>
 <h2 id="several-facts-different-grains">Several facts, different grains</h2>
 <p>Real models have more than one fact table. Bean Counter has three, each at its own grain, and they meet through <strong>shared (conformed) dimensions</strong>: <code>Date</code>, <code>Stores</code> and <code>Products</code> filter all the facts that carry their key.</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Fact</th>
@@ -440,7 +441,7 @@
 <td>Date (Date). <em>Not</em> Stores.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Two complications are worth understanding before the lab:</p>
 <p><strong>Budget meets Products on Category, not ProductID.</strong> Category repeats in <code>Products</code> (15 espresso-bar items share "Espresso Bar") and in <code>Budget</code> (every store, every month). Neither side is unique, so the relationship is <strong>many-to-many</strong>. It works, as long as the filter flows one way (Products → Budget) and nobody asks Budget a product-level question.</p>
 <p><strong>Weather has a city, but cities aren't stores.</strong> Seattle has 3 Bean Counter stores, including the online store's registered address. Relating <code>Stores[City]</code> to <code>Weather[City]</code> would be another many-to-many, and a fragile one. Day 3 connects them inside one measure with <code>TREATAS</code>, where the logic is visible.</p>
@@ -510,7 +511,7 @@
 </details>
 <details class="question">
 <summary><span class="ttl">2. Every row of a table visual shows $2,682,200 next to each member tier. What's wrong, and is the number itself wrong?</span></summary>
-<p>The <strong>repeating number</strong>: <code>Members</code> has no relationship to <code>Budget</code>, so the tier can't filter the budget and every row shows the grand total. The number is correct, just useless. The fix isn't a relationship (budget isn't set per tier): it's not putting those two fields in the same visual, or a measure that returns BLANK when the tier is filtered.</p>
+<p>The <strong>repeating number</strong>: <code>Members</code> has no relationship to <code>Budget</code>, so the tier can't filter the budget and every row shows the grand total. The number is correct, but useless. The fix isn't a relationship, because budget isn't set per tier. Keep those two fields out of the same visual, or use a measure that returns BLANK when the tier is filtered.</p>
 </details>
 <details class="question">
 <summary><span class="ttl">3. Why does Sales → Date use OrderDate as the active relationship and ShipDate as inactive, rather than both active?</span></summary>
@@ -518,7 +519,10 @@
 </details>
 <details class="question">
 <summary><span class="ttl">4. A Category slicer suddenly has a (Blank) item. Name two possible causes.</span></summary>
-<p>Either <strong>Sales holds a ProductID that isn't in Products</strong> (a product was removed or renamed upstream, or a new product arrived in Sales before the product file), so unmatched rows attach to the blank row; or <strong>a product row has an empty Category</strong> in the source. The first is a referential-integrity problem. Reconcile the keys.</p>
+<ol>
+<li><strong>Sales holds a ProductID that isn't in Products</strong>, so the unmatched lines attach to the blank row. Typically a product was removed or renamed upstream, or reached the tills before the product file. That's a referential-integrity problem: reconcile the keys.</li>
+<li><strong>A product row has an empty Category</strong> in the source. Fix it at the source, or in Power Query.</li>
+</ol>
 </details>
 <details class="question">
 <summary><span class="ttl">5. Which costs more memory: the 383,088-row Quantity column with 3 distinct values, or the 5,001-row Email column with 5,000 distinct values?</span></summary>
@@ -526,7 +530,13 @@
 </details>
 <h2 id="wrap-and-catch-up">Wrap and catch-up</h2>
 <p><strong>Done today:</strong> a star schema with 9 tables, 9 relationships (8 active, 1 inactive), a marked fiscal Date table, two extra fact tables and a tidier, leaner model. Save it as <code>BeanCounter_Day2.pbix</code>.</p>
-<p><strong>Behind?</strong> Day 3 is all DAX, and it needs a working model rather than a perfect one. The minimum is Lab 2.1 (Date table and the five Sales relationships) plus Part B of Lab 2.2 (the three Budget relationships). If you're short of time, do those, skip the traps and the diet, and catch up on the rest from the solutions tonight.</p>
+<p><strong>Behind?</strong> Day 3 is all DAX, and it needs a working model, not a perfect one. The minimum:</p>
+<ul>
+<li><a href="lab-2-1.html">Lab 2.1</a>: the <code>Date</code> table, the five <code>Sales</code> relationships and <code>Line Count</code>.</li>
+<li><a href="lab-2-2.html">Lab 2.2</a>: Part B (the three <code>Budget</code> relationships) and the first step of Part D (<code>Weather[Date]</code> → <code>Date[Date]</code>).</li>
+<li><a href="lab-2-3.html#part-c-add-order-hour-10-min">Lab 2.3, Part C</a>: the <code>Order Hour</code> column. Day 4's tooltips need it.</li>
+</ul>
+<p>Skip the traps, the diet experiments and the sabotage if you must, and read them tonight.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-1-4.html"><div class="dir">← Previous</div><div class="ttl">Lab 1.4 · Folding detective</div></a>
         <a class="next" href="lab-2-1.html"><div class="dir">Next →</div><div class="ttl">Lab 2.1 · Laying out the star</div></a>
@@ -546,6 +556,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

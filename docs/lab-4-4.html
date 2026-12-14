@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 4.4 · Quality control · Bean Counters</title>
-<meta name="description" content="Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it with a keyboard, opens it on a phone and asks whether a chart is telling the truth. Today that someone is you.">
+<meta name="description" content="Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it, opens it on a phone and checks every chart tells the truth. Today, that&#39;s you.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 4.4 · Quality control · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 4 · Lab 4 of 4</div>
         <h1>Lab 4.4 · Quality control</h1>
-        <p class="subtitle">Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it with a keyboard, opens it on a phone and asks whether a chart is telling the truth. Today that someone is you.</p>
+        <p class="subtitle">Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it, opens it on a phone and checks every chart tells the truth. Today, that&#39;s you.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 min</span>
@@ -183,22 +183,31 @@
 <p><em>"Two complaints this week. The finance team says the report 'spins' every time they touch a slicer. And one of our area managers uses a screen reader and says the exec page is just 'chart, chart, chart'. Also, someone sent me this page from another team and asked if we could 'do something like it'. Please don't."</em>
 — BI Lead, Bean Counter Coffee Co.</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day4.pbix</code> from Lab 4.3.</li>
+<li><strong>You need</strong> the <strong>Exec Overview</strong> page from Lab 4.1. Parts A–C time it, audit it and lay it out for a phone. Part D needs only paper.</li>
+<li><strong>Behind?</strong> Build at least <a href="lab-4-1.html">Lab 4.1</a>, Parts A–E: with no exec page, there's nothing to time. Short on time? Do Part D first, since it needs no file.</li>
+</ul>
+</div>
 <h2 id="what-youll-do">What you'll do</h2>
 <ol>
-<li><strong>Time</strong> every visual on the exec page, find what's slow and why, and take the slow query into DAX query view</li>
+<li><strong>Time</strong> every visual on the exec page, find what's slow and why, and open the slow query in DAX query view</li>
 <li><strong>Audit</strong> the page for accessibility: alt text, tab order, contrast and colour</li>
 <li><strong>Lay out</strong> a phone version of the exec page</li>
 <li><strong>Critique</strong> a deliberately bad page and sketch a better one</li>
 </ol>
 <p><strong>Skills:</strong> Performance analyzer · DAX query view · alt text from a measure · tab order · contrast checks · mobile layout · visual critique</p>
 <h2 id="part-a-time-it-12-min">Part A · Time it (12 min)</h2>
+<p><strong>Performance analyzer</strong> is a Desktop pane that times every visual on a page and shows where the time went.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Open <strong>Exec Overview</strong>. Then <strong>Optimize → Performance analyzer</strong> (in older builds it's under <strong>View</strong>).</li>
-<li class="task-list-item"><input type="checkbox"/> In the pane, click <strong>Start recording</strong>, then <strong>Refresh visuals</strong>. Every visual on the page re-runs and reports its time.</li>
-<li class="task-list-item"><input type="checkbox"/> Expand the slowest entry. Note the three numbers: <strong>DAX query</strong>, <strong>Visual display</strong> and <strong>Other</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Now add a page-killer on purpose. Insert a <strong>Table</strong> with <code>Sales[OrderID]</code>, <code>Sales[OrderLine]</code>, <code>Products[ProductName]</code>, <code>Net Sales</code> and <code>Net Sales YoY %</code>. That's one row per order line, with a time-intelligence measure in every row.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>Refresh visuals</strong> again and compare.</li>
-<li class="task-list-item"><input type="checkbox"/> Expand the table's entry and click <strong>Run in DAX query view</strong>. Desktop opens the exact query the visual sent. Run it there. You'll usually find a <code>TOPN</code> that limits it to the first few hundred rows: a table visual fetches a page of rows and asks for more as you scroll.</li>
+<li class="task-list-item"><input type="checkbox"/> Open <strong>Exec Overview</strong>, then <strong>Optimize → Performance analyzer</strong> (in older builds it's under <strong>View</strong>). The pane opens beside the canvas.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Start recording</strong>, then <strong>Refresh visuals</strong>. Every visual on the page re-runs and gets a line with its time in milliseconds.</li>
+<li class="task-list-item"><input type="checkbox"/> Expand the slowest entry. Note its three numbers: <strong>DAX query</strong>, <strong>Visual display</strong> and <strong>Other</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Now add a page-killer on purpose. Insert a <strong>Table</strong> with <code>Sales[OrderID]</code>, <code>Sales[OrderLine]</code>, <code>Products[ProductName]</code>, <code>Net Sales</code> and <code>Net Sales YoY %</code>: one row per order line, with a time-intelligence measure in every row.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Refresh visuals</strong> again and compare the times.</li>
+<li class="task-list-item"><input type="checkbox"/> Expand the table's entry and click <strong>Run in DAX query view</strong>. Desktop opens the exact query the visual sent. Run it there. You'll usually find a <code>TOPN</code> that limits it to the first few hundred rows, because a table visual fetches one page of rows and asks for more as you scroll.</li>
 <li class="task-list-item"><input type="checkbox"/> Delete the table.</li>
 </ul>
 <div class="admonition check">
@@ -212,7 +221,7 @@
 </div>
 <details class="why">
 <summary><span class="ttl">Why do the numbers differ between runs?</span></summary>
-<p>The first run after opening the file is <em>cold</em>: the engine may need to load data into memory. Later runs can be served from cache. When you're comparing two versions of a measure, refresh several times and compare the steady-state numbers, not the first. For a truly cold test, close and reopen the file, or use a free external tool such as DAX Studio, which can clear the cache between runs.</p>
+<p>The first run after opening the file is <em>cold</em>: the engine may need to load data into memory. Later runs can be served from cache. To compare two versions of a measure, refresh several times and compare the steady-state numbers, not the first. For a truly cold test, close and reopen the file, or use a free external tool such as DAX Studio, which can clear the cache between runs.</p>
 </details>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">The fix is usually design, not DAX</span></p>
@@ -220,7 +229,7 @@
 </div>
 <h2 id="part-b-can-everyone-use-it-12-min">Part B · Can everyone use it? (12 min)</h2>
 <p><strong>1. Alt text that says something</strong></p>
-<p>A screen reader announces a visual's alt text. "Card" tells the listener nothing. "Net Sales $1.2M, up 18% on last year" tells them everything.</p>
+<p><strong>Alt text</strong> is the description a screen reader reads aloud for a visual. "Card" tells the listener nothing. "Net Sales $1.2M, up 18% on last year" tells them everything.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Create a measure:</li>
 </ul>
@@ -230,22 +239,24 @@
     <span class="tok-op">&amp;</span> <span class="tok-s">&quot;; gross margin &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Gross Margin %]</span>, <span class="tok-s">&quot;0.0%&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot;.&quot;</span></code></pre></div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Select the KPI card → <strong>Format → General → Alt text</strong> → click <strong>fx</strong> → <strong>Format style: Field value</strong> → <code>Exec Alt Text</code>.</li>
-<li class="task-list-item"><input type="checkbox"/> Write plain alt text for the line chart and the matrix too. Say the takeaway, not the field list. For example: <em>"Monthly net sales vs last year. Every month is up, but the gap narrows from July to June."</em></li>
+<li class="task-list-item"><input type="checkbox"/> Write plain alt text for the line chart and the matrix too. Say the takeaway, not the field list: <em>"Monthly net sales vs last year. Every month is up, but the gap narrows from July to June."</em></li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B1 · alt text (Fiscal Year = FY2026)</span></p>
 <p>The card's alt text should read: <em>Net Sales $1,165,849, +18.3% on last year; gross margin 76.6%.</em> Change the slicer and it updates, because it's a measure.</p>
 </div>
 <p><strong>2. Tab order follows reading order</strong></p>
+<p><strong>Tab order</strong> is the order in which keyboard focus moves through the visuals when a reader presses Tab.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>View → Selection</strong>, then switch the pane to <strong>Tab order</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> Drag the items into reading order: title, Fiscal Year slicer, Channel slicer, card, line chart, matrix.</li>
 <li class="task-list-item"><input type="checkbox"/> Hide decorative items (background shapes, images used as decoration) from the tab order with the toggle beside each one.</li>
-<li class="task-list-item"><input type="checkbox"/> Test it: click a blank spot on the canvas and press <strong>Tab</strong> repeatedly. Focus should move the way your eye does. On a focused visual, <strong>Alt+Shift+F11</strong> opens it as a data table, which is how many keyboard and screen-reader users read charts.</li>
+<li class="task-list-item"><input type="checkbox"/> Test it: click a blank spot on the canvas and press <strong>Tab</strong> repeatedly. Focus should move the way your eye does.</li>
+<li class="task-list-item"><input type="checkbox"/> On a focused visual, press <strong>Alt+Shift+F11</strong>. It opens as a data table, which is how many keyboard and screen-reader users read charts.</li>
 </ul>
 <p><strong>3. Contrast and colour</strong></p>
-<p>The course theme was checked against the WCAG 2 contrast guidelines (4.5:1 for normal text, 3:1 for icons and chart elements):</p>
-<table>
+<p>The course theme was checked against the WCAG 2 contrast guidelines, the web's accessibility standard: at least 4.5:1 for normal text, and 3:1 for icons and chart elements.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Colour pair</th>
@@ -280,9 +291,9 @@
 <td>Fine for icons; don't use for text</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Find any text on your pages in copper or amber placed directly on the page background (a text box with no background, for example) and change it to the ink colour.</li>
+<li class="task-list-item"><input type="checkbox"/> Find any copper or amber text sitting directly on the page background, such as a text box with no background. Change it to the ink colour.</li>
 <li class="task-list-item"><input type="checkbox"/> Check that nothing relies on colour alone. The Budget Var % icons have different <strong>shapes</strong> (tick, exclamation, cross) as well as colours. The line chart's actual series has <strong>markers</strong>, and the PY series is <strong>dashed</strong>.</li>
 </ul>
 <details class="hint">
@@ -292,8 +303,8 @@
 <h2 id="part-c-the-phone-version-6-min">Part C · The phone version (6 min)</h2>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> On <strong>Exec Overview</strong>: <strong>View → Mobile layout</strong>. A phone-shaped canvas appears, with your visuals listed in the <strong>Page visuals</strong> pane.</li>
-<li class="task-list-item"><input type="checkbox"/> Drag on: the title, the card, the line chart. Leave the matrix off. It's 300-second material, and nobody reads a 14-row matrix on a phone.</li>
-<li class="task-list-item"><input type="checkbox"/> Make the card one column of five values for the phone. Formatting changes you make in mobile layout apply only to the phone version.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag the title, the card and the line chart onto the phone canvas. Leave the matrix off: it's 300-second material, and nobody reads a 14-row matrix on a phone.</li>
+<li class="task-list-item"><input type="checkbox"/> Make the card one column of five values. Formatting you change in mobile layout applies only to the phone version.</li>
 <li class="task-list-item"><input type="checkbox"/> Switch back with <strong>View → Mobile layout</strong> again.</li>
 </ul>
 <div class="admonition note">
@@ -301,7 +312,7 @@
 <p>Mobile layout doesn't create a new report. It's a second arrangement of the same visuals, used by the Power BI mobile apps in portrait mode. Pages without a mobile layout still open on phones, as a small version of the desktop page.</p>
 </div>
 <h2 id="part-d-critique-and-redesign-10-min">Part D · Critique and redesign (10 min)</h2>
-<p>Another team built this page. It uses the same FY26 data as yours. Spend <strong>four minutes</strong> listing everything wrong with it, then <strong>four minutes</strong> sketching a better version on paper. Then open the solution.</p>
+<p>Another team built this page from the same FY26 data as yours. Spend <strong>four minutes</strong> listing everything wrong with it, then <strong>four minutes</strong> sketching a better version on paper. Then open the solutions.</p>
 <figure class="diagram">
 <svg viewBox="0 0 760 330" role="img" aria-label="A deliberately bad report page. Title: SALES DASHBOARD!!! A pie chart with fourteen rainbow-coloured slices, one per store, with a legend. A column chart of gross margin by category with a vertical axis that starts at 65 percent, drawn with fake 3D depth. A gauge. A small table of regions with numbers in red and green text.">
 <rect x="6" y="6" width="748" height="318" rx="10" fill="#ffffff" stroke="var(--line-2)"/>
@@ -370,7 +381,7 @@
 
 <details class="solution">
 <summary><span class="ttl">What's wrong with it</span></summary>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Problem</th>
@@ -430,7 +441,7 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </details>
 <details class="solution">
 <summary><span class="ttl">One good redesign</span></summary>
@@ -455,11 +466,12 @@
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li><strong>Performance analyzer</strong> turned "the report spins" into a list of visuals with times, and <strong>Run in DAX query view</strong> handed you the exact query to tune. Usually the fix was design: fewer visuals, and detail moved behind a drill-through.</li>
-<li><strong>Accessibility</strong> came down to habits: alt text from a measure, tab order that matches reading order, contrast you've checked rather than guessed, and shapes and labels so colour is never the only signal.</li>
-<li><strong>Mobile layout</strong> gave phone users the 3-second view, and nothing more.</li>
-<li>The <strong>critique</strong> showed that the worst charts aren't ugly by accident. Every problem hid or distorted a number you know to be true.</li>
+<li><strong>Performance analyzer turned "the report spins" into evidence</strong>: a time per visual, and the exact query behind it in DAX query view. The usual fix was design: fewer visuals, with detail moved behind a drill-through.</li>
+<li><strong>Accessibility came down to habits</strong>: alt text from a measure, tab order that matches reading order, contrast you've checked rather than guessed, and shapes and labels so colour is never the only signal.</li>
+<li><strong>Mobile layout gave phone users the 3-second view</strong>, and nothing more.</li>
+<li><strong>The critique showed that bad charts mislead, not just look bad.</strong> Every problem hid or distorted a number you know to be true.</li>
 </ul>
+<p><strong>Next:</strong> <a href="day5.html">Day 5 · The Café</a> publishes this report, secures it and hands it over to the people who'll use it.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-4-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 4.3 · The heat check</div></a>
         <a class="next" href="day5.html"><div class="dir">Next →</div><div class="ttl">Day 5 · The Café</div></a>
@@ -479,6 +491,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

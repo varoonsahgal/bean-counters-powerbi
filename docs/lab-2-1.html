@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 2.1 · Laying out the star · Bean Counters</title>
-<meta name="description" content="Seven clean tables are sitting in a model that doesn&#39;t know they&#39;re related. Give it a proper fiscal Date table, five relationships that filter the right way, sensible sort orders and hierarchies, and a tidy home for measures.">
+<meta name="description" content="Seven clean tables sit in a model that doesn&#39;t know they&#39;re related. Give it a fiscal Date table, five relationships, sort orders, hierarchies and a home for measures.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 2.1 · Laying out the star · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 2 · Lab 1 of 4</div>
         <h1>Lab 2.1 · Laying out the star</h1>
-        <p class="subtitle">Seven clean tables are sitting in a model that doesn&#39;t know they&#39;re related. Give it a proper fiscal Date table, five relationships that filter the right way, sensible sort orders and hierarchies, and a tidy home for measures.</p>
+        <p class="subtitle">Seven clean tables sit in a model that doesn&#39;t know they&#39;re related. Give it a fiscal Date table, five relationships, sort orders, hierarchies and a home for measures.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>75 min</span>
@@ -183,6 +183,14 @@
 <p><em>"Every time someone asks a question that crosses stores, products and time, we build another flat export. Finance runs a July-to-June year and nobody's spreadsheet agrees on which quarter is Q1. Can we have one model that answers all of it?"</em>
 — Head of Finance, Bean Counter Coffee Co.</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day1.pbix</code>, saved at the end of Lab 1.3, with its seven tables loaded.</li>
+<li><strong>Behind?</strong> No Day 1 file, or a broken one? The <em>Catch-up</em> tab in <a href="#part-a-pick-your-starting-point-10-min">Part A</a> loads the same seven tables from the <code>clean</code> folder in about ten minutes.</li>
+<li><strong>Save as</strong> <code>BeanCounter_Day2.pbix</code>. Part A does this first, so your Day 1 file stays as it was.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <ul>
 <li>A <code>Date</code> table, one row per day from 2024 to 2026, with calendar <strong>and</strong> fiscal columns, marked as the model's date table</li>
@@ -198,7 +206,7 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Open <code>BeanCounter_Day1.pbix</code> and immediately <strong>File → Save as</strong> <code>BeanCounter_Day2.pbix</code>.</li>
 <li class="task-list-item"><input type="checkbox"/> Check <strong>Table view</strong>: you should have the seven tables from Lab 1.3's last checkpoint, and nothing else.</li>
-<li class="task-list-item"><input type="checkbox"/> If you didn't do Lab 1.2's first stretch goal, add a full name now. <strong>Transform data</strong> → select <code>Members</code> → <strong>Add Column → Custom Column</strong>, name <code>FullName</code>, formula <code>[FirstName] &amp; " " &amp; [LastName]</code>, then set the type to <em>Text</em>:</li>
+<li class="task-list-item"><input type="checkbox"/> If you skipped Lab 1.2's first stretch goal, add a full name now (Day 4's tooltips use it). <strong>Transform data</strong> → select <code>Members</code> → <strong>Add Column → Custom Column</strong>, name <code>FullName</code>, formula <code>[FirstName] &amp; " " &amp; [LastName]</code>, then set the type to <em>Text</em>:</li>
 </ul>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(WithGuest, <span class="tok-s">&quot;FullName&quot;</span>, <span class="tok-k">each</span> <span class="tok-col">[FirstName]</span> <span class="tok-op">&amp;</span> <span class="tok-s">&quot; &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-col">[LastName]</span>, <span class="tok-k">type</span> text)</code></pre></div>
 <p>(<code>WithGuest</code> is the last step from the Lab 1.2 solution. Use whatever your last step is called.)</p>
@@ -208,10 +216,11 @@
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Start a blank report and save it as <code>C:\BeanCounter\BeanCounter_Day2.pbix</code>.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Transform data → Manage Parameters → New Parameter</strong>: name <code>DataFolder</code>, type <em>Text</em>, current value <code>C:\BeanCounter\clean\</code> (with the trailing backslash).</li>
-<li class="task-list-item"><input type="checkbox"/> For each file in the clean folder, <strong>New Source → Text/CSV</strong>, switch the Source path to <code>DataFolder &amp; "&lt;file&gt;.csv"</code>, and name the query after the table: <code>Sales</code>, <code>Products</code>, <code>Stores</code>, <code>Members</code>, <code>Budget</code>, <code>Weather</code>, <code>RegionManagers</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Load each file in the clean folder with <strong>New Source → Text/CSV</strong>. In each query's <strong>Source</strong> step, swap the typed path for <code>DataFolder &amp; "&lt;file&gt;.csv"</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Name each query after its table: <code>Sales</code>, <code>Products</code>, <code>Stores</code>, <code>Members</code>, <code>Budget</code>, <code>Weather</code>, <code>RegionManagers</code>.</li>
 <li class="task-list-item">
 <p><input type="checkbox"/> Power Query's automatic types are close. Fix these:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Table</th>
@@ -246,7 +255,7 @@
 <td>True/False</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </li>
 <li class="task-list-item">
 <p><input type="checkbox"/> Add <code>FullName</code> to <code>Members</code>: <strong>Add Column → Custom Column</strong>, formula <code>[FirstName] &amp; " " &amp; [LastName]</code>, type <em>Text</em>.</p>
@@ -292,7 +301,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 </div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · ingredients on the counter</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Table</th>
@@ -329,7 +338,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>7,270</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <h2 id="part-b-switch-off-auto-datetime-5-min">Part B · Switch off auto date/time (5 min)</h2>
 <ul class="task-list">
@@ -338,7 +347,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 </ul>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">What did that just delete?</span></p>
-<p>Until now, Power BI kept a hidden calendar table behind each of the model's 8 date columns: 10,594 rows that you couldn't see, couldn't reuse and couldn't give a fiscal year. In a few minutes you'll replace all of them with one <code>Date</code> table you control. (Even after today's relationships, 4 columns, such as <code>Stores[OpenDate]</code>, would still get one if the setting stayed on.)</p>
+<p>Until now, Power BI kept a hidden calendar table behind each of the model's 8 date columns. Together they held 10,594 rows you couldn't see, reuse or give a fiscal year. In a few minutes you'll replace them all with one <code>Date</code> table you control. (Even after today's relationships, 4 columns, such as <code>Stores[OpenDate]</code>, would still get one if the setting stayed on.)</p>
 </div>
 <h2 id="part-c-build-the-date-table-15-min">Part C · Build the Date table (15 min)</h2>
 <ul class="task-list">
@@ -367,7 +376,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · the calendar</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -396,7 +405,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>1</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="hint">
 <summary><span class="ttl">Mark as date table is greyed out, or complains</span></summary>
@@ -433,8 +442,8 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <li class="task-list-item"><input type="checkbox"/> Switch to <strong>Model view</strong> (third icon down the left edge). Drag the tables into a rough star: <code>Sales</code> in the middle, dimensions around it, <code>Budget</code> and <code>Weather</code> off to one side for now.</li>
 <li class="task-list-item"><input type="checkbox"/> Power BI may already have <strong>autodetected</strong> some relationships from matching column names. Open <strong>Modeling → Manage relationships</strong> and compare with the table below. Delete anything that isn't on it (for example <code>Budget</code> or <code>Weather</code> links; those are Lab 2.2's job).</li>
 <li class="task-list-item">
-<p><input type="checkbox"/> Create each missing relationship by dragging the column in <code>Sales</code> onto the matching column in the dimension, or with <strong>Manage relationships → New</strong>:</p>
-<table>
+<p><input type="checkbox"/> Create each missing relationship, working down the table in order. Drag the column in <code>Sales</code> onto the matching column in the dimension, or use <strong>Manage relationships → New</strong>. <em>Cardinality</em> says how many rows can match on each side (many sales lines to one product). <em>Cross-filter direction</em> says which way filters travel.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>From (many side)</th>
@@ -481,16 +490,16 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>❌ inactive</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </li>
 <li class="task-list-item">
-<p><input type="checkbox"/> Create the <code>OrderDate</code> relationship <strong>before</strong> the <code>ShipDate</code> one. When you drag <code>ShipDate</code> onto <code>Date[Date]</code>, Desktop creates it as <strong>inactive</strong> (a dashed line) automatically, because an active route from Date to Sales already exists.</p>
+<p><input type="checkbox"/> Check that the <code>ShipDate</code> line is <strong>dashed</strong> (inactive). The order mattered: <code>OrderDate</code> already gives Date an active route to Sales, so Desktop makes the second date relationship inactive automatically.</p>
 </li>
 <li class="task-list-item"><input type="checkbox"/> Click each line in turn. The properties show the two columns, the cardinality (1 and * at the ends) and an arrow showing which way filters flow. Every arrow should point <strong>into</strong> <code>Sales</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · five lines, one dashed</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -511,8 +520,9 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>none</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Prefer proof to eyeballing? Open <strong>DAX query view</strong>, run <code>EVALUATE INFO.VIEW.RELATIONSHIPS ()</code>, and count the rows. You'll use DAX query view properly tomorrow.</p>
+<p>Solid where you expected dashed, or the other way round? See <a href="troubleshooting.html#ambiguous">Troubleshooting: the dashed line</a>.</p>
 </div>
 <details class="hint">
 <summary><span class="ttl">Desktop says the relationship can't be created because a column has duplicate values</span></summary>
@@ -533,7 +543,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <ul class="task-list">
 <li class="task-list-item">
 <p><input type="checkbox"/> In the <strong>Data pane</strong> (or Model view), right-click each of these and choose <strong>Hide in report view</strong>:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Table</th>
@@ -553,7 +563,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>Sort helpers, not things people slice by</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </li>
 </ul>
 <h3 id="hierarchies">Hierarchies</h3>
@@ -569,8 +579,8 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Select <code>Date[Year]</code> → <strong>Column tools → Summarization → Don't summarize</strong>. Do the same for <code>Sales[OrderLine]</code>.</li>
 </ul>
-<p>You'll do a full hygiene pass in Lab 2.3. These two matter now because they'll otherwise be summed the moment you drag them into a visual.</p>
-<h2 id="part-f-a-home-for-measures-10-min">Part F · A home for measures (10 min)</h2>
+<p>Lab 2.3 does the full hygiene pass. These two matter now: otherwise they're summed the moment you drag them into a visual.</p>
+<h2 id="part-f-a-home-for-measures-15-min">Part F · A home for measures (15 min)</h2>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>Home → Enter data</strong>. Name the table <code>_Measures</code>, leave the single empty column alone, and click <strong>Load</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> Select <code>_Measures</code> in the Data pane → <strong>New measure</strong>, and enter:</li>
@@ -582,7 +592,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 </ul>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Why <code>Line Count</code> and not <code>Net Sales</code>?</span></p>
-<p>Tomorrow you'll build the real menu of measures (Net Sales, Orders, Avg Ticket…) and test each against known answers. Today you only need something that counts rows so you can prove the relationships work. A line count is the simplest measure there is.</p>
+<p>Tomorrow you build the real menu of measures (Net Sales, Orders, Avg Ticket…) and test each against known answers. Today you need only something that counts rows, to prove the relationships work. A line count is the simplest measure there is.</p>
 </div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> In <strong>Report view</strong>, build three small visuals to test every relationship:<ol>
@@ -594,7 +604,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint F · the relationships at work</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Fiscal Year</th>
@@ -619,8 +629,8 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>383,088</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -649,8 +659,8 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>14,766</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Category</th>
@@ -679,7 +689,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 <td>10,734</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>No row says <strong>(Blank)</strong>, and FY2027 doesn't appear: the Date table runs to December 2026, but there are no sales after June, and the matrix hides empty rows.</p>
 </div>
 <details class="hint">
@@ -706,11 +716,12 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>You stated the range of time the model covers, once, in a table you control, and turned off the hidden calendars Power BI was building behind your back.</li>
-<li>Five relationships turned seven separate tables into a star. Filters now flow from each dimension into <code>Sales</code>, and only one way.</li>
-<li>A dashed line is a deliberate choice: <code>ShipDate</code> is available to measures without confusing every visual.</li>
-<li>Sorting, hiding and hierarchies are small acts of kindness to whoever builds reports on this model, which tomorrow is you.</li>
+<li><strong>One calendar, under your control.</strong> You stated the dates the model covers once, in a marked <code>Date</code> table with fiscal columns, and switched off the hidden calendars Power BI was building behind your back.</li>
+<li><strong>A star.</strong> Five relationships turned seven separate tables into a star. Filters flow from each dimension into <code>Sales</code>, and only one way.</li>
+<li><strong>A deliberate dashed line.</strong> <code>ShipDate</code> waits for the measures that need it, without confusing every visual.</li>
+<li><strong>Small kindnesses add up.</strong> Sort orders, hidden plumbing and hierarchies make the model easy to use correctly. Tomorrow, the person building reports on it is you.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-2-2.html">Lab 2.2 · Budget meets the weather</a> connects two more fact tables to the star you just built.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="day2.html"><div class="dir">← Previous</div><div class="ttl">Day 2 · The Roast</div></a>
         <a class="next" href="lab-2-2.html"><div class="dir">Next →</div><div class="ttl">Lab 2.2 · Budget meets the weather</div></a>
@@ -719,7 +730,7 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-pick-your-starting-point-10-min" class="lvl2">Part A · Pick your starting point (10 min)</a><a href="#part-b-switch-off-auto-datetime-5-min" class="lvl2">Part B · Switch off auto date/time (5 min)</a><a href="#part-c-build-the-date-table-15-min" class="lvl2">Part C · Build the Date table (15 min)</a><a href="#part-d-relationships-15-min" class="lvl2">Part D · Relationships (15 min)</a><a href="#part-e-sort-hide-and-arrange-15-min" class="lvl2">Part E · Sort, hide and arrange (15 min)</a><a href="#sort-text-by-a-number" class="lvl3">Sort text by a number</a><a href="#hide-the-plumbing" class="lvl3">Hide the plumbing</a><a href="#hierarchies" class="lvl3">Hierarchies</a><a href="#default-summarization" class="lvl3">Default summarization</a><a href="#part-f-a-home-for-measures-10-min" class="lvl2">Part F · A home for measures (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-pick-your-starting-point-10-min" class="lvl2">Part A · Pick your starting point (10 min)</a><a href="#part-b-switch-off-auto-datetime-5-min" class="lvl2">Part B · Switch off auto date/time (5 min)</a><a href="#part-c-build-the-date-table-15-min" class="lvl2">Part C · Build the Date table (15 min)</a><a href="#part-d-relationships-15-min" class="lvl2">Part D · Relationships (15 min)</a><a href="#part-e-sort-hide-and-arrange-15-min" class="lvl2">Part E · Sort, hide and arrange (15 min)</a><a href="#sort-text-by-a-number" class="lvl3">Sort text by a number</a><a href="#hide-the-plumbing" class="lvl3">Hide the plumbing</a><a href="#hierarchies" class="lvl3">Hierarchies</a><a href="#default-summarization" class="lvl3">Default summarization</a><a href="#part-f-a-home-for-measures-15-min" class="lvl2">Part F · A home for measures (15 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -730,6 +741,6 @@ RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&qu
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

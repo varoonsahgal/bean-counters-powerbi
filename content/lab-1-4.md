@@ -3,7 +3,7 @@ title: "Lab 1.4 · Folding detective"
 nav: Folding detective
 tag: "1.4"
 kicker: "Day 1 · Lab 4 of 4"
-subtitle: "Query folding is invisible when it works and expensive when it doesn't. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it the professional way: upstream."
+subtitle: "Query folding is invisible when it works and expensive when it doesn't. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it upstream."
 duration: 45 min
 level: Intermediate
 tools: Power BI Desktop · SQL Server (Track A) or a public OData feed (Track B)
@@ -15,7 +15,13 @@ lab: true
     *"The nightly refresh used to take four minutes. Now it takes forty, and it's getting worse every month. Nobody changed anything."*
     — Every data team, eventually
 
-Someone *did* change something, months ago, and it only hurt once the data grew. This lab trains your eye to spot it.
+Someone *did* change something, months ago, and it only hurt once the data grew. **Query folding** is Power Query translating your steps into one query the source runs. When a step can't be translated, it and every step after it run on your machine instead. This lab trains your eye to spot that moment.
+
+!!! before "Before you start"
+    - **Open** a **new**, blank Power BI file. This lab doesn't change `BeanCounter_Day1.pbix`.
+    - **Pick a track** after the warm-up: **A** (SQL Server), **B** (internet only) or **C** (Mac or browser).
+    - **Track A** needs SQL Server (Express or Developer, both free) and `C:\BeanCounter\extras\load_beancounter.sql` from the course zip.
+    - **Behind?** This lab stands alone, whatever state your Day 1 file is in. Day 2 can start from the clean files.
 
 ## Warm-up · Predict the fold (everyone, 10 min)
 
@@ -48,7 +54,7 @@ in
 ```
 
 ??? answer "Answer Q2"
-    **`Indexed` breaks folding**, so the date filter after it runs locally too. Power Query reads *all* {{ans:d1_rows_clean}} rows to keep the FY26 ones. Moving the index *after* the filter would fold the filter, and only the index would run locally.
+    **`Indexed` breaks folding**, so the date filter after it runs locally too. Power Query reads *all* {{ans:d1_rows_clean}} rows to keep the FY26 ones. Move the index *after* the filter and the filter folds. Only the index runs locally.
 
 **Q3**
 ```m
@@ -63,7 +69,7 @@ in
 ```
 
 ??? answer "Answer Q3"
-    `Net` folds (arithmetic becomes a computed column in SQL). `Loud` folds (`Text.Upper` → `UPPER()`). **`Pretty` breaks folding**, because T-SQL has no proper-case function. One innocent-looking text function turns the whole query local.
+    `Net` folds (arithmetic becomes a computed column in SQL). `Loud` folds (`Text.Upper` → `UPPER()`). **`Pretty` breaks folding**, because T-SQL has no proper-case function. One innocent-looking text function turns the rest of the query local.
 
 **Q4**
 ```m
@@ -77,7 +83,7 @@ in
 ```
 
 ??? answer "Answer Q4"
-    **`Joined` breaks folding.** One side of the merge is an Excel file, and SQL Server can't join to a file on your laptop. (This file doesn't exist in the course zip. The point is the pattern.) Bring the targets into the database, or merge in the model with a relationship instead.
+    **`Joined` breaks folding.** One side of the merge is an Excel file, and SQL Server can't join to a file on your laptop. (This file isn't in the course zip. The point is the pattern.) Bring the targets into the database, or relate them in the model instead of merging.
 
 **Q5**
 ```m
@@ -92,35 +98,37 @@ in
 ```
 
 ??? answer "Answer Q5"
-    `Daily` folds into a `GROUP BY`. **`Buffered` breaks folding**, because `Table.Buffer` exists to pull data into memory. The filter after it runs locally. Better: filter first, group second, and only buffer when a real performance problem calls for it.
+    `Daily` folds into a `GROUP BY`. **`Buffered` breaks folding**, because `Table.Buffer` exists to pull data into memory. The filter after it runs locally. Better: filter first, group second, and buffer only when a real performance problem calls for it.
 
 ## Track A · SQL Server (25 min)
 
-Use this track if your machine or classroom VM has SQL Server (Express and Developer editions are free).
+Use this track if your machine or classroom VM has SQL Server.
 
-- [ ] Run `C:\BeanCounter\extras\load_beancounter.sql` in SSMS or VS Code. The smoke-test query at the end should report **{{ans:d1_rows_clean}}** Sales rows.
-- [ ] In a **new** Power BI file: **Get data → SQL Server** → Server `localhost` (or `.\SQLEXPRESS`), Database `BeanCounter`, mode **Import** → **OK**. Select `dbo.Sales` → **Transform Data**.
+- [ ] Run `C:\BeanCounter\extras\load_beancounter.sql` in SQL Server Management Studio (SSMS) or VS Code. The smoke-test query at the end should report **{{ans:d1_rows_clean}}** Sales rows.
+- [ ] In your new Power BI file: **Get data → SQL Server** → Server `localhost` (or `.\SQLEXPRESS`), Database `BeanCounter`, mode **Import** → **OK**.
+- [ ] Select `dbo.Sales` → **Transform Data**.
 
 **Step 1: watch SQL being written**
 
-- [ ] Filter **OrderDate** → *is after or equal to* `1/7/2025` (1 July 2025 in your locale's format).
-- [ ] Right-click the new **Filtered Rows** step → **View Native Query**. You'll see a `select … from [dbo].[Sales] … where [_].[OrderDate] >= …`.
-- [ ] Remove the columns `OrderTime`, `ShipDate`, `OrderLine`. View Native Query again: the `select` list shrank.
+- [ ] Filter **OrderDate** → *is after or equal to* 1 July 2025. Type the date in your PC's format: `7/1/2025` on a US PC, `1/7/2025` on a UK one.
+- [ ] Right-click the new **Filtered Rows** step → **View Native Query**. You'll see `select … from [dbo].[Sales] … where [_].[OrderDate] >= …`.
+- [ ] Remove the columns `OrderTime`, `ShipDate` and `OrderLine`. View Native Query again: the `select` list shrank.
 - [ ] **Group By** `StoreID`, new column `Units` = **Sum** of `Quantity`. View Native Query shows a `group by`.
 
 **Step 2: break it**
 
-- [ ] Click the step *before* Group By, then **Add Column → Index Column → From 1** (insert the step there).
-- [ ] Right-click Group By → **View Native Query** is **greyed out**. Click back up the steps until it's enabled again. The last enabled step is where folding stopped.
+- [ ] Click the step *before* Group By, then **Add Column → Index Column → From 1**. When Power Query asks whether to insert the step there, click **Insert**.
+- [ ] Right-click Group By: **View Native Query** is **greyed out**. Click back up the steps until it's enabled again. The last enabled step is where folding stopped.
 
 **Step 3: prove it with Query Diagnostics**
 
 - [ ] Select the last step → **Tools → Diagnose Step**. Two diagnostic queries appear (*Detailed* and *Aggregated*).
-- [ ] In the **Aggregated** diagnostic, find the **Data Source Query** column. With the index in place, the query sent to SQL Server has **no `where` clause**: every row is pulled. Delete the index step, diagnose again, and the `where` and `group by` are back.
+- [ ] In the **Aggregated** diagnostic, find the **Data Source Query** column. With the index in place, the query sent to SQL Server has **no `where` clause**: every row is pulled.
+- [ ] Delete the index step and diagnose again. The `where` and `group by` are back.
 
 **Step 4: fix it upstream**
 
-- [ ] The script created a view, `dbo.vw_DailyStoreSales`, that does the grouping *in the database*. Connect to it instead (**Get data → SQL Server → BeanCounter → vw_DailyStoreSales**) and filter it to FY26. Everything folds, and the SQL is simple enough for a DBA to index.
+- [ ] The script created a view, `dbo.vw_DailyStoreSales`, that does the grouping *in the database*. Connect to it instead (**Get data → SQL Server → BeanCounter → vw_DailyStoreSales**) and filter it to FY26. Everything folds, and the SQL is simple enough for a database administrator to index.
 
 !!! check "Checkpoint A"
     - View Native Query showed `where`, a narrower `select`, then `group by` as you added steps
@@ -138,30 +146,31 @@ Use this track if your machine or classroom VM has SQL Server (Express and Devel
     in
         FY26
     ```
-    View Native Query on `FY26` shows your SQL wrapped in a sub-query with the `where` added outside it.
+    View Native Query on `FY26` shows your SQL wrapped in a sub-query, with the `where` added outside it.
 
 ## Track B · Public OData feed (25 min)
 
-No database? An **OData** feed is a queryable web API, and Power Query folds filters and column choices into its URL. This track uses Microsoft's long-running public Northwind sample service.
+No database? An **OData** feed is a web API you can query, and Power Query folds filters and column choices into its URL. This track uses Microsoft's long-running public Northwind sample service.
 
-- [ ] **Get data → OData feed** → `https://services.odata.org/V4/Northwind/Northwind.svc/` → **OK** → *Anonymous*. Select **Orders** → **Transform Data**.
-- [ ] Filter **ShipCountry** = `Germany`. Remove all columns except `OrderID`, `CustomerID`, `OrderDate`, `ShipCity`, `Freight`.
-- [ ] Select the last step → **Tools → Diagnose Step**. In the diagnostic, find the request URL (the *Data Source Query* column). It contains `$filter=ShipCountry eq 'Germany'` and a `$select=` list. The service did the filtering.
-- [ ] Now add **Add Column → Custom Column** `CityLabel = Text.Proper([ShipCity]) & " (DE)"`, then filter **Freight** > 50 *after* it.
+- [ ] **Get data → OData feed** → `https://services.odata.org/V4/Northwind/Northwind.svc/` → **OK**. Choose *Anonymous* access if asked.
+- [ ] Select **Orders** → **Transform Data**.
+- [ ] Filter **ShipCountry** = `Germany`. Remove all columns except `OrderID`, `CustomerID`, `OrderDate`, `ShipCity` and `Freight`.
+- [ ] Select the last step → **Tools → Diagnose Step**. In the diagnostic, find the request URL (the *Data Source Query* column). It contains `$filter=ShipCountry eq 'Germany'` and a `$select=` list: the service did the filtering.
+- [ ] Add **Add Column → Custom Column** `CityLabel = Text.Proper([ShipCity]) & " (DE)"`. Then filter **Freight** > 50 *after* it.
 - [ ] Diagnose again. The `Freight` filter is **not** in the URL. Once the custom column was added, everything after it ran locally.
-- [ ] Fix: drag the Freight filter step *above* the custom column (or delete and redo it there). Diagnose: `Freight gt 50` is back in the URL.
+- [ ] Fix it: drag the Freight filter step *above* the custom column (or delete it and redo it there). Diagnose once more: `Freight gt 50` is back in the URL.
 
 !!! note "View Native Query and OData"
-    For OData, *View Native Query* is often greyed out **even when folding works**. The connector doesn't expose a "native query" in that dialog. That's why Query Diagnostics is the more reliable tool. It records what was actually sent.
+    For OData, *View Native Query* is often greyed out **even when folding works**, because the connector doesn't show its query in that dialog. Query Diagnostics is the more reliable tool: it records what was actually sent.
 
-## Track C · Mac or browser: folding indicators (20 min)
+## Track C · Mac or browser: folding indicators (25 min)
 
 !!! mac "Power Query Online shows folding at a glance"
-    If you have a work account with Power BI access, open the service → a workspace → **New item → Dataflow Gen2** (Fabric) or **semantic model editing on the web**, then **Get data → OData** with the Northwind URL above. Power Query Online shows a **step folding indicator** beside each applied step: one icon for *folded*, another for *not folded*. Repeat Track B's steps and watch the indicators flip when you add `Text.Proper`, then flip back when you reorder. No Windows needed.
+    If you have a work account with Power BI access, open the service → a workspace → **New item → Dataflow Gen2** (Fabric) or **semantic model editing on the web**. Then **Get data → OData** with the Northwind URL above. Power Query Online shows a **step folding indicator** beside each applied step: one icon for *folded*, another for *not folded*. Repeat Track B's steps and watch the indicators flip when you add `Text.Proper`, then flip back when you reorder. No Windows needed.
 
-    No account? Do the warm-up thoroughly and pair with someone on Track A for Steps 2–3.
+    No account? Work through the warm-up thoroughly, then pair with someone on Track A for Steps 2–3.
 
-## Debrief
+## Debrief (10 min)
 
 | Habit | Why |
 |---|---|
@@ -169,7 +178,9 @@ No database? An **OData** feed is a queryable web API, and Power Query folds fil
 | Put fold-breaking steps (**index, Text.Proper, cross-source merges, buffer**) **last** | Only the final steps run locally |
 | **Check** View Native Query or diagnostics after each new step on a database source | Folding failures are silent. The numbers stay right while the refresh slows down. |
 | Prefer **views** or upstream models for heavy logic | One definition, indexed by the database, reused by every tool |
-| **Files never fold** | For CSV and Excel, keep Power Query light and push big files into a database or lakehouse |
+| **Files never fold** | For CSV and Excel, keep Power Query light and move big files into a database or lakehouse |
 
 !!! service "Why this matters on Day 5"
-    **Incremental refresh** filters each partition with `RangeStart` and `RangeEnd`. If that filter folds, refreshing the last 10 days reads 10 days of data. If it doesn't, *every* refresh reads *all* history and then throws most of it away. Folding is the difference between a cheap refresh and a slow, expensive one.
+    **Incremental refresh** filters each partition with `RangeStart` and `RangeEnd`. If that filter folds, refreshing the last 10 days reads 10 days of data. If it doesn't, *every* refresh reads *all* history and throws most of it away. Folding is the difference between a cheap refresh and a slow, expensive one.
+
+**Next:** [Day 2 · The Roast](day2.html), where the seven tables from Labs 1.1–1.3 become a star schema.

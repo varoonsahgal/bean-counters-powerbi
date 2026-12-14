@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Mac test kitchen · Bean Counters</title>
-<meta name="description" content="Power BI Desktop is a Windows program. Here&#39;s how to take this course on a Mac anyway, and how the course itself was checked on a Mac with free tools: every number, every snippet, every data claim.">
+<meta name="description" content="Power BI Desktop is Windows-only. Here&#39;s how to take this course on a Mac anyway, and how every number and snippet was checked on a Mac with free tools.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="The Mac test kitchen · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,12 +164,13 @@
       <div class="page-head">
         <div class="kicker">Start here · Taking or teaching this course on a Mac</div>
         <h1>The Mac test kitchen</h1>
-        <p class="subtitle">Power BI Desktop is a Windows program. Here&#39;s how to take this course on a Mac anyway, and how the course itself was checked on a Mac with free tools: every number, every snippet, every data claim.</p>
+        <p class="subtitle">Power BI Desktop is Windows-only. Here&#39;s how to take this course on a Mac anyway, and how every number and snippet was checked on a Mac with free tools.</p>
         
       </div>
       
-      <h2 id="the-short-answer">The short answer</h2>
-<table>
+      <p><strong>Taking the course?</strong> The first half of this page is yours. Pick a way to run Power BI, set it up before Day 1, and check your own model later. <strong>Teaching or maintaining it?</strong> Jump to <a href="#the-test-kitchen-how-this-course-was-checked-on-a-mac">the test kitchen</a>.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -188,14 +189,14 @@
 <td>About an hour to set up. Power BI runs under x64 emulation.</td>
 </tr>
 <tr>
-<td><strong>VMware Fusion Pro</strong></td>
+<td><strong><a href="#option-2-vmware-fusion-pro-or-parallels">VMware Fusion Pro</a></strong></td>
 <td>Free download (Broadcom account) + a Windows licence</td>
 <td>Same as UTM</td>
 <td>The whole course</td>
 <td>Read Broadcom's licence terms for your situation</td>
 </tr>
 <tr>
-<td><strong>Parallels Desktop</strong></td>
+<td><strong><a href="#option-2-vmware-fusion-pro-or-parallels">Parallels Desktop</a></strong></td>
 <td>Paid subscription (trial available)</td>
 <td>Same as UTM</td>
 <td>The whole course</td>
@@ -213,7 +214,7 @@
 <td>Your organisation's licence or a Fabric trial</td>
 <td>A <strong>work or school</strong> account</td>
 <td>Most of Days 3–5, parts of Days 1–2</td>
-<td>No Power BI Desktop, and your Mac's local folders aren't reachable from the cloud</td>
+<td>No Power BI Desktop, and the cloud can't reach your Mac's folders</td>
 </tr>
 <tr>
 <td><strong>Borrow a Windows laptop</strong></td>
@@ -223,11 +224,11 @@
 <td>Bring the charger</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Our recommendation</span></p>
-<p><strong>16 GB of RAM and 80 GB free disk?</strong> Use a VM: UTM if you want free and don't mind a few setup steps, Parallels if you want it to just work.
-<strong>Less than that?</strong> Ask your organisation for a cloud PC, or take the browser-only route and watch the instructor's screen for the Desktop-only steps. Don't spend Day 1 fighting a VM that's starved of disk space.</p>
+<p><strong>16 GB of RAM and 80 GB of free disk?</strong> Use a VM. Pick UTM if you want it free and don't mind a few setup steps, or Parallels if you want it to just work.</p>
+<p><strong>Less than that?</strong> Ask your organisation for a cloud PC, or take the browser-only route and watch the instructor's screen for the Desktop-only steps. Don't spend Day 1 fighting a VM that's short of disk space.</p>
 </div>
 <p>Check your Mac before you choose. In Terminal:</p>
 <div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>sysctl<span class="w"> </span>-n<span class="w"> </span>machdep.cpu.brand_string<span class="w">                                </span><span class="c1"># Apple M-series = Apple silicon</span>
@@ -239,27 +240,27 @@ df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span><sp
 <p>On an Intel Mac, the same VM apps run regular x64 Windows, so Power BI Desktop runs natively inside the VM with no emulation. The disk and RAM advice still applies.</p>
 </div>
 <h2 id="option-1-a-windows-11-vm-in-utm-free">Option 1 · A Windows 11 VM in UTM (free)</h2>
-<p><a href="https://mac.getutm.app/">UTM</a> is a free, open-source virtual machine app for macOS. On Apple silicon it runs the <strong>Arm</strong> edition of Windows 11, and Windows then runs Power BI Desktop (an x64 app) through its built-in x64 emulation. Microsoft doesn't ship a native Arm64 build of Power BI Desktop. On Windows on Arm, its install page requires the <strong>2025-09 cumulative update (KB5065789)</strong> or later.</p>
+<p><a href="https://mac.getutm.app/">UTM</a> is a free, open-source virtual machine app for macOS. On Apple silicon it runs the <strong>Arm</strong> edition of Windows 11. Windows then runs Power BI Desktop, an x64 app, through its built-in x64 emulation. Microsoft doesn't ship a native Arm64 build of Power BI Desktop. Its October 2025 release notes say it's supported on Windows on Arm with the <strong>2025-09 cumulative update (KB5065789)</strong> or later.</p>
 <h3 id="what-you-need">What you need</h3>
 <ul>
 <li>An Apple silicon Mac (M1 or later) on a current macOS</li>
-<li><strong>64 GB free disk</strong> at the very least (that's Windows 11's minimum), plus room for Power BI and the 58 MB of course data. Aim for 80 GB.</li>
+<li><strong>64 GB of free disk</strong> at the very least (Windows 11's minimum), plus room for Power BI and the 58 MB of course data. Aim for 80 GB.</li>
 <li><strong>8 GB of RAM for the VM</strong>, which in practice means a 16 GB Mac. An 8 GB Mac will run it, slowly.</li>
 <li>A <strong>Windows 11 licence</strong> to activate. Your organisation may have one for you.</li>
 </ul>
 <h3 id="set-it-up-about-an-hour-mostly-waiting">Set it up (about an hour, mostly waiting)</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Download UTM from <a href="https://mac.getutm.app/">mac.getutm.app</a> (free) and drag it to Applications. <em>(The Mac App Store version is the same app for a small fee that supports the developers.)</em></li>
-<li class="task-list-item"><input type="checkbox"/> Download the <strong>Windows 11 Arm64 ISO</strong> from Microsoft's <a href="https://www.microsoft.com/software-download/windows11arm64">Download Windows 11 for Arm-based PCs</a> page. The download link it generates expires after 24 hours.</li>
+<li class="task-list-item"><input type="checkbox"/> Download UTM from <a href="https://mac.getutm.app/">mac.getutm.app</a> (free) and drag it to Applications. <em>(The Mac App Store version is the same app, for a small fee that supports the developers.)</em></li>
+<li class="task-list-item"><input type="checkbox"/> Download the <strong>Windows 11 Arm64 ISO</strong> from Microsoft's <a href="https://www.microsoft.com/software-download/windows11arm64">Download Windows 11 for Arm-based PCs</a> page. Its download link expires after 24 hours.</li>
 <li class="task-list-item"><input type="checkbox"/> In UTM: <strong>Create a New Virtual Machine → Virtualize → Windows</strong>. Tick <strong>Install Windows 10 or higher</strong>. Leave <strong>Install drivers and SPICE tools</strong> ticked so UTM fetches its guest tools. Browse to the ISO as the boot image.</li>
 <li class="task-list-item"><input type="checkbox"/> Hardware: <strong>8192 MB</strong> memory and <strong>4</strong> CPU cores (or half of your Mac's cores). Storage: <strong>80 GB</strong>. The disk file only grows as Windows uses it.</li>
 <li class="task-list-item"><input type="checkbox"/> Skip the shared directory for now (see the tip below). Name the VM <code>Bean Counter</code> and save.</li>
 <li class="task-list-item"><input type="checkbox"/> Start the VM. When it says <em>Press any key to boot from CD or DVD</em>, press a key <strong>quickly</strong>. If you miss it, restart the VM.</li>
-<li class="task-list-item"><input type="checkbox"/> Install Windows as usual. If setup stops on a network screen with no network, it's missing the guest drivers. Press <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-f10">F10</kbd></span> (<span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-function">Fn</kbd><span>+</span><kbd class="key-f10">F10</kbd></span> on most Mac keyboards) to open a command prompt, run the guest tools installer from the mounted drive, close the prompt and carry on.</li>
-<li class="task-list-item"><input type="checkbox"/> Once you reach the desktop, install the UTM guest tools if setup didn't already. They provide display resizing, clipboard sharing and the network driver.</li>
+<li class="task-list-item"><input type="checkbox"/> Install Windows as usual. If setup stops on a network screen with no network, the guest drivers are missing. Press <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-f10">F10</kbd></span> (<span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-function">Fn</kbd><span>+</span><kbd class="key-f10">F10</kbd></span> on most Mac keyboards) to open a command prompt, run the guest tools installer from the mounted drive, close the prompt and carry on.</li>
+<li class="task-list-item"><input type="checkbox"/> Once you reach the desktop, install the UTM guest tools if setup didn't. They provide display resizing, clipboard sharing and the network driver.</li>
 <li class="task-list-item"><input type="checkbox"/> Run <strong>Windows Update</strong> until it finds nothing more. That brings you past the cumulative update Power BI needs on Arm.</li>
-<li class="task-list-item"><input type="checkbox"/> Open the <strong>Microsoft Store</strong>, search for <strong>Power BI Desktop</strong> and install it. Launch it once. The first start under emulation is slow.</li>
-<li class="task-list-item"><input type="checkbox"/> In the VM's browser, open this site's <a href="start.html">Setup page</a>, download <code>BeanCounter.zip</code>, unzip it to <code>C:\BeanCounter\</code>, and do the 2-minute smoke test.</li>
+<li class="task-list-item"><input type="checkbox"/> Open the <strong>Microsoft Store</strong>, search for <strong>Power BI Desktop</strong> and install it. Launch it once: the first start under emulation is slow.</li>
+<li class="task-list-item"><input type="checkbox"/> In the VM's browser, open this site's <a href="start.html">Setup page</a>, download <code>BeanCounter.zip</code>, unzip it to <code>C:\BeanCounter\</code> and run the 2-minute smoke test.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Keep the course data inside the VM</span></p>
@@ -271,22 +272,22 @@ df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span><sp
 <li><strong>Take a snapshot</strong> once Windows and Power BI are installed. In UTM, shut the VM down and duplicate it. If Day 3 goes sideways, you can roll back in a minute.</li>
 <li><strong>Display:</strong> use full screen. If text is tiny or huge, set Windows display scaling to 125–150%.</li>
 <li><strong>Keyboard:</strong> inside Windows, shortcuts use <span class="keys"><kbd class="key-control">Ctrl</kbd></span>, not <span class="keys"><kbd class="key-command">Cmd</kbd></span>. The Mac <span class="keys"><kbd class="key-command">Cmd</kbd></span> key acts as the Windows key.</li>
-<li><strong>Power BI options:</strong> turn off <em>Auto date/time</em> (as on the Setup page). Under <strong>File → Options and settings → Options → Current File → Data Load</strong>, turn off <em>Allow data preview to download in the background</em>. Both cut down background work, which matters more under emulation.</li>
+<li><strong>Less background work:</strong> under <strong>File → Options and settings → Options → Current File → Data Load</strong>, turn off <em>Allow data preview to download in the background</em>. Background work costs more under emulation.</li>
 </ul>
 <h3 id="known-quirks-under-emulation">Known quirks under emulation</h3>
-<p>Community reports from Windows on Arm (Mac VMs and Arm laptops alike) mention slow first launches, slower refreshes than a comparable x64 PC, and occasional visuals that won't render ("Error fetching data for this visual"). The usual fix is the boring one: update Windows, then update Power BI Desktop. If a visual still misbehaves, save, close and reopen the file. If that doesn't help, tell the instructor and pair with a neighbour for that step. Every checkpoint number in the labs can be read off a table visual, so a fussy chart never blocks you.</p>
+<p>Community reports from Windows on Arm, on Mac VMs and Arm laptops alike, mention three things. First launches are slow, refreshes are slower than on a comparable x64 PC, and some visuals occasionally won't render ("Error fetching data for this visual"). The usual fix is the boring one: update Windows, then update Power BI Desktop. If a visual still misbehaves, save, close and reopen the file. If that doesn't help, tell the instructor and pair with a neighbour for that step. You can read every checkpoint number off a table visual, so a fussy chart never blocks you.</p>
 <h2 id="option-2-vmware-fusion-pro-or-parallels">Option 2 · VMware Fusion Pro or Parallels</h2>
-<p>The steps are the same as for UTM: an Arm64 Windows 11 VM, Windows Update, then Power BI from the Store, with the same disk and RAM budget.</p>
+<p>The steps match UTM's: an Arm64 Windows 11 VM, Windows Update, then Power BI from the Store, with the same disk and RAM budget.</p>
 <ul>
 <li><strong>VMware Fusion Pro</strong> is a free download from Broadcom (you need a free Broadcom account). Broadcom's knowledge base describes it as free for personal, educational and commercial use since November 2024, but earlier announcements said otherwise. If you're using it for work, read the current terms.</li>
 <li><strong>Parallels Desktop</strong> is paid. Its setup assistant can download and install Windows 11 for you, and Parallels publishes a knowledge-base article about installing Power BI in Windows 11 on Apple silicon. It has the smoothest graphics and Mac integration of the three.</li>
 </ul>
 <h2 id="option-3-windows-in-the-cloud">Option 3 · Windows in the cloud</h2>
 <p>If your organisation already has <strong>Windows 365</strong> (Cloud PCs) or <strong>Azure Virtual Desktop</strong>, ask for a desktop with Power BI Desktop installed. Connect from your Mac with Microsoft's free <strong>Windows App</strong> from the Mac App Store. Power BI then runs on real x64 hardware, with nothing on your Mac's disk.</p>
-<p>A plain <strong>Azure virtual machine</strong> works too: Windows 11 or Windows Server, 4 vCPUs and 16 GB is plenty, and you connect with the same Windows App. It's billed by the hour, so <strong>stop (deallocate) it</strong> when class ends. Training providers often supply browser-based lab VMs. If you have one of those, use it and skip this page.</p>
+<p>A plain <strong>Azure virtual machine</strong> works too: Windows 11 or Windows Server, with 4 vCPUs and 16 GB of RAM, reached through the same Windows App. It's billed by the hour, so <strong>stop (deallocate) it</strong> when class ends. Training providers often supply browser-based lab VMs. If you have one of those, use it and skip this page.</p>
 <h2 id="option-4-browser-only">Option 4 · Browser only</h2>
-<p>With a <strong>work or school</strong> account and a Power BI Pro, Premium Per User or Fabric (trial) licence, a surprising amount of this course runs in a browser on any Mac. Consumer accounts such as Gmail can't sign up for Power BI.</p>
-<table>
+<p>You need a <strong>work or school</strong> account and a Power BI Pro, Premium Per User or Fabric (trial) licence. With those, a surprising amount of this course runs in a browser on any Mac. Consumer accounts such as Gmail can't sign up for Power BI.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Day</th>
@@ -303,7 +304,7 @@ df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span><sp
 <tr>
 <td><strong>2 · Model</strong></td>
 <td><strong>Editing semantic models in the browser</strong>: relationships, properties, hiding fields, DAX calculated tables such as the Date table</td>
-<td>No DAX Studio or VertiPaq Analyzer. If you can get a <code>.pbix</code>, the <a href="#self-check-a-pbix-on-your-mac">inspector below</a> shows sizes and cardinality.</td>
+<td>No DAX Studio or VertiPaq Analyzer. If you can get a <code>.pbix</code>, the <a href="#self-check-a-pbix-on-your-mac">inspector</a> shows sizes and cardinality.</td>
 </tr>
 <tr>
 <td><strong>3 · DAX</strong></td>
@@ -313,32 +314,97 @@ df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span><sp
 <tr>
 <td><strong>4 · Visualize</strong></td>
 <td>Creating and editing reports: visuals, formatting, themes, drill-through, tooltips, bookmarks</td>
-<td>Some Desktop panes look different or aren't there. Follow along on the instructor's screen for Performance Analyzer if you can't find it.</td>
+<td>Some Desktop panes look different or aren't there. If you can't find Performance Analyzer, follow along on the instructor's screen.</td>
 </tr>
 <tr>
 <td><strong>5 · Publish</strong></td>
-<td>Workspaces, apps, sharing, refresh settings, testing RLS roles: the service is the native home of Day 5</td>
+<td>Workspaces, apps, sharing, refresh settings, testing RLS roles: the service is Day 5's native home</td>
 <td>An incremental refresh policy and PBIP/TMDL files are Desktop-first. TMDL view on the web is in preview.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition service">
 <p class="admonition-title"><span class="ttl">Getting an account for the browser route</span></p>
 <p>Ask your Power BI admin first. Many tenants let users start a <strong>Fabric trial</strong> from the account manager in the service, which gives you a trial capacity to work in. Some tenants switch that off. A Gmail or Outlook.com address won't work.</p>
 </div>
+<h2 id="sql-server-on-a-mac-lab-14-track-a">SQL Server on a Mac (Lab 1.4, Track A)</h2>
+<p>Lab 1.4's Track A uses SQL Server to show query folding against a real database. On a Mac, that's the fragile part of the course:</p>
+<ul>
+<li>Microsoft's SQL Server container images are x64 only. On Apple silicon, Docker runs them through Rosetta (<strong>Docker Desktop → Settings → General → Use Rosetta for x86_64/amd64 emulation on Apple Silicon</strong>).</li>
+<li>In late 2025, community reports described <strong>macOS 26 Tahoe breaking SQL Server 2025 containers</strong> under Rosetta. Workarounds have been shared since, but it's not something to debug at 3:45 pm on Day 1.</li>
+<li>Even when the container runs, Power BI Desktop lives inside your VM, so it has to reach SQL Server across the VM's network. The load script's <code>C:\BeanCounter\…</code> paths also need changing for a Linux container.</li>
+</ul>
+<p><strong>Take Track B or C instead.</strong> Track B uses a public OData feed and works in Power BI Desktop in your VM. Track C uses the step folding indicators in Power Query Online, entirely in the browser. Both teach the same lesson. Instructors who want Track A for everyone can host one SQL Server for the class.</p>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">What we checked here</span></p>
+<p>For this course, the T-SQL load script was syntax-checked with sqlglot on a Mac. We didn't run SQL Server in Docker for it, so treat the bullets above as reported experience, not a tested recipe.</p>
+</div>
+<h2 id="self-check-a-pbix-on-your-mac">Self-check a .pbix on your Mac</h2>
+<p>Built your model in a VM, a cloud PC or at work? Copy the <code>.pbix</code> to your Mac and let the inspector mark it against the course model. Instructors can use it the same way on a pile of submissions. <code>inspect_pbix.py</code> is in the zip's <code>extras\</code> folder and in the <a href="https://github.com/varoonsahgal/bean-counters-powerbi">course repository</a>. Then, in Terminal:</p>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/pbix-tools<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>~/pbix-tools/bin/pip<span class="w"> </span>install<span class="w"> </span>pbixray
+~/pbix-tools/bin/python<span class="w"> </span>inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix<span class="w">                   </span><span class="c1"># what's inside</span>
+~/pbix-tools/bin/python<span class="w"> </span>inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix<span class="w"> </span>--rubric<span class="w"> </span>--day<span class="w"> </span><span class="m">2</span><span class="w"> </span>--data<span class="w"> </span>~/BeanCounter/clean
+</code></pre></div>
+<p>Without <code>--rubric</code> you get the model report:</p>
+<ul>
+<li>tables with row counts and sizes</li>
+<li>the <strong>largest columns by VertiPaq storage</strong> (Lab 2.3's diet, made visible)</li>
+<li>relationships, in the direction filters flow</li>
+<li>measures, calculated columns and user-defined functions</li>
+<li>the M behind each table</li>
+</ul>
+<p><code>--json</code> gives the same report as JSON, for scripts.</p>
+<p><code>--rubric</code> runs 32 checks for a finished Day 5 model, and fewer for <code>--day 2</code> or <code>--day 3</code>. A Day 2 model with two classic mistakes looks like this (trimmed):</p>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>RUBRIC · Bean Counter model, through Day 2
+  tables
+    ✔ PASS  Sales present, 383,088 rows (matches the clean files)
+    ✔ PASS  Budget present, 1,865 rows (matches the clean files)
+    …
+  dates
+    ▲ WARN  3 auto date/time tables found: turn off Auto date/time (File → Options → Current file → Data load)
+    ✔ PASS  Date is marked as a date table
+    ✔ PASS  Date[Date] runs 2024-01-01 → 2026-12-31, 1,096 days, contiguous, covers every order and ship date
+  relationships
+    ✔ PASS  Sales[OrderDate] ↔ Date[Date] (M:1, active)
+    ✖ FAIL  Sales[ShipDate] ↔ Date[Date] should be inactive
+    …
+  score 19.5/21  (93%)  ·  1 fail · 1 warn
+</code></pre></div>
+<p>It also flags combined date-time columns in <code>Sales</code>, visible foreign keys, any bidirectional relationship, and, from Day 3 on, missing core measures. It can't see report pages, or a model saved without data.</p>
+<h2 id="pbip-and-tmdl-are-plain-text">PBIP and TMDL are plain text</h2>
+<p>On Day 5 you save the model as a <strong>Power BI Project</strong> (<code>.pbip</code>). That's a folder, not a binary file. It holds the report in the PBIR format (the default since 2026) and the semantic model as <strong>TMDL</strong> (Tabular Model Definition Language) text files. Open the folder in <strong>VS Code on your Mac</strong> to read every measure, diff two versions, or review a teammate's change in Git:</p>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>BeanCounter.pbip
+BeanCounter.Report/
+    definition/            pages and visuals as JSON (PBIR)
+BeanCounter.SemanticModel/
+    definition/
+        model.tmdl
+        relationships.tmdl
+        tables/
+            Sales.tmdl
+            _Measures.tmdl
+</code></pre></div>
+<div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">table</span> _Measures
+
+    <span class="tok-k">measure</span> &#x27;Net Sales&#x27; = <span class="tok-col">[Gross Sales]</span> - <span class="tok-col">[Discounts]</span>
+        <span class="tok-k">displayFolder</span>: Sales
+
+    <span class="tok-k">measure</span> &#x27;Avg Ticket&#x27; = <span class="tok-f">DIVIDE</span> ( <span class="tok-col">[Net Sales]</span>, <span class="tok-col">[Orders]</span> )
+        <span class="tok-k">displayFolder</span>: Sales</code></pre></div>
+<p>Microsoft's TMDL extension for VS Code adds syntax highlighting. You can edit TMDL on the Mac, too. Desktop picks up the change the next time it opens the project, so keep edits small and commit before you start.</p>
 <h2 id="the-test-kitchen-how-this-course-was-checked-on-a-mac">The test kitchen: how this course was checked on a Mac</h2>
-<p>The authors of this course work on a Mac, and a course with hundreds of numbers drifts the moment anyone edits anything. So instead of trusting screenshots, every build runs a set of free, open-source checks that prove what a Mac <em>can</em> prove.</p>
+<p>The course was written on a Mac, and a course with hundreds of numbers drifts the moment anyone edits anything. So instead of trusting screenshots, every build runs a set of free, open-source checks that prove what a Mac <em>can</em> prove.</p>
 <div class="kpis">
-<div class="kpi"><div class="v">572</div><div class="l">checkpoint numbers recomputed by a DuckDB "DAX twin"</div></div>
+<div class="kpi"><div class="v">573</div><div class="l">checkpoint numbers recomputed by a DuckDB "DAX twin"</div></div>
 <div class="kpi"><div class="v">172/172</div><div class="l">data and Power Query replay tests passed</div></div>
-<div class="kpi"><div class="v">87/87</div><div class="l">DAX snippets linted against the model</div></div>
+<div class="kpi"><div class="v">86/86</div><div class="l">DAX snippets linted against the model</div></div>
 <div class="kpi"><div class="v">57/57</div><div class="l">M snippets parsed by Microsoft's M parser</div></div>
 <div class="kpi"><div class="v">1/1</div><div class="l">T-SQL blocks and scripts parsed</div></div>
 </div>
 
-<p><em>Last run 2026-12-13 21:11, in 5.1 seconds. The build refuses to publish the site unless every check is green.</em></p>
+<p><em>Last run 2026-12-14 10:53, in 5.3 seconds. The build refuses to publish the site unless every check is green.</em></p>
 <h3 id="the-six-tools">The six tools</h3>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Tool</th>
@@ -351,7 +417,7 @@ df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span><sp
 <tr>
 <td><strong>DuckDB "DAX twin"</strong> (<code>tools/checks/</code>)</td>
 <td>Loads the clean CSVs into <a href="https://duckdb.org/">DuckDB</a> as the same star schema, then recomputes every checkpoint number in SQL, written independently of the DAX in the labs</td>
-<td>A wrong number on a checkpoint ticket, or an answer key that quietly disagrees with the data</td>
+<td>A wrong number on a checkpoint ticket, or an answer key that disagrees with the data</td>
 <td>Whether the lab's DAX is written well. It proves the <em>target</em>, and a learner whose DAX misses the target sees a different number.</td>
 </tr>
 <tr>
@@ -385,13 +451,13 @@ df<span class="w"> </span>-h<span class="w"> </span>/<span class="w"> </span><sp
 <td>The report pages and visuals</td>
 </tr>
 </tbody>
-</table>
-<p>Here's what a twin looks like. Each <code>tools/checks/dayN.py</code> returns named answers, and the pages quote them by name. For example, the FY26 Net Sales on a checkpoint ticket (<strong>$1,165,849</strong>) is this query, not a number someone typed:</p>
+</table></div>
+<p>Here's what a twin looks like. Each <code>tools/checks/dayN.py</code> returns named answers, and the pages quote them by name. For example, the FY26 Net Sales on a checkpoint ticket (<strong>$1,165,849</strong>) comes from this query, not from someone typing a number (simplified):</p>
 <div class="codeblock lang-python"><div class="code-head"><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code><span class="k">def</span><span class="w"> </span><span class="nf">answers</span><span class="p">(</span><span class="n">con</span><span class="p">):</span>
     <span class="n">net_fy26</span> <span class="o">=</span> <span class="n">one</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="s2">"""</span>
-<span class="s2">        select sum(Quantity * UnitPrice - DiscountAmount)</span>
+<span class="s2">        select sum(Quantity * UnitPrice - DiscountAmount)   -- Net Sales, written in SQL</span>
 <span class="s2">        from s                      -- sales joined to products, stores and the Date table</span>
-<span class="s2">        where FY = 'FY26'           -- fiscal year: July 2025 to June 2026</span>
+<span class="s2">        where FY = 'FY2026'         -- fiscal year: July 2025 to June 2026</span>
 <span class="s2">    """</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">{</span><span class="s2">"core_net_fy26"</span><span class="p">:</span> <span class="p">(</span><span class="n">net_fy26</span><span class="p">,</span> <span class="s2">"money"</span><span class="p">)}</span>
 </code></pre></div>
@@ -408,86 +474,29 @@ python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </
 .venv/bin/python<span class="w"> </span>tools/build_site.py<span class="w">       </span><span class="c1"># validates, then builds this site into docs/</span>
 </code></pre></div>
 <p>A green run looks like this, with the live numbers from the latest build:</p>
-<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>☕ Bean Counters test kitchen  (5.1s)
-  answers computed : 613 (572 used in content)
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>☕ Bean Counters test kitchen  (5.3s)
+  answers computed : 614 (573 used in content)
   data tests       : 172/172 passed
-  DAX blocks       : 87/87 clean, 0 warnings
+  DAX blocks       : 86/86 clean, 0 warnings
   M blocks         : 57/57 parse
   SQL blocks/files : 1/1 parse
   RESULT: ALL GREEN
 </code></pre></div>
-<p>And a red one tells you exactly where to look (this is an illustration, not a real run):</p>
+<p>A red run tells you where to look (this one is an illustration, not a real run):</p>
 <div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>  ✗ TEST  day1: members de-dupe matches the clean file   12 member ids differ
   ✗ LINT  lab-3-2.md:88: unknown column/measure 'Sales'[Qty]
   ✗ content uses unknown answer keys: d3_top_store
   RESULT: FAIL
 </code></pre></div>
 <p>Add <code>-v</code> to see DAX warnings, such as a <code>[Measure]</code> the linter can't resolve. Authors working on one day can run <code>tools/validate.py --only day3</code> to check just that day's pages.</p>
-<h3 id="self-check-a-pbix-on-your-mac">Self-check a .pbix on your Mac</h3>
-<p>Built your model in a VM, a cloud PC or at work? Copy the <code>.pbix</code> to your Mac and let the inspector mark it against the course model. Instructors can use it the same way to check a pile of submissions. Grab <code>tools/inspect_pbix.py</code> from the <a href="https://github.com/varoonsahgal/bean-counters-powerbi">course repository</a>, then:</p>
-<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/pbix-tools<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>~/pbix-tools/bin/pip<span class="w"> </span>install<span class="w"> </span>pbixray
-~/pbix-tools/bin/python<span class="w"> </span>inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix<span class="w">                   </span><span class="c1"># what's inside</span>
-~/pbix-tools/bin/python<span class="w"> </span>inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix<span class="w"> </span>--rubric<span class="w"> </span>--day<span class="w"> </span><span class="m">2</span><span class="w"> </span>--data<span class="w"> </span>~/BeanCounter/clean
-</code></pre></div>
-<p>Without <code>--rubric</code> you get the model report: tables with row counts and sizes, the <strong>largest columns by VertiPaq storage</strong> (this is Lab 2.3's diet made visible), relationships in the direction filters flow, measures, calculated columns, user-defined functions and the M behind each table. <code>--json</code> gives the same as JSON for scripts.</p>
-<p><code>--rubric</code> runs 32 checks for a finished Day 5 model, fewer for <code>--day 2</code> or <code>--day 3</code>. A Day 2 model with two classic mistakes looks like this (trimmed):</p>
-<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>RUBRIC · Bean Counter model, through Day 2
-  tables
-    ✔ PASS  Sales present, 383,088 rows (matches the clean files)
-    ✔ PASS  Budget present, 1,865 rows (matches the clean files)
-    …
-  dates
-    ▲ WARN  3 auto date/time tables found: turn off Auto date/time (File → Options → Current file → Data load)
-    ✔ PASS  Date is marked as a date table
-    ✔ PASS  Date[Date] runs 2024-01-01 → 2026-12-31, 1,096 days, contiguous, covers every order and ship date
-  relationships
-    ✔ PASS  Sales[OrderDate] ↔ Date[Date] (M:1, active)
-    ✖ FAIL  Sales[ShipDate] ↔ Date[Date] should be inactive
-    …
-  score 19.5/21  (93%)  ·  1 fail · 1 warn
-</code></pre></div>
-<p>It also flags combined date-time columns in <code>Sales</code>, visible foreign keys, any bidirectional relationship, and missing core measures from Day 3 on. It can't see report pages, or a model saved without data.</p>
-<h3 id="pbip-and-tmdl-are-plain-text">PBIP and TMDL are plain text</h3>
-<p>On Day 5 you save the model as a <strong>Power BI Project</strong> (<code>.pbip</code>). That's a folder, not a binary file: the report in the PBIR format (the default since 2026) and the semantic model as <strong>TMDL</strong> text files. Open that folder in <strong>VS Code on your Mac</strong> to read every measure, diff two versions, or review a teammate's change in Git:</p>
-<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>BeanCounter.pbip
-BeanCounter.Report/
-    definition/            pages and visuals as JSON (PBIR)
-BeanCounter.SemanticModel/
-    definition/
-        model.tmdl
-        relationships.tmdl
-        tables/
-            Sales.tmdl
-            _Measures.tmdl
-</code></pre></div>
-<div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">table</span> _Measures
-
-    <span class="tok-k">measure</span> &#x27;Net Sales&#x27; = <span class="tok-col">[Gross Sales]</span> - <span class="tok-col">[Discounts]</span>
-        <span class="tok-k">displayFolder</span>: Sales
-
-    <span class="tok-k">measure</span> &#x27;Avg Ticket&#x27; = <span class="tok-f">DIVIDE</span> ( <span class="tok-col">[Net Sales]</span>, <span class="tok-col">[Orders]</span> )
-        <span class="tok-k">displayFolder</span>: Sales</code></pre></div>
-<p>Microsoft's TMDL extension for VS Code adds syntax highlighting. You can edit TMDL on the Mac, too. Desktop picks the change up the next time it opens the project, so keep edits small and commit before you start.</p>
-<h2 id="sql-server-on-a-mac-lab-14-track-a">SQL Server on a Mac (Lab 1.4, Track A)</h2>
-<p>Lab 1.4's Track A uses SQL Server to show query folding against a real database. On a Mac, that's the fragile part of the course:</p>
-<ul>
-<li>Microsoft's SQL Server container images are x64 only. On Apple silicon, Docker runs them through Rosetta (<strong>Docker Desktop → Settings → General → Use Rosetta for x86_64/amd64 emulation on Apple Silicon</strong>).</li>
-<li>In late 2025, community reports described <strong>macOS 26 Tahoe breaking SQL Server 2025 containers</strong> under Rosetta. Workarounds have been shared since, but it's not something to debug at 3:45 pm on Day 1.</li>
-<li>Even when the container runs, Power BI Desktop lives inside your VM, so it has to reach SQL Server across the VM's network. The load script's <code>C:\BeanCounter\…</code> paths also need changing for a Linux container.</li>
-</ul>
-<p><strong>Take Track B or C instead.</strong> Track B uses a public OData feed and works in Power BI Desktop in your VM. Track C uses the step folding indicators in Power Query Online, entirely in the browser. Both teach the same lesson. Instructors who want Track A for everyone can host one SQL Server for the class.</p>
-<div class="admonition note">
-<p class="admonition-title"><span class="ttl">What we checked here</span></p>
-<p>For this course, the T-SQL load script was syntax-checked with sqlglot on a Mac. We didn't run SQL Server in Docker for it, so treat the bullets above as reported experience, not a tested recipe.</p>
-</div>
 <h2 id="what-we-did-not-test">What we did NOT test</h2>
-<p>Being honest about the limits is the point of a test kitchen:</p>
+<p>A test kitchen is only useful if it's honest about its limits:</p>
 <ul>
 <li><strong>Power BI Desktop itself.</strong> We didn't open it to write this course. Menu paths, button names and CodeLens labels (such as <em>Update model: Add new measure</em>) come from Microsoft's documentation as of December 2026, not from clicking through. Desktop ships monthly and labels move. If your screen differs, look nearby.</li>
 <li><strong>Visuals.</strong> Nothing was rendered: themes, formatting, bookmarks, field parameters, tooltips, mobile layout. The report theme was validated as JSON, not applied.</li>
-<li><strong>DAX evaluation.</strong> The linter proves syntax and names, and the twin proves the numbers the labs aim for. The VertiPaq engine never ran our DAX. The checkpoint number is what catches a context bug, in class.</li>
-<li><strong>M evaluation.</strong> Every snippet parses, and the Day 1 logic is replayed in pandas. Errors that only happen when a query runs, such as a column renamed two steps earlier, aren't caught by parsing.</li>
-<li><strong>The service.</strong> Publishing, apps, RLS in the service, gateways, scheduled and incremental refresh, deployment pipelines and Git integration are described from Microsoft Learn, not exercised end to end.</li>
+<li><strong>DAX evaluation.</strong> The linter proves syntax and names, and the twin proves the numbers the labs aim for. The VertiPaq engine never ran our DAX. In class, the checkpoint number is what catches a context bug.</li>
+<li><strong>M evaluation.</strong> Every snippet parses, and the Day 1 logic is replayed in pandas. Parsing can't catch errors that only happen when a query runs, such as a column renamed two steps earlier.</li>
+<li><strong>The service.</strong> Publishing, apps, RLS in the service, gateways, scheduled and incremental refresh, deployment pipelines and Git integration come from Microsoft Learn. None of it was exercised end to end.</li>
 <li><strong>The inspector on a Bean Counter model.</strong> <code>inspect_pbix.py</code> was tested on real <code>.pbix</code> files from another course and on a synthetic copy of the Bean Counter model. It wasn't tested on a Bean Counter model built in Desktop, because we had no Desktop to build one.</li>
 </ul>
 <p>If something on screen disagrees with a page, the fix is usually one line in <code>content/</code>. Please open an issue on the <a href="https://github.com/varoonsahgal/bean-counters-powerbi">repository</a>.</p>
@@ -512,7 +521,7 @@ BeanCounter.SemanticModel/
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#the-short-answer" class="lvl2">The short answer</a><a href="#option-1-a-windows-11-vm-in-utm-free" class="lvl2">Option 1 · A Windows 11 VM in UTM (free)</a><a href="#what-you-need" class="lvl3">What you need</a><a href="#set-it-up-about-an-hour-mostly-waiting" class="lvl3">Set it up (about an hour, mostly waiting)</a><a href="#make-it-pleasant" class="lvl3">Make it pleasant</a><a href="#known-quirks-under-emulation" class="lvl3">Known quirks under emulation</a><a href="#option-2-vmware-fusion-pro-or-parallels" class="lvl2">Option 2 · VMware Fusion Pro or Parallels</a><a href="#option-3-windows-in-the-cloud" class="lvl2">Option 3 · Windows in the cloud</a><a href="#option-4-browser-only" class="lvl2">Option 4 · Browser only</a><a href="#the-test-kitchen-how-this-course-was-checked-on-a-mac" class="lvl2">The test kitchen: how this course was checked on a Mac</a><a href="#the-six-tools" class="lvl3">The six tools</a><a href="#run-it-yourself" class="lvl3">Run it yourself</a><a href="#self-check-a-pbix-on-your-mac" class="lvl3">Self-check a .pbix on your Mac</a><a href="#pbip-and-tmdl-are-plain-text" class="lvl3">PBIP and TMDL are plain text</a><a href="#sql-server-on-a-mac-lab-14-track-a" class="lvl2">SQL Server on a Mac (Lab 1.4, Track A)</a><a href="#what-we-did-not-test" class="lvl2">What we did NOT test</a><a href="#sources" class="lvl2">Sources</a>
+    <a href="#the-short-answer" class="lvl2">The short answer</a><a href="#option-1-a-windows-11-vm-in-utm-free" class="lvl2">Option 1 · A Windows 11 VM in UTM (free)</a><a href="#what-you-need" class="lvl3">What you need</a><a href="#set-it-up-about-an-hour-mostly-waiting" class="lvl3">Set it up (about an hour, mostly waiting)</a><a href="#make-it-pleasant" class="lvl3">Make it pleasant</a><a href="#known-quirks-under-emulation" class="lvl3">Known quirks under emulation</a><a href="#option-2-vmware-fusion-pro-or-parallels" class="lvl2">Option 2 · VMware Fusion Pro or Parallels</a><a href="#option-3-windows-in-the-cloud" class="lvl2">Option 3 · Windows in the cloud</a><a href="#option-4-browser-only" class="lvl2">Option 4 · Browser only</a><a href="#sql-server-on-a-mac-lab-14-track-a" class="lvl2">SQL Server on a Mac (Lab 1.4, Track A)</a><a href="#self-check-a-pbix-on-your-mac" class="lvl2">Self-check a .pbix on your Mac</a><a href="#pbip-and-tmdl-are-plain-text" class="lvl2">PBIP and TMDL are plain text</a><a href="#the-test-kitchen-how-this-course-was-checked-on-a-mac" class="lvl2">The test kitchen: how this course was checked on a Mac</a><a href="#the-six-tools" class="lvl3">The six tools</a><a href="#run-it-yourself" class="lvl3">Run it yourself</a><a href="#what-we-did-not-test" class="lvl2">What we did NOT test</a><a href="#sources" class="lvl2">Sources</a>
   </aside>
 </div>
 
@@ -523,6 +532,6 @@ BeanCounter.SemanticModel/
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

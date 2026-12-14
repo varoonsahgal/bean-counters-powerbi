@@ -3,8 +3,8 @@ title: "Lab 1.1 · The receiving dock"
 nav: The receiving dock
 tag: "1.1"
 kicker: "Day 1 · Lab 1 of 4"
-subtitle: "Thirty months of point-of-sale exports arrive in one folder, along with two things that shouldn't be there. Connect through a parameter, catch the traps, and combine everything into one clean Sales table."
-duration: 55 min
+subtitle: "Thirty months of point-of-sale exports land in one folder, with two impostors among them. Connect through a parameter, catch the traps and combine it all into one clean Sales table."
+duration: 60 min
 level: Core
 tools: Power BI Desktop · Power Query
 mac: Windows VM, or the browser path (Power Query Online)
@@ -15,6 +15,11 @@ lab: true
     *"Every night the POS system drops a CSV for the month into `raw\sales`. Finance says the numbers in last quarter's spreadsheet 'felt high'. Can you load the lot and tell us what we actually sold?"*
     — Head of Operations, Bean Counter Coffee Co.
 
+!!! before "Before you start"
+    - **Install** Power BI Desktop and run the smoke test on [Setup & downloads](start.html).
+    - **Unzip** the course files so the raw data sits in `C:\BeanCounter\raw\`.
+    - **Save as** `C:\BeanCounter\BeanCounter_Day1.pbix`. You'll build on this one file all day.
+
 ## What you'll build
 
 A `Sales` query with **one row per order line**, typed correctly, with separate date and time columns and no phantom rows. You'll also make a `DataFolder` parameter that every query this week uses.
@@ -23,9 +28,11 @@ A `Sales` query with **one row per order line**, typed correctly, with separate 
 
 ## Part A · A parameter for the folder (5 min)
 
-- [ ] Open Power BI Desktop and start a blank report. Save it immediately as `C:\BeanCounter\BeanCounter_Day1.pbix`.
-- [ ] **Home → Transform data** to open the Power Query editor.
-- [ ] **Home → Manage Parameters → New Parameter**:
+A **parameter** is a named value any query can use. Put the folder path in one, and moving the data means changing one value, not every query.
+
+- [ ] Open Power BI Desktop and start a blank report. Save it now as `C:\BeanCounter\BeanCounter_Day1.pbix`.
+- [ ] **Home → Transform data** opens the Power Query editor.
+- [ ] **Home → Manage Parameters → New Parameter**, and fill in:
 
     | Setting | Value |
     |---|---|
@@ -35,23 +42,26 @@ A `Sales` query with **one row per order line**, typed correctly, with separate 
     | Suggested values | Any value |
     | Current value | `C:\BeanCounter\raw\` |
 
-- [ ] Click **OK**. A `DataFolder` query appears with a parameter icon.
+- [ ] Click **OK**. A `DataFolder` query with a parameter icon appears in the **Queries** pane on the left.
 
 !!! tip "The trailing backslash matters"
     Every query will build paths like `DataFolder & "sales"`. With the backslash, that gives `C:\BeanCounter\raw\sales`. Without it, you get `C:\BeanCounter\rawsales`, a folder that doesn't exist.
 
 ## Part B · Connect to the folder (10 min)
 
-- [ ] Still in Power Query: **Home → New Source → More… → Folder → Connect**. Type the path `C:\BeanCounter\raw\sales` and click **OK**.
-- [ ] The dialog lists the folder's files. Don't combine yet. Click **Transform Data**. You now have a query with one row **per file**.
-- [ ] Rename the query `Sales` (double-click its name in the Queries pane).
-- [ ] Make it use the parameter. Click the **Source** step and replace the path in the formula bar so it reads:
+- [ ] Still in Power Query: **Home → New Source → More… → Folder → Connect**.
+- [ ] Type the path `C:\BeanCounter\raw\sales` and click **OK**.
+- [ ] The dialog lists the folder's files. Don't combine yet: click **Transform Data**. You now have a query with one row **per file**.
+- [ ] Rename the query `Sales` by double-clicking its name in the **Queries** pane.
+- [ ] Point it at the parameter. Under **Applied Steps** (right-hand pane), click **Source**, then edit the formula bar so it reads:
 
 ```m
 = Folder.Files(DataFolder & "sales")
 ```
 
-- [ ] Look at the file list. Scroll down the **Name** column and count the rows.
+(No formula bar? Tick **View → Formula Bar**.)
+
+- [ ] Count the rows in the file list. For small tables, the status bar in the bottom-left shows the exact count.
 
 !!! check "Checkpoint B · what's in the box"
     | Item | You should see |
@@ -63,26 +73,28 @@ A `Sales` query with **one row per order line**, typed correctly, with separate 
     Two files don't belong. Find them before reading on.
 
 ??? hint "Which two?"
-    `README.txt` isn't data at all. `sales_2025_03 - Copy.csv` is someone's accidental copy of March 2025. If you combine it, March 2025 is counted twice, and nothing will error. The totals will just quietly be wrong.
+    `README.txt` isn't data at all. `sales_2025_03 - Copy.csv` is someone's accidental copy of March 2025. Combine it and March 2025 is counted twice, with no error. The totals are just wrong.
 
 - [ ] Filter them out **by rule, not by hand**, so next month's stray file is caught too:
-    1. On the **Extension** column: **Text Filters → Equals** → `.csv`
-    2. On the **Name** column: **Text Filters → Does Not Contain** → `Copy`
-- [ ] Confirm that {{ans:d1_monthly_files}} rows remain.
+    1. **Extension** column filter arrow → **Text Filters → Equals** → `.csv`
+    2. **Name** column filter arrow → **Text Filters → Does Not Contain** → `Copy`
+- [ ] Check that {{ans:d1_monthly_files}} rows remain.
+
+Both filters, written as one step:
 
 ```m
 = Table.SelectRows(Source, each [Extension] = ".csv" and not Text.Contains([Name], "Copy"))
 ```
 
 !!! why "Why filter by rule?"
-    Deleting the two rows by hand (**Remove Rows**) hard-codes *those* filenames. The rule (*only CSVs, never copies*) keeps protecting you every night the export runs. In production you'd tighten it further, for example to only names matching `sales_YYYY_MM.csv`.
+    Deleting the two rows by hand (**Remove Rows**) hard-codes *those* filenames. A rule (*only CSVs, never copies*) keeps protecting you every night the export runs. In production you'd tighten it further, for example to names matching `sales_YYYY_MM.csv`.
 
 ## Part C · Combine (10 min)
 
-- [ ] Click the **Combine Files** button (the double-arrow icon in the **Content** column header).
-- [ ] In the dialog, leave **Sample file** = *First file*, check that the preview shows comma-separated columns with headers, and click **OK**.
-- [ ] Power Query creates a helper group, *Transform File from Sales*, containing a sample file, a parameter and a function. Leave these alone. They hold the "how to read one file" logic, applied to every file.
-- [ ] Back in `Sales`, remove the **Source.Name** column (right-click → **Remove**).
+- [ ] Click **Combine Files**: the double-arrow icon in the **Content** column header.
+- [ ] In the dialog, leave **Sample file** as *First file*. Check that the preview shows comma-separated columns with headers, then click **OK**.
+- [ ] Power Query creates a helper group, *Transform File from Sales*: a sample file, a parameter and a function. Leave them alone. They're the "how to read one file" recipe that runs on every file.
+- [ ] Back in `Sales`, right-click the **Source.Name** column → **Remove**.
 - [ ] Check the automatic **Changed Type** step. The types should be:
 
     | Column | Type |
@@ -93,19 +105,19 @@ A `Sales` query with **one row per order line**, typed correctly, with separate 
     | UnitPrice, DiscountAmount | Fixed decimal number (or Decimal number) |
     | ShipDate | Date |
 
-    Fix any that differ: click the type icon in the column header.
+    Fix any that differ by clicking the type icon at the left of the column header.
 
 !!! tip "Fixed decimal for money"
-    *Fixed decimal number* (the $ icon) stores four decimal places exactly. *Decimal number* is floating point. For currency, fixed decimal avoids the odd $0.0000001 rounding surprise in totals.
+    *Fixed decimal number* (the $ icon) stores exactly four decimal places. *Decimal number* is floating point. For currency, fixed decimal avoids odd $0.0000001 rounding surprises in totals.
 
 ## Part D · One datetime becomes two columns (10 min)
 
-`OrderDateTime` holds values like `2025-07-14 08:12:47`. There are {{ans:d1_distinct_datetimes}} distinct values, almost one per row. On Day 2 you'll see why that's poison for the model's compression. Split it now:
+`OrderDateTime` holds values like `2025-07-14 08:12:47`. It has {{ans:d1_distinct_datetimes}} distinct values, almost one per row. The number of distinct values in a column is its **cardinality**, and high-cardinality columns compress badly in the model (Day 2 shows why). Split this one now:
 
 - [ ] Select **OrderDateTime** → **Add Column → Date → Date Only**. Rename the new column `OrderDate`.
 - [ ] Select **OrderDateTime** again → **Add Column → Time → Time Only**. Rename it `OrderTime`.
 - [ ] Remove **OrderDateTime**.
-- [ ] Drag `OrderDate` and `OrderTime` to just after `OrderLine` (optional, but tidy).
+- [ ] Optional but tidy: drag `OrderDate` and `OrderTime` to just after `OrderLine`.
 
 !!! check "Checkpoint D · cardinality"
     | Column | Distinct values |
@@ -114,20 +126,21 @@ A `Sales` query with **one row per order line**, typed correctly, with separate 
     | OrderDate | {{ans:d1_distinct_dates}} |
     | OrderTime | {{ans:d1_distinct_times}} |
 
-    Turn on **View → Column profile** and set profiling to **entire data set** (status bar, bottom-left) to see these counts. Two columns with a few thousand and a few tens of thousands of values compress far better than one with a quarter of a million.
+    To see these counts, turn on **View → Column profile** and set profiling to **entire data set** (click the status-bar text, bottom-left). Two columns of {{ans:d1_distinct_dates}} and {{ans:d1_distinct_times}} values compress far better than one of {{ans:d1_distinct_datetimes}}.
 
 ## Part E · Guests get a name (10 min)
 
-About four in ten order lines have no loyalty member. Their `MemberID` is empty.
+About four in ten order lines have no loyalty member, so their `MemberID` is empty.
 
-- [ ] Set column profiling to **entire data set** if you haven't already, then look at **MemberID** in the column quality bar.
-- [ ] Select **MemberID** → **Transform → Replace Values**. Leave **Value To Find** empty, set **Replace With** to `GUEST`, open **Advanced options** and tick **Match entire cell contents**. Click **OK**. (Without that tick, Power Query treats the value as a substring to find inside text, which isn't what you want here.)
+- [ ] With profiling on **entire data set**, look at **MemberID** in the column quality bar (**View → Column quality**).
+- [ ] Select **MemberID** → **Transform → Replace Values**.
+- [ ] Leave **Value To Find** empty and set **Replace With** to `GUEST`. Open **Advanced options**, tick **Match entire cell contents**, and click **OK**. Without the tick, Power Query searches *inside* text, which isn't what you want here.
 
 ```m
 = Table.ReplaceValue(#"Removed Columns1", "", "GUEST", Replacer.ReplaceValue, {"MemberID"})
 ```
 
-(Your previous step name may differ. Use whatever the step above is called.)
+(Your previous step may have a different name. Use whatever the step above is called.)
 
 ??? hint "My blanks show as *null* (in italics), and nothing was replaced"
     Some CSV settings turn empty fields into `null` rather than empty text. Run Replace Values again with **Value To Find** = `null`, or edit the formula to replace `null`. The checkpoint below tells you when you've got them all.
@@ -135,11 +148,12 @@ About four in ten order lines have no loyalty member. Their `MemberID` is empty.
 !!! why "Why not leave them blank?"
     On Day 2, `Sales[MemberID]` relates to a `Members` table. A blank key shows up in visuals as **(Blank)**, which managers read as "missing data". A real `GUEST` member row (you'll add it in Lab 1.2) says what it means: *walk-in, no loyalty card*.
 
-## Part F · Load and verify (10 min)
+## Part F · Load and verify (15 min)
 
 - [ ] **Home → Close & Apply.** The status bar counts rows as they load.
-- [ ] In **Table view**, select the `Sales` table. The row count is in the bottom-left corner.
-- [ ] In **Report view**, add a **Card** visual with `Quantity` (it sums automatically), then a second card with `OrderID` set to **Count (Distinct)**.
+- [ ] Open **Table view** (the grid icon on Desktop's left edge) and select the `Sales` table. The row count is in the bottom-left corner.
+- [ ] In **Report view**, add a **Card** visual and drag `Quantity` onto it. It sums automatically.
+- [ ] Add a second card with `OrderID`. In the visual's field well, open the dropdown arrow next to `OrderID` and choose **Count (Distinct)**.
 
 !!! check "Checkpoint F · the receiving dock ticket"
     | Measure | You should see |
@@ -150,7 +164,7 @@ About four in ten order lines have no loyalty member. Their `MemberID` is empty.
     | Rows where MemberID = GUEST | {{ans:d1_guest_lines}} |
     | First / last OrderDate | {{ans:d1_first_order_date}} / {{ans:d1_last_order_date}} |
 
-    If you got **{{ans:d1_rows_with_copy}}** rows, the `- Copy` file slipped through. That's {{ans:d1_copy_rows}} phantom rows and **{{ans:d1_phantom_net}}** of sales that never happened. That's exactly the "felt high" Finance complained about.
+    Got **{{ans:d1_rows_with_copy}}** rows? The `- Copy` file slipped through: {{ans:d1_copy_rows}} phantom rows and **{{ans:d1_phantom_net}}** of sales that never happened. That's the "felt high" Finance complained about. Anything else off? Work through [My numbers don't match the checkpoint](troubleshooting.html#checkpoint-mismatch).
 
 ??? solution "Full M for the Sales query"
     ```m
@@ -178,13 +192,15 @@ About four in ten order lines have no loyalty member. Their `MemberID` is empty.
 
 ## Stretch goals
 
-1. **Bulletproof the file filter.** Replace the two filters with one rule that keeps only names that look like `sales_####_##.csv`. *Hint:* `Text.StartsWith`, `Text.Length` and `Text.EndsWith` combined with `and`.
+1. **Bulletproof the file filter.** Replace the two filters with one rule that keeps only names shaped like `sales_####_##.csv`. *Hint:* combine `Text.StartsWith`, `Text.Length` and `Text.EndsWith` with `and`.
 2. **Make the sample file robust.** Open *Transform Sample File*. Its *Promoted Headers* and *Changed Type* steps came from the first month only. What happens if a future export adds a column? (Combine Files expands only the columns listed in *Expanded Table Column1*.)
-3. **Hour of day.** Add a column `OrderHour = Time.Hour([OrderTime])`. Which hour has the most orders? You'll chart it on Day 4.
+3. **Hour of day.** Add a column `OrderHour = Time.Hour([OrderTime])`. Which hour has the most orders? Lab 2.3 adds this column to the model for good, as `Order Hour`, and Day 4 charts it.
 
 ## What just happened
 
-- A **parameter** decoupled *where* the data lives from *how* it's shaped. That's the single most useful Power Query habit.
-- **Combine Files** turned 30 files into one table by applying one function to each file. The helper queries *are* that function.
-- The data had **silent traps**: nothing errored, but a copy file inflated sales by {{ans:d1_phantom_net}}. Checkpoints with known totals are how professionals catch this. They reconcile the load against a trusted number before anyone builds a chart.
-- You reduced a high-cardinality datetime to two low-cardinality columns. That pays off on Day 2.
+- **A parameter separates *where* the data lives from *how* it's shaped.** Move the files, change one value, and every query follows. It's the most useful Power Query habit there is.
+- **Combine Files runs one recipe on every file.** The helper queries *are* that recipe, so {{ans:d1_monthly_files}} monthly files became one table, and next month's file joins on its own.
+- **The dangerous traps are the silent ones.** Nothing errored, yet a copy file inflated sales by {{ans:d1_phantom_net}}. Checkpoints with known totals catch this before anyone builds a chart.
+- **Splitting the datetime cut cardinality** from {{ans:d1_distinct_datetimes}} values to {{ans:d1_distinct_dates}} plus {{ans:d1_distinct_times}}. Day 2 shows what that saves.
+
+**Next:** [Lab 1.2 · Sorting the beans](lab-1-2.html), which cleans the menu and the loyalty CRM through the same `DataFolder` parameter.

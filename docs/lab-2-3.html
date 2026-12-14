@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 2.3 · The VertiPaq diet · Bean Counters</title>
-<meta name="description" content="Before anyone deletes columns at random, weigh the model. Find out where the memory really goes, count the distinct values that drive it, add the one column Day 4 needs, and decide (with evidence) what stays.">
+<meta name="description" content="Someone wants to drop half the columns. Weigh the model first: find where the memory goes, add the one column Day 4 needs, and cut only with evidence.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 2.3 · The VertiPaq diet · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 2 · Lab 3 of 4</div>
         <h1>Lab 2.3 · The VertiPaq diet</h1>
-        <p class="subtitle">Before anyone deletes columns at random, weigh the model. Find out where the memory really goes, count the distinct values that drive it, add the one column Day 4 needs, and decide (with evidence) what stays.</p>
+        <p class="subtitle">Someone wants to drop half the columns. Weigh the model first: find where the memory goes, add the one column Day 4 needs, and cut only with evidence.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
@@ -182,6 +182,14 @@
 <p class="admonition-title"><span class="ttl">The ticket</span></p>
 <p><em>"Someone said the model is 'too big' and suggested we drop half the columns. I'd rather not find out on Monday which half the store managers needed. Can you tell us where the weight actually is?"</em>
 — Head of Data, Bean Counter Coffee Co.</p>
+</div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day2.pbix</code>, saved at the end of Lab 2.2.</li>
+<li><strong>You need</strong> a loaded model. The checkpoints compare <em>rankings</em>, so it needn't be perfect.</li>
+<li><strong>Behind?</strong> Any model with the seven tables will do, even one fresh from the <em>Catch-up</em> tab in <a href="lab-2-1.html#part-a-pick-your-starting-point-10-min">Lab 2.1, Part A</a>. Don't skip Part C here, though: Day 4 needs <code>Order Hour</code>.</li>
+</ul>
 </div>
 <h2 id="what-youll-build">What you'll build</h2>
 <ul>
@@ -229,10 +237,10 @@
 <p>VertiPaq Analyzer shows the whole cost of each column and its share of the table. It's the tool most professionals reach for first.</p>
 </div>
 <div class="tabbed-block">
-<p>If you have a saved <code>.pbix</code> (from a VM, a classmate, or the instructor), the course's inspector reads the VertiPaq statistics straight from the file, with no Windows needed:</p>
-<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>.venv/bin/python<span class="w"> </span>tools/inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix
+<p>Have a saved <code>.pbix</code> from a VM, a classmate or the instructor? The course's inspector (<code>extras/inspect_pbix.py</code> in the course zip) reads the VertiPaq statistics straight from the file. No Windows needed:</p>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>~/pbix-tools/bin/python<span class="w"> </span>inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix
 </code></pre></div>
-<p>It lists every table's row count and every column's cardinality and size, plus relationships and measures. Add <code>--json</code> for machine-readable output. See <a href="mac.html">Mac test kitchen</a> for setup.</p>
+<p>It lists every table's row count and every column's cardinality and size, plus relationships and measures. Add <code>--json</code> for machine-readable output. The one-time setup is on the <a href="mac.html">Mac test kitchen</a> page, under <em>Self-check a .pbix on your Mac</em>.</p>
 </div>
 </div>
 </div>
@@ -242,11 +250,11 @@
 <ul>
 <li><code>Sales</code> holds almost all of the model. The dimensions are crumbs.</li>
 <li>The heaviest single column is <strong><code>Sales[OrderID]</code></strong>: 247,744 distinct text values, each stored in full in its dictionary.</li>
-<li>High-cardinality columns (<code>OrderTime</code>, <code>Sales[MemberID]</code>, and <code>Members[Email]</code> and <code>Members[FullName]</code>) rank well above columns with hundreds of thousands of <em>rows</em> but few <em>values</em>, like <code>Quantity</code>.</li>
+<li>High-cardinality columns, the ones with many distinct values (<code>OrderTime</code>, <code>Sales[MemberID]</code>, <code>Members[Email]</code>, <code>Members[FullName]</code>), rank well above columns with hundreds of thousands of <em>rows</em> but few <em>values</em>, like <code>Quantity</code>.</li>
 </ul>
 </div>
 <h2 id="part-b-a-cardinality-census-10-min">Part B · A cardinality census (10 min)</h2>
-<p>Cardinality predicts size, so measure it directly.</p>
+<p><em>Cardinality</em> is the number of distinct values in a column. It predicts size, so measure it directly.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> In DAX query view, open a new query tab and run:</li>
 </ul>
@@ -265,7 +273,7 @@
 )</code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B · the census</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Column</th>
@@ -314,7 +322,7 @@
 <td>3</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="hint">
 <summary><span class="ttl">Why does ShipDate say 915 when there are only 914 ship dates?</span></summary>
@@ -333,13 +341,13 @@
 <li class="task-list-item"><input type="checkbox"/> <strong>Add Column → Time → Hour → Hour.</strong> Rename the new column <code>Order Hour</code> (with a space) and check its type is <strong>Whole number</strong>.</li>
 </ul>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Replaced Value&quot;</span>, <span class="tok-s">&quot;Order Hour&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Time.Hour</span>(<span class="tok-col">[OrderTime]</span>), <span class="tok-f">Int64.Type</span>)</code></pre></div>
-<p>(Your previous step name may differ. If you did Lab 1.1's stretch goal and already have <code>OrderHour</code>, just rename it to <code>Order Hour</code>.)</p>
+<p>(Your previous step name may differ. If Lab 1.1's stretch goal already gave you <code>OrderHour</code>, rename it to <code>Order Hour</code> instead.)</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>Close &amp; Apply.</strong> Then add <code>"Order Hour", DISTINCTCOUNT ( Sales[Order Hour] ),</code> to your census query and run it again.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · Order Hour</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -356,16 +364,16 @@
 <td>13 (was 12)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>All 24 hours appear: the cafés open early, and Bean Club Online takes orders around the clock.</p>
 </div>
 <h2 id="part-d-diet-experiments-on-a-copy-10-min">Part D · Diet experiments, on a copy (10 min)</h2>
 <p>You don't cut a production model on instinct. Try each option on a <strong>copy</strong>, measure it, and then decide.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>File → Save as</strong> <code>BeanCounter_DietTest.pbix</code>. Work in this copy until Part E.</li>
-<li class="task-list-item"><input type="checkbox"/> Try one or more of these in Power Query. After each, <strong>Close &amp; Apply</strong>, re-run your Part A size query, and note the change.</li>
+<li class="task-list-item"><input type="checkbox"/> Try one or more of these in Power Query. After each one, <strong>Close &amp; Apply</strong>, re-run your Part A size query and note the change.</li>
 </ul>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Experiment</th>
@@ -390,7 +398,7 @@
 <td>247,744 (same count, cheaper encoding)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.TransformColumns</span>(<span class="tok-id">#&quot;Inserted Hour&quot;</span>, {{<span class="tok-s">&quot;OrderTime&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">#time</span>(<span class="tok-f">Time.Hour</span>(_), <span class="tok-f">Time.Minute</span>(_), <span class="tok-n">0</span>), <span class="tok-k">type</span> time}})</code></pre></div>
 <div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.TransformColumns</span>(<span class="tok-id">#&quot;Rounded Time&quot;</span>, {{<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Number.From</span>(<span class="tok-f">Text.Middle</span>(_, <span class="tok-n">2</span>)), <span class="tok-f">Int64.Type</span>}})</code></pre></div>
 <p>(As always, the step names in these formulas are examples: use the name of the step above yours.)</p>
@@ -398,8 +406,8 @@
 <p class="admonition-title"><span class="ttl">Why does experiment 3 help if the count doesn't change?</span></p>
 <p>A text column always needs a dictionary: every one of the 247,744 receipt numbers stored as a string. A whole-number column in a tight range can use <strong>value encoding</strong>: no dictionary at all, just arithmetic. Same information, different storage. <code>DISTINCTCOUNT</code> works on either.</p>
 </div>
-<p>Now decide. Here's what this course's model keeps, and why. You may reasonably disagree on a real project:</p>
-<table>
+<p>Now decide. Here's what this course's model keeps, and why. On a real project you might reasonably disagree:</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Column</th>
@@ -429,7 +437,7 @@
 <td>Marketing uses it. Who should <em>see</em> it is a security question, covered on Day 5. Don't load personal data nobody needs, though.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Close the test copy <strong>without</strong> applying anything to your real file, and reopen <code>BeanCounter_Day2.pbix</code>. (It already has <code>Order Hour</code> from Part C.)</li>
 </ul>
@@ -454,7 +462,7 @@
 </div>
 <div class="admonition mac">
 <p class="admonition-title"><span class="ttl">On a Mac</span></p>
-<p>No VM? You can still do the thinking. Use the census numbers in Checkpoint B and the inspector output from the instructor's file to fill in the decision table, and argue for one change you'd make that this course didn't.</p>
+<p>No VM? You can still do the thinking. Fill in the decision table from the census in Checkpoint B and the inspector's output on the instructor's file. Then argue for one change you'd make that this course didn't.</p>
 </div>
 <details class="instructor">
 <summary><span class="ttl">Facilitation notes</span></summary>
@@ -472,11 +480,12 @@
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>You <strong>measured before cutting</strong>, and found the weight where cardinality predicted: a near-unique text key and a time with seconds.</li>
-<li><strong>Cardinality, not row count, is the bill.</strong> Columns with a handful of values cost almost nothing, whatever the row count.</li>
-<li>You added a cheap column (<code>Order Hour</code>) that serves a known need, and kept an expensive one (<code>OrderTime</code>) for a stated reason. Diet decisions are trade-offs you can explain.</li>
-<li>The hygiene pass makes the model harder to misuse. That pays off every time someone builds a visual on it.</li>
+<li><strong>Measure before you cut.</strong> The weight sat where cardinality predicted: a near-unique text key and a time with seconds.</li>
+<li><strong>Cardinality, not row count, is the bill.</strong> A column with a handful of values costs almost nothing, however many rows it has.</li>
+<li><strong>Diet decisions are trade-offs you can explain.</strong> You added a cheap column (<code>Order Hour</code>) for a known need, and kept an expensive one (<code>OrderTime</code>) for a stated reason.</li>
+<li><strong>Hygiene makes a model hard to misuse.</strong> That pays off every time someone builds a visual on it.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-2-4.html">Lab 2.4 · Sabotage &amp; swap</a> breaks a copy of this model on purpose, so you learn to read the symptoms.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-2-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 2.2 · Budget meets the weather</div></a>
         <a class="next" href="lab-2-4.html"><div class="dir">Next →</div><div class="ttl">Lab 2.4 · Sabotage &amp; swap</div></a>
@@ -496,6 +505,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

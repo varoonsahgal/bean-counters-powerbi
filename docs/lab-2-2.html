@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 2.2 · Budget meets the weather · Bean Counters</title>
-<meta name="description" content="Two more fact tables join the model, and neither shares Sales&#39; grain. Connect the budget through the dimensions it does share, watch Power BI confidently answer questions the data can&#39;t, and work out why the weather can&#39;t simply be related to the stores.">
+<meta name="description" content="Two more fact tables join the model, and neither matches Sales&#39; grain. Connect them through the dimensions they share, then watch Power BI confidently answer questions the data can&#39;t.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 2.2 · Budget meets the weather · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 2 · Lab 2 of 4</div>
         <h1>Lab 2.2 · Budget meets the weather</h1>
-        <p class="subtitle">Two more fact tables join the model, and neither shares Sales&#39; grain. Connect the budget through the dimensions it does share, watch Power BI confidently answer questions the data can&#39;t, and work out why the weather can&#39;t simply be related to the stores.</p>
+        <p class="subtitle">Two more fact tables join the model, and neither matches Sales&#39; grain. Connect them through the dimensions they share, then watch Power BI confidently answer questions the data can&#39;t.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50 min</span>
@@ -183,6 +183,14 @@
 <p><em>"I need budget vs actual by store and by month, same as the board pack. And Ops keeps telling me hot weather sells iced drinks. Can the model hold both without me getting two different answers to the same question?"</em>
 — Finance Business Partner</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day2.pbix</code>, saved at the end of Lab 2.1.</li>
+<li><strong>You need</strong> the <code>Date</code> table, the five <code>Sales</code> relationships and the <code>Line Count</code> measure.</li>
+<li><strong>Behind?</strong> Work through <a href="lab-2-1.html">Lab 2.1</a> Parts A, C, D and F first (tables, Date table, relationships, <code>Line Count</code>). Parts B and E can wait until tonight.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <ul>
 <li>Three relationships that let <code>Stores</code>, <code>Date</code> and <code>Products</code> filter <code>Budget</code>, including a deliberate <strong>many-to-many</strong> on Category</li>
@@ -191,8 +199,8 @@
 </ul>
 <p><strong>Skills:</strong> reading grain · many-to-many relationships · cross-filter direction · conformed dimensions · the repeating-number symptom · default summarization</p>
 <h2 id="part-a-read-the-grain-first-5-min">Part A · Read the grain first (5 min)</h2>
-<p>Before touching Model view, answer three questions about each new table. Use <strong>Table view</strong> and the column profile.</p>
-<table>
+<p>Before touching Model view, answer three questions about each new table. <em>Grain</em> means what one row represents. Look at the rows in <strong>Table view</strong>.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -217,10 +225,21 @@
 <td><code>Date</code> (Date). City is in <code>Stores</code>, <em>not unique there</em></td>
 </tr>
 </tbody>
-</table>
+</table></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Prove it. Open <strong>DAX query view</strong> (the fourth icon down the left edge), paste this and click <strong>Run</strong>:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-f">ROW</span> (
+    <span class="tok-s">&quot;Budget rows&quot;</span>, <span class="tok-f">COUNTROWS</span> ( Budget ),
+    <span class="tok-s">&quot;Store × category × month&quot;</span>, <span class="tok-f">COUNTROWS</span> ( <span class="tok-f">SUMMARIZE</span> ( Budget, <span class="tok-t">Budget</span><span class="tok-col">[StoreID]</span>, <span class="tok-t">Budget</span><span class="tok-col">[Category]</span>, <span class="tok-t">Budget</span><span class="tok-col">[MonthStart]</span> ) ),
+    <span class="tok-s">&quot;Weather rows&quot;</span>, <span class="tok-f">COUNTROWS</span> ( Weather ),
+    <span class="tok-s">&quot;Weather cities&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Weather</span><span class="tok-col">[City]</span> ),
+    <span class="tok-s">&quot;Store cities&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> )
+)</code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · grain proven</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -245,8 +264,8 @@
 <td>8 / 8</td>
 </tr>
 </tbody>
-</table>
-<p>The first two numbers match, so no two budget rows describe the same store, category and month. That's what <em>grain</em> means in practice.</p>
+</table></div>
+<p>The first two numbers match, so no two budget rows describe the same store, category and month. That's grain in practice.</p>
 </div>
 <h2 id="part-b-connect-the-budget-15-min">Part B · Connect the budget (15 min)</h2>
 <ul class="task-list">
@@ -255,12 +274,12 @@
 </ul>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">A month-level fact on a daily calendar?</span></p>
-<p><code>MonthStart</code> is always the <strong>1<sup>st</sup></strong> of the month, so each budget row attaches to one real day in <code>Date</code>. Filter <code>Date</code> to <em>July 2025</em> (any day, week, month or quarter that includes the 1<sup>st</sup>) and the budget arrives. It only goes wrong at grains finer than a month. You'll see exactly how in Part C.</p>
+<p><code>MonthStart</code> is always the <strong>1<sup>st</sup></strong> of the month, so each budget row attaches to one real day in <code>Date</code>. Filter <code>Date</code> to July 2025, or any period that contains 1 July, and the budget arrives. Pick 2–31 July and it vanishes. So budget works at month level and above, and goes wrong at anything finer. Part C shows how.</p>
 </div>
 <ul class="task-list">
 <li class="task-list-item">
-<p><input type="checkbox"/> Drag <code>Budget[Category]</code> onto <code>Products[Category]</code>. Desktop warns that <strong>neither column has unique values</strong> and proposes <strong>Many to many</strong>. That's correct here. Read the warning, then set:</p>
-<table>
+<p><input type="checkbox"/> Drag <code>Budget[Category]</code> onto <code>Products[Category]</code>. Desktop warns that <strong>neither column has unique values</strong> and proposes <strong>Many to many</strong>: each category matches many rows on both sides. That's correct here. Read the warning, then set:</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Property</th>
@@ -281,7 +300,7 @@
 <td>✅</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </li>
 </ul>
 <div class="admonition pitfall">
@@ -294,7 +313,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B · budget by year and category</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Fiscal Year</th>
@@ -319,8 +338,8 @@
 <td>$2,682,200</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Category</th>
@@ -349,17 +368,17 @@
 <td>$289,600</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <h2 id="part-c-four-traps-10-min">Part C · Four traps (10 min)</h2>
 <p>The model is right. Now see how easily a report author can still get a wrong answer. Build each visual, look at it, then delete it.</p>
 <h3 id="trap-1-budget-by-product">Trap 1 · Budget by product</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Change the Category table's rows from <code>Products[Category]</code> to <code>Products[ProductName]</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> In the table visual from Part B, swap <code>Products[Category]</code> for <code>Products[ProductName]</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C1 · the confident wrong answer</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Row</th>
@@ -384,17 +403,17 @@
 <td>$2,682,200</td>
 </tr>
 </tbody>
-</table>
-<p>Every product shows <strong>its whole category's budget</strong>, because the filter on <code>ProductName</code> reaches <code>Budget</code> only as "the category this product belongs to". The rows add up to about 10.0× the real budget, while the Total row, calculated separately, is right. Nobody sets a budget for the latte. The data can't answer the question, and Power BI answers it anyway.</p>
+</table></div>
+<p>Every product shows <strong>its whole category's budget</strong>. The filter on <code>ProductName</code> reaches <code>Budget</code> only as "the category this product belongs to". The rows add up to about 10.0× the real budget, while the Total row, calculated separately, is right. Nobody sets a budget for the latte. The data can't answer the question, and Power BI answers it anyway.</p>
 </div>
-<p>The fix is a measure that returns BLANK when a product is in scope (Day 3's <code>Budget Amount</code> uses <code>ISINSCOPE</code> for exactly this). The model can't stop people asking. The measure can refuse to answer.</p>
+<p>The fix is a measure that returns BLANK when a product is in scope: Day 3's <code>Budget Amount</code> does this with <code>ISINSCOPE</code>. The model can't stop people asking, but a measure can refuse to answer.</p>
 <h3 id="trap-2-budget-by-weekday">Trap 2 · Budget by weekday</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Make a table of <code>Date[Weekday]</code> and <code>BudgetAmount</code>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C2 · nonsense, precisely</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Weekday</th>
@@ -411,21 +430,21 @@
 <td>$271,000</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Each month's budget sits on the 1<sup>st</sup>, so this chart only tells you which weekdays happened to be the 1<sup>st</sup> of a month between 2024 and 2026. Same trap with <code>Date[Date]</code>: 1 July 2025 shows $100,400 and the other 30 days of July show nothing. <strong>Compare budget only at month, quarter or year.</strong></p>
 </div>
 <h3 id="trap-3-budget-by-member-tier">Trap 3 · Budget by member tier</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Make a table of <code>Members[Tier]</code> and <code>BudgetAmount</code>.</li>
 </ul>
-<p>Every row, Bean, Gold, Guest and Reserve, shows $2,682,200. That's <strong>the repeating number</strong>: there's no path from <code>Members</code> to <code>Budget</code>, so the tier can't filter it, and each row shows the grand total. When you see the same value on every row, look for a missing relationship.</p>
+<p>Every row (Bean, Gold, Guest and Reserve) shows $2,682,200. That's <strong>the repeating number</strong>. There's no path from <code>Members</code> to <code>Budget</code>, so the tier can't filter it, and each row shows the grand total. When you see the same value on every row, look for a missing relationship.</p>
 <h3 id="trap-4-the-kiosk-that-kept-its-budget">Trap 4 · The kiosk that kept its budget</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Make a matrix: rows <code>Stores[StoreName]</code>, columns <code>Date[Year Month]</code>, values <code>BudgetAmount</code> and <code>Line Count</code>. Filter the visual to <code>Year Month</code> 2025-09 to 2025-12, and find <em>The Loop Kiosk</em>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C4 · ghost budget</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -450,13 +469,13 @@
 <td>(blank)</td>
 </tr>
 </tbody>
-</table>
-<p>Finance's plan didn't get the memo: $8,300 of budget for a store with no doors. This isn't a modeling error. The model faithfully shows that the plan and reality disagree. It <em>will</em> show up as a variance on Day 3, and a good report explains it rather than hiding it.</p>
+</table></div>
+<p>Finance's plan didn't get the memo: $8,300 of budget for a store with no doors. This isn't a modeling error. The model faithfully shows that the plan and reality disagree. It <em>will</em> show up as a variance on Day 3, and a good report explains it instead of hiding it.</p>
 </div>
 <h2 id="part-d-the-weather-problem-15-min">Part D · The weather problem (15 min)</h2>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Drag <code>Weather[Date]</code> onto <code>Date[Date]</code>: Many to one, Single, active.</li>
-<li class="task-list-item"><input type="checkbox"/> Make a table of <code>Weather[City]</code> and <code>HighTempF</code>. Look at the numbers. Power BI <strong>summed</strong> the daily highs.</li>
+<li class="task-list-item"><input type="checkbox"/> Make a table of <code>Weather[City]</code> and <code>HighTempF</code>. Look at the numbers: Power BI <strong>summed</strong> the daily highs.</li>
 </ul>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Sum of temperature</span></p>
@@ -468,7 +487,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · whose weather?</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Visual</th>
@@ -498,16 +517,16 @@
 <td>65.6</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The second table is the repeating number again: <code>Stores</code> can't filter <code>Weather</code>.</p>
 </div>
-<p>So why not just drag <code>Stores[City]</code> onto <code>Weather[City]</code>?</p>
+<p>So why not drag <code>Stores[City]</code> onto <code>Weather[City]</code>?</p>
 <ul>
 <li><strong>City repeats on both sides.</strong> 5 of the 8 cities have more than one store, and Seattle has 3. Weather repeats each city every day. It would be another many-to-many.</li>
 <li><strong>The online store has an address, not a climate.</strong> <code>Bean Club Online</code> is registered in Seattle. A relationship would hand it Seattle's weather, and every "temperature vs sales" chart would include online orders shipped across the country.</li>
 <li><strong>It invites ambiguity.</strong> One careless switch to <em>Both</em> and <code>Date</code> reaches <code>Sales</code> through <code>Weather</code> and <code>Stores</code> as well as directly.</li>
 </ul>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -532,7 +551,7 @@
 <td><strong>What this course does.</strong> The logic lives in one visible measure, and the measure can exclude the online store</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Leave <code>Weather</code> related to <code>Date</code> only.</li>
 </ul>
@@ -540,7 +559,7 @@
 <ul class="task-list">
 <li class="task-list-item">
 <p><input type="checkbox"/> Hide the fact-side columns that dimensions now supply:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Table</th>
@@ -557,7 +576,7 @@
 <td><code>Date</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Leave <code>Weather[City]</code> visible: it's the honest way to slice weather on its own.</p>
 </li>
 <li class="task-list-item">
@@ -566,7 +585,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint E · the finished star</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Check</th>
@@ -595,7 +614,7 @@
 <td>still unrelated (it joins <code>Stores</code> on Day 5, for security)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="instructor">
 <summary><span class="ttl">Facilitation notes</span></summary>
@@ -610,7 +629,7 @@
 <li>
 <p><strong>A Cities bridge.</strong> <strong>Modeling → New table</strong>:</p>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Cities <span class="tok-op">=</span> <span class="tok-f">DISTINCT</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> )</code></pre></div>
-<p>Relate <code>Cities[City]</code> → <code>Stores[City]</code> and <code>Cities[City]</code> → <code>Weather[City]</code> (both one-to-many, single). Slice by <code>Cities[City]</code>: both sales and weather respond. Now slice by <code>Stores[StoreName]</code>: weather doesn't, because filters flow <em>down</em> from Cities, not up from Stores. That's precisely why Day 3 reaches for <code>TREATAS</code>. Delete the bridge when you're done, so your model matches tomorrow's.</p>
+<p>Relate <code>Cities[City]</code> → <code>Stores[City]</code> and <code>Cities[City]</code> → <code>Weather[City]</code> (both one-to-many, single). Slice by <code>Cities[City]</code>: both sales and weather respond. Now slice by <code>Stores[StoreName]</code>: weather doesn't, because filters flow <em>down</em> from Cities, not up from Stores. That's why Day 3 reaches for <code>TREATAS</code>. Delete the bridge when you're done, so your model matches tomorrow's.</p>
 </li>
 <li>
 <p><strong>Kill the many-to-many.</strong> Do the same for Category, related one-to-many to both <code>Products[Category]</code> and <code>Budget[Category]</code>:</p>
@@ -627,11 +646,12 @@
 </details>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>You connected two facts at <strong>coarser grains</strong> through the dimensions they share. Budget vs actual now works at store, category and month, and nowhere finer.</li>
-<li>A <strong>many-to-many</strong> relationship is a tool, not a mistake, when neither side is unique. Keeping it single-direction kept the model unambiguous.</li>
-<li>You met the symptoms you'll diagnose for the rest of your career: the <strong>repeating number</strong> (no path), the <strong>confident wrong answer</strong> (a question below the fact's grain) and the <strong>meaningless sum</strong> (default summarization).</li>
-<li>You chose <em>not</em> to create a relationship, for a reason you can explain. That's modeling too.</li>
+<li><strong>Coarser facts meet through shared dimensions.</strong> Budget vs actual now works by store, category and month, and nowhere finer.</li>
+<li><strong>Many-to-many is a tool, not a mistake,</strong> when neither side is unique. Keeping it single-direction kept the model unambiguous.</li>
+<li><strong>Three symptoms to know on sight:</strong> the <em>repeating number</em> (no path), the <em>confident wrong answer</em> (a question below the fact's grain) and the <em>meaningless sum</em> (default summarization). You'll diagnose them for the rest of your career.</li>
+<li><strong>Not relating is a decision too.</strong> Weather stays off <code>Stores</code>, for reasons you can explain.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-2-3.html">Lab 2.3 · The VertiPaq diet</a> weighs the model you've just finished and decides what it can lose.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-2-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 2.1 · Laying out the star</div></a>
         <a class="next" href="lab-2-3.html"><div class="dir">Next →</div><div class="ttl">Lab 2.3 · The VertiPaq diet</div></a>
@@ -651,6 +671,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

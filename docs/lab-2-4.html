@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 2.4 · Sabotage &amp; swap · Bean Counters</title>
-<meta name="description" content="Every model breaks eventually: an upstream file changes, a colleague tidies up, or you click the wrong thing at six in the evening. Build an instrument panel, quietly break three things in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone.">
+<meta name="description" content="Every model breaks eventually. Build an instrument panel, hide three faults in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 2.4 · Sabotage &amp; swap · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 2 · Lab 4 of 4</div>
         <h1>Lab 2.4 · Sabotage &amp; swap</h1>
-        <p class="subtitle">Every model breaks eventually: an upstream file changes, a colleague tidies up, or you click the wrong thing at six in the evening. Build an instrument panel, quietly break three things in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone.</p>
+        <p class="subtitle">Every model breaks eventually. Build an instrument panel, hide three faults in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
@@ -183,6 +183,15 @@
 <p><em>"The sales report looked fine yesterday. This morning half of it is (Blank), the months are in a strange order, and the member count changes when I pick a store. Nobody admits to touching anything."</em>
 — every BI team's inbox, eventually</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day2.pbix</code>, saved at the end of Lab 2.3.</li>
+<li><strong>You need</strong> a partner, plus the star from Labs 2.1 and 2.2: the <code>Date</code> table, the <code>Sales</code> and <code>Budget</code> relationships, and <code>Line Count</code>.</li>
+<li><strong>Behind?</strong> Finish <a href="lab-2-1.html">Lab 2.1</a> and <a href="lab-2-2.html#part-b-connect-the-budget-15-min">Lab 2.2, Part B</a> first. Working alone? Cover every casebook column except <em>What the instruments showed</em>, and diagnose each row on paper.</li>
+<li><strong>Save as</strong> <code>BeanCounter_Sabotage.pbix</code>. Part A does this, and your real file stays untouched.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <ul>
 <li>An <strong>instrument panel</strong>: one report page whose numbers you know by heart, so any change jumps out</li>
@@ -192,10 +201,10 @@
 <p><strong>Skills:</strong> reading symptoms · relationship properties · sort by column · default summarization · referential integrity · Power Query applied steps · systematic debugging</p>
 <h2 id="how-it-works">How it works</h2>
 <ol>
-<li>Work in pairs. Each of you breaks <strong>your own copy</strong>, then you swap.</li>
+<li>Work in pairs. Each of you breaks <strong>your own copy</strong>, then you swap laptops.</li>
 <li>Pick <strong>three</strong> cards from the menu in Part B. Don't tell your partner which. Cards 1 and 5 can't be combined.</li>
 <li>Your partner gets <strong>15 minutes</strong> to find and fix all three, using only what the model shows them.</li>
-<li>Then you swap roles in the debrief, and open the casebook together.</li>
+<li>Swap back for the debrief: each detective explains what they found, and you open the casebook together.</li>
 </ol>
 <div class="admonition warning">
 <p class="admonition-title"><span class="ttl">Copies only</span></p>
@@ -206,7 +215,7 @@
 <li class="task-list-item"><input type="checkbox"/> <strong>File → Save as</strong> <code>BeanCounter_Sabotage.pbix</code>.</li>
 <li class="task-list-item"><input type="checkbox"/> Add a new report page named <code>Instruments</code>, and build these six visuals. Keep them small. They're gauges, not a dashboard.</li>
 </ul>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -246,10 +255,10 @@
 <td><code>Date[Date]</code>, <code>BudgetAmount</code>, with a visual-level filter <code>Date[Year Month]</code> = <code>2025-07</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · baseline readings</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Instrument</th>
@@ -286,11 +295,11 @@
 <td>one row, 2025-07-01 / $100,400</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Write these on paper. The detective gets the same list.</p>
 </div>
-<h2 id="part-b-the-sabotage-menu-5-min">Part B · The sabotage menu (5 min)</h2>
-<p>Pick three. Apply them, then <strong>Close &amp; Apply</strong> or <strong>Refresh</strong> as needed, close any dialogs, and leave the file on the <code>Instruments</code> page. Write your three card numbers on a piece of paper and turn it over.</p>
+<h2 id="part-b-the-sabotage-menu-10-min">Part B · The sabotage menu (10 min)</h2>
+<p>Pick three cards and apply them. Use <strong>Close &amp; Apply</strong> or <strong>Refresh</strong> where a card changes Power Query, close any dialogs, and leave the file open on the <code>Instruments</code> page. Write your three card numbers on paper and turn it over.</p>
 <details class="example">
 <summary><span class="ttl">Card 1 · The ship has sailed</span></summary>
 <p><strong>Modeling → Manage relationships.</strong> Untick <strong>Active</strong> on <code>Sales[OrderDate]</code> → <code>Date[Date]</code>, then tick <strong>Active</strong> on <code>Sales[ShipDate]</code> → <code>Date[Date]</code>. Close.</p>
@@ -340,7 +349,7 @@
 <li class="task-list-item"><input type="checkbox"/> <strong>4 · Inspect.</strong> Go to the place the rule points to, and find the change.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>5 · Fix and verify.</strong> Undo the change, then re-check <em>every</em> instrument against the baseline, not just the one you were looking at.</li>
 </ul>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Symptom</th>
@@ -381,7 +390,7 @@
 <td>Not every change has a symptom <em>yet</em>. Check the model settings anyway.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <details class="hint">
 <summary><span class="ttl">Stuck after ten minutes? Buy a hint.</span></summary>
 <p>Ask the saboteur for the <strong>area</strong> of one card, not the card itself: <em>relationships</em>, <em>Power Query</em>, or <em>column/table settings</em>.</p>
@@ -390,7 +399,7 @@
 <p>Swap back. For each card that was played in your pair, the detective explains the symptom and the fix; the saboteur confirms. Then open the casebook.</p>
 <details class="solution">
 <summary><span class="ttl">The casebook: open after you've tried</span></summary>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Card</th>
@@ -465,7 +474,7 @@
 <td>Monthly or weekly facts joined at a grain that looks right in a monthly visual and lies in a daily one</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </details>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · back to baseline</span></p>
@@ -507,10 +516,12 @@
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>You learned to <strong>read symptoms before hunting causes</strong>. A (Blank) row, a repeating number, a wrong order and a suddenly enormous number each point at a different part of the model.</li>
-<li>Most model failures are <strong>silent</strong>: the numbers change and nothing errors. Known baselines, checked deliberately, are how professionals catch them.</li>
-<li>You've now built, extended, slimmed and repaired a model. Tomorrow you'll teach it to calculate.</li>
+<li><strong>Read symptoms before hunting causes.</strong> A (Blank) row, a repeating number, a wrong sort order and a suddenly enormous number each point at a different part of the model.</li>
+<li><strong>Most model failures are silent.</strong> The numbers change and nothing errors. Known baselines, checked deliberately, are how professionals catch them.</li>
+<li><strong>A protocol beats a hunch.</strong> Refresh, read, classify, inspect, then fix and re-check everything. Jumping straight to the fix is where debugging time goes to die.</li>
+<li><strong>You've built, extended, slimmed and repaired a model.</strong> Tomorrow you teach it to calculate.</li>
 </ul>
+<p><strong>Next:</strong> <a href="day3.html">Day 3 · The Grind</a>, where DAX turns this model into the numbers the business asks for.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-2-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 2.3 · The VertiPaq diet</div></a>
         <a class="next" href="day3.html"><div class="dir">Next →</div><div class="ttl">Day 3 · The Grind</div></a>
@@ -519,7 +530,7 @@
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#how-it-works" class="lvl2">How it works</a><a href="#part-a-build-the-instrument-panel-10-min" class="lvl2">Part A · Build the instrument panel (10 min)</a><a href="#part-b-the-sabotage-menu-5-min" class="lvl2">Part B · The sabotage menu (5 min)</a><a href="#part-c-swap-and-investigate-15-min" class="lvl2">Part C · Swap and investigate (15 min)</a><a href="#part-d-debrief-10-min" class="lvl2">Part D · Debrief (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#how-it-works" class="lvl2">How it works</a><a href="#part-a-build-the-instrument-panel-10-min" class="lvl2">Part A · Build the instrument panel (10 min)</a><a href="#part-b-the-sabotage-menu-10-min" class="lvl2">Part B · The sabotage menu (10 min)</a><a href="#part-c-swap-and-investigate-15-min" class="lvl2">Part C · Swap and investigate (15 min)</a><a href="#part-d-debrief-10-min" class="lvl2">Part D · Debrief (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -530,6 +541,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

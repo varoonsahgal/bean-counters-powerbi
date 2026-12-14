@@ -3,7 +3,7 @@ title: "Lab 2.1 · Laying out the star"
 nav: Laying out the star
 tag: "2.1"
 kicker: "Day 2 · Lab 1 of 4"
-subtitle: "Seven clean tables are sitting in a model that doesn't know they're related. Give it a proper fiscal Date table, five relationships that filter the right way, sensible sort orders and hierarchies, and a tidy home for measures."
+subtitle: "Seven clean tables sit in a model that doesn't know they're related. Give it a fiscal Date table, five relationships, sort orders, hierarchies and a home for measures."
 duration: 75 min
 level: Core
 tools: Power BI Desktop · Model view · DAX
@@ -14,6 +14,11 @@ lab: true
 !!! story "The ticket"
     *"Every time someone asks a question that crosses stores, products and time, we build another flat export. Finance runs a July-to-June year and nobody's spreadsheet agrees on which quarter is Q1. Can we have one model that answers all of it?"*
     — Head of Finance, Bean Counter Coffee Co.
+
+!!! before "Before you start"
+    - **Open** `BeanCounter_Day1.pbix`, saved at the end of Lab 1.3, with its seven tables loaded.
+    - **Behind?** No Day 1 file, or a broken one? The *Catch-up* tab in [Part A](#part-a-pick-your-starting-point-10-min) loads the same seven tables from the `clean` folder in about ten minutes.
+    - **Save as** `BeanCounter_Day2.pbix`. Part A does this first, so your Day 1 file stays as it was.
 
 ## What you'll build
 
@@ -30,7 +35,7 @@ lab: true
 
     - [ ] Open `BeanCounter_Day1.pbix` and immediately **File → Save as** `BeanCounter_Day2.pbix`.
     - [ ] Check **Table view**: you should have the seven tables from Lab 1.3's last checkpoint, and nothing else.
-    - [ ] If you didn't do Lab 1.2's first stretch goal, add a full name now. **Transform data** → select `Members` → **Add Column → Custom Column**, name `FullName`, formula `[FirstName] & " " & [LastName]`, then set the type to *Text*:
+    - [ ] If you skipped Lab 1.2's first stretch goal, add a full name now (Day 4's tooltips use it). **Transform data** → select `Members` → **Add Column → Custom Column**, name `FullName`, formula `[FirstName] & " " & [LastName]`, then set the type to *Text*:
 
     ```m
     = Table.AddColumn(WithGuest, "FullName", each [FirstName] & " " & [LastName], type text)
@@ -44,7 +49,8 @@ lab: true
 
     - [ ] Start a blank report and save it as `C:\BeanCounter\BeanCounter_Day2.pbix`.
     - [ ] **Transform data → Manage Parameters → New Parameter**: name `DataFolder`, type *Text*, current value `C:\BeanCounter\clean\` (with the trailing backslash).
-    - [ ] For each file in the clean folder, **New Source → Text/CSV**, switch the Source path to `DataFolder & "<file>.csv"`, and name the query after the table: `Sales`, `Products`, `Stores`, `Members`, `Budget`, `Weather`, `RegionManagers`.
+    - [ ] Load each file in the clean folder with **New Source → Text/CSV**. In each query's **Source** step, swap the typed path for `DataFolder & "<file>.csv"`.
+    - [ ] Name each query after its table: `Sales`, `Products`, `Stores`, `Members`, `Budget`, `Weather`, `RegionManagers`.
     - [ ] Power Query's automatic types are close. Fix these:
 
         | Table | Column | Type |
@@ -116,7 +122,7 @@ lab: true
 - [ ] Do the same under **Global → Data Load** so future files start clean.
 
 !!! why "What did that just delete?"
-    Until now, Power BI kept a hidden calendar table behind each of the model's {{ans:d2_autodate_tables}} date columns: {{ans:d2_autodate_rows}} rows that you couldn't see, couldn't reuse and couldn't give a fiscal year. In a few minutes you'll replace all of them with one `Date` table you control. (Even after today's relationships, {{ans:d2_autodate_tables_after}} columns, such as `Stores[OpenDate]`, would still get one if the setting stayed on.)
+    Until now, Power BI kept a hidden calendar table behind each of the model's {{ans:d2_autodate_tables}} date columns. Together they held {{ans:d2_autodate_rows}} rows you couldn't see, reuse or give a fiscal year. In a few minutes you'll replace them all with one `Date` table you control. (Even after today's relationships, {{ans:d2_autodate_tables_after}} columns, such as `Stores[OpenDate]`, would still get one if the setting stayed on.)
 
 ## Part C · Build the Date table (15 min)
 
@@ -191,7 +197,7 @@ Read it from the inside out. `CALENDAR` makes one column called `Date` with ever
 
 - [ ] Switch to **Model view** (third icon down the left edge). Drag the tables into a rough star: `Sales` in the middle, dimensions around it, `Budget` and `Weather` off to one side for now.
 - [ ] Power BI may already have **autodetected** some relationships from matching column names. Open **Modeling → Manage relationships** and compare with the table below. Delete anything that isn't on it (for example `Budget` or `Weather` links; those are Lab 2.2's job).
-- [ ] Create each missing relationship by dragging the column in `Sales` onto the matching column in the dimension, or with **Manage relationships → New**:
+- [ ] Create each missing relationship, working down the table in order. Drag the column in `Sales` onto the matching column in the dimension, or use **Manage relationships → New**. *Cardinality* says how many rows can match on each side (many sales lines to one product). *Cross-filter direction* says which way filters travel.
 
     | From (many side) | To (one side) | Cardinality | Cross-filter direction | Active |
     |---|---|---|---|---|
@@ -201,7 +207,7 @@ Read it from the inside out. `CALENDAR` makes one column called `Date` with ever
     | `Sales[OrderDate]` | `Date[Date]` | Many to one (\*:1) | Single | ✅ |
     | `Sales[ShipDate]` | `Date[Date]` | Many to one (\*:1) | Single | ❌ inactive |
 
-- [ ] Create the `OrderDate` relationship **before** the `ShipDate` one. When you drag `ShipDate` onto `Date[Date]`, Desktop creates it as **inactive** (a dashed line) automatically, because an active route from Date to Sales already exists.
+- [ ] Check that the `ShipDate` line is **dashed** (inactive). The order mattered: `OrderDate` already gives Date an active route to Sales, so Desktop makes the second date relationship inactive automatically.
 - [ ] Click each line in turn. The properties show the two columns, the cardinality (1 and \* at the ends) and an arrow showing which way filters flow. Every arrow should point **into** `Sales`.
 
 !!! check "Checkpoint D · five lines, one dashed"
@@ -212,6 +218,8 @@ Read it from the inside out. `CALENDAR` makes one column called `Date` with ever
     | Any cross-filter set to *Both* | none |
 
     Prefer proof to eyeballing? Open **DAX query view**, run `EVALUATE INFO.VIEW.RELATIONSHIPS ()`, and count the rows. You'll use DAX query view properly tomorrow.
+
+    Solid where you expected dashed, or the other way round? See [Troubleshooting: the dashed line](troubleshooting.html#ambiguous).
 
 ??? hint "Desktop says the relationship can't be created because a column has duplicate values"
     The column you dragged *to* (the one side) must be unique. If `Members[MemberID]` complains, the GUEST row was added twice, or the keep-latest de-duplication in Lab 1.2 didn't run. Check the row count against Checkpoint A.
@@ -249,9 +257,9 @@ Read it from the inside out. `CALENDAR` makes one column called `Date` with ever
 
 - [ ] Select `Date[Year]` → **Column tools → Summarization → Don't summarize**. Do the same for `Sales[OrderLine]`.
 
-You'll do a full hygiene pass in Lab 2.3. These two matter now because they'll otherwise be summed the moment you drag them into a visual.
+Lab 2.3 does the full hygiene pass. These two matter now: otherwise they're summed the moment you drag them into a visual.
 
-## Part F · A home for measures (10 min)
+## Part F · A home for measures (15 min)
 
 - [ ] **Home → Enter data**. Name the table `_Measures`, leave the single empty column alone, and click **Load**.
 - [ ] Select `_Measures` in the Data pane → **New measure**, and enter:
@@ -264,7 +272,7 @@ Line Count = COUNTROWS ( Sales )
 - [ ] Right-click `_Measures[Column1]` → **Delete from model**. The table's icon changes to a calculator and it moves to the top of the Data pane.
 
 !!! tip "Why `Line Count` and not `Net Sales`?"
-    Tomorrow you'll build the real menu of measures (Net Sales, Orders, Avg Ticket…) and test each against known answers. Today you only need something that counts rows so you can prove the relationships work. A line count is the simplest measure there is.
+    Tomorrow you build the real menu of measures (Net Sales, Orders, Avg Ticket…) and test each against known answers. Today you need only something that counts rows, to prove the relationships work. A line count is the simplest measure there is.
 
 - [ ] In **Report view**, build three small visuals to test every relationship:
     1. A **matrix**: rows `Date[Fiscal Year]`, values `Line Count`.
@@ -316,7 +324,9 @@ Line Count = COUNTROWS ( Sales )
 
 ## What just happened
 
-- You stated the range of time the model covers, once, in a table you control, and turned off the hidden calendars Power BI was building behind your back.
-- Five relationships turned seven separate tables into a star. Filters now flow from each dimension into `Sales`, and only one way.
-- A dashed line is a deliberate choice: `ShipDate` is available to measures without confusing every visual.
-- Sorting, hiding and hierarchies are small acts of kindness to whoever builds reports on this model, which tomorrow is you.
+- **One calendar, under your control.** You stated the dates the model covers once, in a marked `Date` table with fiscal columns, and switched off the hidden calendars Power BI was building behind your back.
+- **A star.** Five relationships turned seven separate tables into a star. Filters flow from each dimension into `Sales`, and only one way.
+- **A deliberate dashed line.** `ShipDate` waits for the measures that need it, without confusing every visual.
+- **Small kindnesses add up.** Sort orders, hidden plumbing and hierarchies make the model easy to use correctly. Tomorrow, the person building reports on it is you.
+
+**Next:** [Lab 2.2 · Budget meets the weather](lab-2-2.html) connects two more fact tables to the star you just built.

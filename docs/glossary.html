@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -168,110 +168,122 @@
         
       </div>
       
-      <p class="glossary-nav"><a href="#a">A</a> · <a href="#b">B</a> · <a href="#c">C</a> · <a href="#d">D</a> · <a href="#e">E</a> · <a href="#f">F</a> · <a href="#g">G</a> · <a href="#h">H</a> · <a href="#i">I</a> · <a href="#l">L</a> · <a href="#m">M</a> · <a href="#o">O</a> · <a href="#p">P</a> · <a href="#q">Q</a> · <a href="#r">R</a> · <a href="#s">S</a> · <a href="#t">T</a> · <a href="#u">U</a> · <a href="#v">V</a> · <a href="#w">W</a> · <a href="#y">Y</a></p>
+      <p class="glossary-nav"><a href="#a">A</a> · <a href="#b">B</a> · <a href="#c">C</a> · <a href="#d">D</a> · <a href="#e">E</a> · <a href="#f">F</a> · <a href="#g">G</a> · <a href="#h">H</a> · <a href="#i">I</a> · <a href="#k">K</a> · <a href="#l">L</a> · <a href="#m">M</a> · <a href="#o">O</a> · <a href="#p">P</a> · <a href="#q">Q</a> · <a href="#r">R</a> · <a href="#s">S</a> · <a href="#t">T</a> · <a href="#u">U</a> · <a href="#v">V</a> · <a href="#w">W</a> · <a href="#y">Y</a></p>
 
 <h2 id="a">A</h2>
 <dl>
 <dt>Advanced Editor</dt>
-<dd>The Power Query window that shows a whole query as M code (<strong>Home → Advanced Editor</strong>). The place to fix a hard-coded path or read what the buttons wrote. <a href="day1.html#power-query-the-shaping-engine">Day 1</a></dd>
+<dd>The Power Query window that shows a whole query as M code (<strong>Home → Advanced Editor</strong>). Use it to fix a hard-coded path or read what the buttons wrote. <a href="day1.html#power-query-the-shaping-engine">Day 1</a></dd>
+<dt>Alt text</dt>
+<dd>A short description of a visual that screen readers read aloud. It can come from a measure, so it stays current. <a href="lab-4-4.html">Lab 4.4</a></dd>
 <dt>Append</dt>
 <dd>Stacking tables with the same columns on top of each other, like SQL <code>UNION ALL</code>. <em>Combine Files</em> is an append over a folder. <a href="lab-1-1.html">Lab 1.1</a></dd>
 <dt>App</dt>
-<dd>A packaged, versioned bundle of reports and dashboards published from a workspace to an audience. The front door for most report consumers. <a href="day5.html">Day 5</a>, <a href="lab-5-2.html">Lab 5.2</a></dd>
+<dd>A packaged, versioned bundle of reports and dashboards, published from a workspace to an audience. The front door for most report consumers. <a href="day5.html">Day 5</a>, <a href="lab-5-2.html">Lab 5.2</a></dd>
 <dt>Applied steps</dt>
-<dd>The list of recorded transformations in a Power Query query. Each step is one M expression. Click a step to see the data as of that step. <a href="lab-1-1.html">Lab 1.1</a></dd>
+<dd>The list of recorded transformations in a Power Query query. Each step is one M expression. Click a step to see the data at that point. <a href="lab-1-1.html">Lab 1.1</a></dd>
 <dt>Audience</dt>
 <dd>A group of people inside an app who see a chosen subset of its content. One app can serve finance and store managers differently. <a href="lab-5-2.html">Lab 5.2</a></dd>
 <dt>Auto date/time</dt>
-<dd>A Desktop option that silently builds a hidden date table for every date column. Turn it off and build one proper Date table instead. <a href="lab-2-1.html">Lab 2.1</a>, <a href="troubleshooting.html#auto-date">Troubleshooting</a></dd>
+<dd>A Desktop option that quietly builds a hidden date table for every date column. Turn it off and build one proper Date table instead. <a href="lab-2-1.html">Lab 2.1</a>, <a href="troubleshooting.html#auto-date">Troubleshooting</a></dd>
 </dl>
 <h2 id="b">B</h2>
 <dl>
 <dt>Bidirectional filtering</dt>
-<dd>A relationship whose cross-filter direction is <em>Both</em>, so filters flow from the many side back to the one side too. Occasionally useful, often the cause of ambiguity and slow models. <a href="day2.html">Day 2</a></dd>
+<dd>A relationship that filters both ways, from the many side back to the one side too Occasionally useful; often the cause of ambiguity and slow models. <a href="day2.html">Day 2</a></dd>
 <dt>Blank row</dt>
-<dd>The automatic <em>(Blank)</em> member a dimension gains when fact rows have keys it doesn't contain. A data-quality signal, not decoration. <a href="troubleshooting.html#blank-row">Troubleshooting</a>, <a href="lab-2-4.html">Lab 2.4</a></dd>
+<dd>The <em>(Blank)</em> item a dimension gains when fact rows have keys it doesn't contain. A data-quality signal, not decoration. <a href="troubleshooting.html#blank-row">Troubleshooting</a>, <a href="lab-2-4.html">Lab 2.4</a></dd>
 <dt>Bookmark</dt>
 <dd>A saved state of a report page (filters, slicers, visibility, selection) that a button can restore. The basis of toggles and guided stories. <a href="lab-4-3.html">Lab 4.3</a></dd>
 </dl>
 <h2 id="c">C</h2>
 <dl>
 <dt>CALCULATE</dt>
-<dd>The DAX function that evaluates an expression in a <strong>modified filter context</strong>. Nearly every interesting measure uses it. <a href="lab-3-2.html">Lab 3.2</a>, <a href="ref-dax.html#evaluation-context-in-one-table">DAX cookbook</a></dd>
+<dd>The DAX function that computes an expression under different filters from the ones on screen, by adding, replacing or removing them. Nearly every interesting measure uses it. <a href="lab-3-2.html">Lab 3.2</a>, <a href="ref-dax.html#evaluation-context-in-one-table">DAX cookbook</a></dd>
 <dt>Calculated column</dt>
-<dd>A DAX column computed row by row at refresh time and stored in the model. Prefer Power Query for columns. Use DAX columns when the logic needs the model, such as relationships. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dd>A DAX column computed row by row at refresh time and stored in the model. Prefer Power Query for columns. Use DAX when the logic needs the model, such as relationships. <a href="lab-3-1.html">Lab 3.1</a></dd>
 <dt>Calculated table</dt>
 <dd>A table defined by a DAX expression, such as the <code>CALENDAR</code>-based Date table. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Capacity</dt>
+<dd>Dedicated service computing power that an organisation buys, sized in Fabric F SKUs (F2, F64…). On F64 or larger, Free users can view shared content. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
 <dt>Cardinality</dt>
 <dd>Two meanings. (1) For a <strong>relationship</strong>: one-to-many, one-to-one or many-to-many. (2) For a <strong>column</strong>: how many distinct values it has, which is the main driver of model size. <a href="day2.html">Day 2</a>, <a href="lab-2-3.html">Lab 2.3</a></dd>
+<dt>CodeLens</dt>
+<dd>The small clickable links above a query in DAX query view, such as <strong>Update model: Add new measure</strong>. They save what you tested to the model. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dt>Column profiling</dt>
+<dd>Power Query's column quality, distribution and profile panes (<strong>View</strong> tab). They read the top 1,000 rows unless you switch to the entire data set. <a href="lab-1-1.html">Lab 1.1</a></dd>
 <dt>Composite model</dt>
-<dd>A model that mixes storage modes, for example imported history with a DirectQuery table, or local tables added to a published model. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dd>A model that mixes storage modes, for example imported history plus a DirectQuery table, or local tables added to a published model. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Conditional formatting</dt>
+<dd>Colours, icons or data bars that change with a value, such as red when a store is behind budget. <a href="lab-4-1.html">Lab 4.1</a></dd>
 <dt>Context transition</dt>
-<dd>What happens when <code>CALCULATE</code>, or a measure reference, runs inside a row context: the current row becomes a filter. It's why <code>[Orders]</code> inside <code>FILTER ( VALUES ( Sales[MemberID] ), … )</code> gives a per-member count. <a href="lab-3-2.html">Lab 3.2</a></dd>
+<dd>When the current row becomes a filter, inside <code>CALCULATE</code> or any measure reference. It's why <code>[Orders]</code> inside <code>FILTER ( VALUES ( Sales[MemberID] ), … )</code> counts per member. <a href="lab-3-2.html">Lab 3.2</a></dd>
 <dt>Cross-filter direction</dt>
-<dd>Which way filters flow across a relationship: <em>Single</em> (one side filters many side) or <em>Both</em>. Single is the default and the safe choice. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dd>Which way filters flow across a relationship: <em>Single</em> (the one side filters the many side) or <em>Both</em>. Single is the default and the safe choice. <a href="lab-2-1.html">Lab 2.1</a></dd>
 <dt>Cross-highlight</dt>
-<dd>The default interaction where selecting a data point shades the rest of the other visuals instead of filtering them. Changed with <em>Edit interactions</em>. <a href="troubleshooting.html#highlight">Troubleshooting</a></dd>
+<dd>The default interaction: selecting a data point shades the rest of the other visuals instead of filtering them. Change it with <em>Edit interactions</em>. <a href="troubleshooting.html#highlight">Troubleshooting</a></dd>
 <dt>Custom function (M)</dt>
-<dd>A Power Query query whose body is a function, e.g. <code>(fileName as text) =&gt; …</code>, reused across queries. <a href="ref-m.html#custom-functions">M cheat sheet</a></dd>
+<dd>A Power Query query whose body is a function, such as <code>(fileName as text) =&gt; …</code>, reused across queries. <a href="ref-m.html#custom-functions">M cheat sheet</a></dd>
 </dl>
 <h2 id="d">D</h2>
 <dl>
 <dt>Dashboard</dt>
-<dd>A single canvas of tiles pinned from one or more reports, available only in the service. Different from a report. <a href="day1.html#the-power-bi-landscape">Day 1</a></dd>
+<dd>A single canvas of tiles pinned from one or more reports. It exists only in the service, and it's different from a report. <a href="day1.html#the-power-bi-landscape">Day 1</a></dd>
 <dt>Data gateway</dt>
-<dd>The <em>on-premises data gateway</em>: software on a machine inside your network that lets the service refresh from sources it can't reach directly, like local files or an on-premises SQL Server. <a href="lab-5-2.html">Lab 5.2</a>, <a href="troubleshooting.html#gateway">Troubleshooting</a></dd>
+<dd>The <em>on-premises data gateway</em>: software inside your network that lets the service refresh from sources it can't reach, like local files or an on-premises SQL Server. <a href="lab-5-2.html">Lab 5.2</a>, <a href="troubleshooting.html#gateway">Troubleshooting</a></dd>
 <dt>Dataflow</dt>
 <dd>Power Query that runs in the service and saves its output for many models to reuse. <em>Dataflow Gen2</em> is the Fabric version, which writes to destinations such as a lakehouse. <a href="day5.html">Day 5</a></dd>
 <dt>DAX</dt>
 <dd>Data Analysis Expressions, the formula language of semantic models: measures, calculated columns and tables, security rules and queries. <a href="day3.html">Day 3</a></dd>
 <dt>DAX query view</dt>
-<dd>The Desktop view for writing and running DAX queries (<code>EVALUATE …</code>), testing measures with <code>DEFINE MEASURE</code>, and saving them to the model with a click. <a href="lab-3-1.html">Lab 3.1</a>, <a href="ref-dax.html#testing-in-dax-query-view">DAX cookbook</a></dd>
+<dd>The Desktop view where you test DAX before it goes in the model. <code>EVALUATE</code> returns a table, <code>DEFINE MEASURE</code> tries out a measure, and a click saves it. <a href="lab-3-1.html">Lab 3.1</a>, <a href="ref-dax.html#testing-in-dax-query-view">DAX cookbook</a></dd>
 <dt>Date table</dt>
-<dd>A table with one row per day, no gaps, covering whole years, <strong>marked as a date table</strong> and related to the facts. Required for time intelligence. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dd>A table with one row per day, no gaps and whole years, <strong>marked as a date table</strong> and related to the facts. Time intelligence needs it. <a href="lab-2-1.html">Lab 2.1</a></dd>
 <dt>Deployment pipeline</dt>
-<dd>A service feature that promotes content through stages (development, test, production) with rules that swap data sources per stage. Needs Premium Per User or capacity. <a href="day5.html">Day 5</a></dd>
+<dd>A service feature that promotes content through stages (development, test, production), with rules that swap data sources per stage. Needs Premium Per User or capacity. <a href="day5.html">Day 5</a></dd>
 <dt>Dimension table</dt>
 <dd>A table that describes things (stores, products, members, dates) and is used to filter and group. The "one" side of relationships. <a href="day2.html">Day 2</a></dd>
 <dt>DirectQuery</dt>
-<dd>A storage mode where data stays in the source and every visual sends a query to it. Fresh, but only as fast as the source. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dd>A storage mode where data stays in the source and every visual sends it a query. Always fresh, but only as fast as the source. <a href="day1.html#getting-data-in">Day 1</a></dd>
 <dt>Direct Lake</dt>
-<dd>A Fabric storage mode that reads Delta tables in OneLake straight into memory: near-import speed without a scheduled import. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dd>A Fabric storage mode that loads Delta tables from OneLake straight into memory: close to Import speed, without a scheduled import. <a href="day1.html#getting-data-in">Day 1</a></dd>
 <dt>Display folder</dt>
-<dd>A folder for organising measures and columns in the field list. Purely cosmetic, and very helpful. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dd>A folder that organises measures and columns in the field list. Purely cosmetic, and very helpful. <a href="lab-3-1.html">Lab 3.1</a></dd>
 <dt>Drill-through</dt>
-<dd>Right-click a data point to jump to a detail page filtered to that item, e.g. from a store's bar to the store's own page. <a href="lab-4-2.html">Lab 4.2</a></dd>
+<dd>Right-click a data point to jump to a detail page filtered to that item, such as from a store's bar to that store's page. <a href="lab-4-2.html">Lab 4.2</a></dd>
 <dt>Dual</dt>
-<dd>A storage mode for dimension tables in composite models: the engine uses the imported copy or the source, whichever suits the query. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dd>A storage mode for dimension tables in composite models. The engine uses the imported copy or the source, whichever suits the query. <a href="day1.html#getting-data-in">Day 1</a></dd>
 </dl>
 <h2 id="e">E</h2>
 <dl>
 <dt>Enable load</dt>
 <dd>The per-query setting that decides whether a Power Query result becomes a model table. Untick it for staging queries. <a href="lab-1-3.html">Lab 1.3</a></dd>
 <dt>Endorsement</dt>
-<dd>Labelling content as <strong>Promoted</strong> (the owner recommends it) or <strong>Certified</strong> (an authorised reviewer vouches for it), so people can find the trustworthy version. <a href="day5.html">Day 5</a></dd>
+<dd>Labelling content <strong>Promoted</strong> (the owner recommends it) or <strong>Certified</strong> (an authorised reviewer vouches for it), so people can find the trustworthy version. <a href="day5.html">Day 5</a></dd>
 </dl>
 <h2 id="f">F</h2>
 <dl>
 <dt>Fabric</dt>
-<dd>Microsoft's analytics platform, of which Power BI is one part, alongside data engineering, warehousing and real-time tools, all storing data in OneLake. Capacities are bought as F SKUs. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
+<dd>Microsoft's analytics platform. Power BI is one part, alongside data engineering, warehousing and real-time tools, all storing data in OneLake. See <em>Capacity</em>. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
 <dt>Fact table</dt>
-<dd>A table of events or measurements (sales lines, budget amounts, daily weather) with keys to dimensions and numbers to aggregate. The "many" side. <a href="day2.html">Day 2</a></dd>
+<dd>A table of events or measurements (sales lines, budget amounts, daily weather), with keys to dimensions and numbers to add up. The "many" side. <a href="day2.html">Day 2</a></dd>
 <dt>Field parameter</dt>
 <dd>A special table that lets report users switch which field or measure a visual shows, using a slicer. Created with <strong>Modeling → New parameter → Fields</strong>. <a href="lab-4-3.html">Lab 4.3</a></dd>
 <dt>Filter context</dt>
-<dd>The set of filters in force when a measure is evaluated: from the visual, slicers, the filter pane, <code>CALCULATE</code> and security. <a href="lab-3-1.html">Lab 3.1</a>, <a href="ref-dax.html#evaluation-context-in-one-table">DAX cookbook</a></dd>
+<dd>The filters in force when a measure is calculated: from the visual, slicers, the filter pane, <code>CALCULATE</code> and security. <a href="lab-3-1.html">Lab 3.1</a>, <a href="ref-dax.html#evaluation-context-in-one-table">DAX cookbook</a></dd>
 <dt>Fiscal year</dt>
-<dd>Bean Counter's financial year runs <strong>1 July – 30 June</strong> and is named for the year it ends in: FY2026 is July 2025 to June 2026. <a href="data.html#date">Data dictionary</a></dd>
+<dd>Bean Counter's financial year runs <strong>1 July – 30 June</strong>, named for the year it ends in. FY2026 is July 2025 to June 2026. <a href="data.html#date">Data dictionary</a></dd>
+<dt>Fixed decimal number</dt>
+<dd>Power Query's type for money (<code>Currency.Type</code>): exactly four decimal places, so totals have no floating-point surprises. <a href="lab-1-1.html">Lab 1.1</a></dd>
 <dt>Formula.Firewall</dt>
 <dd>The Power Query error raised when one query combines sources whose privacy levels haven't been set. <a href="troubleshooting.html#formula-firewall">Troubleshooting</a></dd>
 </dl>
 <h2 id="g">G</h2>
 <dl>
 <dt>Grain</dt>
-<dd>What exactly one row of a table represents: "one sales line", "one store × category × month". Decide it first. Mixed grains in one table cause most double-counting. <a href="day2.html">Day 2</a></dd>
+<dd>What one row of a table represents: "one sales line", or "one store × category × month". Decide it first. Mixed grains in one table cause most double-counting. <a href="day2.html">Day 2</a></dd>
 <dt>Group By</dt>
-<dd>Collapsing many rows into one per key with aggregations, in Power Query (<code>Table.Group</code>) or SQL. <a href="lab-1-2.html">Lab 1.2</a></dd>
+<dd>Collapsing many rows into one per key, with aggregations, in Power Query (<code>Table.Group</code>) or SQL. <a href="lab-1-2.html">Lab 1.2</a></dd>
 </dl>
 <h2 id="h">H</h2>
 <dl>
@@ -280,38 +292,47 @@
 </dl>
 <h2 id="i">I</h2>
 <dl>
+<dt>Implicit measure</dt>
+<dd>The automatic sum Power BI creates when you drop a numeric column on a visual. It can't be reused or formatted in one place, so write explicit measures. <a href="lab-3-1.html">Lab 3.1</a></dd>
 <dt>Import mode</dt>
 <dd>The default storage mode: data is copied into the model's compressed in-memory engine at refresh time. Fastest to query, and supports all of DAX. <a href="day1.html#getting-data-in">Day 1</a></dd>
 <dt>Inactive relationship</dt>
-<dd>A relationship that exists but doesn't filter unless a measure switches it on with <code>USERELATIONSHIP</code>. Drawn as a dashed line. In this course, <code>'Date'</code> to <code>Sales[ShipDate]</code>. <a href="lab-2-1.html">Lab 2.1</a>, <a href="lab-3-3.html">Lab 3.3</a></dd>
+<dd>A relationship that exists but doesn't filter until a measure switches it on with <code>USERELATIONSHIP</code>. Drawn as a dashed line. In this course: <code>'Date'</code> to <code>Sales[ShipDate]</code>. <a href="lab-2-1.html">Lab 2.1</a>, <a href="lab-3-3.html">Lab 3.3</a></dd>
 <dt>Incremental refresh</dt>
-<dd>A policy that splits a table into date partitions and refreshes only recent ones, keeping the history. Driven by the <code>RangeStart</code> / <code>RangeEnd</code> parameters. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dd>A policy that splits a table into date partitions and refreshes only the recent ones, keeping the history. Driven by the <code>RangeStart</code> / <code>RangeEnd</code> parameters. <a href="lab-5-3.html">Lab 5.3</a></dd>
 <dt>Iterator</dt>
-<dd>A DAX function that evaluates an expression once per row of a table, then aggregates: <code>SUMX</code>, <code>AVERAGEX</code>, <code>RANKX</code>, <code>FILTER</code>… <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dd>A DAX function that works through a table one row at a time, then combines the results: <code>SUMX</code>, <code>AVERAGEX</code>, <code>RANKX</code>, <code>FILTER</code>… <a href="lab-3-1.html">Lab 3.1</a></dd>
+</dl>
+<h2 id="k">K</h2>
+<dl>
+<dt>KEEPFILTERS</dt>
+<dd>A <code>CALCULATE</code> modifier that adds a filter on top of what's already selected, instead of replacing it. <a href="lab-3-2.html">Lab 3.2</a>, <a href="ref-dax.html#keep-a-filter">DAX cookbook</a></dd>
 </dl>
 <h2 id="l">L</h2>
 <dl>
 <dt>Lakehouse</dt>
-<dd>A Fabric item that stores data as files and Delta tables in OneLake, queryable with Spark and SQL. A common upstream home for data that Power BI reports on. <a href="day5.html">Day 5</a></dd>
+<dd>A Fabric item that stores data as files and Delta tables in OneLake, queryable with Spark and SQL. <a href="day5.html">Day 5</a></dd>
 <dt>Like-for-like (LFL)</dt>
-<dd>Comparing only stores that traded in both periods, so new openings and closures don't masquerade as growth. <a href="lab-3-2.html">Lab 3.2</a></dd>
+<dd>Comparing only stores that traded in both periods, so openings and closures don't masquerade as growth. <a href="lab-3-2.html">Lab 3.2</a></dd>
 <dt>Live connection</dt>
 <dd>A report connected to a semantic model that's already published. You can build visuals and report-level measures, but you can't change the model. <a href="day1.html#getting-data-in">Day 1</a></dd>
 <dt>Locale</dt>
-<dd>The cultural conventions for reading dates and numbers (dd/mm vs mm/dd, decimal point vs comma). Set it to match the <strong>source</strong>. <a href="lab-1-2.html">Lab 1.2</a>, <a href="ref-m.html#locale-say-what-the-source-means">M cheat sheet</a></dd>
+<dd>The conventions for reading dates and numbers (dd/mm or mm/dd, decimal point or comma). Set it to match the <strong>source</strong>. <a href="lab-1-2.html">Lab 1.2</a>, <a href="ref-m.html#locale-say-what-the-source-means">M cheat sheet</a></dd>
 </dl>
 <h2 id="m">M</h2>
 <dl>
 <dt>M</dt>
-<dd>The Power Query formula language. Functional and case-sensitive, written as <code>let … in</code> expressions. <a href="ref-m.html">M cheat sheet</a></dd>
+<dd>The Power Query formula language: functional, case-sensitive, written as <code>let … in</code> expressions. <a href="ref-m.html">M cheat sheet</a></dd>
 <dt>Many-to-many relationship</dt>
-<dd>A relationship where the key repeats on both sides, like <code>Products[Category]</code> to <code>Budget[Category]</code>. Legitimate for mixed-grain facts, and a red flag anywhere else. <a href="lab-2-2.html">Lab 2.2</a></dd>
+<dd>A relationship where the key repeats on both sides, like <code>Products[Category]</code> to <code>Budget[Category]</code>. Legitimate for facts at different grains, and a red flag anywhere else. <a href="lab-2-2.html">Lab 2.2</a></dd>
 <dt>Mark as date table</dt>
 <dd>Telling the model which table and column are the calendar, so time-intelligence functions work and auto date/time steps aside. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Matrix</dt>
+<dd>A table visual with row and column groups that can expand and subtotal, like an Excel pivot table. <a href="lab-4-1.html">Lab 4.1</a></dd>
 <dt>Measure</dt>
-<dd>A named DAX calculation evaluated at query time in the current filter context. Not stored per row. The way to put numbers on visuals. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dd>A named calculation, such as <code>Net Sales</code>, worked out for every cell of a visual from the filters in force. The way to put numbers on visuals. <a href="lab-3-1.html">Lab 3.1</a></dd>
 <dt>Merge</dt>
-<dd>A join in Power Query: bringing columns from another table by matching keys (left outer, inner, anti…). <a href="ref-m.html#merge-and-check-for-orphans">M cheat sheet</a></dd>
+<dd>A join in Power Query: bringing in columns from another table by matching keys (left outer, inner, anti…). <a href="ref-m.html#merge-and-check-for-orphans">M cheat sheet</a></dd>
 <dt>My workspace</dt>
 <dd>Your personal area in the service. Fine for drafts, wrong for anything shared. <a href="lab-5-2.html">Lab 5.2</a></dd>
 </dl>
@@ -320,35 +341,37 @@
 <dt>Object-level security (OLS)</dt>
 <dd>Security that hides whole tables or columns from a role, rather than filtering rows. <a href="day5.html">Day 5</a></dd>
 <dt>OneLake</dt>
-<dd>The single, organisation-wide data lake under Microsoft Fabric. Lakehouses, warehouses and Direct Lake models store and read their data there. <a href="day5.html">Day 5</a></dd>
+<dd>The single, organisation-wide data lake under Microsoft Fabric. Lakehouses, warehouses and Direct Lake models keep their data there. <a href="day5.html">Day 5</a></dd>
 </dl>
 <h2 id="p">P</h2>
 <dl>
 <dt>Parameter</dt>
 <dd>A named Power Query value (like <code>DataFolder</code>) that queries reference, so a path or setting changes in one place. <a href="lab-1-1.html">Lab 1.1</a></dd>
 <dt>PBIP</dt>
-<dd><em>Power BI Project</em>: saving a report as a folder of text files (TMDL for the model, PBIR for the report) instead of one binary <code>.pbix</code>, so it can be versioned in Git and diffed. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dd><em>Power BI Project</em>: a report saved as a folder of text files (TMDL for the model, PBIR for the report) instead of one <code>.pbix</code>, so Git can track it. <a href="lab-5-3.html">Lab 5.3</a></dd>
 <dt>PBIR</dt>
-<dd>The folder-based, JSON report format inside a PBIP: one file per page and visual. The default report format in 2026. <a href="lab-5-3.html">Lab 5.3</a></dd>
-<dt>Performance Analyzer</dt>
-<dd>A Desktop pane that records how long each visual takes, split into DAX query, visual display and other, and lets you copy the query. <a href="lab-4-4.html">Lab 4.4</a></dd>
+<dd>The folder-based JSON report format inside a PBIP: one file per page and visual. The default report format in 2026. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dt>PBIX</dt>
+<dd>The single-file Power BI Desktop format, holding queries, model, data and report together. <a href="lab-1-1.html">Lab 1.1</a></dd>
+<dt>Performance analyzer</dt>
+<dd>A Desktop pane that times each visual, split into DAX query, visual display and other. It lets you copy the query. <a href="lab-4-4.html">Lab 4.4</a></dd>
 <dt>Power Query</dt>
-<dd>The data-shaping engine in Power BI, Excel, dataflows and Fabric. You click, it records M. <a href="day1.html#power-query-the-shaping-engine">Day 1</a></dd>
+<dd>The data-shaping engine in Power BI, Excel, dataflows and Fabric. You click; it records M. <a href="day1.html#power-query-the-shaping-engine">Day 1</a></dd>
 <dt>Power Query Online</dt>
 <dd>Power Query in the browser (dataflows, web model editing). It shows step folding indicators, which Desktop doesn't. <a href="lab-1-4.html">Lab 1.4</a></dd>
 <dt>Premium Per User (PPU)</dt>
-<dd>A per-person licence that unlocks Premium features (larger models, more refreshes, deployment pipelines) without buying capacity. Sharing requires the other people to have PPU too. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
+<dd>A per-person licence that unlocks Premium features (larger models, more refreshes, deployment pipelines) without buying capacity. Everyone you share with needs PPU too. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
 <dt>Privacy levels</dt>
-<dd><em>Private</em>, <em>Organizational</em> or <em>Public</em> labels on data sources that control whether Power Query may send data from one source to another. <a href="ref-m.html#privacy-levels-and-the-formulafirewall">M cheat sheet</a></dd>
+<dd><em>Private</em>, <em>Organizational</em> or <em>Public</em> labels on data sources. They control whether Power Query may send data from one source to another. <a href="ref-m.html#privacy-levels-and-the-formulafirewall">M cheat sheet</a></dd>
 <dt>Pro</dt>
 <dd>The standard per-person Power BI licence for sharing and collaborating in workspaces. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
 </dl>
 <h2 id="q">Q</h2>
 <dl>
 <dt>Query diagnostics</dt>
-<dd>Power Query's recorder (<strong>Tools → Diagnose Step</strong>) that shows exactly what was sent to the source. The second way to check folding. <a href="lab-1-4.html">Lab 1.4</a></dd>
+<dd>Power Query's recorder (<strong>Tools → Diagnose Step</strong>) that shows what was sent to the source. The second way to check folding. <a href="lab-1-4.html">Lab 1.4</a></dd>
 <dt>Query folding</dt>
-<dd>Power Query translating your steps into the source's own query language (usually SQL) so the source does the work. Files never fold. <a href="day1.html#upstream-thinking-and-query-folding">Day 1</a>, <a href="lab-1-4.html">Lab 1.4</a></dd>
+<dd>Power Query translating your steps into the source's own language (usually SQL), so the source does the work. Files never fold. <a href="day1.html#upstream-thinking-and-query-folding">Day 1</a>, <a href="lab-1-4.html">Lab 1.4</a></dd>
 </dl>
 <h2 id="r">R</h2>
 <dl>
@@ -365,22 +388,24 @@
 <dt>Report page tooltip</dt>
 <dd>A small report page shown when you hover over a data point, instead of the default tooltip. <a href="lab-4-2.html">Lab 4.2</a></dd>
 <dt>Roche's Maxim</dt>
-<dd>"Data should be transformed as far upstream as possible, and as far downstream as necessary." <a href="day1.html#upstream-thinking-and-query-folding">Day 1</a></dd>
+<dd>Shape data as early as you can, and as late as you must: "Data should be transformed as far upstream as possible, and as far downstream as necessary." <a href="day1.html#upstream-thinking-and-query-folding">Day 1</a></dd>
 <dt>Row context</dt>
-<dd>"The current row", present in calculated columns and iterators. On its own, it doesn't filter anything. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dd>"The current row", present in calculated columns and iterators. It lets a formula read that row's values. On its own, it doesn't filter anything. <a href="lab-3-1.html">Lab 3.1</a></dd>
 <dt>Row-level security (RLS)</dt>
-<dd>Roles with DAX filter rules that limit which rows a viewer can see, e.g. a regional manager sees only their region. Static (hard-coded) or dynamic (<code>USERPRINCIPALNAME</code>). <a href="lab-5-1.html">Lab 5.1</a></dd>
+<dd>Roles with DAX rules that limit which rows a viewer sees, such as a regional manager seeing only their region. Static (hard-coded) or dynamic (<code>USERPRINCIPALNAME</code>). <a href="lab-5-1.html">Lab 5.1</a></dd>
 </dl>
 <h2 id="s">S</h2>
 <dl>
+<dt>Scheduled refresh</dt>
+<dd>A service setting that re-imports a model's data at set times. <a href="lab-5-2.html">Lab 5.2</a></dd>
 <dt>Semantic model</dt>
 <dd>The tables, relationships, measures and security that reports are built on. Formerly called a <em>dataset</em>. <a href="day1.html#the-power-bi-landscape">Day 1</a></dd>
 <dt>Sensitivity label</dt>
-<dd>A Microsoft Purview classification (e.g. <em>Confidential</em>) applied to Power BI content, which can follow data exported to Office files. <a href="day5.html">Day 5</a></dd>
+<dd>A Microsoft Purview classification (such as <em>Confidential</em>) applied to Power BI content. It can follow data exported to Office files. <a href="day5.html">Day 5</a></dd>
 <dt>Slicer</dt>
 <dd>An on-canvas visual for filtering the page. <a href="day4.html">Day 4</a></dd>
 <dt>Snowflake schema</dt>
-<dd>A star schema whose dimensions are split into chains of tables. <code>RegionManagers → Stores</code> is a small, deliberate one. <a href="day2.html">Day 2</a></dd>
+<dd>A star schema where some dimensions are split into a chain of tables. <code>RegionManagers → Stores</code> is a small, deliberate one. <a href="day2.html">Day 2</a></dd>
 <dt>Sort by column</dt>
 <dd>Telling a text column to sort by another column, such as <code>Month</code> by <code>Month Number</code>. <a href="lab-2-1.html">Lab 2.1</a></dd>
 <dt>Staging query</dt>
@@ -388,49 +413,49 @@
 <dt>Star schema</dt>
 <dd>Fact tables in the middle, dimension tables around them, one-to-many relationships between. The shape VertiPaq and DAX are designed for. <a href="day2.html">Day 2</a></dd>
 <dt>Storage mode</dt>
-<dd>Where a table's data lives at query time: Import, DirectQuery, Dual or Direct Lake. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dd>Where a table's data lives when a visual asks for it: Import, DirectQuery, Dual or Direct Lake. <a href="day1.html#getting-data-in">Day 1</a></dd>
 <dt>Subscription</dt>
 <dd>A scheduled email of a report page or dashboard snapshot, with a link back to the live report. <a href="lab-5-2.html">Lab 5.2</a></dd>
 </dl>
 <h2 id="t">T</h2>
 <dl>
 <dt>Theme</dt>
-<dd>A JSON file that sets a report's colours, fonts and default visual formatting in one go. <a href="lab-4-1.html">Lab 4.1</a></dd>
+<dd>A JSON file that sets a report's colours, fonts and default formatting in one go. <a href="lab-4-1.html">Lab 4.1</a></dd>
 <dt>TMDL</dt>
-<dd><em>Tabular Model Definition Language</em>: a readable text format for a whole semantic model (tables, measures, relationships, roles). Used in PBIP folders and in Desktop's TMDL view. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dd><em>Tabular Model Definition Language</em>: a readable text format for a whole semantic model (tables, measures, relationships, roles). Used in PBIP folders and Desktop's TMDL view. <a href="lab-5-3.html">Lab 5.3</a></dd>
 <dt>Tooltip</dt>
-<dd>The pop-up shown when hovering over a data point. It can be the default list of values or a custom report page. <a href="lab-4-2.html">Lab 4.2</a></dd>
+<dd>The pop-up shown when you hover over a data point. It can be the default list of values or a custom report page. <a href="lab-4-2.html">Lab 4.2</a></dd>
 <dt>TREATAS</dt>
-<dd>A DAX function that applies the values of one column as a filter on another, a <em>virtual relationship</em>. Used to filter <code>Weather</code> by store city. <a href="ref-dax.html#virtual-relationship-treatas">DAX cookbook</a></dd>
+<dd>A DAX function that applies the values of one column as a filter on another: a <em>virtual relationship</em>. Used to filter <code>Weather</code> by store city. <a href="ref-dax.html#virtual-relationship-treatas">DAX cookbook</a></dd>
 </dl>
 <h2 id="u">U</h2>
 <dl>
 <dt>Unpivot</dt>
-<dd>Turning columns into rows, e.g. thirty month columns into a <code>Month</code> column and a value column. <a href="lab-1-3.html">Lab 1.3</a></dd>
+<dd>Turning columns into rows, such as thirty month columns into one <code>Month</code> column and one value column. <a href="lab-1-3.html">Lab 1.3</a></dd>
 <dt>User-defined function (UDF)</dt>
-<dd>A reusable DAX function defined in the model with <code>FUNCTION Name = ( params ) =&gt; expression</code>, generally available since June 2026. <a href="lab-3-4.html">Lab 3.4</a>, <a href="ref-dax.html#user-defined-functions">DAX cookbook</a></dd>
+<dd>A reusable DAX function stored in the model, written as <code>FUNCTION Name = ( params ) =&gt; expression</code>. Generally available since June 2026. <a href="lab-3-4.html">Lab 3.4</a>, <a href="ref-dax.html#user-defined-functions">DAX cookbook</a></dd>
 <dt>USERELATIONSHIP</dt>
-<dd>A <code>CALCULATE</code> modifier that activates an inactive relationship for one calculation. <a href="ref-dax.html#inactive-relationship">DAX cookbook</a></dd>
+<dd>A <code>CALCULATE</code> modifier that switches on an inactive relationship for one calculation. <a href="ref-dax.html#inactive-relationship">DAX cookbook</a></dd>
 <dt>USERPRINCIPALNAME</dt>
-<dd>A DAX function that returns the signed-in user's sign-in name (UPN), the key to dynamic RLS. <a href="lab-5-1.html">Lab 5.1</a></dd>
+<dd>A DAX function that returns the signed-in user's sign-in name (UPN). The key to dynamic RLS. <a href="lab-5-1.html">Lab 5.1</a></dd>
 </dl>
 <h2 id="v">V</h2>
 <dl>
 <dt>VAR</dt>
-<dd>A named value inside a DAX expression, evaluated once where it's defined. It makes measures readable and often faster. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dd>A named value inside a DAX expression, calculated once where it's defined. It makes measures readable, and often faster. <a href="lab-3-1.html">Lab 3.1</a></dd>
 <dt>VertiPaq</dt>
-<dd>The in-memory, columnar, compressed engine behind Import mode. Columns with fewer distinct values compress better. <a href="lab-2-3.html">Lab 2.3</a></dd>
+<dd>The engine that holds Import-mode data in memory, column by column, compressed. Columns with fewer distinct values compress better. <a href="lab-2-3.html">Lab 2.3</a></dd>
 <dt>View Native Query</dt>
 <dd>The right-click option on a Power Query step that shows the SQL sent to the source. Greyed out means the step didn't fold, or the connector won't say. <a href="lab-1-4.html">Lab 1.4</a></dd>
 <dt>Visual calculation</dt>
-<dd>DAX that runs on a single visual's result grid, with functions like <code>RUNNINGSUM</code> and <code>PREVIOUS</code>. Easy and local, and not reusable. <a href="lab-3-4.html">Lab 3.4</a>, <a href="ref-dax.html#visual-calculations">DAX cookbook</a></dd>
+<dd>DAX that runs on one visual's result grid, with functions like <code>RUNNINGSUM</code> and <code>PREVIOUS</code>. Quick and local, but not reusable. <a href="lab-3-4.html">Lab 3.4</a>, <a href="ref-dax.html#visual-calculations">DAX cookbook</a></dd>
 </dl>
 <h2 id="w">W</h2>
 <dl>
 <dt>Workspace</dt>
 <dd>A shared container in the service for semantic models, reports, dashboards and other items, and the people who work on them. <a href="lab-5-2.html">Lab 5.2</a></dd>
 <dt>Workspace roles</dt>
-<dd><strong>Admin</strong>, <strong>Member</strong>, <strong>Contributor</strong> and <strong>Viewer</strong>, in decreasing order of power. Only Viewers are restricted by RLS. <a href="day5.html">Day 5</a>, <a href="troubleshooting.html#rls">Troubleshooting</a></dd>
+<dd><strong>Admin</strong>, <strong>Member</strong>, <strong>Contributor</strong> and <strong>Viewer</strong>, from most to least power. Only Viewers are restricted by RLS. <a href="day5.html">Day 5</a>, <a href="troubleshooting.html#rls">Troubleshooting</a></dd>
 </dl>
 <h2 id="y">Y</h2>
 <dl>
@@ -445,7 +470,7 @@
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#a" class="lvl2">A</a><a href="#b" class="lvl2">B</a><a href="#c" class="lvl2">C</a><a href="#d" class="lvl2">D</a><a href="#e" class="lvl2">E</a><a href="#f" class="lvl2">F</a><a href="#g" class="lvl2">G</a><a href="#h" class="lvl2">H</a><a href="#i" class="lvl2">I</a><a href="#l" class="lvl2">L</a><a href="#m" class="lvl2">M</a><a href="#o" class="lvl2">O</a><a href="#p" class="lvl2">P</a><a href="#q" class="lvl2">Q</a><a href="#r" class="lvl2">R</a><a href="#s" class="lvl2">S</a><a href="#t" class="lvl2">T</a><a href="#u" class="lvl2">U</a><a href="#v" class="lvl2">V</a><a href="#w" class="lvl2">W</a><a href="#y" class="lvl2">Y</a>
+    <a href="#a" class="lvl2">A</a><a href="#b" class="lvl2">B</a><a href="#c" class="lvl2">C</a><a href="#d" class="lvl2">D</a><a href="#e" class="lvl2">E</a><a href="#f" class="lvl2">F</a><a href="#g" class="lvl2">G</a><a href="#h" class="lvl2">H</a><a href="#i" class="lvl2">I</a><a href="#k" class="lvl2">K</a><a href="#l" class="lvl2">L</a><a href="#m" class="lvl2">M</a><a href="#o" class="lvl2">O</a><a href="#p" class="lvl2">P</a><a href="#q" class="lvl2">Q</a><a href="#r" class="lvl2">R</a><a href="#s" class="lvl2">S</a><a href="#t" class="lvl2">T</a><a href="#u" class="lvl2">U</a><a href="#v" class="lvl2">V</a><a href="#w" class="lvl2">W</a><a href="#y" class="lvl2">Y</a>
   </aside>
 </div>
 
@@ -456,6 +481,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

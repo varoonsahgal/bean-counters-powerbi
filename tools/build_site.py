@@ -314,6 +314,8 @@ def main():
         # summary / admonition titles are flex rows (icon · text · chevron): keep mixed inline markup in ONE flex item
         html_body = re.sub(r"<summary>(.*?)</summary>", r'<summary><span class="ttl">\1</span></summary>', html_body, flags=re.S)
         html_body = re.sub(r'<p class="admonition-title">(.*?)</p>', r'<p class="admonition-title"><span class="ttl">\1</span></p>', html_body, flags=re.S)
+        # wide tables (checkpoint tickets especially) scroll inside their own box instead of widening the page
+        html_body = re.sub(r"<table>(.*?)</table>", r'<div class="tscroll"><table>\1</table></div>', html_body, flags=re.S)
         toc = [(t["id"], t["name"], t["level"]) for t in md.toc_tokens for t in [t] + t.get("children", [])
                if t["level"] in (2, 3)]
         toc = []

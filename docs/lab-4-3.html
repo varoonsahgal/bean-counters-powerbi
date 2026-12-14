@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 4.3 · The heat check · Bean Counters</title>
-<meta name="description" content="Marketing wants to switch between hot and iced menus with one click. Finance wants the same chart by orders, by ticket and by margin. And the menu team has a hunch about the weather. One page of bookmarks, two field parameters and a scatter chart answers all three.">
+<meta name="description" content="Marketing wants a one-click hot/iced switch, Finance wants one chart in four metrics, and the menu team has a hunch about the weather. Bookmarks, field parameters and a scatter chart answer all three.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 4.3 · The heat check · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 4 · Lab 3 of 4</div>
         <h1>Lab 4.3 · The heat check</h1>
-        <p class="subtitle">Marketing wants to switch between hot and iced menus with one click. Finance wants the same chart by orders, by ticket and by margin. And the menu team has a hunch about the weather. One page of bookmarks, two field parameters and a scatter chart answers all three.</p>
+        <p class="subtitle">Marketing wants a one-click hot/iced switch, Finance wants one chart in four metrics, and the menu team has a hunch about the weather. Bookmarks, field parameters and a scatter chart answer all three.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span>
@@ -183,29 +183,39 @@
 <p><em>"Every spring we argue about when to push the iced menu. Austin says March, Seattle says June. Can the data settle it? And while you're at it, can I flip the menu chart between hot and iced without asking you for a new page?"</em>
 — Head of Menu &amp; Marketing</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day4.pbix</code> from Lab 4.2.</li>
+<li><strong>You need</strong> <code>Iced Sales</code>, <code>Hot Sales</code> and <code>Iced Share</code> (Lab 3.2) and <code>Avg High Temp</code> (Lab 3.3). This lab builds two new pages, so it doesn't depend on the Lab 4.1 or 4.2 pages.</li>
+<li><strong>Behind?</strong> Missing measures: run <a href="downloads/day3-measures.dax"><code>day3-measures.dax</code></a> in DAX query view and click <strong>Update model with changes</strong>. The Top N filter used in Part A is explained step by step in <a href="lab-4-2.html#part-a-the-store-detail-page-20-min">Lab 4.2, Part A</a>.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <p>A <strong>Menu Board</strong> page and a <strong>Heat Check</strong> page:</p>
 <ul>
 <li>a <strong>bookmark toggle</strong> that flips a Top 5 products chart between hot and iced drinks</li>
-<li>a <strong>metric switcher</strong> and a <strong>breakdown switcher</strong> that let one bar chart answer sixteen questions</li>
+<li>a <strong>metric switcher</strong> and a <strong>breakdown switcher</strong> that let one bar chart answer sixteen questions (four metrics × four breakdowns)</li>
 <li>a <strong>scatter chart</strong> of average high temperature against Iced Share for every city and month, with a trend line</li>
 <li>two <strong>DAX queries</strong> that put numbers on what the scatter shows: a correlation, and Iced Share by temperature band</li>
 </ul>
 <p><strong>Skills:</strong> bookmarks (data vs display, groups) · bookmark navigator · field parameters · <code>NAMEOF</code> · scatter charts · the Analytics pane · DAX query view as an analysis tool</p>
 <h2 id="part-a-a-hoticed-toggle-with-bookmarks-15-min">Part A · A hot/iced toggle with bookmarks (15 min)</h2>
+<p>A <strong>bookmark</strong> saves the current state of a page (its filters, what's visible, sort order) so that a click can bring that state back.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Menu Board</strong>. In the <strong>Filters</strong> pane, add <code>Date[Fiscal Year]</code> to <strong>Filters on this page</strong> and pick <strong>FY2026</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered bar chart</strong>: Y-axis <code>Products[ProductName]</code>, X-axis <code>Net Sales</code>. Add a Top N filter on ProductName for this visual (<strong>Top 5 by Net Sales</strong>), as in Lab 4.2.</li>
-<li class="task-list-item"><input type="checkbox"/> Add <code>Products[Temperature]</code> to the visual's filters and tick <strong>Hot</strong> only.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>View → Bookmarks</strong> opens the Bookmarks pane. Click <strong>Add</strong>, then rename the bookmark <strong>Hot drinks</strong> (double-click it).</li>
+<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Menu Board</strong>. In the <strong>Filters</strong> pane, drag <code>Date[Fiscal Year]</code> into <strong>Filters on this page</strong> and tick <strong>FY2026</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered bar chart</strong>: Y-axis <code>Products[ProductName]</code>, X-axis <code>Net Sales</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Give it a Top N filter on ProductName (<strong>Top 5 by Net Sales</strong>), as in Lab 4.2.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag <code>Products[Temperature]</code> into the visual's filters and tick <strong>Hot</strong> only. The chart now shows the top five hot drinks.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>View → Bookmarks</strong> opens the Bookmarks pane. Click <strong>Add</strong>, then double-click the new bookmark and rename it <strong>Hot drinks</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> Change the visual's Temperature filter to <strong>Iced</strong> only. <strong>Add</strong> another bookmark and call it <strong>Iced drinks</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Select both bookmarks (<strong>Ctrl+click</strong>) → <strong>…</strong> → <strong>Group</strong>. Rename the group <strong>Temperature</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>Insert → Buttons → Navigator → Bookmark navigator</strong>. In its format settings, under <strong>Bookmarks</strong>, set <strong>Bookmark group</strong> to <em>Temperature</em>. Two buttons appear.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>Ctrl+click</strong> each button (in Desktop, a plain click selects the button instead of pressing it).</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Ctrl+click</strong> both bookmarks, then <strong>…</strong> → <strong>Group</strong>. Rename the group <strong>Temperature</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Insert → Buttons → Navigator → Bookmark navigator</strong>. In its format settings, under <strong>Bookmarks</strong>, set <strong>Bookmark group</strong> to <em>Temperature</em>. Two buttons appear, one per bookmark.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Ctrl+click</strong> each button in turn (in Desktop, a plain click selects the button instead of pressing it). The chart flips between hot and iced.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint A · the menu board (FY2026)</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Bookmark</th>
@@ -225,17 +235,25 @@
 <td>$46,834</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="why">
 <summary><span class="ttl">What does a bookmark actually remember?</span></summary>
-<p>Click <strong>…</strong> on a bookmark to see its options. <strong>Data</strong> captures filters, slicers, sort order and drill state. <strong>Display</strong> captures what's visible, spotlight and focus mode. <strong>Current page</strong> decides whether clicking it navigates. <strong>All visuals / Selected visuals</strong> limits which visuals it touches. A toggle that should <em>only</em> change one chart wants <strong>Selected visuals</strong>. Otherwise a bookmark also resets every slicer on the page to how it was when you saved it, and readers think their slicer is broken.</p>
+<p>Click <strong>…</strong> on a bookmark to see its options:</p>
+<ul>
+<li><strong>Data</strong> captures filters, slicers, sort order and drill state.</li>
+<li><strong>Display</strong> captures what's visible, plus spotlight and focus mode.</li>
+<li><strong>Current page</strong> decides whether clicking it navigates to its page.</li>
+<li><strong>All visuals / Selected visuals</strong> limits which visuals it touches.</li>
+</ul>
+<p>A toggle that should change <em>only</em> one chart wants <strong>Selected visuals</strong>. Otherwise a bookmark also resets every slicer on the page to how it was when you saved it, and readers think their slicer is broken.</p>
 </details>
 <details class="hint">
 <summary><span class="ttl">My bookmarks undo the Fiscal Year filter</span></summary>
-<p>That's the <em>Data</em> option capturing all filters. Either leave the page filter alone (it's identical in both bookmarks, so nothing visibly changes), or select the bar chart, then update each bookmark with <strong>Selected visuals</strong> ticked, so only that chart's state is captured.</p>
+<p>That's the <em>Data</em> option capturing all filters. You can leave it: the page filter is identical in both bookmarks, so nothing visibly changes. Or select the bar chart and update each bookmark with <strong>Selected visuals</strong> ticked, so only that chart's state is captured.</p>
 </details>
 <h2 id="part-b-one-chart-sixteen-questions-20-min">Part B · One chart, sixteen questions (20 min)</h2>
+<p>A <strong>field parameter</strong> is a small table listing fields or measures. A slicer on it lets the reader swap which one a visual shows.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>Modeling → New parameter → Fields</strong>.<ul>
 <li><strong>Name:</strong> <code>Metric</code></li>
@@ -243,7 +261,7 @@
 <li>Leave <strong>Add slicer to this page</strong> ticked → <strong>Create</strong></li>
 </ul>
 </li>
-<li class="task-list-item"><input type="checkbox"/> A new table called <code>Metric</code> appears in the Data pane, plus a slicer. Click the table and look at its DAX in the formula bar:</li>
+<li class="task-list-item"><input type="checkbox"/> A new table called <code>Metric</code> appears in the Data pane, and a slicer appears on the page. Click the table and look at its DAX in the formula bar:</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Metric <span class="tok-op">=</span> {
     ( <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales]</span> ), <span class="tok-n">0</span> ),
@@ -263,12 +281,13 @@
 }</code></pre></div>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered bar chart</strong>: Y-axis the <code>Breakdown</code> field, X-axis the <code>Metric</code> field.</li>
-<li class="task-list-item"><input type="checkbox"/> Set both parameter slicers to <strong>Single select</strong> (Format → Slicer settings → Selection). A chart showing four measures with four units at once is the thing we're avoiding.</li>
-<li class="task-list-item"><input type="checkbox"/> Turn the slicers into <strong>button slicers</strong> or tidy dropdowns, and put them above the chart. Sort the chart by the metric, descending.</li>
+<li class="task-list-item"><input type="checkbox"/> Set both parameter slicers to <strong>Single select</strong> (<strong>Format → Slicer settings → Selection</strong>). Four measures in four different units on one axis is exactly what you're avoiding.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn the slicers into <strong>button slicers</strong> or tidy dropdowns, and put them above the chart.</li>
+<li class="task-list-item"><input type="checkbox"/> Sort the chart by the metric, descending (<strong>…</strong> in the visual header → <strong>Sort axis</strong>). Click through a few combinations: the bars, axis title and number format all follow the slicers.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint B · the switchboard (FY2026)</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Metric</th>
@@ -293,7 +312,7 @@
 <td>Same totals as the Exec Overview matrix</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="question">
 <summary><span class="ttl">Online's average ticket is three times the café's. Is online the better channel?</span></summary>
@@ -301,14 +320,14 @@
 </details>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">The axis title follows the metric</span></p>
-<p>Notice that the X-axis title and the number format change with the slicer: dollars, a count, dollars and cents, a percentage. That's the big advantage over hand-built bookmarks for every metric. A field parameter carries each measure's own formatting with it.</p>
+<p>The X-axis title and number format change with the slicer: dollars, a count, dollars and cents, a percentage. That's the big advantage over a hand-built bookmark per metric: a field parameter carries each measure's own formatting with it.</p>
 </div>
 <h2 id="part-c-the-heat-check-15-min">Part C · The heat check (15 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Heat Check</strong>. Don't filter the fiscal year on this page. We want all 30 months.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Heat Check</strong>. Don't filter the fiscal year on this page: you want all 30 months.</li>
 <li class="task-list-item">
 <p><input type="checkbox"/> Add a <strong>Scatter chart</strong>:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Well</th>
@@ -333,17 +352,17 @@
 <td><code>Stores[City]</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </li>
 <li class="task-list-item">
-<p><input type="checkbox"/> In the Filters pane, add <code>Iced Share</code> to this visual's filters and set <strong>is not blank</strong>. That removes months before a city had a café.</p>
+<p><input type="checkbox"/> In the Filters pane, drag <code>Iced Share</code> into this visual's filters and set <strong>is not blank</strong>. That removes months before a city had a café. Hundreds of dots remain, one per city per month.</p>
 </li>
-<li class="task-list-item"><input type="checkbox"/> Open the <strong>Analytics</strong> pane (the magnifying glass icon in the Visualizations pane) → <strong>Trend line → On</strong>. Leave <strong>Combine series</strong> on for one line across all cities.</li>
+<li class="task-list-item"><input type="checkbox"/> Open the <strong>Analytics</strong> pane (the magnifying-glass icon in the Visualizations pane) → <strong>Trend line → On</strong>. Leave <strong>Combine series</strong> on for one line across all cities.</li>
 <li class="task-list-item"><input type="checkbox"/> Title the chart with its finding: <strong>The hotter the month, the bigger the iced share</strong>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · read the scatter</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -376,7 +395,7 @@
 <td>Seattle · 21.4%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="hint">
 <summary><span class="ttl">I get one dot per city, not hundreds</span></summary>
@@ -389,7 +408,7 @@
 <h2 id="part-d-put-a-number-on-it-10-min">Part D · Put a number on it (10 min)</h2>
 <p>A chart convinces people. A number settles the argument. Switch to <strong>DAX query view</strong>.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Run this query. It builds the same points as the scatter and computes the correlation and the slope of the trend line:</li>
+<li class="task-list-item"><input type="checkbox"/> Run this query. It builds the same points as the scatter, then computes the slope of the trend line and the <strong>correlation</strong>, Pearson r (1 is a perfect upward line, 0 is no relationship):</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
 <span class="tok-k">VAR</span> Pts <span class="tok-op">=</span>
@@ -458,7 +477,7 @@
 <span class="tok-k">ORDER BY</span> <span class="tok-m">[Band]</span></code></pre></div>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · the verdict</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Result</th>
@@ -479,8 +498,8 @@
 <td>1.1 (about 11.0 points per 10°F)</td>
 </tr>
 </tbody>
-</table>
-<table>
+</table></div>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Band</th>
@@ -510,13 +529,13 @@
 <td>59.6%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>On an 80°F day, iced drinks take 7.4× the share they take below 50°F. 23 city-days have sales but no weather reading (the gaps you found on Day 1), and the <code>NOT ISBLANK ( [Hi] )</code> filter leaves them out.</p>
-<p><em>Did Lab 3.3's stretch query give a city-day or two more per band?</em> That one counted every city-day with any sale. This one also drops days that sold no hot or iced drinks (<code>[Iced] + [Hot] &gt; 0</code>). The shares are identical.</p>
+<p><em>Did Lab 3.3's stretch query give a city-day or two more per band?</em> That one counted every city-day with any sale. This one also drops days with no hot or iced drink sales (<code>[Iced] + [Hot] &gt; 0</code>). The shares are identical.</p>
 </div>
 <details class="question">
 <summary><span class="ttl">So when should the iced menu launch?</span></summary>
-<p>The data says: when the weather turns, not on a date. Iced Share roughly doubles between the 50–64°F band and the 65–79°F band. A rule like "push the iced menu once the 7-day average high passes 65°F" works for Austin in March and Seattle in June, and ends the argument. Correlation isn't causation in general, but here the mechanism (people want cold drinks when it's hot) isn't in doubt. The useful part is the threshold.</p>
+<p>When the weather turns, not on a date. Iced Share roughly doubles between the 50–64°F band and the 65–79°F band. A rule like "push the iced menu once the 7-day average high passes 65°F" works for Austin in March and Seattle in June, and ends the argument. Correlation isn't causation in general, but here the mechanism isn't in doubt: people want cold drinks when it's hot. The useful part is the threshold.</p>
 </details>
 <details class="instructor">
 <summary><span class="ttl">Why the DAX queries matter</span></summary>
@@ -526,14 +545,15 @@
 <ol>
 <li><strong>Play axis.</strong> Move <code>Date[Year Month]</code> from Values to the scatter's <strong>Play Axis</strong>, put <code>Stores[City]</code> in Values, and press play. Watch the cities warm up and cool down.</li>
 <li><strong>Hide the switchers.</strong> Put the Metric and Breakdown slicers in a panel that a button shows and hides (two bookmarks with <em>Display</em> only, plus the Selection pane). When does hiding controls help readers, and when does it hide the fact that a filter is on?</li>
-<li><strong>A dynamic subtitle.</strong> Write a measure that returns <em>"Showing: Avg Ticket by Channel"</em> from <code>SELECTEDVALUE ( Metric[Metric] )</code> and <code>SELECTEDVALUE ( Breakdown[Breakdown] )</code>, and use it as the chart's subtitle (Format → Title → <strong>fx</strong>).</li>
+<li><strong>A dynamic subtitle.</strong> Write a measure that returns <em>"Showing: Avg Ticket by Channel"</em> from <code>SELECTEDVALUE ( Metric[Metric] )</code> and <code>SELECTEDVALUE ( Breakdown[Breakdown] )</code>. Use it as the chart's subtitle (Format → Title → <strong>fx</strong>).</li>
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li><strong>Bookmarks</strong> saved page states, and a <strong>bookmark navigator</strong> turned them into a toggle. <em>Data</em>, <em>Display</em> and <em>Selected visuals</em> decide what a bookmark touches, and getting that wrong is the usual source of "my slicer reset itself".</li>
-<li><strong>Field parameters</strong> turned one bar chart into sixteen questions, with each measure's formatting intact. Behind the dialog is a small DAX table built with <code>NAMEOF</code>.</li>
-<li>The <strong>scatter</strong> showed a relationship, and <strong>DAX query view</strong> put numbers on it: r = 0.93, and Iced Share rising from 8.0% to 59.6% across temperature bands. The menu team gets a rule, not an argument.</li>
+<li><strong>Bookmarks saved page states, and a navigator turned them into a toggle.</strong> <em>Data</em>, <em>Display</em> and <em>Selected visuals</em> decide what a bookmark touches. Getting them wrong is the usual cause of "my slicer reset itself".</li>
+<li><strong>Field parameters turned one chart into sixteen questions</strong>, each with its measure's own formatting. Behind the dialog is a small DAX table built with <code>NAMEOF</code>, which you can edit.</li>
+<li><strong>A scatter showed the relationship; DAX query view put numbers on it</strong>: r = 0.93, and Iced Share rising from 8.0% to 59.6% across temperature bands. The menu team gets a rule, not an argument.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-4-4.html">Lab 4.4 · Quality control</a> times, audits and stress-tests the pages you've built.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-4-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 4.2 · Behind the counter</div></a>
         <a class="next" href="lab-4-4.html"><div class="dir">Next →</div><div class="ttl">Lab 4.4 · Quality control</div></a>
@@ -553,6 +573,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

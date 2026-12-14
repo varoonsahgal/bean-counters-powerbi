@@ -3,14 +3,16 @@ title: "Power Query M cheat sheet"
 nav: M cheat sheet
 tag: "REF"
 kicker: "Reference · Power Query M"
-subtitle: "Enough M to read what the editor writes for you, fix it with confidence, and write the handful of steps the buttons can't. Every code block on this page is checked by Microsoft's own M parser when the site is built."
+subtitle: "Enough M to read what the editor writes, fix it with confidence, and write the few steps the buttons can't. Microsoft's own M parser checks every block on this page."
 ---
 
-You don't need to *write* M from scratch to be good at Power Query. You do need to **read** it: the formula bar and the Advanced Editor are where you fix a hard-coded path, a wrong type or a step that broke folding. This page is the vocabulary.
+You don't need to *write* M from scratch to be good at Power Query. You do need to **read** it. The formula bar and the Advanced Editor are where you fix a hard-coded path, a wrong type, or a step that broke folding. This page is the vocabulary.
+
+**Jump to:** [Query shape](#the-shape-of-a-query) · [Values](#values-and-how-to-reach-into-them) · [each and _](#each-and-_) · [Types](#types) · [Locale](#locale-say-what-the-source-means) · [Functions](#functions-used-in-this-course) · [Folder combine](#combine-a-folder-by-rule) · [Parameters](#parameters) · [Custom functions](#custom-functions) · [Errors](#handle-errors) · [Merge](#merge-and-check-for-orphans) · [Latest row](#keep-the-latest-version-of-each-row) · [Date table](#a-date-table-in-power-query) · [Folding](#order-steps-so-folding-lasts) · [Table.Buffer](#tablebuffer-use-sparingly) · [Privacy](#privacy-levels-and-the-formulafirewall)
 
 ## The shape of a query
 
-Every query is one `let … in` expression. Each line inside `let` is a **step**: a name, `=`, and an expression that usually takes the previous step as input. The value after `in` is what the query returns.
+Every query is one `let … in` expression. Each line inside `let` is a **step**: a name, `=`, and an expression that usually takes the previous step as input. The query returns whatever follows `in`.
 
 ```m
 let
@@ -65,7 +67,7 @@ in
 
 ## each and _
 
-`each` is shorthand for a one-argument function, and `_` is that argument. Inside a row-by-row function, `[Column]` means `_[Column]`, the column's value on the current row.
+`each` is shorthand for a one-argument function, and `_` is that argument. In a row-by-row function, `[Column]` means `_[Column]`: the column's value on the current row.
 
 ```m
 Table.AddColumn(Sales, "LineAmount", each [Quantity] * [UnitPrice], Currency.Type)
@@ -77,7 +79,7 @@ That's the same as writing the function out in full:
 Table.AddColumn(Sales, "LineAmount", (row) => row[Quantity] * row[UnitPrice], Currency.Type)
 ```
 
-When the function receives a single value rather than a row, `_` *is* the value. That's how `Text.Proper(Text.Trim(_))` cleans a column in `Table.TransformColumns`, and `each Text.StartsWith(_, "20")` tests each column name in `List.Select`.
+When the function receives a single value rather than a row, `_` *is* the value. So `Text.Proper(Text.Trim(_))` cleans each value in `Table.TransformColumns`, and `each Text.StartsWith(_, "20")` tests each name in `List.Select`.
 
 ## Types
 
@@ -96,11 +98,11 @@ When the function receives a single value rather than a row, `_` *is* the value.
 | `type table [StoreID = text, SquareFeet = Int64.Type]` | — | Describing a whole table, e.g. in `#table` |
 
 !!! tip "Two ways to set a type"
-    `Table.TransformColumnTypes` **converts** values, and errors on anything that won't convert. The type argument of `Table.AddColumn` or `Table.TransformColumns` only **declares** the type of the result. Declare it every time you add a column, or the column arrives as *Any* (ABC123 in the header) and loads as text.
+    `Table.TransformColumnTypes` **converts** values, and errors on anything that won't convert. The type argument of `Table.AddColumn` or `Table.TransformColumns` only **declares** the result's type. Declare it every time you add a column. Otherwise the column arrives as *Any* (ABC123 in the header) and loads as text.
 
 ## Locale: say what the source means
 
-A date like `03/04/2025` is 3 April in the UK and 4 March in the US. The editor guesses using *your PC's* locale. When the source uses a different convention, tell M the source's culture:
+A date like `03/04/2025` is 3 April in the UK and 4 March in the US. The editor guesses with *your PC's* locale. When the source differs, tell M the source's culture:
 
 ```m
 Table.TransformColumnTypes(Promoted, {{"Joined", type date}}, "en-GB")
@@ -187,7 +189,7 @@ In the editor: right-click the column header → **Change Type → Using Locale�
 
 ### Combine a folder by rule
 
-The Combine Files button builds helper queries for you. This is the same thing in one query, with the trap files filtered by rule ([Lab 1.1](lab-1-1.html)):
+The Combine Files button builds helper queries for you. This is the same thing in one query, with the trap files filtered by rule:
 
 ```m
 let
@@ -200,27 +202,31 @@ in
     Combined
 ```
 
+*Read it aloud:* list the files, keep the monthly CSVs, read each one into a table, then stack the tables. **Taught in** [Lab 1.1 · Parts B–C](lab-1-1.html).
+
 ### Parameters
 
-A parameter is a query whose value carries `meta` information. This is what `DataFolder` looks like in the Advanced Editor:
+A parameter is a query whose value carries `meta` information. Here's `DataFolder` in the Advanced Editor:
 
 ```m
 "C:\BeanCounter\raw\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 ```
 
-Incremental refresh ([Lab 5.3](lab-5-3.html)) needs two **Date/Time** parameters with exactly these case-sensitive names, and a filter that uses them. Note `>=` on one side and `<` on the other, so no row lands in two partitions:
+Incremental refresh needs two **Date/Time** parameters named exactly `RangeStart` and `RangeEnd` (case-sensitive), and a filter that uses them:
 
 ```m
-#datetime(2026, 1, 1, 0, 0, 0) meta [IsParameterQuery = true, Type = "DateTime", IsParameterQueryRequired = true]
+#datetime(2026, 5, 1, 0, 0, 0) meta [IsParameterQuery = true, Type = "DateTime", IsParameterQueryRequired = true]
 ```
 
 ```m
-Table.SelectRows(Source, each [OrderDateTime] >= RangeStart and [OrderDateTime] < RangeEnd)
+Table.SelectRows(AddFileMonth, each [FileMonth] >= RangeStart and [FileMonth] < RangeEnd)
 ```
+
+Note `>=` on one side and `<` on the other, so no row lands in two partitions. Lab 5.3 filters the **file list** by each file's month, before combining, so files outside the window are never read. **Taught in** [Lab 5.3 · Parts B–C](lab-5-3.html).
 
 ### Custom functions
 
-Turn any repeated pattern into a function: **right-click a query → Create Function**, or write one. A query whose whole body is a function shows an *fx* icon:
+Turn a repeated pattern into a function: **right-click a query → Create Function**, or write one. A query whose whole body is a function shows an *fx* icon:
 
 ```m
 // fnReadCsv: read one CSV from the course folder, headers promoted
@@ -232,7 +238,7 @@ in
     Promoted
 ```
 
-Call it like any other function: `fnReadCsv("stores.csv")`, or invoke it per row with `Table.AddColumn(Files, "Data", each fnReadCsv([Name]))`.
+Call it like any other function, `fnReadCsv("stores.csv")`, or once per row: `Table.AddColumn(Files, "Data", each fnReadCsv([Name]))`.
 
 ### Handle errors
 
@@ -242,13 +248,13 @@ Call it like any other function: `fnReadCsv("stores.csv")`, or invoke it per row
 Table.AddColumn(Promoted, "BirthYearNumber", each try Number.FromText([Birth Year]) otherwise null, type nullable number)
 ```
 
-Without `otherwise`, `try` returns a record you can inspect: `[HasError = true, Error = [Reason = …, Message = …, Detail = …]]`. To keep the message, use `catch`:
+Without `otherwise`, `try` returns a record you can inspect: `[HasError = true, Error = [Reason = …, Message = …, Detail = …]]`. To keep just the message, use `catch`:
 
 ```m
 try Date.FromText("31/02/2025", [Culture = "en-GB"]) catch (e) => e[Message]
 ```
 
-Whole rows with errors: **Home → Keep Rows → Keep Errors** (to look at them) or **Remove Rows → Remove Errors** (to drop them):
+For whole rows with errors, **Home → Keep Rows → Keep Errors** shows them, and **Remove Rows → Remove Errors** drops them:
 
 ```m
 Table.SelectRowsWithErrors(Typed, {"BirthYear"})
@@ -259,11 +265,11 @@ Table.RemoveRowsWithErrors(Typed, {"BirthYear"})
 ```
 
 !!! warning "Don't remove errors you haven't read"
-    An error row is the data telling you something. Keep Errors first, understand the cause, fix it upstream in the step that caused it, and only then decide whether removing is right.
+    An error row is the data telling you something. Keep Errors first and understand the cause. Fix it in the step that caused it, and only then decide whether removing is right.
 
 ### Merge and check for orphans
 
-A **left outer** merge brings in columns from another table. A **left anti** merge returns only the rows that *don't* match, which makes it a quick referential-integrity test:
+A **left outer** merge brings in columns from another table. A **left anti** merge returns only the rows that *don't* match: a quick referential-integrity test.
 
 ```m
 let
@@ -277,11 +283,11 @@ in
 Table.RowCount(Table.NestedJoin(Sales, {"ProductID"}, Products, {"ProductID"}, "Match", JoinKind.LeftAnti))
 ```
 
-The anti-join count should be `0`. Anything else will become a `(Blank)` row in your visuals on Day 2.
+*Read the anti-join aloud:* count the sales lines whose `ProductID` has no match in `Products`. It should be `0`. Anything else becomes a `(Blank)` row in your visuals on Day 2. **Taught in** [Lab 2.4](lab-2-4.html).
 
 ### Keep the latest version of each row
 
-Group by the key and keep the whole row with the newest timestamp ([Lab 1.2](lab-1-2.html)):
+Group by the key, and keep the whole row with the newest timestamp:
 
 ```m
 let
@@ -291,9 +297,11 @@ in
     Expanded
 ```
 
+*Read it aloud:* for each member, find the row with the latest *Last Updated*, then expand its columns back out. **Taught in** [Lab 1.2 · Part B](lab-1-2.html).
+
 ### A Date table in Power Query
 
-The course builds its Date table in DAX ([Lab 2.1](lab-2-1.html)). This is the Power Query alternative, which is better when several models share one date dimension:
+The course builds its Date table in DAX ([Lab 2.1 · Part C](lab-2-1.html)). This Power Query version is better when several models share one date dimension:
 
 ```m
 let
@@ -316,7 +324,7 @@ in
 
 ### Order steps so folding lasts
 
-Against a database, put the steps that fold **first** and the ones that don't **last**. Once one step can't fold, every step after it runs on your machine ([Day 1](day1.html#upstream-thinking-and-query-folding), [Lab 1.4](lab-1-4.html)).
+Against a database, put the steps that fold **first** and the ones that don't **last**. Once a step can't fold, every step after it runs on your machine. **Taught in** [Day 1](day1.html#upstream-thinking-and-query-folding) and [Lab 1.4](lab-1-4.html).
 
 | Usually folds | Usually breaks folding |
 |---|---|
@@ -327,7 +335,7 @@ Against a database, put the steps that fold **first** and the ones that don't **
 | Merge with a table in the same database | Many pivot / unpivot steps, depending on the connector |
 | Simple arithmetic columns | Anything after a step that already broke folding |
 
-To hand-write SQL and still let later steps fold (on connectors that support it):
+To hand-write SQL and still let later steps fold, on connectors that support it:
 
 ```m
 Value.NativeQuery(Sql.Database("localhost", "BeanCounter"), "SELECT * FROM dbo.vw_SalesLine", null, [EnableFolding = true])
@@ -335,7 +343,7 @@ Value.NativeQuery(Sql.Database("localhost", "BeanCounter"), "SELECT * FROM dbo.v
 
 ### Table.Buffer: use sparingly
 
-`Table.Buffer` loads a table into memory once, so that later steps read the copy instead of going back to the source. It helps when a step reads the same small table many times (a lookup used inside a row-by-row function) and when you need a sort order to be respected by a later step. It costs memory, and it **stops folding** at that point. Don't sprinkle it "for speed".
+`Table.Buffer` loads a table into memory once, so later steps read the copy instead of the source. It helps in two cases: a step reads the same small table many times (a lookup inside a row-by-row function), or a later step must respect a sort order. It costs memory and **stops folding** at that point. Don't sprinkle it "for speed".
 
 ```m
 let
@@ -345,8 +353,13 @@ in
     WithCost
 ```
 
-(A merge is usually the better answer for this particular job. The example shows the shape of the pattern.)
+(A merge is usually better for this particular job. The example shows the shape of the pattern.)
 
 ### Privacy levels and the Formula.Firewall
 
-If one query combines data from two sources, Power Query checks their **privacy levels** (Private, Organizational, Public) before letting data from one be sent to the other. When it can't prove that's safe, you get a `Formula.Firewall` error. Fix it by setting the right privacy level for each source in **File → Options and settings → Data source settings**, or by restructuring so each source is read in its own query before they're combined. See [Troubleshooting](troubleshooting.html#formula-firewall).
+When one query combines data from two sources, Power Query checks their **privacy levels** (Private, Organizational, Public) before it sends data from one to the other. If it can't prove that's safe, you get a `Formula.Firewall` error. Two fixes:
+
+1. Set each source's privacy level in **File → Options and settings → Data source settings**.
+2. Restructure, so each source is read in its own query before they're combined.
+
+See [Troubleshooting](troubleshooting.html#formula-firewall).

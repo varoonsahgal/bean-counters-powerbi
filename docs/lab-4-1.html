@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 4.1 · The morning briefing · Bean Counters</title>
-<meta name="description" content="The leadership team meets at 8am every Monday. They want one page that answers &#39;are we on track, and where aren&#39;t we?&#39; in three seconds, and then shows them where to look. Build it, on brand, and make the exceptions jump out.">
+<meta name="description" content="Leadership meets at 8am every Monday and wants one page: are we on track, and where aren&#39;t we? Build it on brand, and make the exceptions jump out.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 4.1 · The morning briefing · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 4 · Lab 1 of 4</div>
         <h1>Lab 4.1 · The morning briefing</h1>
-        <p class="subtitle">The leadership team meets at 8am every Monday. They want one page that answers &#39;are we on track, and where aren&#39;t we?&#39; in three seconds, and then shows them where to look. Build it, on brand, and make the exceptions jump out.</p>
+        <p class="subtitle">Leadership meets at 8am every Monday and wants one page: are we on track, and where aren&#39;t we? Build it on brand, and make the exceptions jump out.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>70 min</span>
@@ -183,35 +183,40 @@
 <p><em>"Every Monday I get a 40-tab spreadsheet. I want one page: how much did we sell, are we up on last year, which stores are behind budget. If it doesn't fit on my laptop screen, I won't read it."</em>
 — Chief Operating Officer, Bean Counter Coffee Co.</p>
 </div>
-<h2 id="what-youll-build">What you'll build</h2>
-<p>An <strong>Exec Overview</strong> page that works at all three speeds:</p>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
 <ul>
-<li>a title and two slicers (Fiscal Year, Channel)</li>
+<li><strong>Open</strong> <code>BeanCounter_Day3.pbix</code> and save it as <code>BeanCounter_Day4.pbix</code>. You'll build all four Day 4 labs in this one file.</li>
+<li><strong>You need</strong> the Day 3 measures in <code>_Measures</code>, and the theme file <a href="downloads/bean-counter-theme.json">bean-counter-theme.json</a> (also in <code>C:\BeanCounter\extras\</code>).</li>
+<li><strong>Behind?</strong> Missing measures: paste <a href="downloads/day3-measures.dax"><code>day3-measures.dax</code></a> into <strong>DAX query view</strong>, run it, then click <strong>Update model with changes</strong>. No Day 2 model at all: build one from the clean files with the catch-up tab in <a href="lab-2-1.html#part-a-pick-your-starting-point-10-min">Lab 2.1, Part A</a>, then run the script.</li>
+</ul>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<p>An <strong>Exec Overview</strong> page that works at all three reading speeds (the 3-30-300 rule from the <a href="day4.html#the-3-30-300-rule">Day 4 overview</a>):</p>
+<ul>
+<li>a title that names the filters, and two slicers (Fiscal Year, Channel)</li>
 <li>one card visual holding five KPIs: Net Sales, Net Sales YoY %, Gross Margin %, Orders, Avg Ticket</li>
 <li>a line chart of Net Sales against the prior year, by month</li>
-<li>a Region › Store matrix with three kinds of conditional formatting: data bars, rule-based icons and colour from a measure</li>
+<li>a Region › Store matrix with three kinds of conditional formatting: data bars, rule-based icons, and font colour from a measure</li>
 </ul>
 <p><strong>Skills:</strong> importing a theme · the card visual · line charts with a comparison series · matrix hierarchies · conditional formatting (data bars, rules, field value) · dynamic titles · sanity-checking a page against known totals</p>
-<div class="admonition note">
-<p class="admonition-title"><span class="ttl">Start from your Day 3 file</span></p>
-<p>Open <code>BeanCounter_Day3.pbix</code> and save it as <code>BeanCounter_Day4.pbix</code>. You need the Day 3 measures. If you're missing some, go to <strong>DAX query view</strong>, open <a href="downloads/day3-measures.dax">downloads/day3-measures.dax</a>, run it, and click <strong>Update model with changes</strong>.</p>
-</div>
 <h2 id="part-a-theme-and-canvas-10-min">Part A · Theme and canvas (10 min)</h2>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Download <a href="downloads/bean-counter-theme.json">bean-counter-theme.json</a> (it's also in <code>C:\BeanCounter\extras\</code>).</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>View → Themes</strong> (open the gallery's dropdown) <strong>→ Browse for themes</strong> → pick the file. Desktop confirms the import.</li>
-<li class="task-list-item"><input type="checkbox"/> Rename the first page <strong>Exec Overview</strong> (double-click the page tab).</li>
-<li class="task-list-item"><input type="checkbox"/> Turn on <strong>View → Gridlines</strong> and <strong>Snap to grid</strong>. Alignment is half of looking professional.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>View → Themes</strong> (open the gallery's dropdown) <strong>→ Browse for themes</strong> → pick the file. Desktop confirms the import. (Error instead? See <a href="troubleshooting.html#theme">The theme won't import</a>.)</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the first page <strong>Exec Overview</strong> (double-click the page tab at the bottom).</li>
+<li class="task-list-item"><input type="checkbox"/> Turn on <strong>View → Gridlines</strong> and <strong>View → Snap to grid</strong>. Visuals now click into line with each other, and alignment is half of looking professional.</li>
 </ul>
 <div class="admonition tip">
 <p class="admonition-title"><span class="ttl">Open the theme file in a text editor</span></p>
-<p>It's short. <code>dataColors</code> is the series palette in order. <code>good</code>, <code>neutral</code> and <code>bad</code> are the sentiment colours that conditional formatting offers first. <code>textClasses</code> set the fonts, and <code>visualStyles</code> sets defaults such as rounded borders for every visual. Change one colour, re-import, and watch every visual update at once.</p>
+<p>It's short. <code>dataColors</code> is the series palette, in order. <code>good</code>, <code>neutral</code> and <code>bad</code> are the sentiment colours that conditional formatting offers first. <code>textClasses</code> sets the fonts, and <code>visualStyles</code> sets defaults for every visual, such as rounded borders. Change one colour, re-import, and every visual updates at once.</p>
 </div>
 <h2 id="part-b-slicers-and-a-title-that-says-whats-filtered-10-min">Part B · Slicers and a title that says what's filtered (10 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a slicer with <code>Date[Fiscal Year]</code>. In <strong>Format → Slicer settings → Options</strong>, choose <strong>Dropdown</strong>, and under <strong>Selection</strong> turn on <strong>Single select</strong>. Select <strong>FY2026</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Slicer</strong> from the Visualizations pane and drag <code>Date[Fiscal Year]</code> into its <strong>Field</strong> well.</li>
+<li class="task-list-item"><input type="checkbox"/> In <strong>Format → Slicer settings → Options</strong>, choose <strong>Dropdown</strong>. Under <strong>Selection</strong>, turn on <strong>Single select</strong>. Pick <strong>FY2026</strong> in the slicer.</li>
 <li class="task-list-item"><input type="checkbox"/> Add a second slicer with <code>Sales[Channel]</code>. Make it a dropdown too, but leave multi-select on.</li>
-<li class="task-list-item"><input type="checkbox"/> Put both slicers in the top-right corner, the same height.</li>
+<li class="task-list-item"><input type="checkbox"/> Put both slicers in the top-right corner, at the same height.</li>
 <li class="task-list-item"><input type="checkbox"/> Create this measure in <code>_Measures</code> for the page title:</li>
 </ul>
 <div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Exec Title <span class="tok-op">=</span>
@@ -225,22 +230,23 @@
 <span class="tok-k">RETURN</span>
     <span class="tok-s">&quot;Morning briefing · &quot;</span> <span class="tok-op">&amp;</span> fy <span class="tok-op">&amp;</span> channels</code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a <strong>Text box</strong> in the top-left, or a card showing only <code>Exec Title</code> with the category label turned off. Either way, the title should change when you change a slicer.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Insert → Text box</strong>, place it in the top-left, and show <code>Exec Title</code> in it (see the hint). Change a slicer: the title should change with it, for example <em>Morning briefing · FY2026 · Mobile Order</em>.</li>
 </ul>
 <details class="hint">
 <summary><span class="ttl">How do I make a text box show a measure?</span></summary>
-<p>In a text box, choose <strong>+ Value</strong>, type <code>Exec Title</code> (or pick it), and click <strong>Save</strong>. It's the simplest way to get a dynamic heading with normal text formatting.</p>
+<p>Click inside the text box, choose <strong>+ Value</strong>, type <code>Exec Title</code> (or pick it), and click <strong>Save</strong>. It's the simplest way to get a dynamic heading with normal text formatting. A card showing only <code>Exec Title</code>, with its category label turned off, works too.</p>
 </details>
 <h2 id="part-c-five-kpis-in-one-card-visual-10-min">Part C · Five KPIs in one card visual (10 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> From the <strong>Visualizations</strong> pane, add a <strong>Card</strong>. Use the current card visual, not the legacy one: if the visual has a single <strong>Fields</strong> well and holds only one value, it's the legacy card.</li>
-<li class="task-list-item"><input type="checkbox"/> Drag into its <strong>Data</strong> well, in this order: <code>Net Sales</code>, <code>Net Sales YoY %</code>, <code>Gross Margin %</code>, <code>Orders</code>, <code>Avg Ticket</code>. One visual now holds five cards.</li>
-<li class="task-list-item"><input type="checkbox"/> In the Format pane, set the layout to one row of five. Then add <code>Net Sales PY</code> as a <strong>reference label</strong> for Net Sales (a <em>Reference labels</em> field well or Format-pane card, depending on your version). Readers see "this year" and "last year" side by side.</li>
-<li class="task-list-item"><input type="checkbox"/> Stretch the card visual across the page under the title.</li>
+<li class="task-list-item"><input type="checkbox"/> From the <strong>Visualizations</strong> pane, add a <strong>Card</strong>. Use the current card visual, not the legacy one. If the visual has a single <strong>Fields</strong> well and holds only one value, it's the legacy card.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag into its <strong>Data</strong> well, in this order: <code>Net Sales</code>, <code>Net Sales YoY %</code>, <code>Gross Margin %</code>, <code>Orders</code>, <code>Avg Ticket</code>. One visual now shows five values side by side.</li>
+<li class="task-list-item"><input type="checkbox"/> In the Format pane, set the layout to one row of five.</li>
+<li class="task-list-item"><input type="checkbox"/> Add <code>Net Sales PY</code> as a <strong>reference label</strong> for Net Sales: a smaller second value shown under the main number. Depending on your version it's a <em>Reference labels</em> field well or a Format-pane card. Readers now see this year and last year together.</li>
+<li class="task-list-item"><input type="checkbox"/> Stretch the card visual across the page, under the title.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint C · the 3-second answer (Fiscal Year = FY2026, all channels)</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Card</th>
@@ -269,24 +275,24 @@
 <td>$10.60</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Now set the Channel slicer to <strong>Mobile Order</strong> only. Net Sales drops to <strong>$288,761</strong>, which is 24.8% of the year. Clear the Channel slicer before you go on.</p>
 </div>
 <details class="hint">
 <summary><span class="ttl">My numbers are slightly off</span></summary>
-<p>Check the Fiscal Year slicer says FY2026 (July 2025 to June 2026), not calendar 2026. Check the Channel slicer is cleared. If Net Sales is right but YoY % is blank, <code>Net Sales PY</code> needs a marked date table (Lab 2.1) and an active relationship from <code>Date[Date]</code> to <code>Sales[OrderDate]</code>.</p>
+<p>Check that the Fiscal Year slicer says FY2026 (July 2025 to June 2026), not calendar 2026, and that the Channel slicer is cleared. If Net Sales is right but YoY % is blank, <code>Net Sales PY</code> needs a marked date table (Lab 2.1) and an active relationship from <code>Date[Date]</code> to <code>Sales[OrderDate]</code>. More in <a href="troubleshooting.html#ti-blank">Troubleshooting</a>.</p>
 </details>
 <h2 id="part-d-the-trend-with-context-10-min">Part D · The trend, with context (10 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a <strong>Line chart</strong> under the card on the left, about 60% of the width.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>X-axis:</strong> <code>Date[Year Month]</code>. <strong>Y-axis:</strong> <code>Net Sales</code> and <code>Net Sales PY</code>.</li>
-<li class="task-list-item"><input type="checkbox"/> Make the comparison quiet. In <strong>Format → Lines</strong>, choose the <code>Net Sales PY</code> series, make it grey or a light caramel, and make it dashed. <code>Net Sales</code> keeps the strong copper from the theme.</li>
-<li class="task-list-item"><input type="checkbox"/> Turn on <strong>Markers</strong> for <code>Net Sales</code> only. Markers help readers who can't tell the line colours apart.</li>
-<li class="task-list-item"><input type="checkbox"/> Change the title to say the point: <strong>Sales up on last year every month, but the gap is closing</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Click an empty part of the canvas, then add a <strong>Line chart</strong> under the card, on the left, about 60% of the page width.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>X-axis:</strong> <code>Date[Year Month]</code>. <strong>Y-axis:</strong> <code>Net Sales</code> and <code>Net Sales PY</code>. Two lines appear, one per measure.</li>
+<li class="task-list-item"><input type="checkbox"/> Mute the comparison. In <strong>Format → Lines</strong>, choose the <code>Net Sales PY</code> series, make it grey or light caramel, and make it dashed. <code>Net Sales</code> keeps the strong copper from the theme.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn on <strong>Markers</strong> for <code>Net Sales</code> only. Readers who can't tell the line colours apart can still tell the lines apart.</li>
+<li class="task-list-item"><input type="checkbox"/> Change the title (<strong>Format → General → Title</strong>) to say the point: <strong>Sales up on last year every month, but the gap is closing</strong>.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · read the trend</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -315,8 +321,8 @@
 <td>+1.5%</td>
 </tr>
 </tbody>
-</table>
-<p>The headline +18.3% hides a story: growth started the year at +36.0% and ended it at +1.5%. That's the sort of thing a line chart shows and a card can't.</p>
+</table></div>
+<p>The headline +18.3% hides a story: growth started the year at +36.0% and ended it at +1.5%. A line chart shows that; a card can't.</p>
 </div>
 <details class="hint">
 <summary><span class="ttl">My months are in the wrong order</span></summary>
@@ -324,21 +330,21 @@
 </details>
 <h2 id="part-e-the-matrix-that-points-at-problems-25-min">Part E · The matrix that points at problems (25 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Add a <strong>Matrix</strong> to the right of the line chart.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>Rows:</strong> <code>Stores[Region]</code>, then <code>Stores[StoreName]</code>. <strong>Values:</strong> <code>Net Sales</code>, <code>Net Sales YoY %</code>, <code>Budget Var %</code>.</li>
-<li class="task-list-item"><input type="checkbox"/> Use the <strong>expand all</strong> button (⑂) in the visual header to show the stores under each region.</li>
-<li class="task-list-item"><input type="checkbox"/> Sort by <code>Net Sales</code> descending (click the column header).</li>
+<li class="task-list-item"><input type="checkbox"/> Click an empty part of the canvas, then add a <strong>Matrix</strong> to the right of the line chart.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Rows:</strong> <code>Stores[Region]</code>, then <code>Stores[StoreName]</code>. <strong>Values:</strong> <code>Net Sales</code>, <code>Net Sales YoY %</code>, <code>Budget Var %</code>. You see four region rows.</li>
+<li class="task-list-item"><input type="checkbox"/> Click the <strong>expand all</strong> button (⑂) in the visual header. The stores appear under each region.</li>
+<li class="task-list-item"><input type="checkbox"/> Click the <code>Net Sales</code> column header to sort by it, descending.</li>
 </ul>
-<p>Now add three kinds of conditional formatting, one per column. Right-click each field in the <strong>Values</strong> well → <strong>Conditional formatting</strong>.</p>
+<p><strong>Conditional formatting</strong> changes how a cell looks based on its value, so the exceptions find the reader. Add three kinds, one per column: right-click each field in the <strong>Values</strong> well → <strong>Conditional formatting</strong>.</p>
 <p><strong>1. Data bars on Net Sales.</strong> These show size at a glance.</p>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> <code>Net Sales</code> → <strong>Data bars</strong>. Positive bar colour: the theme copper. Leave <strong>Show bar only</strong> unticked: bars and numbers together beat either alone.</li>
+<li class="task-list-item"><input type="checkbox"/> <code>Net Sales</code> → <strong>Data bars</strong>. Set the positive bar colour to the theme copper. Leave <strong>Show bar only</strong> unticked: bars and numbers together beat either alone.</li>
 </ul>
 <p><strong>2. Icons on Budget Var % by rules.</strong> These show above or below target.</p>
 <ul class="task-list">
 <li class="task-list-item">
 <p><input type="checkbox"/> <code>Budget Var %</code> → <strong>Icons</strong> → <strong>Format style: Rules</strong>. Set three rules, with <strong>Number</strong> (not Percent) in every box:</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>If value</th>
@@ -363,14 +369,14 @@
 <td>red circle with a cross</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </li>
 </ul>
 <div class="admonition pitfall">
 <p class="admonition-title"><span class="ttl">Percent doesn't mean what you think</span></p>
 <p>In the rules dialog, <strong>Percent</strong> means <em>percent of the way from the column's minimum to its maximum</em>, not the value. Pick Percent and type 0, and every store above the worst one turns green. Always choose <strong>Number</strong> and type the decimal (<code>-0.05</code> for −5%).</p>
 </div>
-<p><strong>3. Font colour on YoY % from a measure.</strong> This lets you encode any business rule.</p>
+<p><strong>3. Font colour on YoY % from a measure.</strong> A measure returns a colour code, so any business rule you can write in DAX can decide the colour.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> Create the measure:</li>
 </ul>
@@ -389,7 +395,7 @@
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint E · the 30-second answer (FY2026)</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -430,7 +436,7 @@
 <td>-5.2%, a $63,851 shortfall</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <details class="question">
 <summary><span class="ttl">Every continuing store grew by double digits, yet only one beat budget. Is the business doing well?</span></summary>
@@ -446,13 +452,13 @@
 </details>
 <h2 id="part-f-polish-5-min">Part F · Polish (5 min)</h2>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Align the slicers, card, chart and matrix to the grid with equal gaps between them (select several visuals, then <strong>Format → Align</strong> and <strong>Distribute</strong>).</li>
+<li class="task-list-item"><input type="checkbox"/> Line up the slicers, card, chart and matrix with equal gaps. <strong>Ctrl+click</strong> several visuals, then use <strong>Format → Align</strong> and <strong>Distribute</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> Give the matrix a title that says the point: <strong>Budget missed almost everywhere; growth wasn't the problem</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Look at the page from across the room. What do you see first? It should be the cards, then the icons.</li>
+<li class="task-list-item"><input type="checkbox"/> Step back from the screen. What do you see first? It should be the cards, then the icons.</li>
 </ul>
 <details class="solution">
 <summary><span class="ttl">Reference build: what's where</span></summary>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Visual</th>
@@ -492,7 +498,7 @@
 <td>Data bars · font colour from <code>YoY Colour</code> · icons by Number rules</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </details>
 <details class="instructor">
 <summary><span class="ttl">Timing and common stumbles</span></summary>
@@ -504,17 +510,18 @@
 </details>
 <h2 id="stretch-goals">Stretch goals</h2>
 <ol>
-<li><strong>Sparkline in the matrix.</strong> Matrix and table values can show a sparkline for a measure across a date field (right-click <code>Net Sales</code> in the Values well → <strong>Add a sparkline</strong>, Y-axis Net Sales, X-axis <code>Date[Year Month]</code>). Does it help, or is the row too busy now?</li>
+<li><strong>Sparkline in the matrix.</strong> A matrix can show a tiny line chart per row. Right-click <code>Net Sales</code> in the Values well → <strong>Add a sparkline</strong>, with Y-axis Net Sales and X-axis <code>Date[Year Month]</code>. Does it help, or is the row too busy now?</li>
 <li><strong>Like-for-like.</strong> Add <code>LFL Net Sales</code> (Lab 3.2) to the card's reference labels, or as a matrix column. How does the headline growth change when new and closed stores are excluded?</li>
 <li><strong>Budget line.</strong> Add <code>Budget Amount</code> to the line chart as a third series. Is it clearer than the matrix icons? For whom?</li>
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>A <strong>theme</strong> did the styling work once. You spent the lab on decisions, not on fonts.</li>
-<li>The page answers at three speeds: cards (3 s), trend and matrix (30 s), and, from Lab 4.2, drill-through (300 s).</li>
-<li><strong>Conditional formatting</strong> turned a table of numbers into a page that points at exceptions. Rules use <strong>Number</strong>, not Percent. Field-value formatting lets any DAX rule decide the colour.</li>
-<li>The numbers raised real questions: new and closed stores distort YoY, and a budget can outlive the store it was written for. A good page makes those questions quick to ask.</li>
+<li><strong>A theme styled everything once</strong>, so you spent the lab on decisions instead of fonts. Change the theme and every page follows.</li>
+<li><strong>The page answers at three speeds</strong>: cards in 3 seconds, trend and matrix in 30. The 300-second detail goes behind a click next.</li>
+<li><strong>Conditional formatting points at exceptions.</strong> Rules use <strong>Number</strong>, not Percent, and a field-value measure lets any DAX rule pick the colour.</li>
+<li><strong>Good pages raise good questions.</strong> New and closed stores distort YoY, and a budget can outlive the store it was written for. The page made both visible in under a minute.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-4-2.html">Lab 4.2 · Behind the counter</a> gives this matrix its next click: a store page, an hourly tooltip and a drill-down.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="day4.html"><div class="dir">← Previous</div><div class="ttl">Day 4 · The Pour</div></a>
         <a class="next" href="lab-4-2.html"><div class="dir">Next →</div><div class="ttl">Lab 4.2 · Behind the counter</div></a>
@@ -534,6 +541,6 @@
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

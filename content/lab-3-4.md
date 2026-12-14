@@ -3,7 +3,7 @@ title: "Lab 3.4 · House specials"
 nav: House specials
 tag: "3.4"
 kicker: "Day 3 · Lab 4 of 4"
-subtitle: "Every café has a specials board: what's selling, who's on top, what's hot this week. Build ranks, a top-product measure, labels that write themselves, your first reusable DAX function, and a few calculations that live on a single visual."
+subtitle: "Every café has a specials board: who's on top, what's selling, what's hot. Build ranks, a top-product label, your first DAX function, and calculations that live on one visual."
 duration: 40 min (+ stretch)
 level: Core → Advanced
 tools: Power BI Desktop · DAX query view · visual calculations
@@ -15,6 +15,11 @@ lab: true
     *"Store managers keep asking 'where do I rank?' and 'what's my best seller?'. I'd like the store report to tell them, with a title that says which store and year they're looking at, so screenshots in emails make sense."*
     — Head of Retail Communications
 
+!!! before "Before you start"
+    - **Open** `BeanCounter_Day3.pbix`, saved at the end of Lab 3.3.
+    - **You need** every measure from Labs 3.1–3.3. Part D also needs Power BI Desktop from June 2026 or later, for DAX functions.
+    - **Behind?** Run the [Day 3 catch-up script](downloads/day3-measures.dax) in DAX query view and click **Update model with changes**. It already contains this lab's measures and function; build them anyway and overwrite.
+
 ## What you'll build
 
 | Folder | Measures |
@@ -23,11 +28,13 @@ lab: true
 | `6 · Time` | Net Sales YoY %, rewritten with your function |
 | *(model functions)* | `BC.PctChange` |
 
-…plus three **visual calculations** on one matrix, and a single DAX query that proves the whole day's work.
+You'll also add three **visual calculations** to one matrix, and run a single DAX query that proves the whole day's work.
 
 **Skills:** `RANKX` · ties · `TOPN` · `CONCATENATEX` · `SWITCH ( TRUE () )` · `SELECTEDVALUE` · `ISFILTERED` · `FORMAT` · user-defined functions · `RUNNINGSUM`, `MOVINGAVERAGE`, `PREVIOUS`
 
 ## Part A · Where do I rank? (10 min)
+
+- [ ] In DAX query view, run:
 
 ```dax
 DEFINE
@@ -49,7 +56,9 @@ CALCULATETABLE (
 ORDER BY [Store Rank]
 ```
 
-- [ ] Run it, then **Update model with changes**. Folder `8 · Ranking & labels`, whole number.
+Read Store Rank aloud: *on a store row that has sales, rank this store's Net Sales against every store name's Net Sales, highest first.* `DENSE` means two stores tied for 3rd are followed by 4th, not 5th.
+
+- [ ] Click **Update model with changes**. Folder `8 · Ranking & labels`, whole number.
 - [ ] On a report page, build a table with `Stores[StoreName]`, `Net Sales` and `Store Rank`, plus slicers on `Date[Fiscal Year]` and `Stores[Region]`.
 
 !!! check "Checkpoint A · the league table"
@@ -65,17 +74,17 @@ ORDER BY [Store Rank]
     Now select **Mountain** in the Region slicer. LoDo's rank becomes **{{ans:d3_rank_lodo_mountain_fy26}}**.
 
 ??? answer "Why does the rank change with the Region slicer, when the measure says ALL ( Stores[StoreName] )?"
-    `ALL ( Stores[StoreName] )` removes the filter on the **store name column only**. The slicer filters `Stores[Region]`, which stays in place. So `RANKX` iterates all {{ans:d3_store_count}} names, but `[Net Sales]` is blank for every store outside Mountain, and blanks rank last. The effect: a rank *within the selected region*. Usually that's what a store manager wants. If you need "rank in the whole company, whatever the slicer says", use `ALL ( Stores )`, or `ALLSELECTED ( Stores[StoreName] )` to rank only among stores visible after the slicers.
+    `ALL ( Stores[StoreName] )` removes the filter on the **store name column only**. The slicer filters `Stores[Region]`, which stays in place. So `RANKX` iterates all {{ans:d3_store_count}} names, but `[Net Sales]` is blank for every store outside Mountain, and blanks rank last. The effect is a rank *within the selected region*, which is usually what a store manager wants. For "rank in the whole company, whatever the slicer says", use `ALL ( Stores )`. To rank only among the stores left after the slicers, use `ALLSELECTED ( Stores[StoreName] )`.
 
 !!! why "The two guards"
     - `ISINSCOPE ( Stores[StoreName] )` hides the rank on the total row, where "rank of all stores" means nothing.
     - `NOT ISBLANK ( [Net Sales] )` stops stores with no sales (North Loop in 2024, before it opened) appearing at the bottom with a rank of their own.
 
-    `DENSE` means two stores tied for 3rd are followed by 4th, not 5th.
-
 ## Part B · What's my best seller? (8 min)
 
 `TOPN` returns a **table**: the top *n* rows by an expression. `CONCATENATEX` turns a table into text.
+
+- [ ] Run this query:
 
 ```dax
 DEFINE
@@ -94,7 +103,9 @@ SUMMARIZECOLUMNS ( 'Date'[Fiscal Year], "Net Sales", [Net Sales], "Top Product",
 ORDER BY 'Date'[Fiscal Year]
 ```
 
-- [ ] Run, then **Update model with changes** (folder `8 · Ranking & labels`).
+Read it aloud: *if anything sold here, find the product with the highest Net Sales and write its name. If several tie, write them all, A to Z, joined by " & ".*
+
+- [ ] Click **Update model with changes** (folder `8 · Ranking & labels`).
 - [ ] Add `Top Product` to your store table, and build a small matrix of `Date[Year Month]` by `Top Product`.
 
 !!! check "Checkpoint B · the specials board"
@@ -108,12 +119,12 @@ ORDER BY 'Date'[Fiscal Year]
     | South Congress, FY2026 | {{ans:d3_top_product_sc_fy26}} |
     | The Loop Kiosk, FY2026 | {{ans:d3_top_product_kiosk_fy26}} |
 
-    The kiosk's {{ans:d3_top_product_kiosk_fy26}} beat {{ans:d3_kiosk_second}} by just {{ans:d3_kiosk_gap}}. With an exact tie, `TOPN` returns both rows and the measure shows both names joined by `&`, sorted A–Z.
+    The kiosk's {{ans:d3_top_product_kiosk_fy26}} beat {{ans:d3_kiosk_second}} by only {{ans:d3_kiosk_gap}}. With an exact tie, `TOPN` returns both rows and the measure shows both names joined by `&`, sorted A–Z.
 
 ??? why "Why the NOT ISBLANK guard?"
     For a month with no sales (say, August 2026), every product's Net Sales is blank, so every product ties for first and `TOPN` returns all of them. Without the guard you'd get a list of every product on the menu.
 
-- [ ] Use `TOPN` as a table in DAX query view for "top three this year":
+- [ ] `TOPN` also works as a query on its own. Run this for "top three this year":
 
 ```dax
 EVALUATE
@@ -133,9 +144,11 @@ ORDER BY [@Net] DESC
 
     Together, {{ans:d3_top3_fy26_share}} of FY2026 net sales.
 
-## Part C · Labels that write themselves (8 min)
+## Part C · Labels that write themselves (7 min)
 
-`SWITCH ( TRUE (), … )` checks conditions in order and returns the first match. It's DAX's readable answer to nested `IF`s.
+`SWITCH ( TRUE (), … )` checks conditions in order and returns the result for the first one that's true. It's DAX's readable answer to nested `IF`s.
+
+- [ ] Run this query:
 
 ```dax
 DEFINE
@@ -170,9 +183,10 @@ CALCULATETABLE (
 )
 ```
 
-- [ ] Run, then **Update model with changes** (folder `8 · Ranking & labels`).
+- [ ] Click **Update model with changes** (folder `8 · Ranking & labels`).
 - [ ] Add `Store Status` to the store table.
-- [ ] Add a **card** with `Report Title`. In the card's format pane, turn off the category label so only the text shows. Click a store in the table and a fiscal year in the slicer and watch the title change.
+- [ ] Add a **card** with `Report Title`. In the card's format pane, turn off the category label so only the text shows.
+- [ ] Click a store in the table and pick a fiscal year in the slicer. The title changes to match.
 
 !!! check "Checkpoint C · status board and title"
     | Store Status, FY2026 | Stores |
@@ -187,16 +201,16 @@ CALCULATETABLE (
     | nothing selected | `{{ans:d3_title_all}}` |
     | Capitol Hill, FY2026 | `{{ans:d3_title_example}}` |
 
-    Look at who's on a "Hot streak": the two stores that opened partway through FY2025, so their prior year is short. The labels are only as smart as the measure under them. That's the LFL lesson from Lab 3.2 again.
+    Look at who's on a "Hot streak": the two stores that opened partway through FY2025, so their prior year is short. A label is only as smart as the measure under it. That's the LFL lesson from Lab 3.2 again.
 
 !!! tip "Titles from measures"
     Most visuals let you bind their **title** to a measure: in the format pane, **Title → Text → fx** (conditional formatting), then pick `Report Title`. Day 4 uses this so every screenshot explains itself.
 
-## Part D · Your first DAX function (8 min)
+## Part D · Your first DAX function (7 min)
 
-You've written "percent change, but blank if either side is blank" once. Next week someone will need it for orders, members and margin. Write it once, as a **user-defined function**, and call it everywhere.
+You've written "percent change, but blank if either side is blank" once. Next week someone will need it for orders, members and margin. Write it once as a **user-defined function**, then call it everywhere.
 
-- [ ] In a new DAX query tab:
+- [ ] Open a new query tab in DAX query view and paste:
 
 ```dax
 DEFINE
@@ -211,7 +225,8 @@ SUMMARIZECOLUMNS ( 'Date'[Fiscal Year], "Net Sales", [Net Sales], "YoY %", [Net 
 ORDER BY 'Date'[Fiscal Year]
 ```
 
-- [ ] Run it. Above `FUNCTION`, CodeLens offers **Update model: Add new function**. Above the measure it offers **Update model: Overwrite measure**. Click **Update model with changes** to do both.
+- [ ] Run it. Above `FUNCTION`, CodeLens offers **Update model: Add new function**. Above the measure it offers **Update model: Overwrite measure**.
+- [ ] Click **Update model with changes** to do both at once.
 - [ ] Find `BC.PctChange` in the Model explorer (Model view). The measure that uses it keeps its format string.
 
 !!! check "Checkpoint D · same answer, reusable logic"
@@ -223,16 +238,17 @@ ORDER BY 'Date'[Fiscal Year]
 
 !!! note "About DAX functions"
     - **Generally available since June 2026.** Functions need a model at **compatibility level 1702** or later. If Desktop reports that your model is too old for functions, follow its prompt to upgrade.
-    - **Parameters** can have optional type hints (for example `newValue : NUMERIC`) and a passing mode: values are evaluated once, before the call, unless you ask for an expression to be evaluated inside the function. We left the hints off to keep the first function minimal.
+    - **Parameters** can have optional type hints (for example `newValue : NUMERIC`) and a passing mode. By default, values are evaluated once, before the call; you can instead ask for an expression to be evaluated inside the function. We left the hints off to keep the first function minimal.
     - **Names** may contain periods. Use a prefix (`BC.`) so your functions can't collide with built-in functions or with function libraries you import later.
     - **Where they live:** in the model, alongside tables and measures, so they're saved in the `.pbix`, appear in TMDL (Day 5) and travel with the semantic model.
 
-## Part E · Calculations on a visual (6 min)
+## Part E · Calculations on a visual (5 min)
 
 Some calculations only make sense on one visual: "running total down *this* table", "change from the row above". **Visual calculations** are DAX that runs on the visual's own grid, after the model has done its work.
 
 - [ ] Build a **matrix** with `Date[Year Month]` on rows and `Net Sales` in values. In the Filters pane, set `Date[Fiscal Year]` to **FY2026**.
-- [ ] Select the matrix and choose **New visual calculation** on the Home ribbon. The visual calculation editor opens with a formula bar. Add these three, one at a time:
+- [ ] Select the matrix and choose **New visual calculation** on the Home ribbon. The visual calculation editor opens with a formula bar.
+- [ ] Add these three, one at a time:
 
 ```dax
 Running Net = RUNNINGSUM ( [Net Sales] )
@@ -254,11 +270,13 @@ vs Prev Month = IF ( NOT ISBLANK ( PREVIOUS ( [Net Sales] ) ), [Net Sales] - PRE
     | 2026-06 | vs Prev Month | −{{ans:d3_vc_mom_jun26_down}} (May was {{ans:d3_net_may26}}) |
 
 !!! why "Visual calculation or measure?"
-    `[Net Sales]` inside a visual calculation means *the Net Sales value in this cell of the visual*. Visual calculations can't be reused by other visuals, and they depend on the visual's sort order and axis. That's perfect for presentation arithmetic like running totals and moving averages. Anything the business would call a definition (FYTD, YoY, budget variance) belongs in the model as a measure, where every report gets the same answer.
+    `[Net Sales]` inside a visual calculation means *the Net Sales value in this cell of the visual*. Other visuals can't reuse a visual calculation, and it depends on the visual's sort order and axis. That's fine for presentation arithmetic like running totals and moving averages. Anything the business would call a definition (FYTD, YoY, budget variance) belongs in the model as a measure, where every report gets the same answer.
 
 ## Part F · The proof query (3 min)
 
-One query to show your instructor, or your future self, that the day's work hangs together:
+One query shows your instructor, or your future self, that the day's work hangs together.
+
+- [ ] Run it:
 
 ```dax
 EVALUATE
@@ -280,7 +298,7 @@ ORDER BY 'Date'[Fiscal Year]
     | FY2025 | {{ans:core_net_fy25}} | {{ans:d3_yoy_fy25}} | {{ans:d3_iced_share_fy25}} | {{ans:d3_budget_var_pct_fy25}} | {{ans:d3_top_product_fy25}} |
     | FY2026 | {{ans:core_net_fy26}} | {{ans:core_yoy_fy26}} | {{ans:d3_iced_share_fy26}} | {{ans:d3_budget_var_pct_fy26}} | {{ans:d3_top_product_fy26}} |
 
-    No FY2027 row: every measure is blank there, including the guarded ones, so `SUMMARIZECOLUMNS` leaves it out. If an FY2027 row appears, one of your measures isn't guarded. (Top Product is the usual suspect.)
+    No FY2027 row: every measure is blank there, including the guarded ones, so `SUMMARIZECOLUMNS` leaves it out. If an FY2027 row appears, one of your measures isn't guarded. Top Product is the usual suspect.
 
 ??? instructor "Teaching notes"
     - Timebox Part A. The Region-slicer question is the real lesson, and it's worth five minutes of discussion.
@@ -296,7 +314,7 @@ ORDER BY 'Date'[Fiscal Year]
 
 ## The full Day 3 script
 
-This is the same file as [day3-measures.dax](downloads/day3-measures.dax): every Day 3 measure in its final form, plus the function and the proof query. Paste it into DAX query view and click **Update model with changes** to catch up.
+This is the same file as [day3-measures.dax](downloads/day3-measures.dax): every Day 3 measure in its final form, plus the function and the proof query. To catch up, paste it into DAX query view and click **Update model with changes**.
 
 ??? solution "Show the full script"
     ```dax
@@ -460,8 +478,10 @@ This is the same file as [day3-measures.dax](downloads/day3-measures.dax): every
 
 ## What just happened
 
-- **Ranks** with `RANKX` respond to slicers in ways you now understand: `ALL` on one column removes only that column's filter.
+- **Ranks follow the slicers.** `ALL` on one column removes only that column's filter, so a Region slicer turns a company rank into a regional one.
 - **`TOPN` + `CONCATENATEX`** turned a table into a label, with a guard for empty periods and a rule for ties.
-- **Text measures** (`SWITCH ( TRUE () )`, `SELECTEDVALUE`, `FORMAT`) made the report describe its own context.
+- **Text measures** (`SWITCH ( TRUE () )`, `SELECTEDVALUE`, `FORMAT`) let the report describe its own context, so screenshots explain themselves.
 - **A DAX function** packaged logic once for every measure that needs it.
 - **Visual calculations** handled presentation arithmetic on one visual without adding anything to the model.
+
+**Next:** [Day 4 · The Pour](day4.html), where these measures go onto report pages people will use.

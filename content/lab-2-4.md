@@ -3,7 +3,7 @@ title: "Lab 2.4 · Sabotage & swap"
 nav: Sabotage & swap
 tag: "2.4"
 kicker: "Day 2 · Lab 4 of 4"
-subtitle: "Every model breaks eventually: an upstream file changes, a colleague tidies up, or you click the wrong thing at six in the evening. Build an instrument panel, quietly break three things in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone."
+subtitle: "Every model breaks eventually. Build an instrument panel, hide three faults in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone."
 duration: 45 min
 level: Core · pairs
 tools: Power BI Desktop · Model view · Power Query
@@ -15,6 +15,12 @@ lab: true
     *"The sales report looked fine yesterday. This morning half of it is (Blank), the months are in a strange order, and the member count changes when I pick a store. Nobody admits to touching anything."*
     — every BI team's inbox, eventually
 
+!!! before "Before you start"
+    - **Open** `BeanCounter_Day2.pbix`, saved at the end of Lab 2.3.
+    - **You need** a partner, plus the star from Labs 2.1 and 2.2: the `Date` table, the `Sales` and `Budget` relationships, and `Line Count`.
+    - **Behind?** Finish [Lab 2.1](lab-2-1.html) and [Lab 2.2, Part B](lab-2-2.html#part-b-connect-the-budget-15-min) first. Working alone? Cover every casebook column except *What the instruments showed*, and diagnose each row on paper.
+    - **Save as** `BeanCounter_Sabotage.pbix`. Part A does this, and your real file stays untouched.
+
 ## What you'll build
 
 - An **instrument panel**: one report page whose numbers you know by heart, so any change jumps out
@@ -25,10 +31,10 @@ lab: true
 
 ## How it works
 
-1. Work in pairs. Each of you breaks **your own copy**, then you swap.
+1. Work in pairs. Each of you breaks **your own copy**, then you swap laptops.
 2. Pick **three** cards from the menu in Part B. Don't tell your partner which. Cards 1 and 5 can't be combined.
 3. Your partner gets **15 minutes** to find and fix all three, using only what the model shows them.
-4. Then you swap roles in the debrief, and open the casebook together.
+4. Swap back for the debrief: each detective explains what they found, and you open the casebook together.
 
 !!! warning "Copies only"
     Everything in this lab happens in `BeanCounter_Sabotage.pbix`. Your real `BeanCounter_Day2.pbix` stays untouched. Tomorrow starts from it.
@@ -60,9 +66,9 @@ lab: true
 
     Write these on paper. The detective gets the same list.
 
-## Part B · The sabotage menu (5 min)
+## Part B · The sabotage menu (10 min)
 
-Pick three. Apply them, then **Close & Apply** or **Refresh** as needed, close any dialogs, and leave the file on the `Instruments` page. Write your three card numbers on a piece of paper and turn it over.
+Pick three cards and apply them. Use **Close & Apply** or **Refresh** where a card changes Power Query, close any dialogs, and leave the file open on the `Instruments` page. Write your three card numbers on paper and turn it over.
 
 ??? example "Card 1 · The ship has sailed"
     **Modeling → Manage relationships.** Untick **Active** on `Sales[OrderDate]` → `Date[Date]`, then tick **Active** on `Sales[ShipDate]` → `Date[Date]`. Close.
@@ -179,6 +185,9 @@ Swap back. For each card that was played in your pair, the detective explains th
 
 ## What just happened
 
-- You learned to **read symptoms before hunting causes**. A (Blank) row, a repeating number, a wrong order and a suddenly enormous number each point at a different part of the model.
-- Most model failures are **silent**: the numbers change and nothing errors. Known baselines, checked deliberately, are how professionals catch them.
-- You've now built, extended, slimmed and repaired a model. Tomorrow you'll teach it to calculate.
+- **Read symptoms before hunting causes.** A (Blank) row, a repeating number, a wrong sort order and a suddenly enormous number each point at a different part of the model.
+- **Most model failures are silent.** The numbers change and nothing errors. Known baselines, checked deliberately, are how professionals catch them.
+- **A protocol beats a hunch.** Refresh, read, classify, inspect, then fix and re-check everything. Jumping straight to the fix is where debugging time goes to die.
+- **You've built, extended, slimmed and repaired a model.** Tomorrow you teach it to calculate.
+
+**Next:** [Day 3 · The Grind](day3.html), where DAX turns this model into the numbers the business asks for.

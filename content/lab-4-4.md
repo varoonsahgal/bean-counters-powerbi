@@ -3,7 +3,7 @@ title: "Lab 4.4 · Quality control"
 nav: Quality control
 tag: "4.4"
 kicker: "Day 4 · Lab 4 of 4"
-subtitle: "Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it with a keyboard, opens it on a phone and asks whether a chart is telling the truth. Today that someone is you."
+subtitle: "Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it, opens it on a phone and checks every chart tells the truth. Today, that's you."
 duration: 40 min
 level: Core
 tools: Power BI Desktop · Performance analyzer · Selection pane · Mobile layout
@@ -15,9 +15,14 @@ lab: true
     *"Two complaints this week. The finance team says the report 'spins' every time they touch a slicer. And one of our area managers uses a screen reader and says the exec page is just 'chart, chart, chart'. Also, someone sent me this page from another team and asked if we could 'do something like it'. Please don't."*
     — BI Lead, Bean Counter Coffee Co.
 
+!!! before "Before you start"
+    - **Open** `BeanCounter_Day4.pbix` from Lab 4.3.
+    - **You need** the **Exec Overview** page from Lab 4.1. Parts A–C time it, audit it and lay it out for a phone. Part D needs only paper.
+    - **Behind?** Build at least [Lab 4.1](lab-4-1.html), Parts A–E: with no exec page, there's nothing to time. Short on time? Do Part D first, since it needs no file.
+
 ## What you'll do
 
-1. **Time** every visual on the exec page, find what's slow and why, and take the slow query into DAX query view
+1. **Time** every visual on the exec page, find what's slow and why, and open the slow query in DAX query view
 2. **Audit** the page for accessibility: alt text, tab order, contrast and colour
 3. **Lay out** a phone version of the exec page
 4. **Critique** a deliberately bad page and sketch a better one
@@ -26,12 +31,14 @@ lab: true
 
 ## Part A · Time it (12 min)
 
-- [ ] Open **Exec Overview**. Then **Optimize → Performance analyzer** (in older builds it's under **View**).
-- [ ] In the pane, click **Start recording**, then **Refresh visuals**. Every visual on the page re-runs and reports its time.
-- [ ] Expand the slowest entry. Note the three numbers: **DAX query**, **Visual display** and **Other**.
-- [ ] Now add a page-killer on purpose. Insert a **Table** with `Sales[OrderID]`, `Sales[OrderLine]`, `Products[ProductName]`, `Net Sales` and `Net Sales YoY %`. That's one row per order line, with a time-intelligence measure in every row.
-- [ ] **Refresh visuals** again and compare.
-- [ ] Expand the table's entry and click **Run in DAX query view**. Desktop opens the exact query the visual sent. Run it there. You'll usually find a `TOPN` that limits it to the first few hundred rows: a table visual fetches a page of rows and asks for more as you scroll.
+**Performance analyzer** is a Desktop pane that times every visual on a page and shows where the time went.
+
+- [ ] Open **Exec Overview**, then **Optimize → Performance analyzer** (in older builds it's under **View**). The pane opens beside the canvas.
+- [ ] Click **Start recording**, then **Refresh visuals**. Every visual on the page re-runs and gets a line with its time in milliseconds.
+- [ ] Expand the slowest entry. Note its three numbers: **DAX query**, **Visual display** and **Other**.
+- [ ] Now add a page-killer on purpose. Insert a **Table** with `Sales[OrderID]`, `Sales[OrderLine]`, `Products[ProductName]`, `Net Sales` and `Net Sales YoY %`: one row per order line, with a time-intelligence measure in every row.
+- [ ] Click **Refresh visuals** again and compare the times.
+- [ ] Expand the table's entry and click **Run in DAX query view**. Desktop opens the exact query the visual sent. Run it there. You'll usually find a `TOPN` that limits it to the first few hundred rows, because a table visual fetches one page of rows and asks for more as you scroll.
 - [ ] Delete the table.
 
 !!! check "Checkpoint A · what you should notice"
@@ -41,7 +48,7 @@ lab: true
     - The query in DAX query view starts with `DEFINE` and `EVALUATE`, the same shape as the queries you wrote on Day 3
 
 ??? why "Why do the numbers differ between runs?"
-    The first run after opening the file is *cold*: the engine may need to load data into memory. Later runs can be served from cache. When you're comparing two versions of a measure, refresh several times and compare the steady-state numbers, not the first. For a truly cold test, close and reopen the file, or use a free external tool such as DAX Studio, which can clear the cache between runs.
+    The first run after opening the file is *cold*: the engine may need to load data into memory. Later runs can be served from cache. To compare two versions of a measure, refresh several times and compare the steady-state numbers, not the first. For a truly cold test, close and reopen the file, or use a free external tool such as DAX Studio, which can clear the cache between runs.
 
 !!! tip "The fix is usually design, not DAX"
     Most slow pages are slow because there's too much on them. Move order-level detail to a drill-through page, where it's filtered to one store before it runs. Combine KPI cards into one card visual. Turn off *Show items with no data* unless you need it. Only then start tuning measures.
@@ -50,7 +57,7 @@ lab: true
 
 **1. Alt text that says something**
 
-A screen reader announces a visual's alt text. "Card" tells the listener nothing. "Net Sales $1.2M, up 18% on last year" tells them everything.
+**Alt text** is the description a screen reader reads aloud for a visual. "Card" tells the listener nothing. "Net Sales $1.2M, up 18% on last year" tells them everything.
 
 - [ ] Create a measure:
 
@@ -62,21 +69,24 @@ Exec Alt Text =
 ```
 
 - [ ] Select the KPI card → **Format → General → Alt text** → click **fx** → **Format style: Field value** → `Exec Alt Text`.
-- [ ] Write plain alt text for the line chart and the matrix too. Say the takeaway, not the field list. For example: *"Monthly net sales vs last year. Every month is up, but the gap narrows from July to June."*
+- [ ] Write plain alt text for the line chart and the matrix too. Say the takeaway, not the field list: *"Monthly net sales vs last year. Every month is up, but the gap narrows from July to June."*
 
 !!! check "Checkpoint B1 · alt text (Fiscal Year = FY2026)"
     The card's alt text should read: *Net Sales {{ans:core_net_fy26}}, {{ans:core_yoy_fy26}} on last year; gross margin {{ans:core_gm_fy26}}.* Change the slicer and it updates, because it's a measure.
 
 **2. Tab order follows reading order**
 
+**Tab order** is the order in which keyboard focus moves through the visuals when a reader presses Tab.
+
 - [ ] **View → Selection**, then switch the pane to **Tab order**.
 - [ ] Drag the items into reading order: title, Fiscal Year slicer, Channel slicer, card, line chart, matrix.
 - [ ] Hide decorative items (background shapes, images used as decoration) from the tab order with the toggle beside each one.
-- [ ] Test it: click a blank spot on the canvas and press **Tab** repeatedly. Focus should move the way your eye does. On a focused visual, **Alt+Shift+F11** opens it as a data table, which is how many keyboard and screen-reader users read charts.
+- [ ] Test it: click a blank spot on the canvas and press **Tab** repeatedly. Focus should move the way your eye does.
+- [ ] On a focused visual, press **Alt+Shift+F11**. It opens as a data table, which is how many keyboard and screen-reader users read charts.
 
 **3. Contrast and colour**
 
-The course theme was checked against the WCAG 2 contrast guidelines (4.5:1 for normal text, 3:1 for icons and chart elements):
+The course theme was checked against the WCAG 2 contrast guidelines, the web's accessibility standard: at least 4.5:1 for normal text, and 3:1 for icons and chart elements.
 
 | Colour pair | Contrast | Verdict |
 |---|---|---|
@@ -86,7 +96,7 @@ The course theme was checked against the WCAG 2 contrast guidelines (4.5:1 for n
 | Copper on the page background | {{ans:d4_contrast_copper_page}} : 1 | **Fails for text**: fine for bars, not for words |
 | Amber "neutral" sentiment colour on the visual background | {{ans:d4_contrast_neutral}} : 1 | Fine for icons; don't use for text |
 
-- [ ] Find any text on your pages in copper or amber placed directly on the page background (a text box with no background, for example) and change it to the ink colour.
+- [ ] Find any copper or amber text sitting directly on the page background, such as a text box with no background. Change it to the ink colour.
 - [ ] Check that nothing relies on colour alone. The Budget Var % icons have different **shapes** (tick, exclamation, cross) as well as colours. The line chart's actual series has **markers**, and the PY series is **dashed**.
 
 ??? hint "How do I check a colour pair myself?"
@@ -95,8 +105,8 @@ The course theme was checked against the WCAG 2 contrast guidelines (4.5:1 for n
 ## Part C · The phone version (6 min)
 
 - [ ] On **Exec Overview**: **View → Mobile layout**. A phone-shaped canvas appears, with your visuals listed in the **Page visuals** pane.
-- [ ] Drag on: the title, the card, the line chart. Leave the matrix off. It's 300-second material, and nobody reads a 14-row matrix on a phone.
-- [ ] Make the card one column of five values for the phone. Formatting changes you make in mobile layout apply only to the phone version.
+- [ ] Drag the title, the card and the line chart onto the phone canvas. Leave the matrix off: it's 300-second material, and nobody reads a 14-row matrix on a phone.
+- [ ] Make the card one column of five values. Formatting you change in mobile layout applies only to the phone version.
 - [ ] Switch back with **View → Mobile layout** again.
 
 !!! note "Same report, different arrangement"
@@ -104,7 +114,7 @@ The course theme was checked against the WCAG 2 contrast guidelines (4.5:1 for n
 
 ## Part D · Critique and redesign (10 min)
 
-Another team built this page. It uses the same FY26 data as yours. Spend **four minutes** listing everything wrong with it, then **four minutes** sketching a better version on paper. Then open the solution.
+Another team built this page from the same FY26 data as yours. Spend **four minutes** listing everything wrong with it, then **four minutes** sketching a better version on paper. Then open the solutions.
 
 <figure class="diagram">
 <svg viewBox="0 0 760 330" role="img" aria-label="A deliberately bad report page. Title: SALES DASHBOARD!!! A pie chart with fourteen rainbow-coloured slices, one per store, with a legend. A column chart of gross margin by category with a vertical axis that starts at 65 percent, drawn with fake 3D depth. A gauge. A small table of regions with numbers in red and green text.">
@@ -205,7 +215,9 @@ Another team built this page. It uses the same FY26 data as yours. Spend **four 
 
 ## What just happened
 
-- **Performance analyzer** turned "the report spins" into a list of visuals with times, and **Run in DAX query view** handed you the exact query to tune. Usually the fix was design: fewer visuals, and detail moved behind a drill-through.
-- **Accessibility** came down to habits: alt text from a measure, tab order that matches reading order, contrast you've checked rather than guessed, and shapes and labels so colour is never the only signal.
-- **Mobile layout** gave phone users the 3-second view, and nothing more.
-- The **critique** showed that the worst charts aren't ugly by accident. Every problem hid or distorted a number you know to be true.
+- **Performance analyzer turned "the report spins" into evidence**: a time per visual, and the exact query behind it in DAX query view. The usual fix was design: fewer visuals, with detail moved behind a drill-through.
+- **Accessibility came down to habits**: alt text from a measure, tab order that matches reading order, contrast you've checked rather than guessed, and shapes and labels so colour is never the only signal.
+- **Mobile layout gave phone users the 3-second view**, and nothing more.
+- **The critique showed that bad charts mislead, not just look bad.** Every problem hid or distorted a number you know to be true.
+
+**Next:** [Day 5 · The Café](day5.html) publishes this report, secures it and hands it over to the people who'll use it.

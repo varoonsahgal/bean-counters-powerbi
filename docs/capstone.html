@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capstone · FY26 Year in Review · Bean Counters</title>
-<meta name="description" content="The fiscal year closed on 30 June 2026. The board meets next week, and the CEO wants the story of FY26 from the model you&#39;ve built all week: what grew, what didn&#39;t, what we got wrong in the plan, and what to do next. Build it, check it, and present it in five minutes.">
+<meta name="description" content="The books on FY26 are closed and the board meets next week. Build a three-page story of the year from your model, check every number, and present it in five minutes.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Capstone · FY26 Year in Review · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,10 +164,10 @@
       <div class="page-head">
         <div class="kicker">Day 5 · Capstone</div>
         <h1>Capstone · FY26 Year in Review</h1>
-        <p class="subtitle">The fiscal year closed on 30 June 2026. The board meets next week, and the CEO wants the story of FY26 from the model you&#39;ve built all week: what grew, what didn&#39;t, what we got wrong in the plan, and what to do next. Build it, check it, and present it in five minutes.</p>
+        <p class="subtitle">The books on FY26 are closed and the board meets next week. Build a three-page story of the year from your model, check every number, and present it in five minutes.</p>
         
         <div class="meta-chips">
-          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 h 25 min build + 5 min presentation (full-day version below)</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 h 25 min build + 5-min presentation</span>
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Capstone</span>
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Everything from the week</span>
           <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Build in your Windows VM; the board questions and answers can be prepared anywhere</span>
@@ -183,6 +183,15 @@
 <p><em>"FY26 is closed. I don't want forty charts. I want to walk into the board meeting knowing how we did, where the growth really came from, what closing the Loop kiosk cost us, whether North Loop is working, and whether we can trust our own budget. Give me something I can click through in five minutes, and that each region manager can open afterwards and see their own patch."</em>
 — CEO, Bean Counter Coffee Co.</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day5.pbix</code>, the full-history file from Lab 5.1, and save it as <code>FY26 Year in Review.pbix</code>.</li>
+<li><strong>You need</strong> the Day 3 measures, the Day 4 theme and pages, and the <code>Region Manager</code> role from Lab 5.1.</li>
+<li><strong>Behind?</strong> Missing measures? Run <a href="downloads/day3-measures.dax"><code>day3-measures.dax</code></a> in DAX query view and click <strong>Update model with changes</strong>. Only have the Lab 5.3 file? It loads just May–June 2026 in Desktop. Set <code>RangeStart</code> back to 1 January 2024 and <strong>Close &amp; Apply</strong> to get all thirty months. Theme missing? Import <a href="downloads/bean-counter-theme.json"><code>bean-counter-theme.json</code></a>.</li>
+<li><strong>Service</strong> Optional. Publish an app (the Lab 5.2 service track), or hand in the Lab 5.2 paper plan instead.</li>
+</ul>
+</div>
 <h2 id="the-deliverable">The deliverable</h2>
 <p>A Power BI report called <strong>FY26 Year in Review</strong>, built on <em>your</em> week's model, with:</p>
 <ol>
@@ -192,7 +201,7 @@
 <li><strong>The plan</strong>: budget accuracy, and the budget-hygiene problem you'll find.</li>
 </ul>
 </li>
-<li>A model that passes the Day 2 checks, with <strong>at least 10 measures</strong> in <code>_Measures</code>, all formatted and in display folders.</li>
+<li>A model that follows the <a href="day2.html#model-hygiene">Day 2 model hygiene</a> rules, with <strong>at least 10 measures</strong> in <code>_Measures</code>, all formatted and in display folders.</li>
 <li><strong>Dynamic RLS</strong> from Lab 5.1, so each region manager sees only their region.</li>
 <li>A <strong>distribution plan</strong>: either published to a workspace and app (Lab 5.2 service track), or the Lab 5.2 paper worksheet completed for this report.</li>
 <li>A <strong>five-minute presentation</strong> (see <a href="#presentation-format">Presentation format</a>).</li>
@@ -211,10 +220,11 @@
 <li class="task-list-item"><input type="checkbox"/> Performance Analyzer run on each page, with no visual slower than you can explain</li>
 </ul>
 <h2 id="timebox">Timebox</h2>
+<p>The in-class build is 1 h 25 min. A full-day version, for a sixth day or a take-home assessment, is in the second tab.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">In class (Day 5 afternoon)</label><label for="__tabbed_1_2">Full-day version (09:00 – 15:30)</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Time</th>
@@ -254,11 +264,11 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 <div class="tabbed-block">
 <p>For a sixth day, a follow-up workshop, or a take-home assessment.</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Time</th>
@@ -303,12 +313,12 @@
 <td>15:30 close</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 </div>
 </div>
 </div>
 <h2 id="questions-the-board-will-ask">Questions the board will ask</h2>
-<p>Answer each from your model <em>before</em> opening the answer. If your number differs, the difference is your best clue: a filter you forgot, a relationship pointing the wrong way, or a definition you chose differently. Say which definition you used.</p>
+<p>Answer each from your model <em>before</em> opening the answer. If your number differs, the difference is your best clue: a filter you forgot, a relationship pointing the wrong way, or a definition you chose differently. Say which definition you used. Still stuck? Work through <a href="troubleshooting.html#checkpoint-mismatch">My numbers don't match the checkpoint</a>.</p>
 <details class="hint">
 <summary><span class="ttl">Measures you may still need</span></summary>
 <p><div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Net Sales FY26 <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span> )
@@ -334,12 +344,12 @@ Budget Without Sales <span class="tok-op">=</span>
 <details class="answer">
 <summary><span class="ttl">Answer</span></summary>
 <p>FY26 Net Sales were <strong>$1,165,849</strong>, up <strong>+18.3%</strong> on FY25 ($985,408).</p>
-<p>Part of that growth is new cafés, so the board will ask about <strong>like-for-like</strong>. Taking the 11 stores that traded for the whole of both years (this leaves out Deep Ellum, opened September 2024, the Loop Kiosk, closed, and North Loop, opened April 2025), growth is <strong>+13.5%</strong>. That's the same rule as the <code>LFL Net Sales</code> measure from Lab 3.2, so the measure's FY2026 vs FY2025 change should give you this number directly.</p>
+<p>Part of that growth is new cafés, so the board will ask about <strong>like-for-like</strong> growth. Count only the 11 stores that traded through the whole of both years. That leaves out Deep Ellum (opened September 2024), the Loop Kiosk (closed) and North Loop (opened April 2025). Like-for-like growth is <strong>+13.5%</strong>. It's the same rule as the <code>LFL Net Sales</code> measure from Lab 3.2, so that measure's FY2026 vs FY2025 change gives you this number directly.</p>
 </details>
 <h3 id="2-which-region-grew-fastest-and-which-slowest">2. Which region grew fastest, and which slowest?</h3>
 <details class="answer">
 <summary><span class="ttl">Answer</span></summary>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -380,7 +390,7 @@ Budget Without Sales <span class="tok-op">=</span>
 <td>+13.1%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Fastest: Midwest (+32.9%). Slowest: Northwest (+13.0%).</strong> But don't stop at the ranking:</p>
 <ul>
 <li>The Midwest's growth is almost all <strong>North Loop</strong>, which sold $72,899 in FY26 against $13,303 in its first quarter of trading in FY25. Meanwhile the kiosk closed. The one Midwest café that traded through both years, Wicker Park, grew <strong>+10.6%</strong>, below the company's like-for-like rate.</li>
@@ -404,7 +414,7 @@ Budget Without Sales <span class="tok-op">=</span>
 <details class="answer">
 <summary><span class="ttl">Answer</span></summary>
 <p>No region did. The company finished <strong>$63,851 under</strong> the FY26 budget of $1,229,700 (-5.2%).</p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -445,7 +455,7 @@ Budget Without Sales <span class="tok-op">=</span>
 <td>-6.9%</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The Midwest looks worst, which leads straight to question 9.</p>
 </details>
 <h3 id="6-when-does-iced-coffee-take-over">6. When does iced coffee take over?</h3>
@@ -458,7 +468,7 @@ Budget Without Sales <span class="tok-op">=</span>
 <details class="answer">
 <summary><span class="ttl">Answer</span></summary>
 <p>Loyalty members drove <strong>63.5%</strong> of FY26 sales ($740,695). Gold and Reserve members make up 30.3% of the membership and brought in <strong>28.4%</strong> of member sales, which is slightly <em>less</em> than their share of heads.</p>
-<p>Per member who bought in FY26, spend was $157.03 for Bean, $147.28 for Gold and <strong>$129.53</strong> for Reserve. <strong>Tier doesn't track spend.</strong> That's a real finding: the tiers may reward tenure or sign-up offers rather than value, and the loyalty programme deserves a review. It's exactly the kind of insight a board pays attention to.</p>
+<p>Per member who bought in FY26, spend was $157.03 for Bean, $147.28 for Gold and <strong>$129.53</strong> for Reserve. <strong>Tier doesn't track spend.</strong> That's a real finding: the tiers may reward tenure or sign-up offers rather than value, and the loyalty programme deserves a review. It's the kind of insight a board remembers.</p>
 </details>
 <h3 id="8-how-big-is-online">8. How big is online?</h3>
 <details class="answer">
@@ -472,57 +482,58 @@ Budget Without Sales <span class="tok-op">=</span>
 <p>The recommendation writes itself: tie the budget process to the store master data (open and close dates), and add a <code>Budget Without Sales</code> check to the monthly pack. The <code>Budget Without Sales</code> measure in the hint above finds this in seconds.</p>
 </details>
 <h2 id="rubric">Rubric</h2>
-<table>
+<p>Score yourself before you present. Each area lists what full marks look like; take off points for each item you can't show.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Area</th>
-<th>Points</th>
 <th>What earns full marks</th>
+<th>Score</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Model</strong></td>
-<td>20</td>
 <td>Clean star schema; correct cardinality and direction; marked date table; inactive ship-date relationship used through <code>USERELATIONSHIP</code>; keys hidden; tidy names</td>
+<td>___ / 20</td>
 </tr>
 <tr>
 <td><strong>Measures</strong></td>
-<td>20</td>
 <td>10 or more explicit, formatted measures in display folders; time intelligence correct; budget measure guarded against meaningless levels</td>
+<td>___ / 20</td>
 </tr>
 <tr>
 <td><strong>Accuracy</strong></td>
-<td>15</td>
 <td>Board-question numbers match the answer key, or differ only because of a stated, sensible definition</td>
+<td>___ / 15</td>
 </tr>
 <tr>
 <td><strong>Report design</strong></td>
-<td>20</td>
 <td>Three focused pages; finding-style titles; consistent theme; drill-through or tooltip; nothing decorative that doesn't inform</td>
+<td>___ / 20</td>
 </tr>
 <tr>
 <td><strong>Accessibility &amp; performance</strong></td>
-<td>5</td>
 <td>Alt text, tab order, contrast, no colour-only meaning; Performance Analyzer run and explained</td>
+<td>___ / 5</td>
 </tr>
 <tr>
 <td><strong>Security &amp; distribution</strong></td>
-<td>10</td>
-<td>Dynamic RLS tested for two managers; email not exposed; app or paper plan with audiences vs roles right</td>
+<td>Dynamic RLS tested for two managers; email not exposed; app or paper plan with audiences and roles used correctly</td>
+<td>___ / 10</td>
 </tr>
 <tr>
 <td><strong>Presentation</strong></td>
-<td>10</td>
 <td>Under five minutes; leads with the answer; one memorable finding; handles a question with the model live</td>
+<td>___ / 10</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>100</strong></td>
 <td></td>
+<td><strong>___ / 100</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <div class="admonition mac">
 <p class="admonition-title"><span class="ttl">Marking on a Mac</span></p>
 <p>Instructors can check a submitted <code>.pbix</code> without Windows. <code>.venv/bin/python tools/inspect_pbix.py student.pbix --rubric</code> lists the tables, relationships, measures and column cardinalities, and flags gaps against the course's expected model: a missing date table, a bidirectional relationship, fewer than 10 measures, and so on. It reads the file only. The visuals still need a human eye.</p>
@@ -547,6 +558,8 @@ Budget Without Sales <span class="tok-op">=</span>
 <li><strong>The one-page version.</strong> Build a mobile layout of page 1 for executives reading on their phones.</li>
 <li><strong>Ship it properly.</strong> Save as PBIP, commit to Git, and write a short <code>README.md</code> in the repo that explains each measure's business definition.</li>
 </ol>
+<h2 id="last-call">Last call</h2>
+<p>That's the week. You started with thirty months of messy exports and finished with a secured, versioned model and a story a board can act on. For ways to keep the skills sharp, see <a href="day5.html#wrap-what-to-take-home">what to take home</a>. The <a href="ref-dax.html">DAX reference</a> and <a href="troubleshooting.html">troubleshooting guide</a> stay online after the course.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-5-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 5.3 · The night shift</div></a>
         <a class="next" href="ref-dax.html"><div class="dir">Next →</div><div class="ttl">DAX cookbook</div></a>
@@ -555,7 +568,7 @@ Budget Without Sales <span class="tok-op">=</span>
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#the-deliverable" class="lvl2">The deliverable</a><a href="#requirements-checklist" class="lvl2">Requirements checklist</a><a href="#timebox" class="lvl2">Timebox</a><a href="#questions-the-board-will-ask" class="lvl2">Questions the board will ask</a><a href="#1-how-did-fy26-go" class="lvl3">1. How did FY26 go?</a><a href="#2-which-region-grew-fastest-and-which-slowest" class="lvl3">2. Which region grew fastest, and which slowest?</a><a href="#3-what-did-closing-the-loop-kiosk-cost-us" class="lvl3">3. What did closing the Loop kiosk cost us?</a><a href="#4-is-north-loop-working" class="lvl3">4. Is North Loop working?</a><a href="#5-did-we-hit-budget" class="lvl3">5. Did we hit budget?</a><a href="#6-when-does-iced-coffee-take-over" class="lvl3">6. When does iced coffee take over?</a><a href="#7-are-our-top-loyalty-tiers-our-top-customers" class="lvl3">7. Are our top loyalty tiers our top customers?</a><a href="#8-how-big-is-online" class="lvl3">8. How big is online?</a><a href="#9-can-we-trust-the-budget" class="lvl3">9. Can we trust the budget?</a><a href="#rubric" class="lvl2">Rubric</a><a href="#presentation-format" class="lvl2">Presentation format</a><a href="#stretch-goals" class="lvl2">Stretch goals</a>
+    <a href="#the-deliverable" class="lvl2">The deliverable</a><a href="#requirements-checklist" class="lvl2">Requirements checklist</a><a href="#timebox" class="lvl2">Timebox</a><a href="#questions-the-board-will-ask" class="lvl2">Questions the board will ask</a><a href="#1-how-did-fy26-go" class="lvl3">1. How did FY26 go?</a><a href="#2-which-region-grew-fastest-and-which-slowest" class="lvl3">2. Which region grew fastest, and which slowest?</a><a href="#3-what-did-closing-the-loop-kiosk-cost-us" class="lvl3">3. What did closing the Loop kiosk cost us?</a><a href="#4-is-north-loop-working" class="lvl3">4. Is North Loop working?</a><a href="#5-did-we-hit-budget" class="lvl3">5. Did we hit budget?</a><a href="#6-when-does-iced-coffee-take-over" class="lvl3">6. When does iced coffee take over?</a><a href="#7-are-our-top-loyalty-tiers-our-top-customers" class="lvl3">7. Are our top loyalty tiers our top customers?</a><a href="#8-how-big-is-online" class="lvl3">8. How big is online?</a><a href="#9-can-we-trust-the-budget" class="lvl3">9. Can we trust the budget?</a><a href="#rubric" class="lvl2">Rubric</a><a href="#presentation-format" class="lvl2">Presentation format</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#last-call" class="lvl2">Last call</a>
   </aside>
 </div>
 
@@ -566,6 +579,6 @@ Budget Without Sales <span class="tok-op">=</span>
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>

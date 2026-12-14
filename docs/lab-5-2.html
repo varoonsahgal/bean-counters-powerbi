@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 5.2 · Opening the doors · Bean Counters</title>
-<meta name="description" content="The model is secured. Now get it to people. Publish to a workspace, package an app with two audiences, plan the refresh (gateway or not), assign the security roles and endorse the model. No work account? The paper track designs the same thing and checks it against a model answer.">
+<meta name="description" content="The café is ready; now open the doors. Publish the model, package an app with two audiences, plan the refresh and assign the roles, in the service or on paper.">
 <meta name="theme-color" content="#2a1a12">
 <meta property="og:title" content="Lab 5.2 · Opening the doors · Bean Counters">
 <meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<link rel="stylesheet" href="assets/css/site.css?v=8e59430d">
 <script>
   (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
 </script>
@@ -41,7 +41,7 @@
     <div class="header-tools">
       <div class="search" role="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search the course">
         <div class="search-results" id="search-results"></div>
       </div>
       <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
@@ -164,7 +164,7 @@
       <div class="page-head">
         <div class="kicker">Day 5 · Lab 2 of 3</div>
         <h1>Lab 5.2 · Opening the doors</h1>
-        <p class="subtitle">The model is secured. Now get it to people. Publish to a workspace, package an app with two audiences, plan the refresh (gateway or not), assign the security roles and endorse the model. No work account? The paper track designs the same thing and checks it against a model answer.</p>
+        <p class="subtitle">The café is ready; now open the doors. Publish the model, package an app with two audiences, plan the refresh and assign the roles, in the service or on paper.</p>
         
         <div class="meta-chips">
           <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
@@ -183,21 +183,31 @@
 <p><em>"Execs want the whole picture on their phones by Monday. The five region managers want their own stores, refreshed before they open at six. And I'd like to stop emailing PBIX files around, please."</em>
 — Head of Operations</p>
 </div>
+<div class="admonition before">
+<p class="admonition-title"><span class="ttl">Before you start</span></p>
+<ul>
+<li><strong>Open</strong> <code>BeanCounter_Day5.pbix</code> from Lab 5.1, with the <code>Region Manager</code> role in it.</li>
+<li><strong>You need</strong> a work or school account for the service track (see <em>Which track?</em> below). The paper track needs only this page and a partner.</li>
+<li><strong>Behind?</strong> The paper track needs no file. For the service track, any model with the Lab 5.1 role will do. The report doesn't have to be finished.</li>
+<li><strong>Service</strong> Every service-track step happens in a browser, except <strong>Publish</strong> in Part A, which happens in Desktop.</li>
+</ul>
+</div>
 <h2 id="what-youll-build">What you'll build</h2>
 <p><strong>Service track:</strong> a <code>Bean Counter – Dev</code> workspace containing your published model and report, an app called <strong>Bean Counter Insights</strong> with two audiences, RLS role membership, a refresh plan, a subscription and an endorsed model.</p>
 <p><strong>Paper track:</strong> a one-page distribution design covering workspaces, roles, the app and its audiences, security, refresh and endorsement, checked against the model answer at the end.</p>
-<p>Choose a track now. Both finish at the same debrief.</p>
+<p>Choose a track now. Each takes 40 minutes, and both finish at the same 5-minute debrief.</p>
 <div class="admonition service">
 <p class="admonition-title"><span class="ttl">Which track?</span></p>
 <p>You need a <strong>work or school account</strong> that can sign in to the Power BI service with a Pro, PPU or trial licence. Personal Gmail or Outlook.com addresses can't sign up. If you don't have one, take the paper track and watch the instructor run the service track on screen. The decisions are the same, and the decisions are what this lab is about.</p>
 </div>
-<h2 id="service-track">Service track</h2>
+<h2 id="service-track-40-min">Service track (40 min)</h2>
 <h3 id="part-a-workspace-and-publish-10-min">Part A · Workspace and publish (10 min)</h3>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> In a browser, open the Power BI service and sign in with your work account.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>Workspaces → New workspace</strong>. Name it <code>Bean Counter – Dev – &lt;your initials&gt;</code> and add a description. If you see a licence mode option, leave the default your trial or organisation gives you.</li>
-<li class="task-list-item"><input type="checkbox"/> In Desktop, sign in with the same account (top-right corner), then <strong>Home → Publish</strong> and choose the new workspace.</li>
-<li class="task-list-item"><input type="checkbox"/> When it finishes, click the link to open the report in the service. The workspace now holds <strong>two</strong> items: the report and the semantic model, with the same name.</li>
+<li class="task-list-item"><input type="checkbox"/> In the service, <strong>Workspaces → New workspace</strong>. Name it <code>Bean Counter – Dev – &lt;your initials&gt;</code> and add a description. If you see a licence mode option, leave the default your trial or organisation gives you.</li>
+<li class="task-list-item"><input type="checkbox"/> In Desktop, sign in with the same account (top-right corner).</li>
+<li class="task-list-item"><input type="checkbox"/> Still in Desktop, <strong>Home → Publish</strong> and choose the new workspace.</li>
+<li class="task-list-item"><input type="checkbox"/> When it finishes, click the link to open the report in the service. The workspace now holds <strong>two</strong> items with the same name: the report and the semantic model.</li>
 </ul>
 <div class="admonition why">
 <p class="admonition-title"><span class="ttl">Why two items?</span></p>
@@ -205,7 +215,7 @@
 </div>
 <h3 id="part-b-refresh-does-this-need-a-gateway-10-min">Part B · Refresh: does this need a gateway? (10 min)</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Open the semantic model's <strong>Settings</strong> (⋯ → <strong>Settings</strong>). Expand <strong>Data source credentials</strong> and <strong>Gateway and cloud connections</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> In the workspace, find the semantic model and open ⋯ → <strong>Settings</strong>. Expand <strong>Data source credentials</strong> and <strong>Gateway and cloud connections</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> Read what the service says about your source. Your queries read <code>C:\BeanCounter\…</code>, a folder on <em>your</em> machine. Work through the decision tree:</li>
 </ul>
 <div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>Where do the files live?
@@ -224,7 +234,7 @@
                     Don't put production on someone's laptop.
 </code></pre></div>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Write down your decision. For this course, most people will land on "no gateway, so no scheduled refresh", which is fine.</li>
+<li class="task-list-item"><input type="checkbox"/> Write down your decision. Most people on this course land on "no gateway, so no scheduled refresh". That's fine.</li>
 <li class="task-list-item"><input type="checkbox"/> If you <em>can</em> schedule refresh (cloud files, or a gateway your instructor provides): open <strong>Refresh</strong>, turn on <strong>Configure a refresh schedule</strong>, set <strong>Daily at 05:30</strong> in your local time zone (managers open at six), and tick <strong>Send refresh failure notifications</strong> to yourself.</li>
 </ul>
 <div class="admonition tip">
@@ -237,10 +247,11 @@
     SalesFiles</code></pre></div>
 Every step after the file list (filter, combine, type) stays the same. That's the payoff for keeping "where" separate from "how".</p>
 </div>
-<h3 id="part-c-who-can-do-what-10-min">Part C · Who can do what (10 min)</h3>
+<h3 id="part-c-who-can-do-what-5-min">Part C · Who can do what (5 min)</h3>
+<p>All of Part C happens in the service.</p>
 <ul class="task-list">
 <li class="task-list-item"><input type="checkbox"/> <strong>Security roles.</strong> On the semantic model: ⋯ → <strong>Security</strong>. Select <code>Region Manager</code> and add your own account. (In real life you'd add a security group containing all five managers.) Click <strong>Save</strong>.</li>
-<li class="task-list-item"><input type="checkbox"/> Still on the Security page, use ⋯ next to the role → <strong>Test as role</strong>. You see nothing, because your email isn't in <code>RegionManagers</code>. That's correct, as you saw in Lab 5.1.</li>
+<li class="task-list-item"><input type="checkbox"/> Still on the Security page, use ⋯ next to the role → <strong>Test as role</strong>. You see nothing, because your email isn't in <code>RegionManagers</code>. That's correct: it's the safe failure from Lab 5.1.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Endorse the model.</strong> Semantic model settings → <strong>Endorsement</strong> → <strong>Promoted</strong> → <strong>Apply</strong>. (<em>Certified</em> is greyed out unless your admins have made you a certifier.)</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Workspace access.</strong> Click <strong>Manage access</strong> on the workspace and look at the four roles. Don't add the managers here. Say out loud why not.</li>
 </ul>
@@ -250,15 +261,16 @@ Every step after the file list (filter, combine, type) stays the same. That's th
 </details>
 <h3 id="part-d-the-app-and-its-audiences-10-min">Part D · The app and its audiences (10 min)</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> In the workspace, click <strong>Create app</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> In the service, open the workspace and click <strong>Create app</strong>.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Setup:</strong> name <code>Bean Counter Insights</code>, a one-line description, and a theme colour. Use the espresso brown from the course theme if you like.</li>
 <li class="task-list-item"><input type="checkbox"/> <strong>Content:</strong> add the report. Hide the <strong>Security test</strong> page from Lab 5.1, because nobody outside the team should see it.</li>
-<li class="task-list-item"><input type="checkbox"/> <strong>Audience:</strong> rename the default audience to <code>Executives</code> and give it every page. Add a second audience, <code>Store Managers</code>, and hide the executive-only pages, such as the Day 4 overview, so they see only the store detail and drill-through pages.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Audience:</strong> rename the default audience to <code>Executives</code> and give it every page.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a second audience, <code>Store Managers</code>. Hide the executive-only pages, such as the Day 4 overview, so managers see only the store detail and drill-through pages.</li>
 <li class="task-list-item"><input type="checkbox"/> Add yourself to both audiences, then <strong>Publish app</strong>. Open it from <strong>Apps</strong> and switch audiences to compare.</li>
 </ul>
 <div class="admonition check">
 <p class="admonition-title"><span class="ttl">Checkpoint D · what each person gets</span></p>
-<table>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>Person</th>
@@ -287,17 +299,17 @@ Every step after the file list (filter, combine, type) stays the same. That's th
 <td>Everything. RLS doesn't apply to you.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Audiences decide <strong>pages</strong>. Roles decide <strong>rows</strong>. If you mixed those up, fix it before the debrief.</p>
 </div>
 <h3 id="part-e-subscriptions-and-the-last-mile-5-min">Part E · Subscriptions and the last mile (5 min)</h3>
 <ul class="task-list">
-<li class="task-list-item"><input type="checkbox"/> Open the report and click <strong>Subscribe to report</strong> → <strong>Create a subscription</strong>. Send the overview page to yourself every Monday at 07:00.</li>
+<li class="task-list-item"><input type="checkbox"/> In the service, open the report and click <strong>Subscribe to report</strong> → <strong>Create a subscription</strong>. Send the overview page to yourself every Monday at 07:00.</li>
 <li class="task-list-item"><input type="checkbox"/> Optional: from the semantic model, choose <strong>Create a report</strong> or <strong>Analyze in Excel</strong> to see that a second report can be built on the same published model without copying any data.</li>
 </ul>
-<h2 id="paper-track">Paper track</h2>
-<p>Work in pairs. Fill in the worksheet for Bean Counter Coffee Co.: 14 cafés in five regions, 5 regional managers, an executive team of six, and a four-person BI team. The source files currently sit in <code>C:\BeanCounter</code> on one analyst's laptop.</p>
-<table>
+<h2 id="paper-track-40-min">Paper track (40 min)</h2>
+<p>Work in pairs. Fill in the worksheet for Bean Counter Coffee Co.: 14 stores (the cafés plus the online shop) in five regions, 5 regional managers, an executive team of six, and a four-person BI team. The source files currently sit in <code>C:\BeanCounter</code> on one analyst's laptop.</p>
+<div class="tscroll"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -347,7 +359,7 @@ Every step after the file list (filter, combine, type) stays the same. That's th
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <details class="solution">
 <summary><span class="ttl">Model answer</span></summary>
 <ol>
@@ -363,7 +375,7 @@ Every step after the file list (filter, combine, type) stays the same. That's th
 </details>
 <div class="admonition mac">
 <p class="admonition-title"><span class="ttl">On a Mac</span></p>
-<p>The service track works in any modern browser, so a Mac is fine. Only <em>publishing from Desktop</em> needs Windows. If your instructor shares a ready-made workspace with you, you can do Parts B to E entirely from a Mac.</p>
+<p>The service track works in any modern browser, so a Mac is fine. Only <em>publishing from Desktop</em> needs Windows. If your instructor shares a ready-made workspace with you, you can do Parts B to E entirely on a Mac.</p>
 </div>
 <details class="instructor">
 <summary><span class="ttl">Running both tracks in one room</span></summary>
@@ -377,10 +389,12 @@ Every step after the file list (filter, combine, type) stays the same. That's th
 </ol>
 <h2 id="what-just-happened">What just happened</h2>
 <ul>
-<li>A workspace is a <strong>team's workbench</strong>, and an app is the <strong>shop window</strong>. Readers belong in the app.</li>
-<li><strong>Audiences</strong> curate pages, <strong>RLS</strong> restricts rows, and <strong>endorsement</strong> tells everyone which model to trust.</li>
-<li>Refresh is an architecture decision. Where the data lives decides whether you need a gateway, and a gateway on a laptop isn't a production plan.</li>
+<li><strong>A workspace is the team's workbench; an app is the shop window.</strong> Readers belong in the app, where they can't edit anything and RLS applies to them.</li>
+<li><strong>Audiences curate pages, roles restrict rows.</strong> You need both, and neither does the other's job.</li>
+<li><strong>Endorsement tells everyone which model to trust.</strong> Without it, people build on whichever copy they find first.</li>
+<li><strong>Refresh is an architecture decision.</strong> Where the data lives decides whether you need a gateway, and a gateway on a laptop isn't a production plan.</li>
 </ul>
+<p><strong>Next:</strong> <a href="lab-5-3.html">Lab 5.3 · The night shift</a> makes the nightly refresh cheap and puts the model under version control.</p>
       <nav class="pager" aria-label="Previous and next">
         <a class="prev" href="lab-5-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 5.1 · Staff only</div></a>
         <a class="next" href="lab-5-3.html"><div class="dir">Next →</div><div class="ttl">Lab 5.3 · The night shift</div></a>
@@ -389,7 +403,7 @@ Every step after the file list (filter, combine, type) stays the same. That's th
   </main>
   <aside class="toc" aria-label="On this page">
     <div class="toc-title">On this page</div>
-    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#service-track" class="lvl2">Service track</a><a href="#part-a-workspace-and-publish-10-min" class="lvl3">Part A · Workspace and publish (10 min)</a><a href="#part-b-refresh-does-this-need-a-gateway-10-min" class="lvl3">Part B · Refresh: does this need a gateway? (10 min)</a><a href="#part-c-who-can-do-what-10-min" class="lvl3">Part C · Who can do what (10 min)</a><a href="#part-d-the-app-and-its-audiences-10-min" class="lvl3">Part D · The app and its audiences (10 min)</a><a href="#part-e-subscriptions-and-the-last-mile-5-min" class="lvl3">Part E · Subscriptions and the last mile (5 min)</a><a href="#paper-track" class="lvl2">Paper track</a><a href="#debrief-everyone-5-min" class="lvl2">Debrief (everyone, 5 min)</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#service-track-40-min" class="lvl2">Service track (40 min)</a><a href="#part-a-workspace-and-publish-10-min" class="lvl3">Part A · Workspace and publish (10 min)</a><a href="#part-b-refresh-does-this-need-a-gateway-10-min" class="lvl3">Part B · Refresh: does this need a gateway? (10 min)</a><a href="#part-c-who-can-do-what-5-min" class="lvl3">Part C · Who can do what (5 min)</a><a href="#part-d-the-app-and-its-audiences-10-min" class="lvl3">Part D · The app and its audiences (10 min)</a><a href="#part-e-subscriptions-and-the-last-mile-5-min" class="lvl3">Part E · Subscriptions and the last mile (5 min)</a><a href="#paper-track-40-min" class="lvl2">Paper track (40 min)</a><a href="#debrief-everyone-5-min" class="lvl2">Debrief (everyone, 5 min)</a><a href="#what-just-happened" class="lvl2">What just happened</a>
   </aside>
 </div>
 
@@ -400,6 +414,6 @@ Every step after the file list (filter, combine, type) stays the same. That's th
     <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
   </div>
 </footer>
-<script src="assets/js/site.js?v=8da9f49b" defer></script>
+<script src="assets/js/site.js?v=8e59430d" defer></script>
 </body>
 </html>
