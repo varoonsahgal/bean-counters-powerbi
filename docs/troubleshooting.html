@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Bean Counters</title>
+<meta name="description" content="Symptom, cause, fix. Find the message or behaviour you&#39;re seeing, grouped by where it happens: install, Power Query, the model, DAX, visuals and the service.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Troubleshooting · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="troubleshooting" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="active">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="active" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Reference</span></div>
+      <div class="page-head">
+        <div class="kicker">Reference · When it goes wrong</div>
+        <h1>Troubleshooting</h1>
+        <p class="subtitle">Symptom, cause, fix. Find the message or behaviour you&#39;re seeing, grouped by where it happens: install, Power Query, the model, DAX, visuals and the service.</p>
+        
+      </div>
+      
+      <p><strong>How to use this page:</strong> press <kbd>/</kbd> and search for a word from your error message, or jump to a section. Error messages are written in <em>italics</em>. Where you see <code>…</code>, the message contains your table, column or file name.</p>
+<div class="cards">
+<a class="card" href="#install"><div class="card-k">Section 1</div><h4>Install, Mac &amp; VM</h4><p>Getting Desktop running</p></a>
+<a class="card" href="#power-query"><div class="card-k">Section 2</div><h4>Power Query</h4><p>Paths, combines, types, locale, firewall</p></a>
+<a class="card" href="#modeling"><div class="card-k">Section 3</div><h4>Modeling</h4><p>Relationships, blank rows, sorting, dates</p></a>
+<a class="card" href="#dax"><div class="card-k">Section 4</div><h4>DAX</h4><p>Totals, time intelligence, slow measures</p></a>
+<a class="card" href="#visuals"><div class="card-k">Section 5</div><h4>Visuals</h4><p>Slicers, interactions, summarisation</p></a>
+<a class="card" href="#service"><div class="card-k">Section 6</div><h4>Service</h4><p>Sign-up, refresh, gateways, permissions, RLS</p></a>
+</div>
+
+<h2 id="install">Install, Mac and VM</h2>
+<h3 id="store-vs-exe">Which installer: Microsoft Store or the download?</h3>
+<p><strong>Both are the same product.</strong> The <strong>Microsoft Store</strong> version updates itself every month and installs without admin rights, which makes it the best choice for a class laptop. The <strong>downloadable installer</strong> (.exe) stays on the version you installed until you update it, which suits organisations that certify one version. Pick one. Two installs side by side make it unclear which one opens your <code>.pbix</code>.</p>
+<h3 id="mac">There's no Power BI Desktop for Mac</h3>
+<p><strong>Cause.</strong> Desktop is Windows-only, and there's no native build for Apple Silicon.
+<strong>Fix.</strong> Use a Windows 11 virtual machine, a cloud PC, or the browser-only path for the parts of the course that work in the service. The <a href="mac.html">Mac test kitchen</a> compares the options, including what they cost and which labs each one supports.</p>
+<h3 id="arm">Desktop is slow, or glitches, inside a Windows-on-ARM VM</h3>
+<p><strong>Cause.</strong> On an Apple Silicon Mac, Windows 11 for ARM runs Power BI Desktop under <strong>x64 emulation</strong>. It works, but it's slower than native, and some users report rendering glitches or connectors that misbehave.
+<strong>Fix.</strong> Give the VM at least 8 GB of RAM and 4 CPU cores. Install your VM app's guest tools/drivers so graphics are accelerated. Keep Windows and Desktop up to date. If a specific connector fails, try the same step in Power Query Online (a dataflow) to tell a data problem apart from an emulation problem.</p>
+<h3 id="disk">Not enough disk space for the VM</h3>
+<p><strong>Cause.</strong> A Windows 11 VM with Desktop installed needs roughly <strong>64 GB</strong> free, and more if you keep snapshots.
+<strong>Fix.</strong> Free space before you start, put the VM on an external SSD, or use a cloud PC or the browser path instead. See <a href="mac.html">the Mac page</a>.</p>
+<h3 id="editor-slow">Power Query is sluggish while I work</h3>
+<p><strong>Cause.</strong> The editor refreshes previews in the background, and <strong>column profiling on the entire data set</strong> re-reads all 383,088 sales rows after every step.
+<strong>Fix.</strong> Leave profiling on the top 1,000 rows while you build. Switch to the entire data set only to check a number. In <strong>File → Options and settings → Options → Data Load</strong>, untick <em>Allow data preview to download in the background</em> if the machine is struggling.</p>
+<h3 id="sign-in">Desktop keeps asking me to sign in</h3>
+<p><strong>Cause.</strong> Signing in connects Desktop to the service, which you need for publishing.
+<strong>Fix.</strong> You can close the prompt and author everything in Days 1–4 without signing in. Sign in with your work or school account on Day 5.</p>
+<h2 id="power-query">Power Query</h2>
+<h3 id="path-not-found"><em>DataSource.Error: Could not find a part of the path '…'</em></h3>
+<p><strong>Cause.</strong> The query points at a folder that doesn't exist on <em>this</em> machine. Usually it's a file built on someone else's PC, the zip was opened instead of extracted (the path points into a temp folder), or the <code>DataFolder</code> value is missing its trailing backslash (<code>C:\BeanCounter\rawsales</code>).
+<strong>Fix.</strong> Extract the zip to <code>C:\BeanCounter\</code>. Check the <code>DataFolder</code> parameter ends in <code>\</code>: <strong>Home → Manage Parameters</strong>. For a file that hard-codes paths, use <strong>Home → Data source settings → Change Source</strong>. Then make every query build its path from <code>DataFolder</code>, as in <a href="lab-1-1.html">Lab 1.1</a>, so the next move is a one-line change.</p>
+<h3 id="combine">Combining the folder fails, or gives too many rows</h3>
+<p><strong>Cause.</strong> The folder holds files that aren't monthly exports: <code>README.txt</code> and <code>sales_2025_03 - Copy.csv</code>. If the README is the <em>first</em> file, it becomes the "sample" that every other file is read like, and the combine fails or produces one garbled column. If the copy is included, March 2025 is counted twice: 396,063 rows instead of 383,088, with no error at all.
+<strong>Fix.</strong> Filter the file list <strong>before</strong> you combine: <code>Extension</code> equals <code>.csv</code>, and <code>Name</code> doesn't contain <code>Copy</code>. If the helper queries were built from the README, delete the <em>Transform File</em> group and combine again. <a href="lab-1-1.html">Lab 1.1</a></p>
+<h3 id="column-not-found"><em>Expression.Error: The column '…' of the table wasn't found.</em></h3>
+<p><strong>Cause.</strong> A step refers to a column by name, and that column no longer exists at that point. Either the source's header changed, or an earlier step renamed or removed it. The automatic <em>Changed Type</em> step is the usual culprit: it lists every column by name.
+<strong>Fix.</strong> Click down the <strong>Applied steps</strong> until the error appears. That's the step to edit. Fix the name in the formula bar. If the source genuinely varies, remove the hard-coded <em>Changed Type</em> step and type the columns you actually use, or use <code>Table.SelectColumns(…, MissingField.Ignore)</code>.</p>
+<h3 id="type-errors"><em>DataFormat.Error: We couldn't convert to Number.</em></h3>
+<p><strong>Cause.</strong> A type change hit a value it can't convert: <code>$3.45</code>, a <code>T</code> for trace rainfall, a blank string, a thousands separator, or a decimal comma.
+<strong>Fix.</strong> Clean first, type second. Replace <code>$</code> with nothing, or <code>T</code> with <code>0</code> (tick <strong>Match entire cell contents</strong> for whole-value replacements), then change the type. To see the offending rows: <strong>Home → Keep Rows → Keep Errors</strong>. <a href="lab-1-2.html">Lab 1.2</a>, <a href="lab-1-3.html">Lab 1.3</a></p>
+<h3 id="locale">Dates error, or day and month are swapped</h3>
+<p><strong>Cause.</strong> The source writes <strong>dd/mm/yyyy</strong> and your PC reads <strong>mm/dd/yyyy</strong>, or the other way round. <code>13/03/2024</code> errors (there's no month 13). <code>03/04/2024</code> is worse: it converts silently to the wrong date.
+<strong>Fix.</strong> Right-click the column → <strong>Change Type → Using Locale…</strong> → <em>Date</em>, and choose the <strong>source's</strong> locale: UK English (en-GB) for the loyalty file. Delete any earlier automatic <em>Changed Type</em> step that already guessed wrong. <a href="lab-1-2.html">Lab 1.2</a></p>
+<h3 id="formula-firewall"><em>Formula.Firewall: Query '…' (step '…') references other queries or steps, so it may not directly access a data source. Please rebuild this data combination.</em></h3>
+<p><strong>Cause.</strong> One query both reads a data source <strong>and</strong> combines it with data from another query or source. Power Query blocks this until it knows the sources' <strong>privacy levels</strong>, so that data from a private source can't leak to another source.
+<strong>Fix.</strong> Set a privacy level for each source: <strong>File → Options and settings → Data source settings → Edit Permissions</strong>. Course files are fine as <em>Organizational</em>. If it still appears, restructure: read each source in its own query, then combine those queries in a third. <em>Ignore privacy levels</em> (in Options → Privacy) also makes it go away, but only use it for files you alone use. <a href="ref-m.html#privacy-levels-and-the-formulafirewall">M cheat sheet</a></p>
+<h3 id="load-errors">Rows loaded with errors after Close &amp; Apply</h3>
+<p><strong>Cause.</strong> Some values failed a type conversion during the load. Desktop loads the rest and reports the count.
+<strong>Fix.</strong> Click <strong>View errors</strong> in the load dialog. Desktop creates an <em>Errors in …</em> query that shows the exact rows. Fix the cause in the original query (usually a type step), then delete the errors query.</p>
+<h3 id="enable-load">Extra tables in the model: Budget_Wide, Transform Sample File…</h3>
+<p><strong>Cause.</strong> Staging and helper queries still have <strong>Enable load</strong> ticked, so they load as tables, bloat the file and refresh twice.
+<strong>Fix.</strong> Right-click the query in the Queries pane → untick <strong>Enable load</strong>. Then use <strong>Close &amp; Apply</strong>. <a href="lab-1-3.html">Lab 1.3</a></p>
+<h3 id="checkpoint-mismatch">My numbers don't match the checkpoint</h3>
+<p><strong>Cause.</strong> Usually one of three things: profiling is looking at the top 1,000 rows only; a filter step is missing or in the wrong order; or you're looking at a step before the last one.
+<strong>Fix.</strong> Switch profiling to the <strong>entire data set</strong> (status bar). Select the <strong>last</strong> applied step. Compare your M with the lab's solution block, step by step. If the totals are high by $84,822, the copy file is back.</p>
+<h2 id="modeling">Modeling</h2>
+<h3 id="not-unique"><em>You can't create a relationship between these two columns because one of the columns must have unique values.</em></h3>
+<p><strong>Cause.</strong> The column you meant as the "one" side has duplicates. In this course that's usually <code>Members</code> before de-duplication, a second <code>GUEST</code> row, or keys that differ only by a trailing space.
+<strong>Fix.</strong> De-duplicate in Power Query and trim text keys. To find the duplicates: <strong>Group By</strong> the key with a row count, then filter count &gt; 1. <a href="lab-1-2.html">Lab 1.2</a></p>
+<h3 id="ambiguous">The new relationship appears as a dashed line (inactive)</h3>
+<p><strong>Cause.</strong> There's already an active path between the two tables, and a second active one would make filtering <strong>ambiguous</strong>. Desktop creates the new relationship inactive instead. This is expected for <code>'Date'[Date] → Sales[ShipDate]</code>, because <code>OrderDate</code> already holds the active date relationship.
+<strong>Fix.</strong> If it's intentional, leave it inactive and switch it on in a measure with <code>USERELATIONSHIP</code> (<a href="ref-dax.html#inactive-relationship">DAX cookbook</a>). If not, look for a bi-directional relationship that created an unexpected loop, and set it back to single.</p>
+<h3 id="blank-row">A <em>(Blank)</em> item appears in a slicer or on an axis</h3>
+<p><strong>Cause.</strong> Some fact rows have a key with <strong>no match</strong> in the dimension, so the engine groups them under an automatic blank member. In this course: sales with <code>MemberID = "GUEST"</code> when the <code>GUEST</code> row wasn't added to <code>Members</code>, keys with stray spaces, or text keys compared with number keys.
+<strong>Fix.</strong> Find the orphans with a left-anti merge (<a href="ref-m.html#merge-and-check-for-orphans">M cheat sheet</a>) and fix the keys at the source of the problem. Don't hide the blank with a visual filter: the numbers under it are real sales.</p>
+<h3 id="many-to-many">Many-to-many warning when relating Products to Budget</h3>
+<p><strong>Cause.</strong> <code>Category</code> repeats in both tables, so the relationship has to be many-to-many. Desktop warns because a many-to-many relationship is often a mistake.
+<strong>Fix.</strong> Here it's deliberate: Finance plans by category. Keep it, set <strong>Cross filter direction</strong> to <em>Single</em> so that <code>Products</code> filters <code>Budget</code>, and guard measures below Category level (<a href="ref-dax.html#show-blank-below-a-level">DAX cookbook</a>). Anywhere else, a many-to-many warning usually means a key you expected to be unique isn't. <a href="lab-2-2.html">Lab 2.2</a></p>
+<h3 id="circular"><em>A circular dependency was detected</em> when creating a relationship or column</h3>
+<p><strong>Cause.</strong> A relationship uses a calculated column whose formula depends, through <code>CALCULATE</code> or <code>RELATED</code>, on the table at the other end.
+<strong>Fix.</strong> Build keys and lookup columns in <strong>Power Query</strong>, not as DAX calculated columns. That's faster to refresh and can't go circular.</p>
+<h3 id="sort-by">Months sort alphabetically: Apr, Aug, Dec…</h3>
+<p><strong>Cause.</strong> Text sorts alphabetically unless you tell the model otherwise.
+<strong>Fix.</strong> Select <code>'Date'[Month]</code> → <strong>Column tools → Sort by column → Month Number</strong>. Do the same for <code>Weekday</code> (by <code>Weekday Number</code>). Desktop refuses if the sort column has more than one value per label. You can't sort <code>Month</code> by <code>Month Start</code>, because "Jul" has three month starts. <a href="lab-2-1.html">Lab 2.1</a></p>
+<h3 id="auto-date">Every date column has its own little Year / Quarter / Month hierarchy</h3>
+<p><strong>Cause.</strong> <strong>Auto date/time</strong> is on. It creates a hidden date table for every date column, which bloats the model and ignores your fiscal year.
+<strong>Fix.</strong> <strong>File → Options and settings → Options → Current file → Data Load</strong> → untick <em>Auto date/time</em>. Build and mark a proper Date table instead. <a href="lab-2-1.html">Lab 2.1</a></p>
+<h3 id="mark-date"><em>Mark as date table</em> fails</h3>
+<p><strong>Cause.</strong> The chosen column must be of type <strong>Date</strong>, unique, with no blanks and no gaps.
+<strong>Fix.</strong> Build the table with <code>CALENDAR</code> (or <code>List.Dates</code>) over whole years, <code>2024-01-01</code> to <code>2026-12-31</code>, and mark it on the <code>Date</code> column, not on <code>Month Start</code>.</p>
+<h3 id="budget-repeats">Budget shows the same big number on every product</h3>
+<p><strong>Cause.</strong> Not a bug: the many-to-many on Category gives every product its whole category's budget.
+<strong>Fix.</strong> Hide budget below Category with <code>ISINSCOPE</code>. See <a href="ref-dax.html#show-blank-below-a-level">Show blank below a level</a>. <a href="lab-3-3.html">Lab 3.3</a></p>
+<h2 id="dax">DAX</h2>
+<h3 id="wrong-totals">The total row doesn't equal the sum of the rows</h3>
+<p><strong>Cause.</strong> The total cell is evaluated in its <strong>own</strong> filter context: all the rows at once, not the sum of the cells above. That's correct for ratios, averages and distinct counts. A customer who visited two stores counts once in the total.
+<strong>Fix.</strong> If the business really wants a sum of row-level results, iterate: <code>SUMX ( VALUES ( Stores[StoreName] ), [Your Measure] )</code>. Otherwise explain it. It's usually the total that's right. <a href="ref-dax.html#common-errors-decoded">DAX cookbook</a></p>
+<h3 id="ti-blank">A time-intelligence measure returns blank, or the same as Net Sales</h3>
+<p><strong>Cause.</strong> One of: the Date table isn't <strong>marked as a date table</strong>; the visual uses <code>Sales[OrderDate]</code> instead of <code>'Date'</code> columns; the relationship to <code>'Date'</code> is inactive or missing; or the year-end argument is missing, so <code>TOTALYTD</code> resets in January instead of July.
+<strong>Fix.</strong> Always slice by <code>'Date'</code> columns. Check <strong>Mark as date table</strong>. Check the relationship. Use <code>TOTALYTD ( [Net Sales], 'Date'[Date], "6/30" )</code>. <a href="lab-3-3.html">Lab 3.3</a></p>
+<h3 id="multiple-values"><em>A table of multiple values was supplied where a single value was expected.</em></h3>
+<p><strong>Cause.</strong> A column reference or <code>VALUES</code> returns several rows where one value is needed, for example a title measure written as <code>= VALUES ( Stores[StoreName] )</code> when two stores are selected.
+<strong>Fix.</strong> Use <code>SELECTEDVALUE ( Stores[StoreName], "Several stores" )</code>, an aggregation, or <code>CONCATENATEX</code> to list them. <a href="ref-dax.html#dynamic-titles">DAX cookbook</a></p>
+<h3 id="same-value">The measure shows the same value on every row</h3>
+<p><strong>Cause.</strong> The filter from the visual's rows <strong>doesn't reach</strong> the table the measure reads. Typical case: <code>Avg High Temp</code> by store, where <code>Stores</code> isn't related to <code>Weather</code>. Other causes: a relationship in the wrong direction, or a measure that removes the filter (<code>ALL</code>, <code>REMOVEFILTERS</code>).
+<strong>Fix.</strong> Relate the tables, or bridge them in the measure with <code>TREATAS</code> (<a href="ref-dax.html#virtual-relationship-treatas">DAX cookbook</a>). Check the measure for filter removers you didn't intend.</p>
+<h3 id="slow">A measure is slow</h3>
+<p><strong>Cause.</strong> Usually an iterator over a big table with heavy logic inside, <code>FILTER</code> over a whole table instead of a column, the same sub-expression evaluated many times, or a high-cardinality column in the visual.
+<strong>Fix.</strong> Use <strong>Performance Analyzer</strong> to find the slow visual, then <strong>Copy query</strong> and run it in DAX query view. Filter <strong>columns</strong>, not tables. Store repeated expressions in <code>VAR</code>s. Check the model diet (<a href="lab-2-3.html">Lab 2.3</a>): an unsplit datetime column is a classic cause. <a href="lab-4-4.html">Lab 4.4</a></p>
+<h3 id="column-total">My calculated column gives the same total on every row</h3>
+<p><strong>Cause.</strong> A calculated column has a row context but no filter context, so <code>SUM ( Sales[Quantity] )</code> adds up the whole table on every row.
+<strong>Fix.</strong> For row-level arithmetic, reference the columns directly (<code>Sales[Quantity] * Sales[UnitPrice]</code>). For "total per row's key", wrap the aggregation in <code>CALCULATE</code> to trigger context transition. Better still, ask whether it should be a <strong>measure</strong>.</p>
+<h2 id="visuals">Visuals</h2>
+<h3 id="slicer">The slicer doesn't filter one of the visuals</h3>
+<p><strong>Cause.</strong> One of three things. The interaction between the slicer and that visual is set to <em>None</em>. The slicer's field comes from a table that isn't related to the visual's data (a <code>Weather[City]</code> slicer can't filter <code>Sales</code>). Or the slicer is on another page and not synced.
+<strong>Fix.</strong> Select the slicer → <strong>Format → Edit interactions</strong>, and set the visual's icon to <em>Filter</em>. Slice by <strong>dimension</strong> columns (<code>Stores[City]</code>, not <code>Weather[City]</code>). For multi-page slicers: <strong>View → Sync slicers</strong>.</p>
+<h3 id="highlight">Clicking a bar shades the other visuals instead of filtering them</h3>
+<p><strong>Cause.</strong> The default interaction is <strong>cross-highlight</strong>: other visuals show the selection as a darker part of the whole.
+<strong>Fix.</strong> That's often what you want. To filter instead: select the source visual → <strong>Format → Edit interactions</strong> → choose the <em>Filter</em> icon on each target. To change the default for the whole report: <strong>File → Options and settings → Options → Current file → Report settings</strong> → <em>Change default visual interaction from cross highlighting to cross filtering</em>.</p>
+<h3 id="summarization">Year turns into a huge meaningless number, or IDs get summed</h3>
+<p><strong>Cause.</strong> Numeric columns get a <strong>default summarisation</strong> (Sum), so <code>Year</code>, <code>Month Number</code> or <code>SquareFeet</code> are added up when you drop them on a visual.
+<strong>Fix.</strong> Select the column → <strong>Column tools → Summarization → Don't summarize</strong>. Better: build visuals from <strong>measures</strong>, and hide the raw numeric columns that measures already cover.</p>
+<h3 id="theme">The theme won't import</h3>
+<p><strong>Cause.</strong> The JSON is invalid (often a trailing comma) or uses a property your Desktop version doesn't know.
+<strong>Fix.</strong> Start from <code>extras\bean-counter-theme.json</code> in the course zip and change one thing at a time. Paste the file into any JSON validator to find syntax errors. <a href="lab-4-1.html">Lab 4.1</a></p>
+<h2 id="service">Service</h2>
+<h3 id="signup">I can't sign up with my Gmail or Outlook.com address</h3>
+<p><strong>Cause.</strong> The Power BI service requires a <strong>work or school</strong> (Microsoft Entra ID) account. Personal email addresses are rejected.
+<strong>Fix.</strong> Use your organisation's account, ideally a training or sandbox tenant your admin provides. Without one, a Microsoft 365 business trial creates a new tenant with a work account, and from there you can start a Fabric trial. The <a href="day5.html">Day 5 overview</a> and <a href="start.html">setup page</a> cover the options. Every Day 5 lab also has a paper track that needs no account.</p>
+<h3 id="refresh-credentials">Refresh failed: credentials</h3>
+<p><strong>Cause.</strong> The service stores its own credentials for each data source, separate from the ones Desktop used. After publishing they're missing, or they've expired.
+<strong>Fix.</strong> Workspace → semantic model → <strong>Settings → Data source credentials → Edit credentials</strong>. Then refresh manually once to test before scheduling. <a href="lab-5-2.html">Lab 5.2</a></p>
+<h3 id="gateway">The service says I need a gateway, or the gateway is offline</h3>
+<p><strong>Cause.</strong> The data lives somewhere the cloud can't reach: a <code>C:\</code> path, a file share, an on-premises SQL Server. The service needs an <strong>on-premises data gateway</strong> running on a machine that can see the source. "Offline" means that machine is off, asleep or disconnected.
+<strong>Fix.</strong> Better: move the files somewhere the cloud reaches directly (SharePoint/OneDrive for work, a lakehouse, a cloud database) and no gateway is needed. Otherwise install the gateway (standard mode for shared use, personal mode for one person), add the data source, and make sure the <strong>same path exists on the gateway machine</strong>. <a href="lab-5-2.html">Lab 5.2</a></p>
+<h3 id="timeout">Refresh times out</h3>
+<p><strong>Cause.</strong> A refresh on shared (Pro) capacity is limited to <strong>2 hours</strong>, and on Premium/Fabric capacity to <strong>5 hours</strong>.
+<strong>Fix.</strong> Do less work per refresh: push transformations upstream so queries fold, remove unused columns, and use <strong>incremental refresh</strong> so only recent data is reloaded. <a href="lab-5-3.html">Lab 5.3</a></p>
+<h3 id="permission"><em>You don't have permission to view this</em></h3>
+<p><strong>Cause.</strong> One of: you're not in the workspace or in the app's audience; the item was shared with someone else; or your <strong>licence</strong> doesn't allow it. A Free user can only view content that's on F64-or-larger capacity, otherwise everyone needs Pro or PPU.
+<strong>Fix.</strong> Ask the owner to add you to the app audience (the usual front door for consumers) or the workspace with the right role. Check the workspace's licence mode. <a href="day5.html">Day 5</a></p>
+<h3 id="rls">Row-level security doesn't hide anything</h3>
+<p><strong>Cause.</strong> RLS only restricts people with <strong>Viewer</strong> permission (or app/share access). Workspace <strong>Admins, Members and Contributors see everything</strong>, whatever their role says. As the author, you're one of them. It's also possible the users were never added to the role in the service.
+<strong>Fix.</strong> Test properly. In Desktop use <strong>Modeling → View as</strong>, and in the service use the semantic model's <strong>Security → Test as role</strong>. Add users or groups to roles in the service, under the semantic model's <strong>Security</strong>. Give consumers access through the app or Viewer role, not as Members. <a href="lab-5-1.html">Lab 5.1</a></p>
+<h3 id="publish-to-web">"Publish to web" looked like an easy way to share</h3>
+<div class="admonition danger">
+<p class="admonition-title"><span class="ttl">Publish to web is public</span></p>
+<p><em>Publish to web</em> creates a link that <strong>anyone on the internet</strong> can open, with no sign-in, and that search engines can index. Never use it for company data. To share inside your organisation, use an <strong>app</strong>, a workspace role, or <strong>Share</strong>. To embed in an internal site, use the secure embed option, which respects sign-in and RLS.</p>
+</div>
+<h2 id="still-stuck">Still stuck?</h2>
+<p>Before you ask a neighbour or the instructor, collect three things. That alone solves half of all problems.</p>
+<ol>
+<li><strong>The exact message</strong>, copied, not paraphrased. Or a screenshot of it with the Applied steps pane visible.</li>
+<li><strong>Where it happens</strong>: which query and which step, or which visual and which measure.</li>
+<li><strong>What changed</strong> since it last worked.</li>
+</ol>
+<p>Then search this page for a word from the message, check the <a href="ref-dax.html">DAX cookbook</a> or the <a href="ref-m.html">M cheat sheet</a>, and compare your work with the lab's solution block.</p>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="data.html"><div class="dir">← Previous</div><div class="ttl">Data dictionary</div></a>
+        <a class="next" href="glossary.html"><div class="dir">Next →</div><div class="ttl">Glossary</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#install" class="lvl2">Install, Mac and VM</a><a href="#store-vs-exe" class="lvl3">Which installer: Microsoft Store or the download?</a><a href="#mac" class="lvl3">There&#39;s no Power BI Desktop for Mac</a><a href="#arm" class="lvl3">Desktop is slow, or glitches, inside a Windows-on-ARM VM</a><a href="#disk" class="lvl3">Not enough disk space for the VM</a><a href="#editor-slow" class="lvl3">Power Query is sluggish while I work</a><a href="#sign-in" class="lvl3">Desktop keeps asking me to sign in</a><a href="#power-query" class="lvl2">Power Query</a><a href="#path-not-found" class="lvl3">DataSource.Error: Could not find a part of the path &#39;…&#39;</a><a href="#combine" class="lvl3">Combining the folder fails, or gives too many rows</a><a href="#column-not-found" class="lvl3">Expression.Error: The column &#39;…&#39; of the table wasn&#39;t found.</a><a href="#type-errors" class="lvl3">DataFormat.Error: We couldn&#39;t convert to Number.</a><a href="#locale" class="lvl3">Dates error, or day and month are swapped</a><a href="#formula-firewall" class="lvl3">Formula.Firewall: Query &#39;…&#39; (step &#39;…&#39;) references other queries or steps, so it may not directly access a data source. Please rebuild this data combination.</a><a href="#load-errors" class="lvl3">Rows loaded with errors after Close &amp; Apply</a><a href="#enable-load" class="lvl3">Extra tables in the model: Budget_Wide, Transform Sample File…</a><a href="#checkpoint-mismatch" class="lvl3">My numbers don&#39;t match the checkpoint</a><a href="#modeling" class="lvl2">Modeling</a><a href="#not-unique" class="lvl3">You can&#39;t create a relationship between these two columns because one of the columns must have unique values.</a><a href="#ambiguous" class="lvl3">The new relationship appears as a dashed line (inactive)</a><a href="#blank-row" class="lvl3">A (Blank) item appears in a slicer or on an axis</a><a href="#many-to-many" class="lvl3">Many-to-many warning when relating Products to Budget</a><a href="#circular" class="lvl3">A circular dependency was detected when creating a relationship or column</a><a href="#sort-by" class="lvl3">Months sort alphabetically: Apr, Aug, Dec…</a><a href="#auto-date" class="lvl3">Every date column has its own little Year / Quarter / Month hierarchy</a><a href="#mark-date" class="lvl3">Mark as date table fails</a><a href="#budget-repeats" class="lvl3">Budget shows the same big number on every product</a><a href="#dax" class="lvl2">DAX</a><a href="#wrong-totals" class="lvl3">The total row doesn&#39;t equal the sum of the rows</a><a href="#ti-blank" class="lvl3">A time-intelligence measure returns blank, or the same as Net Sales</a><a href="#multiple-values" class="lvl3">A table of multiple values was supplied where a single value was expected.</a><a href="#same-value" class="lvl3">The measure shows the same value on every row</a><a href="#slow" class="lvl3">A measure is slow</a><a href="#column-total" class="lvl3">My calculated column gives the same total on every row</a><a href="#visuals" class="lvl2">Visuals</a><a href="#slicer" class="lvl3">The slicer doesn&#39;t filter one of the visuals</a><a href="#highlight" class="lvl3">Clicking a bar shades the other visuals instead of filtering them</a><a href="#summarization" class="lvl3">Year turns into a huge meaningless number, or IDs get summed</a><a href="#theme" class="lvl3">The theme won&#39;t import</a><a href="#service" class="lvl2">Service</a><a href="#signup" class="lvl3">I can&#39;t sign up with my Gmail or Outlook.com address</a><a href="#refresh-credentials" class="lvl3">Refresh failed: credentials</a><a href="#gateway" class="lvl3">The service says I need a gateway, or the gateway is offline</a><a href="#timeout" class="lvl3">Refresh times out</a><a href="#permission" class="lvl3">You don&#39;t have permission to view this</a><a href="#rls" class="lvl3">Row-level security doesn&#39;t hide anything</a><a href="#publish-to-web" class="lvl3">&#34;Publish to web&#34; looked like an easy way to share</a><a href="#still-stuck" class="lvl2">Still stuck?</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

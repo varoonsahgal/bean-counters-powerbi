@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data dictionary · Bean Counters</title>
+<meta name="description" content="Every table and column in the Bean Counter Coffee Co. model, what one row means, how the tables connect, and the story the numbers tell. The data-quality traps in the raw files are listed at the end, behind a spoiler.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Data dictionary · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="data" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="active">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="active" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Reference</span></div>
+      <div class="page-head">
+        <div class="kicker">Reference · The dataset</div>
+        <h1>Data dictionary</h1>
+        <p class="subtitle">Every table and column in the Bean Counter Coffee Co. model, what one row means, how the tables connect, and the story the numbers tell. The data-quality traps in the raw files are listed at the end, behind a spoiler.</p>
+        
+      </div>
+      
+      <div class="admonition note">
+<p class="admonition-title"><span class="ttl">Fictional, synthetic and scaled down</span></p>
+<p>Bean Counter Coffee Co. doesn't exist. Every store, member, product and transaction was generated by <code>tools/generate_data.py</code> with a fixed random seed, so everyone in the room gets the same numbers and the course's answer keys can be recomputed at build time. Volumes are <strong>scaled down</strong>: a real chain of this size would ring up many more tickets a day. The <em>shape</em> of the data is realistic (seasonality, weather effects, store openings, a price rise, messy exports), and that's what the labs need.</p>
+</div>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>One row is…</th>
+<th>Rows</th>
+<th>Key</th>
+<th>Clean file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sales</strong></td>
+<td>one line on a ticket (a product, a quantity, a price)</td>
+<td>383,088</td>
+<td><code>OrderID</code> + <code>OrderLine</code></td>
+<td><code>sales.csv</code></td>
+</tr>
+<tr>
+<td><strong>Products</strong></td>
+<td>one menu item</td>
+<td>42</td>
+<td><code>ProductID</code></td>
+<td><code>products.csv</code></td>
+</tr>
+<tr>
+<td><strong>Stores</strong></td>
+<td>one café, plus the online shop</td>
+<td>14</td>
+<td><code>StoreID</code></td>
+<td><code>stores.csv</code></td>
+</tr>
+<tr>
+<td><strong>Members</strong></td>
+<td>one loyalty member, plus a <code>GUEST</code> row</td>
+<td>5,001</td>
+<td><code>MemberID</code></td>
+<td><code>members.csv</code></td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>one calendar day, 2024-01-01 to 2026-12-31</td>
+<td>1,096</td>
+<td><code>Date</code></td>
+<td><em>built in DAX on Day 2</em></td>
+</tr>
+<tr>
+<td><strong>Budget</strong></td>
+<td>one store × category × month</td>
+<td>1,865</td>
+<td><code>StoreID</code> + <code>Category</code> + <code>MonthStart</code></td>
+<td><code>budget.csv</code></td>
+</tr>
+<tr>
+<td><strong>Weather</strong></td>
+<td>one city × day</td>
+<td>7,270</td>
+<td><code>Date</code> + <code>City</code></td>
+<td><code>weather.csv</code></td>
+</tr>
+<tr>
+<td><strong>RegionManagers</strong></td>
+<td>one region and its manager</td>
+<td>5</td>
+<td><code>Region</code></td>
+<td><code>region_managers.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>Sales covers <strong>2024-01-01 to 2026-06-30</strong>: thirty months, which is the second half of FY2024 plus all of FY2025 and FY2026. The fiscal year runs <strong>1 July – 30 June</strong>, so FY2026 is July 2025 to June 2026, and it's closed.</p>
+<h2 id="the-model">The model</h2>
+<figure class="diagram">
+<svg viewBox="0 0 760 390" role="img" aria-label="Star schema. Sales in the left column is related to Stores, Products, Date and Members in the middle column, with a second, inactive relationship to Date on ShipDate. Budget on the right is related to Stores, to Date on MonthStart, and to Products on Category as many-to-many. Weather is related to Date. RegionManagers filters Stores on Region.">
+<defs><marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+<marker id="arC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect x="30" y="96" width="150" height="250" rx="14" fill="var(--surface-2)" stroke="var(--copper)" stroke-width="1.5"/>
+<text x="105" y="124" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Sales</text>
+<text x="105" y="142" text-anchor="middle" font-size="10.5" fill="var(--muted)">FACT · one row per line</text>
+<text x="105" y="200" text-anchor="middle" font-size="11" fill="var(--ink-2)">Quantity</text>
+<text x="105" y="218" text-anchor="middle" font-size="11" fill="var(--ink-2)">UnitPrice</text>
+<text x="105" y="236" text-anchor="middle" font-size="11" fill="var(--ink-2)">DiscountAmount</text>
+<rect x="300" y="16" width="160" height="52" rx="11" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="380" y="39" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">RegionManagers</text>
+<text x="380" y="56" text-anchor="middle" font-size="10.5" fill="var(--muted)">Region</text>
+<rect x="300" y="88" width="160" height="52" rx="11" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="380" y="111" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Stores</text>
+<text x="380" y="128" text-anchor="middle" font-size="10.5" fill="var(--muted)">StoreID</text>
+<rect x="300" y="160" width="160" height="52" rx="11" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="380" y="183" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Products</text>
+<text x="380" y="200" text-anchor="middle" font-size="10.5" fill="var(--muted)">ProductID · Category</text>
+<rect x="300" y="232" width="160" height="60" rx="11" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="380" y="257" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Date</text>
+<text x="380" y="275" text-anchor="middle" font-size="10.5" fill="var(--muted)">Date · marked as date table</text>
+<rect x="300" y="312" width="160" height="52" rx="11" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="380" y="335" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Members</text>
+<text x="380" y="352" text-anchor="middle" font-size="10.5" fill="var(--muted)">MemberID</text>
+<rect x="580" y="88" width="150" height="180" rx="14" fill="var(--surface-2)" stroke="var(--copper)" stroke-width="1.5"/>
+<text x="655" y="116" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Budget</text>
+<text x="655" y="134" text-anchor="middle" font-size="10.5" fill="var(--muted)">FACT · monthly plan</text>
+<text x="655" y="226" text-anchor="middle" font-size="11" fill="var(--ink-2)">BudgetAmount</text>
+<rect x="580" y="296" width="150" height="62" rx="14" fill="var(--surface-2)" stroke="var(--copper)" stroke-width="1.5"/>
+<text x="655" y="322" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">Weather</text>
+<text x="655" y="340" text-anchor="middle" font-size="10.5" fill="var(--muted)">FACT · city × day</text>
+<g stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#arD)">
+<path d="M300 114H183"/><path d="M300 186H183"/><path d="M300 254H183"/><path d="M300 338H183"/>
+<path d="M380 68V85"/>
+<path d="M460 114H577"/><path d="M460 250H577"/><path d="M460 282L577 318"/>
+</g>
+<path d="M300 274H183" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4" fill="none" marker-end="url(#arD)"/>
+<path d="M460 186H577" stroke="var(--copper)" stroke-width="2" stroke-dasharray="7 4" fill="none" marker-end="url(#arC)"/>
+<g font-size="10" fill="var(--muted)" text-anchor="middle">
+<text x="242" y="108">StoreID</text><text x="242" y="180">ProductID</text><text x="242" y="248">OrderDate</text>
+<text x="242" y="290">ShipDate (inactive)</text><text x="242" y="332">MemberID</text>
+<text x="420" y="82">Region · Day 5</text>
+<text x="520" y="108">StoreID</text><text x="520" y="244">→ MonthStart</text><text x="526" y="314">Date</text>
+</g>
+<text x="512" y="180" font-size="10" fill="var(--copper)" text-anchor="middle">Category · M:M</text>
+</svg>
+<figcaption>Arrows show the direction filters flow: from the "one" side to the "many" side. Dashed grey is inactive and used on demand with <code>USERELATIONSHIP</code>. Dashed copper is the many-to-many on Category. Weather isn't related to Stores at all; Day 3 bridges them with <code>TREATAS</code> on City.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>From (one)</th>
+<th>To (many)</th>
+<th>Cardinality · direction</th>
+<th>Status</th>
+<th>Built in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Products[ProductID]</code></td>
+<td><code>Sales[ProductID]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-1.html">Lab 2.1</a></td>
+</tr>
+<tr>
+<td><code>Stores[StoreID]</code></td>
+<td><code>Sales[StoreID]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-1.html">Lab 2.1</a></td>
+</tr>
+<tr>
+<td><code>Members[MemberID]</code></td>
+<td><code>Sales[MemberID]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-1.html">Lab 2.1</a></td>
+</tr>
+<tr>
+<td><code>'Date'[Date]</code></td>
+<td><code>Sales[OrderDate]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-1.html">Lab 2.1</a></td>
+</tr>
+<tr>
+<td><code>'Date'[Date]</code></td>
+<td><code>Sales[ShipDate]</code></td>
+<td>1 : * · single</td>
+<td><strong>inactive</strong></td>
+<td><a href="lab-2-1.html">Lab 2.1</a></td>
+</tr>
+<tr>
+<td><code>Products[Category]</code></td>
+<td><code>Budget[Category]</code></td>
+<td>* : * · single (Products filters Budget)</td>
+<td>active</td>
+<td><a href="lab-2-2.html">Lab 2.2</a></td>
+</tr>
+<tr>
+<td><code>Stores[StoreID]</code></td>
+<td><code>Budget[StoreID]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-2.html">Lab 2.2</a></td>
+</tr>
+<tr>
+<td><code>'Date'[Date]</code></td>
+<td><code>Budget[MonthStart]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-2.html">Lab 2.2</a></td>
+</tr>
+<tr>
+<td><code>'Date'[Date]</code></td>
+<td><code>Weather[Date]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-2-2.html">Lab 2.2</a></td>
+</tr>
+<tr>
+<td><code>RegionManagers[Region]</code></td>
+<td><code>Stores[Region]</code></td>
+<td>1 : * · single</td>
+<td>active</td>
+<td><a href="lab-5-1.html">Lab 5.1</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why Budget hangs off Category, not ProductID</span></p>
+<p>Finance plans at <strong>store × category × month</strong>. There's no product in the budget, so there's no <code>ProductID</code> to join on. Category isn't unique in <code>Products</code>, which makes the relationship many-to-many. It works, as long as you remember what it can't do: below Category, every product shows its whole category's budget. Lab 3.3 hides that with <code>ISINSCOPE</code>.</p>
+</div>
+<h2 id="sales">Sales</h2>
+<p>The point-of-sale and web-shop export. One <strong>ticket</strong> (<code>OrderID</code>) has one to 4 <strong>lines</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OrderID</code></td>
+<td>Text</td>
+<td>Ticket number. 247,744 distinct.</td>
+<td><code>BC10137731</code></td>
+</tr>
+<tr>
+<td><code>OrderLine</code></td>
+<td>Whole number</td>
+<td>Line number within the ticket, starting at 1</td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>OrderDate</code></td>
+<td>Date</td>
+<td>Day of the sale. Joins to <code>'Date'[Date]</code> (active).</td>
+<td><code>2025-07-01</code></td>
+</tr>
+<tr>
+<td><code>OrderTime</code></td>
+<td>Time</td>
+<td>Time of the sale, to the second. Cafés trade 06:00–19:00 (the kiosk 06:30–15:00); the online shop takes orders around the clock.</td>
+<td><code>08:12:47</code></td>
+</tr>
+<tr>
+<td><code>StoreID</code></td>
+<td>Text</td>
+<td>Selling store. Joins to <code>Stores</code>.</td>
+<td><code>S01</code></td>
+</tr>
+<tr>
+<td><code>Channel</code></td>
+<td>Text</td>
+<td><code>In-Store</code>, <code>Mobile Order</code> (ordered in the app, collected in the café) or <code>Online</code> (shipped, store <code>S14</code> only)</td>
+<td><code>Mobile Order</code></td>
+</tr>
+<tr>
+<td><code>MemberID</code></td>
+<td>Text</td>
+<td>Loyalty member, or <strong><code>GUEST</code></strong> for walk-ins who didn't scan a card. Never blank in the clean file.</td>
+<td><code>M12704</code></td>
+</tr>
+<tr>
+<td><code>ProductID</code></td>
+<td>Text</td>
+<td>Joins to <code>Products</code></td>
+<td><code>P402</code></td>
+</tr>
+<tr>
+<td><code>Quantity</code></td>
+<td>Whole number</td>
+<td>Units on the line, 1–3</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>UnitPrice</code></td>
+<td>Fixed decimal</td>
+<td>Price charged per unit. The list price <em>on that date</em>: see <a href="#what-happens-in-the-data">the price rise</a>.</td>
+<td><code>17.50</code></td>
+</tr>
+<tr>
+<td><code>DiscountAmount</code></td>
+<td>Fixed decimal</td>
+<td>Loyalty discount on the line, in dollars (not per unit). Gold members get 5% off, Reserve 10%, and members occasionally redeem a free drink. Guests never get a discount.</td>
+<td><code>0.88</code></td>
+</tr>
+<tr>
+<td><code>ShipDate</code></td>
+<td>Date</td>
+<td>Dispatch date for online orders, 1–4 days after <code>OrderDate</code>. <strong>Blank for every in-café line.</strong> Joins to <code>'Date'[Date]</code> (inactive).</td>
+<td><code>2025-07-03</code></td>
+</tr>
+<tr>
+<td><code>Order Hour</code></td>
+<td>Whole number</td>
+<td><em>Added in Power Query in Lab 2.3</em>: the hour of <code>OrderTime</code>, 0–23</td>
+<td><code>8</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Lines</th>
+<th>Tickets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-Store</td>
+<td>279,679</td>
+<td>180,444</td>
+</tr>
+<tr>
+<td>Mobile Order</td>
+<td>88,643</td>
+<td>57,259</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>14,766</td>
+<td>10,041</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Measure ingredients.</strong> <code>Gross Sales = Quantity × UnitPrice</code>, <code>Net Sales = Gross Sales − DiscountAmount</code>, <code>COGS = Quantity × Products[UnitCost]</code>. All-time Net Sales is $2,547,071 on 247,744 tickets. The full set of measures is built in <a href="lab-3-1.html">Lab 3.1</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title"><span class="ttl">Two dates, two meanings</span></p>
+<p><code>OrderDate</code> is when the customer paid. <code>ShipDate</code> is when the beans left the roastery. 27 online lines were ordered in June 2026 but shipped in July 2026 (the last ships on 2026-07-03). That's why the Date table runs to the end of 2026, and why "sales by ship date" is a different number from "sales by order date" for any month.</p>
+</div>
+<h2 id="products">Products</h2>
+<p>The menu: 42 items in five categories and 16 subcategories.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProductID</code></td>
+<td>Text</td>
+<td>Key. The first digit is the category: 1 Espresso Bar, 2 Brewed &amp; Tea, 3 Bakery, 4 Whole Bean, 5 Merch.</td>
+<td><code>P109</code></td>
+</tr>
+<tr>
+<td><code>ProductName</code></td>
+<td>Text</td>
+<td>Menu name</td>
+<td><code>Iced Latte</code></td>
+</tr>
+<tr>
+<td><code>Category</code></td>
+<td>Text</td>
+<td><code>Espresso Bar</code>, <code>Brewed &amp; Tea</code>, <code>Bakery</code>, <code>Whole Bean</code>, <code>Merch</code>. Also the join to <code>Budget</code>.</td>
+<td><code>Espresso Bar</code></td>
+</tr>
+<tr>
+<td><code>Subcategory</code></td>
+<td>Text</td>
+<td>Menu section, e.g. <code>Milk Drinks</code>, <code>Cold Coffee</code>, <code>Single Origin</code></td>
+<td><code>Iced Espresso</code></td>
+</tr>
+<tr>
+<td><code>Temperature</code></td>
+<td>Text</td>
+<td><code>Hot</code> or <code>Iced</code> for drinks; <code>N/A</code> for food, beans and merch</td>
+<td><code>Iced</code></td>
+</tr>
+<tr>
+<td><code>IsSeasonal</code></td>
+<td>Text</td>
+<td><code>Yes</code> for limited-time items (added in Lab 1.2)</td>
+<td><code>No</code></td>
+</tr>
+<tr>
+<td><code>SeasonMonths</code></td>
+<td>Text</td>
+<td>Months a seasonal item is on the menu, slash-separated. Blank otherwise.</td>
+<td><code>11/12</code></td>
+</tr>
+<tr>
+<td><code>LaunchDate</code></td>
+<td>Date</td>
+<td>First day on the menu, for items added during the period. Blank if always available.</td>
+<td><code>2025-03-01</code></td>
+</tr>
+<tr>
+<td><code>UnitCost</code></td>
+<td>Fixed decimal</td>
+<td>Cost of goods per unit</td>
+<td><code>1.10</code></td>
+</tr>
+<tr>
+<td><code>ListPrice</code></td>
+<td>Fixed decimal</td>
+<td><strong>Current</strong> menu price, in force since 2025-01-01</td>
+<td><code>5.55</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Items</th>
+<th>Sold where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espresso Bar</td>
+<td>15</td>
+<td>Cafés</td>
+</tr>
+<tr>
+<td>Brewed &amp; Tea</td>
+<td>8</td>
+<td>Cafés</td>
+</tr>
+<tr>
+<td>Bakery</td>
+<td>8</td>
+<td>Cafés</td>
+</tr>
+<tr>
+<td>Whole Bean</td>
+<td>6</td>
+<td>Cafés and online</td>
+</tr>
+<tr>
+<td>Merch</td>
+<td>5</td>
+<td>Cafés and online</td>
+</tr>
+</tbody>
+</table>
+<p>4 items are seasonal (Maple Pecan Latte, Peppermint Mocha, Lavender Honey Latte, Holiday Blend) and only appear in their months. 2 items launched mid-period: Shaken Espresso (June 2024) and Avocado Toast (March 2025). That's why only 41 products have any 2024 sales.</p>
+<h2 id="stores">Stores</h2>
+<table>
+<thead>
+<tr>
+<th>StoreID</th>
+<th>Store</th>
+<th>City</th>
+<th>Region</th>
+<th>Type</th>
+<th>Opened</th>
+<th>Closed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>Capitol Hill</td>
+<td>Seattle</td>
+<td>Northwest</td>
+<td>Flagship</td>
+<td>2019-03-02</td>
+<td></td>
+</tr>
+<tr>
+<td>S02</td>
+<td>Ballard</td>
+<td>Seattle</td>
+<td>Northwest</td>
+<td>Neighborhood</td>
+<td>2020-06-13</td>
+<td></td>
+</tr>
+<tr>
+<td>S03</td>
+<td>Pearl District</td>
+<td>Portland</td>
+<td>Northwest</td>
+<td>Neighborhood</td>
+<td>2021-04-10</td>
+<td></td>
+</tr>
+<tr>
+<td>S04</td>
+<td>Alberta Arts</td>
+<td>Portland</td>
+<td>Northwest</td>
+<td>Neighborhood</td>
+<td>2022-08-20</td>
+<td></td>
+</tr>
+<tr>
+<td>S05</td>
+<td>LoDo</td>
+<td>Denver</td>
+<td>Mountain</td>
+<td>Flagship</td>
+<td>2021-09-18</td>
+<td></td>
+</tr>
+<tr>
+<td>S06</td>
+<td>Highlands</td>
+<td>Denver</td>
+<td>Mountain</td>
+<td>Neighborhood</td>
+<td>2023-02-11</td>
+<td></td>
+</tr>
+<tr>
+<td>S07</td>
+<td>Pearl Street</td>
+<td>Boulder</td>
+<td>Mountain</td>
+<td>Neighborhood</td>
+<td>2022-05-07</td>
+<td></td>
+</tr>
+<tr>
+<td>S08</td>
+<td>South Congress</td>
+<td>Austin</td>
+<td>South</td>
+<td>Flagship</td>
+<td>2022-03-12</td>
+<td></td>
+</tr>
+<tr>
+<td>S09</td>
+<td>East Sixth</td>
+<td>Austin</td>
+<td>South</td>
+<td>Neighborhood</td>
+<td>2023-06-03</td>
+<td></td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Deep Ellum</td>
+<td>Dallas</td>
+<td>South</td>
+<td>Neighborhood</td>
+<td><strong>2024-09-14</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Wicker Park</td>
+<td>Chicago</td>
+<td>Midwest</td>
+<td>Neighborhood</td>
+<td>2022-10-01</td>
+<td></td>
+</tr>
+<tr>
+<td>S12</td>
+<td>The Loop Kiosk</td>
+<td>Chicago</td>
+<td>Midwest</td>
+<td>Kiosk</td>
+<td>2023-04-15</td>
+<td><strong>2025-10-31</strong></td>
+</tr>
+<tr>
+<td>S13</td>
+<td>North Loop</td>
+<td>Minneapolis</td>
+<td>Midwest</td>
+<td>Neighborhood</td>
+<td><strong>2025-04-05</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Bean Club Online</td>
+<td>Seattle</td>
+<td>Online</td>
+<td>Online</td>
+<td>2020-11-01</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Other columns: <code>State</code>, <code>SquareFeet</code> (the kiosk is 400 sq ft), and <code>Latitude</code> / <code>Longitude</code> for map visuals. 8 cities in all, with Seattle shared by three stores, including the online shop, which "lives" at the roastery.</p>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Like-for-like starts here</span></p>
+<p>S10 opened, S12 closed and S13 opened inside the data's date range. Any year-over-year comparison that includes them mixes <em>growth</em> with <em>new doors</em>. That's the point of the <code>LFL Net Sales</code> measure in <a href="lab-3-2.html">Lab 3.2</a>.</p>
+</div>
+<h2 id="members">Members</h2>
+<p>The loyalty programme ("Bean Club"). The clean file is one row per member, the <strong>latest</strong> version of each, plus one <code>GUEST</code> row so that walk-in sales have something to join to.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MemberID</code></td>
+<td>Text</td>
+<td>Key. IDs are issued in join order, so a higher ID means a newer member. <code>GUEST</code> for the walk-in row.</td>
+<td><code>M10001</code></td>
+</tr>
+<tr>
+<td><code>FirstName</code>, <code>LastName</code></td>
+<td>Text</td>
+<td>Proper case (cleaned in Lab 1.2)</td>
+<td><code>Omar</code>, <code>Miller</code></td>
+</tr>
+<tr>
+<td><code>FullName</code></td>
+<td>Text</td>
+<td><code>FirstName &amp; " " &amp; LastName</code> (Lab 1.2 stretch goal)</td>
+<td><code>Omar Miller</code></td>
+</tr>
+<tr>
+<td><code>Email</code></td>
+<td>Text</td>
+<td>Synthetic address on a reserved example domain</td>
+<td><code>omar.miller602@example.com</code></td>
+</tr>
+<tr>
+<td><code>JoinDate</code></td>
+<td>Date</td>
+<td>Joined the programme, 2020-01-14 to 2026-06-29</td>
+<td><code>2020-01-14</code></td>
+</tr>
+<tr>
+<td><code>BirthYear</code></td>
+<td>Whole number</td>
+<td>1952–2006; blank for 316 members who skipped it</td>
+<td><code>1955</code></td>
+</tr>
+<tr>
+<td><code>Tier</code></td>
+<td>Text</td>
+<td><code>Bean</code> (entry), <code>Gold</code> (5% off), <code>Reserve</code> (10% off), <code>Guest</code> for the walk-in row</td>
+<td><code>Gold</code></td>
+</tr>
+<tr>
+<td><code>HomeStoreID</code></td>
+<td>Text</td>
+<td>Store where they signed up</td>
+<td><code>S01</code></td>
+</tr>
+<tr>
+<td><code>City</code>, <code>State</code></td>
+<td>Text</td>
+<td>Home location</td>
+<td><code>Seattle</code>, <code>WA</code></td>
+</tr>
+<tr>
+<td><code>EmailOptIn</code></td>
+<td>True/false</td>
+<td>Agreed to marketing email</td>
+<td><code>TRUE</code></td>
+</tr>
+</tbody>
+</table>
+<p>5,000 real members: 3,484 Bean, 1,167 Gold and 349 Reserve. 57.6% opted in to email. 4,847 of them bought something during the period. Members account for 58.7% of sales lines. No member ever buys before their <code>JoinDate</code>.</p>
+<h2 id="date">Date</h2>
+<p>There's no date file. You build the table in DAX on Day 2 (<a href="lab-2-1.html">Lab 2.1</a>) and mark it as the model's date table. It runs <strong>2024-01-01 to 2026-12-31</strong> (1,096 rows), whole calendar years that cover every order date and every ship date.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example (2025-07-14)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Date</code></td>
+<td>Date</td>
+<td>Key</td>
+<td><code>2025-07-14</code></td>
+</tr>
+<tr>
+<td><code>Year</code></td>
+<td>Whole number</td>
+<td>Calendar year</td>
+<td><code>2025</code></td>
+</tr>
+<tr>
+<td><code>Quarter</code></td>
+<td>Text</td>
+<td>Calendar quarter</td>
+<td><code>Q3</code></td>
+</tr>
+<tr>
+<td><code>Month Number</code></td>
+<td>Whole number</td>
+<td>1–12, the sort key for <code>Month</code></td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>Month</code></td>
+<td>Text</td>
+<td>Short month name, sorted by <code>Month Number</code></td>
+<td><code>Jul</code></td>
+</tr>
+<tr>
+<td><code>Year Month</code></td>
+<td>Text</td>
+<td>Sortable year-month label</td>
+<td><code>2025-07</code></td>
+</tr>
+<tr>
+<td><code>Month Start</code></td>
+<td>Date</td>
+<td>First day of the month</td>
+<td><code>2025-07-01</code></td>
+</tr>
+<tr>
+<td><code>Weekday Number</code></td>
+<td>Whole number</td>
+<td>1 = Monday … 7 = Sunday, the sort key for <code>Weekday</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>Weekday</code></td>
+<td>Text</td>
+<td>Short day name</td>
+<td><code>Mon</code></td>
+</tr>
+<tr>
+<td><code>Is Weekend</code></td>
+<td>True/false</td>
+<td>Saturday or Sunday</td>
+<td><code>FALSE</code></td>
+</tr>
+<tr>
+<td><code>Fiscal Year</code></td>
+<td>Text</td>
+<td>Year the fiscal year <em>ends</em> in, FY = July–June</td>
+<td><code>FY2026</code></td>
+</tr>
+<tr>
+<td><code>Fiscal Quarter</code></td>
+<td>Text</td>
+<td>FQ1 = Jul–Sep … FQ4 = Apr–Jun</td>
+<td><code>FQ1</code></td>
+</tr>
+<tr>
+<td><code>Fiscal Month Number</code></td>
+<td>Whole number</td>
+<td>1 = July … 12 = June, the sort key for fiscal month charts</td>
+<td><code>1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="budget">Budget</h2>
+<p>Finance's monthly plan, unpivoted from a wide spreadsheet in <a href="lab-1-3.html">Lab 1.3</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StoreID</code></td>
+<td>Text</td>
+<td>Joins to <code>Stores</code></td>
+<td><code>S01</code></td>
+</tr>
+<tr>
+<td><code>Category</code></td>
+<td>Text</td>
+<td>Joins to <code>Products[Category]</code> (many-to-many)</td>
+<td><code>Espresso Bar</code></td>
+</tr>
+<tr>
+<td><code>MonthStart</code></td>
+<td>Date</td>
+<td>First day of the budget month. Joins to <code>'Date'[Date]</code>.</td>
+<td><code>2025-07-01</code></td>
+</tr>
+<tr>
+<td><code>BudgetAmount</code></td>
+<td>Fixed decimal</td>
+<td>Planned <strong>net sales</strong> for that store, category and month, in whole hundreds</td>
+<td><code>4400</code></td>
+</tr>
+</tbody>
+</table>
+<p>30 months × 14 stores, but not every combination exists. The online shop only has Whole Bean and Merch budget, and a store only has budget for the months Finance planned it to trade. Total budget is $2,682,200.</p>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Budget lives on the 1<sup>st</sup> of the month</span></p>
+<p>Every <code>MonthStart</code> is the first of a month. In a visual by <strong>day</strong>, all of a month's budget lands on the 1<sup>st</sup> and the other days are blank. Compare budget to actuals at month level or above, or use the <code>ISINSCOPE</code> guard from <a href="lab-3-3.html">Lab 3.3</a>. And look closely at the kiosk: Finance's plan didn't get the memo about its closing date.</p>
+</div>
+<h2 id="weather">Weather</h2>
+<p>Daily weather for the 8 cities where Bean Counter trades, used to explain iced-drink demand.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Date</code></td>
+<td>Date</td>
+<td>Joins to <code>'Date'[Date]</code></td>
+<td><code>2025-07-14</code></td>
+</tr>
+<tr>
+<td><code>City</code>, <code>State</code></td>
+<td>Text</td>
+<td>City name. <strong>Not</strong> unique per store, so there's no relationship to <code>Stores</code>; see <a href="ref-dax.html#virtual-relationship-treatas">TREATAS</a>.</td>
+<td><code>Austin</code>, <code>TX</code></td>
+</tr>
+<tr>
+<td><code>HighTempF</code>, <code>LowTempF</code></td>
+<td>Whole number</td>
+<td>Daily high and low, °F</td>
+<td><code>100</code>, <code>80</code></td>
+</tr>
+<tr>
+<td><code>PrecipIn</code></td>
+<td>Decimal</td>
+<td>Precipitation in inches; trace amounts recorded as <code>0.00</code></td>
+<td><code>0.00</code></td>
+</tr>
+</tbody>
+</table>
+<p>7,270 rows, not the 7,296 you'd expect from 8 cities × 912 days: 26 city-days are missing because the weather feed dropped them. The course leaves the gaps alone. Inventing weather is worse than admitting you don't have it.</p>
+<h2 id="regionmanagers">RegionManagers</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Region</code></td>
+<td>Text</td>
+<td>Key. <code>Northwest</code>, <code>Mountain</code>, <code>South</code>, <code>Midwest</code>, <code>Online</code>. Joins to <code>Stores[Region]</code>.</td>
+<td><code>South</code></td>
+</tr>
+<tr>
+<td><code>ManagerName</code></td>
+<td>Text</td>
+<td>Regional manager (fictional)</td>
+<td><code>Priya Raman</code></td>
+</tr>
+<tr>
+<td><code>ManagerEmail</code></td>
+<td>Text</td>
+<td>Sign-in name used by dynamic row-level security in <a href="lab-5-1.html">Lab 5.1</a>, compared with <code>USERPRINCIPALNAME()</code></td>
+<td><code>priya.raman@beancounter.example</code></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>beancounter.example</code> domain is reserved and can't receive mail. In the service, RLS testing uses your own accounts, as Lab 5.1 explains.</p>
+<h2 id="what-happens-in-the-data">What happens in the data</h2>
+<p>The generator builds in a handful of business events. Finding them is half the fun of Days 3 and 4.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+<th>Where you'll see it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every year</td>
+<td>Physical cafés close on <strong>Thanksgiving and Christmas Day</strong> (4 days in range); the online shop never closes</td>
+<td>Daily line charts dip to the online-only level</td>
+</tr>
+<tr>
+<td>2024-06-01</td>
+<td>Shaken Espresso launches</td>
+<td>Product trend</td>
+</tr>
+<tr>
+<td>2024-09-14</td>
+<td><strong>S10 Deep Ellum opens</strong> and ramps up over its first ten weeks</td>
+<td>Store ranking, LFL</td>
+</tr>
+<tr>
+<td>2025-01-01</td>
+<td><strong>Menu price rise</strong>: drinks and bakery about 6% (rounded to the nearest 5¢), whole bean about 8%, merch unchanged. Traffic dips for January–February, then recovers.</td>
+<td>Avg Ticket up, Orders down in early 2025</td>
+</tr>
+<tr>
+<td>2025-03-01</td>
+<td>Avocado Toast launches</td>
+<td>Bakery mix</td>
+</tr>
+<tr>
+<td>2025-04-05</td>
+<td><strong>S13 North Loop opens</strong></td>
+<td>Midwest region</td>
+</tr>
+<tr>
+<td>2025-10-31</td>
+<td><strong>S12 The Loop Kiosk closes</strong>, but its budget runs to December</td>
+<td>Budget variance</td>
+</tr>
+<tr>
+<td>Nov–Dec</td>
+<td>Holiday season: seasonal items, gift merch, and online orders running at about 2.3× a normal month in December 2025</td>
+<td>Category mix, Online Sales</td>
+</tr>
+<tr>
+<td>All period</td>
+<td><strong>Mobile ordering grows</strong> from 15% of café tickets (January 2024) to 32% (June 2026)</td>
+<td>Mobile Share</td>
+</tr>
+<tr>
+<td>All period</td>
+<td><strong>Hot days sell iced drinks</strong>: iced drinks are 8% of drink sales on days below 50°F and 60% on days of 80°F or more</td>
+<td>The heat-check scatter in Day 4</td>
+</tr>
+<tr>
+<td>All period</td>
+<td>Steady underlying growth, a December peak, a January trough, and busier Fridays and Saturdays</td>
+<td>Every time-series visual</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-raw-files">The raw files</h2>
+<p>Day 1 works from <code>raw\</code>, the files "as delivered". Day 2 onwards can start from <code>clean\</code>, which holds the same data already cleaned and shaped like the model.</p>
+<table>
+<thead>
+<tr>
+<th>Raw file</th>
+<th>Becomes</th>
+<th>Shape on arrival</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sales\</code> folder</td>
+<td><code>Sales</code></td>
+<td>One CSV per month, <code>sales_YYYY_MM.csv</code>, with a combined <code>OrderDateTime</code> column</td>
+</tr>
+<tr>
+<td><code>products.csv</code></td>
+<td><code>Products</code></td>
+<td>Headers with spaces, prices as text</td>
+</tr>
+<tr>
+<td><code>loyalty_members.csv</code></td>
+<td><code>Members</code></td>
+<td>A CRM export, one row per <em>version</em> of a member</td>
+</tr>
+<tr>
+<td><code>budget_wide.csv</code></td>
+<td><code>Budget</code></td>
+<td>One column per month, Finance-style</td>
+</tr>
+<tr>
+<td><code>weather.csv</code></td>
+<td><code>Weather</code></td>
+<td>Long format, one row per city-day</td>
+</tr>
+<tr>
+<td><code>stores.csv</code>, <code>region_managers.csv</code></td>
+<td><code>Stores</code>, <code>RegionManagers</code></td>
+<td>Already clean</td>
+</tr>
+</tbody>
+</table>
+<p>Every raw file except the last two has at least one deliberate data-quality problem, the kind real exports have. The Day 1 labs find them one by one. Try to spot them yourself before you open the spoiler.</p>
+<details class="hint">
+<summary><span class="ttl">Spoiler: every trap, file by file</span></summary>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Trap</th>
+<th>Caught in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sales\</code></td>
+<td>A stray <code>README.txt</code>, and <code>sales_2025_03 - Copy.csv</code>: an accidental duplicate of March 2025 worth 12,975 phantom rows and $84,822</td>
+<td><a href="lab-1-1.html">Lab 1.1</a></td>
+</tr>
+<tr>
+<td><code>sales\</code></td>
+<td><code>OrderDateTime</code> combines date and time (246,683 distinct values); split it</td>
+<td><a href="lab-1-1.html">Lab 1.1</a></td>
+</tr>
+<tr>
+<td><code>sales\</code></td>
+<td><code>MemberID</code> is blank for guests (158,219 lines); replace with <code>GUEST</code></td>
+<td><a href="lab-1-1.html">Lab 1.1</a></td>
+</tr>
+<tr>
+<td><code>products.csv</code></td>
+<td><code>List Price</code> is text with a <code>$</code>; four <code>Category</code> values carry a trailing space, so 8 "categories" are really 5</td>
+<td><a href="lab-1-2.html">Lab 1.2</a></td>
+</tr>
+<tr>
+<td><code>loyalty_members.csv</code></td>
+<td>Names as <code>LAST, First</code> in mixed case; <code>Location</code> as <code>City, ST</code></td>
+<td><a href="lab-1-2.html">Lab 1.2</a></td>
+</tr>
+<tr>
+<td><code>loyalty_members.csv</code></td>
+<td><code>Joined</code> is <strong>dd/mm/yyyy</strong> (13/03/2024 = 13 March 2024)</td>
+<td><a href="lab-1-2.html">Lab 1.2</a></td>
+</tr>
+<tr>
+<td><code>loyalty_members.csv</code></td>
+<td>15 spellings of three tiers (case and stray spaces); <code>Email Opt-In</code> spelled Y / yes / TRUE / 1 and friends</td>
+<td><a href="lab-1-2.html">Lab 1.2</a></td>
+</tr>
+<tr>
+<td><code>loyalty_members.csv</code></td>
+<td>30 exact duplicate rows, plus 120 older versions of members (an old email and a lower tier); keep the row with the latest <code>Last Updated</code></td>
+<td><a href="lab-1-2.html">Lab 1.2</a></td>
+</tr>
+<tr>
+<td><code>budget_wide.csv</code></td>
+<td>30 month columns to unpivot, a <code>Total</code> column, and a <code>Notes:</code> row at the bottom</td>
+<td><a href="lab-1-3.html">Lab 1.3</a></td>
+</tr>
+<tr>
+<td><code>weather.csv</code></td>
+<td><code>PrecipIn</code> uses <code>T</code> for trace amounts (185 rows); 26 missing city-days</td>
+<td><a href="lab-1-3.html">Lab 1.3</a></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="loading-it-somewhere-else">Loading it somewhere else</h2>
+<ul>
+<li><strong>SQL Server.</strong> <code>extras\load_beancounter.sql</code> in the zip creates a <code>BeanCounter</code> database, bulk-loads the clean files from <code>C:\BeanCounter\clean\</code>, and adds two views. It's used by the database track of <a href="lab-1-4.html">Lab 1.4</a>.</li>
+<li><strong>Anything else.</strong> The clean files are plain UTF-8 CSV with a header row, ISO dates (<code>yyyy-mm-dd</code>), <code>.</code> as the decimal separator and empty strings for blanks. They load as-is into Excel, a lakehouse, DuckDB or Python.</li>
+</ul>
+<h2 id="regenerating-the-data">Regenerating the data</h2>
+<p>Instructors can rebuild everything from scratch on any machine with Python, Mac included:</p>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>.venv/bin/python<span class="w"> </span>tools/generate_data.py<span class="w">    </span><span class="c1"># writes data/raw and data/clean (fixed seed)</span>
+.venv/bin/python<span class="w"> </span>tools/validate.py<span class="w">         </span><span class="c1"># recomputes every number quoted in the course</span>
+.venv/bin/python<span class="w"> </span>tools/build_site.py<span class="w">       </span><span class="c1"># rebuilds this site and BeanCounter.zip</span>
+</code></pre></div>
+<p>The seed is fixed, so the output is identical every time. Change <code>SEED</code> in <code>generate_data.py</code> to give a cohort its own numbers. The site's answer keys update automatically, and <code>validate.py</code> fails the build if a lab's logic no longer matches the data. See the <a href="instructor.html">instructor guide</a> for more.</p>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="ref-m.html"><div class="dir">← Previous</div><div class="ttl">Power Query M cheat sheet</div></a>
+        <a class="next" href="troubleshooting.html"><div class="dir">Next →</div><div class="ttl">Troubleshooting</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#at-a-glance" class="lvl2">At a glance</a><a href="#the-model" class="lvl2">The model</a><a href="#sales" class="lvl2">Sales</a><a href="#products" class="lvl2">Products</a><a href="#stores" class="lvl2">Stores</a><a href="#members" class="lvl2">Members</a><a href="#date" class="lvl2">Date</a><a href="#budget" class="lvl2">Budget</a><a href="#weather" class="lvl2">Weather</a><a href="#regionmanagers" class="lvl2">RegionManagers</a><a href="#what-happens-in-the-data" class="lvl2">What happens in the data</a><a href="#the-raw-files" class="lvl2">The raw files</a><a href="#loading-it-somewhere-else" class="lvl2">Loading it somewhere else</a><a href="#regenerating-the-data" class="lvl2">Regenerating the data</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

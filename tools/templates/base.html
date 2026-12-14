@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ course.name }}{% endblock %}</title>
+<meta name="description" content="{% block desc %}{{ course.name }}: {{ course.tagline }}. Connect, shape, model, DAX, visualize, publish. Hands-on labs with a fictional coffee company.{% endblock %}">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ course.tagline }} - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v={{ asset_v }}">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="{% block bodyclass %}{% endblock %}" data-slug="{% block slug %}{% endblock %}" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="{{ course.name }} home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">{{ course.name }}</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      {% for d in days %}<a href="{{ d.slug }}.html" class="{% if group and group.startswith('Day ' ~ d.n) %}active{% endif %}"><span class="dot" style="background:{{ d.color }}"></span>Day {{ d.n }}</a>{% endfor %}
+      <a href="ref-dax.html" class="{% if group == 'Reference' %}active{% endif %}">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+{% block body %}{% endblock %}
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">{{ course.name }}</strong> · {{ course.tagline }}.<br>
+      {{ course.company }} and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v={{ asset_v }}" defer></script>
+</body>
+</html>

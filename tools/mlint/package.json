@@ -1,0 +1,2 @@
+{ "name": "bean-counters-mlint", "private": true, "version": "1.0.0", "description": "Syntax-checks every Power Query M snippet in the course with Microsoft's official parser",
+  "dependencies": { "@microsoft/powerquery-parser": "0.18.4" } }

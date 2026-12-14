@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4.2 · Behind the counter · Bean Counters</title>
+<meta name="description" content="The exec page tells the COO which store to worry about. Now give them the next click: a store page that opens pre-filtered, a tooltip that shows each store&#39;s daily rhythm on hover, and a chart that drills from fiscal year down to month.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 4.2 · Behind the counter · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-4-2" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class="active"><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="active" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 4 · The Pour</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 4 · Lab 2 of 4</div>
+        <h1>Lab 4.2 · Behind the counter</h1>
+        <p class="subtitle">The exec page tells the COO which store to worry about. Now give them the next click: a store page that opens pre-filtered, a tooltip that shows each store&#39;s daily rhythm on hover, and a chart that drills from fiscal year down to month.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>55 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Report view</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM, or edit the report in the browser (work account)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"When I see a store in red, my next question is always the same: what's going on there? What sells, when are they busy, are people ordering ahead? I don't want another report. I want to click the store."</em>
+— Regional Manager, Northwest</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li>A <strong>Store Detail</strong> drill-through page: right-click any store, anywhere in the report, and land on its own page</li>
+<li>An <strong>Hourly rhythm</strong> report-page tooltip: hover a store in the exec matrix and see when its customers buy</li>
+<li>A column chart that <strong>drills down</strong> from fiscal year to quarter to month, and the one button that confuses everybody</li>
+</ul>
+<p><strong>Skills:</strong> drill-through fields · keep all filters · back buttons · Top N filters · edit interactions · tooltip pages · drill-down modes · dynamic titles</p>
+<h2 id="part-a-the-store-detail-page-20-min">Part A · The Store Detail page (20 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a new page and name it <strong>Store Detail</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> With nothing selected on the canvas, look at the <strong>Visualizations</strong> pane. In the <strong>Drill through</strong> section, drag <code>Stores[StoreName]</code> into <strong>Add drill-through fields here</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Leave <strong>Keep all filters</strong> on. Desktop adds a <strong>back button</strong> (an arrow) in the top-left corner. Leave it there.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Keep all filters</span></p>
+<p>With it on, every filter that applies to the visual you drill <em>from</em> comes along: the Fiscal Year slicer, the Channel slicer, even a region row in a matrix. Turn it off and only the store comes through, so the detail page would show <em>all years</em> for that store. On means "the same question, about this store". That's almost always what readers expect.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Create a title measure, then show it in a text box (<strong>+ Value</strong>) across the top:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Store Detail Title <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> store <span class="tok-op">=</span> <span class="tok-f">SELECTEDVALUE</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span>, <span class="tok-s">&quot;Several stores&quot;</span> )
+<span class="tok-k">VAR</span> fy <span class="tok-op">=</span> <span class="tok-f">SELECTEDVALUE</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;all years&quot;</span> )
+<span class="tok-k">RETURN</span>
+    store <span class="tok-op">&amp;</span> <span class="tok-s">&quot; · &quot;</span> <span class="tok-op">&amp;</span> fy</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Card</strong> with six values: <code>Net Sales</code>, <code>Orders</code>, <code>Avg Ticket</code>, <code>Gross Margin %</code>, <code>Iced Share</code>, <code>Mobile Share</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered bar chart</strong>: Y-axis <code>Products[ProductName]</code>, X-axis <code>Net Sales</code>. In the <strong>Filters</strong> pane, on <em>ProductName</em> for this visual, choose <strong>Filter type: Top N</strong> → <strong>Top 5</strong> → <strong>By value:</strong> <code>Net Sales</code> → <strong>Apply filter</strong>. Title it <strong>Top 5 products</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered column chart</strong>: X-axis <code>Sales[Order Hour]</code>, Y-axis <code>Net Sales</code>. Title it <strong>When customers buy</strong>.</li>
+</ul>
+<details class="hint">
+<summary><span class="ttl">The hour axis shows 0, 5, 10, 15, 20 and the bars are thin</span></summary>
+<p><code>Order Hour</code> is a number, so Desktop treats the axis as continuous. In <strong>Format → X-axis</strong>, set <strong>Type</strong> to <strong>Categorical</strong> to get one labelled bar per hour.</p>
+</details>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Go back to <strong>Exec Overview</strong>. Make sure the Fiscal Year slicer is FY2026. In the matrix, right-click <strong>Capitol Hill</strong> → <strong>Drill through</strong> → <strong>Store Detail</strong>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · Capitol Hill, FY2026</span></p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net Sales</td>
+<td>$125,756</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>13,026</td>
+</tr>
+<tr>
+<td>Avg Ticket</td>
+<td>$9.65</td>
+</tr>
+<tr>
+<td>Gross Margin %</td>
+<td>77.8%</td>
+</tr>
+<tr>
+<td>Iced Share</td>
+<td>22.6%</td>
+</tr>
+<tr>
+<td>Mobile Share</td>
+<td>28.1%</td>
+</tr>
+<tr>
+<td>Top product</td>
+<td>Latte · $9,210</td>
+</tr>
+</tbody>
+</table>
+<p>Use the back button (<strong>Ctrl+click</strong> it in Desktop), then drill through on <strong>South Congress</strong>. Its Iced Share is <strong>44.2%</strong>, almost double Capitol Hill's. Austin is hot. Lab 4.3 proves that's not a coincidence.</p>
+</div>
+<details class="question">
+<summary><span class="ttl">Drill through on Bean Club Online. Why is Iced Share blank, and is that a bug?</span></summary>
+<p>Not a bug. The online store sells only whole beans and merchandise (its top product is House Blend 12oz), so there are no hot or iced drinks to divide. <code>DIVIDE</code> returns BLANK when the denominator is blank. A blank card is honest here. A card showing 0% would claim it sells hot drinks and no iced ones.</p>
+</details>
+<h2 id="part-b-make-the-two-charts-talk-5-min">Part B · Make the two charts talk (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> On Store Detail (drilled to Capitol Hill), click the <strong>Latte</strong> bar in <em>Top 5 products</em>. The hourly chart <strong>highlights</strong>: the darker part of each column is lattes, and the faded part is everything else.</li>
+<li class="task-list-item"><input type="checkbox"/> Select the bar chart, then <strong>Format → Edit interactions</strong>. Above the hourly chart, three small icons appear: <em>Filter</em>, <em>Highlight</em> and <em>None</em>. Try <strong>Filter</strong>, then click Latte again. Now the column heights are lattes only.</li>
+<li class="task-list-item"><input type="checkbox"/> Decide which is more useful here and leave it that way. Then click <strong>Edit interactions</strong> again to turn edit mode off.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Highlight shows share; filter shows shape</span></p>
+<p><em>Highlight</em> answers "what part of each hour is lattes?". <em>Filter</em> answers "what does the latte day look like?" Neither is right in general. Pick the one that matches the question, and keep it consistent across the report.</p>
+</div>
+<h2 id="part-c-a-report-page-tooltip-20-min">Part C · A report-page tooltip (20 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a new page and name it <strong>Hourly rhythm</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> With nothing selected, open the <strong>Format</strong> pane (page settings):<ol>
+<li><strong>Page information → Allow use as tooltip</strong>: <strong>On</strong></li>
+<li><strong>Canvas settings → Type</strong>: <strong>Tooltip</strong> (a small canvas, about 320 × 240)</li>
+</ol>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Create two measures:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Morning Share <span class="tok-op">=</span>
+<span class="tok-f">DIVIDE</span> (
+    <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">Sales</span><span class="tok-col">[Order Hour]</span> <span class="tok-op">&lt;</span> <span class="tok-n">11</span> ),
+    <span class="tok-m">[Net Sales]</span>
+)</code></pre></div>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Peak Hour <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> byHour <span class="tok-op">=</span>
+    <span class="tok-f">ADDCOLUMNS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Order Hour]</span> ), <span class="tok-s">&quot;@sales&quot;</span>, <span class="tok-m">[Net Sales]</span> )
+<span class="tok-k">VAR</span> h <span class="tok-op">=</span>
+    <span class="tok-f">MAXX</span> ( <span class="tok-f">TOPN</span> ( <span class="tok-n">1</span>, byHour, <span class="tok-m">[@sales]</span>, <span class="tok-k">DESC</span> ), <span class="tok-t">Sales</span><span class="tok-col">[Order Hour]</span> )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">SWITCH</span> (
+        <span class="tok-f">TRUE</span> (),
+        <span class="tok-f">ISBLANK</span> ( h ), <span class="tok-f">BLANK</span> (),
+        h <span class="tok-op">=</span> <span class="tok-n">0</span>, <span class="tok-s">&quot;12 am&quot;</span>,
+        h <span class="tok-op">&lt;</span> <span class="tok-n">12</span>, h <span class="tok-op">&amp;</span> <span class="tok-s">&quot; am&quot;</span>,
+        h <span class="tok-op">=</span> <span class="tok-n">12</span>, <span class="tok-s">&quot;12 pm&quot;</span>,
+        ( h <span class="tok-op">-</span> <span class="tok-n">12</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot; pm&quot;</span>
+    )</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> On the tooltip canvas, add a column chart of <code>Net Sales</code> by <code>Sales[Order Hour]</code> (categorical axis, no title, small fonts) and a card with <code>Peak Hour</code> and <code>Morning Share</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Hide the page from readers: right-click its tab → <strong>Hide page</strong>. Tooltip pages still work when hidden.</li>
+<li class="task-list-item"><input type="checkbox"/> Back on <strong>Exec Overview</strong>, select the matrix. <strong>Format → General → Tooltips</strong> → <strong>Type: Report page</strong> → <strong>Page: Hourly rhythm</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Hover over different stores in the matrix.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · hover and read (FY2026)</span></p>
+<table>
+<thead>
+<tr>
+<th>Hover over…</th>
+<th>Peak hour</th>
+<th>Morning Share (before 11am)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The <strong>Total</strong> row (whole company)</td>
+<td>8 am</td>
+<td>51.6%</td>
+</tr>
+<tr>
+<td>Capitol Hill</td>
+<td>8 am</td>
+<td>52.3%</td>
+</tr>
+<tr>
+<td>The Loop Kiosk</td>
+<td>8 am</td>
+<td>64.2%</td>
+</tr>
+<tr>
+<td>Bean Club Online</td>
+<td><em>(meaningless, see below)</em></td>
+<td>46.2%</td>
+</tr>
+</tbody>
+</table>
+<p>Across the company the 8 am hour alone is 16.2% of sales, and 7 to 9am together is 31.1%.</p>
+</div>
+<details class="question">
+<summary><span class="ttl">Why is the online store's peak hour meaningless?</span></summary>
+<p>Look at its column chart: it's flat. Web orders arrive around the clock, so whichever hour wins is noise. The giveaway is its Morning Share of 46.2%: if sales were spread perfectly evenly over 24 hours, the 11 hours before 11am would hold 45.8%. The kiosk is the opposite. At 64.2% before 11am, it was a commuter stop, which may explain why it didn't survive once office attendance changed. A tooltip let you see all of that without a single click.</p>
+</details>
+<details class="hint">
+<summary><span class="ttl">The tooltip shows the default list, not my page</span></summary>
+<p>Check all three settings: the page has <strong>Allow use as tooltip</strong> on, the matrix's tooltip <strong>Type</strong> is <em>Report page</em>, and <strong>Page</strong> names your page. If the tooltip appears but shows the whole company for every row, the tooltip page has a page-level filter or a slicer on it. Remove it.</p>
+</details>
+<h2 id="part-d-drill-down-through-a-fiscal-year-10-min">Part D · Drill down through a fiscal year (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Explore</strong> (no slicers on it).</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered column chart</strong>. Drag the <strong>Fiscal</strong> hierarchy you built in Lab 2.1 onto the X-axis, then remove its <code>Date</code> level so the path is <code>Fiscal Year</code> › <code>Fiscal Quarter</code> › <code>Year Month</code>. (No hierarchy? Drag those three fields in that order; they form a drill path too.) Y-axis: <code>Net Sales</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn on <strong>drill mode</strong> with the single down arrow (↓) in the visual header. Click the <strong>FY2026</strong> column. You drop to its four quarters.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>drill up</strong> (↑). Now try the double arrow, <strong>Go to the next level</strong> (⇊).</li>
+</ul>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">⇊ adds up across years</span></p>
+<p><em>Go to the next level</em> shows FQ1, FQ2, FQ3 and FQ4, each <strong>summed across every fiscal year</strong>. FQ1 is July–September of 2024 <em>and</em> 2025 together. That's rarely what anyone wants, and the chart gives no hint. <strong>Expand all down one level</strong> (⑂, the forked arrow) keeps the parent: FY2025 FQ1, FY2025 FQ2, and so on. Use drill mode (↓) or ⑂, and treat ⇊ with suspicion.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Use ⑂ from the top level. Notice that FY2024 has only FQ3 and FQ4, because the data starts in January 2024.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · drilling</span></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biggest quarter of FY2026</td>
+<td>FQ2 · $329,029</td>
+</tr>
+<tr>
+<td>Same chart with <code>Date[Year]</code>, <code>Date[Quarter]</code>, <code>Date[Year Month]</code>: biggest quarter of calendar 2025</td>
+<td>Q4 · $329,029</td>
+</tr>
+</tbody>
+</table>
+<p>They're the same number: October–December 2025 is calendar Q4 <em>and</em> fiscal FQ2. If your two numbers differ, one of your hierarchies is mislabelled.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">Months appear in a strange order inside a fiscal year</span></summary>
+<p>If you used <code>Date[Month]</code> as the third level, a fiscal year shows Jan, Feb… Dec, because <code>Month</code> is sorted by the calendar <code>Month Number</code>. That's why the Lab 2.1 <code>Fiscal</code> hierarchy uses <code>Year Month</code>, which sorts as text and is therefore chronological within any fiscal year.</p>
+</details>
+<details class="instructor">
+<summary><span class="ttl">Talking points</span></summary>
+<ul>
+<li>Ask the room to predict the kiosk's morning share before hovering. Commuter-heavy sites are a real retail pattern, and the data was built to show it.</li>
+<li>The ⇊ trap is worth a live demo with the numbers on screen. Ask "what does FQ1 mean on this chart?" and let people argue.</li>
+<li>Drill-through targets can be used from any page with a <code>StoreName</code> in the clicked visual. Show it from a bar chart on another page to make the point.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>A drill-through button.</strong> Add a button on Exec Overview with <strong>Action → Type: Drill through</strong>, <strong>Destination: Store Detail</strong>. It's disabled until a store is selected in the matrix. Set the disabled tooltip text to tell readers what to do.</li>
+<li><strong>Tooltip on the line chart.</strong> Point the line chart's tooltip at Hourly rhythm too. Hover December 2025: does the peak hour change in the holiday month?</li>
+<li><strong>Cross-report drill-through.</strong> Read about letting other reports in the same workspace drill into this Store Detail page (<strong>Report settings → Cross-report drill-through</strong>). When would that beat copying the page into every report?</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li><strong>Drill-through</strong> gave every store a page of its own, with the reader's filters carried along by <em>Keep all filters</em>. It's one page, reachable from anywhere.</li>
+<li><strong>Edit interactions</strong> changed what a click means. Highlight shows share; filter shows shape.</li>
+<li>A <strong>report-page tooltip</strong> put 300-second detail behind a hover, and showed patterns (commuter kiosk, round-the-clock web orders) without adding a single visual to the exec page.</li>
+<li><strong>Drill-down</strong> has three buttons that look alike and behave differently. ⇊ silently adds up across parents.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-4-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 4.1 · The morning briefing</div></a>
+        <a class="next" href="lab-4-3.html"><div class="dir">Next →</div><div class="ttl">Lab 4.3 · The heat check</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-the-store-detail-page-20-min" class="lvl2">Part A · The Store Detail page (20 min)</a><a href="#part-b-make-the-two-charts-talk-5-min" class="lvl2">Part B · Make the two charts talk (5 min)</a><a href="#part-c-a-report-page-tooltip-20-min" class="lvl2">Part C · A report-page tooltip (20 min)</a><a href="#part-d-drill-down-through-a-fiscal-year-10-min" class="lvl2">Part D · Drill down through a fiscal year (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

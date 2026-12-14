@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4.3 · The heat check · Bean Counters</title>
+<meta name="description" content="Marketing wants to switch between hot and iced menus with one click. Finance wants the same chart by orders, by ticket and by margin. And the menu team has a hunch about the weather. One page of bookmarks, two field parameters and a scatter chart answers all three.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 4.3 · The heat check · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-4-3" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class="active"><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="active" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 4 · The Pour</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 4 · Lab 3 of 4</div>
+        <h1>Lab 4.3 · The heat check</h1>
+        <p class="subtitle">Marketing wants to switch between hot and iced menus with one click. Finance wants the same chart by orders, by ticket and by margin. And the menu team has a hunch about the weather. One page of bookmarks, two field parameters and a scatter chart answers all three.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Report view · DAX query view</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM, or edit the report and model in the browser (work account)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Every spring we argue about when to push the iced menu. Austin says March, Seattle says June. Can the data settle it? And while you're at it, can I flip the menu chart between hot and iced without asking you for a new page?"</em>
+— Head of Menu &amp; Marketing</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<p>A <strong>Menu Board</strong> page and a <strong>Heat Check</strong> page:</p>
+<ul>
+<li>a <strong>bookmark toggle</strong> that flips a Top 5 products chart between hot and iced drinks</li>
+<li>a <strong>metric switcher</strong> and a <strong>breakdown switcher</strong> that let one bar chart answer sixteen questions</li>
+<li>a <strong>scatter chart</strong> of average high temperature against Iced Share for every city and month, with a trend line</li>
+<li>two <strong>DAX queries</strong> that put numbers on what the scatter shows: a correlation, and Iced Share by temperature band</li>
+</ul>
+<p><strong>Skills:</strong> bookmarks (data vs display, groups) · bookmark navigator · field parameters · <code>NAMEOF</code> · scatter charts · the Analytics pane · DAX query view as an analysis tool</p>
+<h2 id="part-a-a-hoticed-toggle-with-bookmarks-15-min">Part A · A hot/iced toggle with bookmarks (15 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Menu Board</strong>. In the <strong>Filters</strong> pane, add <code>Date[Fiscal Year]</code> to <strong>Filters on this page</strong> and pick <strong>FY2026</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered bar chart</strong>: Y-axis <code>Products[ProductName]</code>, X-axis <code>Net Sales</code>. Add a Top N filter on ProductName for this visual (<strong>Top 5 by Net Sales</strong>), as in Lab 4.2.</li>
+<li class="task-list-item"><input type="checkbox"/> Add <code>Products[Temperature]</code> to the visual's filters and tick <strong>Hot</strong> only.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>View → Bookmarks</strong> opens the Bookmarks pane. Click <strong>Add</strong>, then rename the bookmark <strong>Hot drinks</strong> (double-click it).</li>
+<li class="task-list-item"><input type="checkbox"/> Change the visual's Temperature filter to <strong>Iced</strong> only. <strong>Add</strong> another bookmark and call it <strong>Iced drinks</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select both bookmarks (<strong>Ctrl+click</strong>) → <strong>…</strong> → <strong>Group</strong>. Rename the group <strong>Temperature</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Insert → Buttons → Navigator → Bookmark navigator</strong>. In its format settings, under <strong>Bookmarks</strong>, set <strong>Bookmark group</strong> to <em>Temperature</em>. Two buttons appear.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Ctrl+click</strong> each button (in Desktop, a plain click selects the button instead of pressing it).</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · the menu board (FY2026)</span></p>
+<table>
+<thead>
+<tr>
+<th>Bookmark</th>
+<th>Top product</th>
+<th>Net Sales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot drinks</td>
+<td>Latte</td>
+<td>$68,008</td>
+</tr>
+<tr>
+<td>Iced drinks</td>
+<td>Iced Latte</td>
+<td>$46,834</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="why">
+<summary><span class="ttl">What does a bookmark actually remember?</span></summary>
+<p>Click <strong>…</strong> on a bookmark to see its options. <strong>Data</strong> captures filters, slicers, sort order and drill state. <strong>Display</strong> captures what's visible, spotlight and focus mode. <strong>Current page</strong> decides whether clicking it navigates. <strong>All visuals / Selected visuals</strong> limits which visuals it touches. A toggle that should <em>only</em> change one chart wants <strong>Selected visuals</strong>. Otherwise a bookmark also resets every slicer on the page to how it was when you saved it, and readers think their slicer is broken.</p>
+</details>
+<details class="hint">
+<summary><span class="ttl">My bookmarks undo the Fiscal Year filter</span></summary>
+<p>That's the <em>Data</em> option capturing all filters. Either leave the page filter alone (it's identical in both bookmarks, so nothing visibly changes), or select the bar chart, then update each bookmark with <strong>Selected visuals</strong> ticked, so only that chart's state is captured.</p>
+</details>
+<h2 id="part-b-one-chart-sixteen-questions-20-min">Part B · One chart, sixteen questions (20 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → New parameter → Fields</strong>.<ul>
+<li><strong>Name:</strong> <code>Metric</code></li>
+<li>Add, in this order: <code>Net Sales</code>, <code>Orders</code>, <code>Avg Ticket</code>, <code>Gross Margin %</code></li>
+<li>Leave <strong>Add slicer to this page</strong> ticked → <strong>Create</strong></li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox"/> A new table called <code>Metric</code> appears in the Data pane, plus a slicer. Click the table and look at its DAX in the formula bar:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Metric <span class="tok-op">=</span> {
+    ( <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales]</span> ), <span class="tok-n">0</span> ),
+    ( <span class="tok-s">&quot;Orders&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Orders]</span> ), <span class="tok-n">1</span> ),
+    ( <span class="tok-s">&quot;Avg Ticket&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Avg Ticket]</span> ), <span class="tok-n">2</span> ),
+    ( <span class="tok-s">&quot;Gross Margin %&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Margin %]</span> ), <span class="tok-n">3</span> )
+}</code></pre></div>
+<p>Each row is a display name, the field it stands for, and a sort order. You can edit this DAX directly to rename an option or add one.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Do the same for a second parameter called <code>Breakdown</code>, with fields <code>Stores[Region]</code>, <code>Stores[StoreName]</code>, <code>Products[Category]</code> and <code>Sales[Channel]</code>.</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Breakdown <span class="tok-op">=</span> {
+    ( <span class="tok-s">&quot;Region&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">Stores</span><span class="tok-col">[Region]</span> ), <span class="tok-n">0</span> ),
+    ( <span class="tok-s">&quot;Store&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ), <span class="tok-n">1</span> ),
+    ( <span class="tok-s">&quot;Category&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">Products</span><span class="tok-col">[Category]</span> ), <span class="tok-n">2</span> ),
+    ( <span class="tok-s">&quot;Channel&quot;</span>, <span class="tok-f">NAMEOF</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Channel]</span> ), <span class="tok-n">3</span> )
+}</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>Clustered bar chart</strong>: Y-axis the <code>Breakdown</code> field, X-axis the <code>Metric</code> field.</li>
+<li class="task-list-item"><input type="checkbox"/> Set both parameter slicers to <strong>Single select</strong> (Format → Slicer settings → Selection). A chart showing four measures with four units at once is the thing we're avoiding.</li>
+<li class="task-list-item"><input type="checkbox"/> Turn the slicers into <strong>button slicers</strong> or tidy dropdowns, and put them above the chart. Sort the chart by the metric, descending.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · the switchboard (FY2026)</span></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Breakdown</th>
+<th>Read off the chart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avg Ticket</td>
+<td>Channel</td>
+<td>Online $31.75 · In-Store $9.77 · Mobile Order $9.55</td>
+</tr>
+<tr>
+<td>Gross Margin %</td>
+<td>Category</td>
+<td>Highest: Brewed &amp; Tea 84.3% · Lowest: Whole Bean 67.2%</td>
+</tr>
+<tr>
+<td>Net Sales</td>
+<td>Region</td>
+<td>Same totals as the Exec Overview matrix</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="question">
+<summary><span class="ttl">Online's average ticket is three times the café's. Is online the better channel?</span></summary>
+<p>It's a different business. Online sells bags of beans and merchandise; cafés sell a latte and a croissant. Comparing tickets across channels compares baskets, not performance. That's a good reason to keep <strong>Channel</strong> as a slicer on most pages, so nobody compares the two by accident.</p>
+</details>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">The axis title follows the metric</span></p>
+<p>Notice that the X-axis title and the number format change with the slicer: dollars, a count, dollars and cents, a percentage. That's the big advantage over hand-built bookmarks for every metric. A field parameter carries each measure's own formatting with it.</p>
+</div>
+<h2 id="part-c-the-heat-check-15-min">Part C · The heat check (15 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a page called <strong>Heat Check</strong>. Don't filter the fiscal year on this page. We want all 30 months.</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Add a <strong>Scatter chart</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Well</th>
+<th>Field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Values <em>(older versions: Details)</em></td>
+<td><code>Date[Year Month]</code></td>
+</tr>
+<tr>
+<td>X Axis</td>
+<td><code>Avg High Temp</code></td>
+</tr>
+<tr>
+<td>Y Axis</td>
+<td><code>Iced Share</code></td>
+</tr>
+<tr>
+<td>Legend</td>
+<td><code>Stores[City]</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> In the Filters pane, add <code>Iced Share</code> to this visual's filters and set <strong>is not blank</strong>. That removes months before a city had a café.</p>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Open the <strong>Analytics</strong> pane (the magnifying glass icon in the Visualizations pane) → <strong>Trend line → On</strong>. Leave <strong>Combine series</strong> on for one line across all cities.</li>
+<li class="task-list-item"><input type="checkbox"/> Title the chart with its finding: <strong>The hotter the month, the bigger the iced share</strong>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · read the scatter</span></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of points (city × month)</td>
+<td>217</td>
+</tr>
+<tr>
+<td>Number of cities</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Top-right point</td>
+<td>Austin, May 2025: 68.5% iced at an average high of 91.4°F</td>
+</tr>
+<tr>
+<td>Bottom-left point</td>
+<td>Boulder, Feb 2024: 5.7% iced at 48.2°F</td>
+</tr>
+<tr>
+<td>City with the highest Iced Share overall</td>
+<td>Austin · 44.5%</td>
+</tr>
+<tr>
+<td>City with the lowest</td>
+<td>Seattle · 21.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="hint">
+<summary><span class="ttl">I get one dot per city, not hundreds</span></summary>
+<p><code>Year Month</code> must be in <strong>Values</strong> (the well that decides what one dot is). With only City in Legend, each city is a single point averaged over all months.</p>
+</details>
+<details class="hint">
+<summary><span class="ttl">Avg High Temp is the same for every city</span></summary>
+<p>The measure must move the city filter onto the Weather table, because <code>Weather</code> isn't related to <code>Stores</code> (Day 2). Check that your Lab 3.3 measure uses <code>TREATAS ( VALUES ( Stores[City] ), Weather[City] )</code> inside <code>CALCULATE</code>.</p>
+</details>
+<h2 id="part-d-put-a-number-on-it-10-min">Part D · Put a number on it (10 min)</h2>
+<p>A chart convinces people. A number settles the argument. Switch to <strong>DAX query view</strong>.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query. It builds the same points as the scatter and computes the correlation and the slope of the trend line:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-k">VAR</span> Pts <span class="tok-op">=</span>
+    <span class="tok-f">FILTER</span> (
+        <span class="tok-f">SUMMARIZECOLUMNS</span> (
+            <span class="tok-t">Stores</span><span class="tok-col">[City]</span>,
+            <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span>,
+            <span class="tok-s">&quot;Hi&quot;</span>, <span class="tok-m">[Avg High Temp]</span>,
+            <span class="tok-s">&quot;Share&quot;</span>, <span class="tok-m">[Iced Share]</span>
+        ),
+        <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Hi]</span> ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Share]</span> )
+    )
+<span class="tok-k">VAR</span> mx <span class="tok-op">=</span> <span class="tok-f">AVERAGEX</span> ( Pts, <span class="tok-m">[Hi]</span> )
+<span class="tok-k">VAR</span> my <span class="tok-op">=</span> <span class="tok-f">AVERAGEX</span> ( Pts, <span class="tok-m">[Share]</span> )
+<span class="tok-k">VAR</span> sxy <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Pts, ( <span class="tok-m">[Hi]</span> <span class="tok-op">-</span> mx ) <span class="tok-op">*</span> ( <span class="tok-m">[Share]</span> <span class="tok-op">-</span> my ) )
+<span class="tok-k">VAR</span> sxx <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Pts, ( <span class="tok-m">[Hi]</span> <span class="tok-op">-</span> mx ) ^ <span class="tok-n">2</span> )
+<span class="tok-k">VAR</span> syy <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Pts, ( <span class="tok-m">[Share]</span> <span class="tok-op">-</span> my ) ^ <span class="tok-n">2</span> )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">ROW</span> (
+        <span class="tok-s">&quot;Points&quot;</span>, <span class="tok-f">COUNTROWS</span> ( Pts ),
+        <span class="tok-s">&quot;Pearson r&quot;</span>, <span class="tok-f">DIVIDE</span> ( sxy, <span class="tok-f">SQRT</span> ( sxx <span class="tok-op">*</span> syy ) ),
+        <span class="tok-s">&quot;Points of iced share per °F&quot;</span>, <span class="tok-n">100</span> <span class="tok-op">*</span> <span class="tok-f">DIVIDE</span> ( sxy, sxx )
+    )</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Then run this one. It goes down to <strong>city × day</strong>, labels each day by its high temperature, and adds up iced and hot sales per band:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-k">VAR</span> CityDays <span class="tok-op">=</span>
+    <span class="tok-f">FILTER</span> (
+        <span class="tok-f">SUMMARIZECOLUMNS</span> (
+            <span class="tok-t">Stores</span><span class="tok-col">[City]</span>,
+            <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>,
+            <span class="tok-s">&quot;Hi&quot;</span>, <span class="tok-m">[Avg High Temp]</span>,
+            <span class="tok-s">&quot;Iced&quot;</span>, <span class="tok-m">[Iced Sales]</span>,
+            <span class="tok-s">&quot;Hot&quot;</span>, <span class="tok-m">[Hot Sales]</span>
+        ),
+        <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Hi]</span> ) <span class="tok-op">&amp;&amp;</span> <span class="tok-m">[Iced]</span> <span class="tok-op">+</span> <span class="tok-m">[Hot]</span> <span class="tok-op">&gt;</span> <span class="tok-n">0</span>
+    )
+<span class="tok-k">VAR</span> Banded <span class="tok-op">=</span>
+    <span class="tok-f">ADDCOLUMNS</span> (
+        CityDays,
+        <span class="tok-s">&quot;Band&quot;</span>,
+            <span class="tok-f">SWITCH</span> (
+                <span class="tok-f">TRUE</span> (),
+                <span class="tok-m">[Hi]</span> <span class="tok-op">&lt;</span> <span class="tok-n">50</span>, <span class="tok-s">&quot;1 · under 50°F&quot;</span>,
+                <span class="tok-m">[Hi]</span> <span class="tok-op">&lt;</span> <span class="tok-n">65</span>, <span class="tok-s">&quot;2 · 50–64°F&quot;</span>,
+                <span class="tok-m">[Hi]</span> <span class="tok-op">&lt;</span> <span class="tok-n">80</span>, <span class="tok-s">&quot;3 · 65–79°F&quot;</span>,
+                <span class="tok-s">&quot;4 · 80°F and up&quot;</span>
+            )
+    )
+<span class="tok-k">VAR</span> Grouped <span class="tok-op">=</span>
+    <span class="tok-f">GROUPBY</span> (
+        Banded,
+        <span class="tok-m">[Band]</span>,
+        <span class="tok-s">&quot;City-days&quot;</span>, <span class="tok-f">COUNTX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[Hi]</span> ),
+        <span class="tok-s">&quot;IcedSum&quot;</span>, <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[Iced]</span> ),
+        <span class="tok-s">&quot;DrinkSum&quot;</span>, <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[Iced]</span> <span class="tok-op">+</span> <span class="tok-m">[Hot]</span> )
+    )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">SELECTCOLUMNS</span> (
+        Grouped,
+        <span class="tok-s">&quot;Band&quot;</span>, <span class="tok-m">[Band]</span>,
+        <span class="tok-s">&quot;City-days&quot;</span>, <span class="tok-m">[City-days]</span>,
+        <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[IcedSum]</span>, <span class="tok-m">[DrinkSum]</span> )
+    )
+<span class="tok-k">ORDER BY</span> <span class="tok-m">[Band]</span></code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · the verdict</span></p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Points</td>
+<td>217</td>
+</tr>
+<tr>
+<td>Pearson r</td>
+<td>0.93</td>
+</tr>
+<tr>
+<td>Points of iced share per °F</td>
+<td>1.1 (about 11.0 points per 10°F)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>City-days</th>
+<th>Iced Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>under 50°F</td>
+<td>1,208</td>
+<td>8.0%</td>
+</tr>
+<tr>
+<td>50–64°F</td>
+<td>1,752</td>
+<td>11.6%</td>
+</tr>
+<tr>
+<td>65–79°F</td>
+<td>1,873</td>
+<td>30.2%</td>
+</tr>
+<tr>
+<td>80°F and up</td>
+<td>1,693</td>
+<td>59.6%</td>
+</tr>
+</tbody>
+</table>
+<p>On an 80°F day, iced drinks take 7.4× the share they take below 50°F. 23 city-days have sales but no weather reading (the gaps you found on Day 1), and the <code>NOT ISBLANK ( [Hi] )</code> filter leaves them out.</p>
+<p><em>Did Lab 3.3's stretch query give a city-day or two more per band?</em> That one counted every city-day with any sale. This one also drops days that sold no hot or iced drinks (<code>[Iced] + [Hot] &gt; 0</code>). The shares are identical.</p>
+</div>
+<details class="question">
+<summary><span class="ttl">So when should the iced menu launch?</span></summary>
+<p>The data says: when the weather turns, not on a date. Iced Share roughly doubles between the 50–64°F band and the 65–79°F band. A rule like "push the iced menu once the 7-day average high passes 65°F" works for Austin in March and Seattle in June, and ends the argument. Correlation isn't causation in general, but here the mechanism (people want cold drinks when it's hot) isn't in doubt. The useful part is the threshold.</p>
+</details>
+<details class="instructor">
+<summary><span class="ttl">Why the DAX queries matter</span></summary>
+<p>The point isn't statistics. It's that DAX query view is an analysis tool, not just a measure tester. Both queries reuse model measures (<code>Avg High Temp</code>, <code>Iced Share</code>, <code>Iced Sales</code>, <code>Hot Sales</code>), so they respect the model's logic. Learners who go on to Fabric notebooks will meet the same idea as <em>semantic link</em>: using the model's measures from Python. If time is short, run the queries yourself and discuss the result.</p>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Play axis.</strong> Move <code>Date[Year Month]</code> from Values to the scatter's <strong>Play Axis</strong>, put <code>Stores[City]</code> in Values, and press play. Watch the cities warm up and cool down.</li>
+<li><strong>Hide the switchers.</strong> Put the Metric and Breakdown slicers in a panel that a button shows and hides (two bookmarks with <em>Display</em> only, plus the Selection pane). When does hiding controls help readers, and when does it hide the fact that a filter is on?</li>
+<li><strong>A dynamic subtitle.</strong> Write a measure that returns <em>"Showing: Avg Ticket by Channel"</em> from <code>SELECTEDVALUE ( Metric[Metric] )</code> and <code>SELECTEDVALUE ( Breakdown[Breakdown] )</code>, and use it as the chart's subtitle (Format → Title → <strong>fx</strong>).</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li><strong>Bookmarks</strong> saved page states, and a <strong>bookmark navigator</strong> turned them into a toggle. <em>Data</em>, <em>Display</em> and <em>Selected visuals</em> decide what a bookmark touches, and getting that wrong is the usual source of "my slicer reset itself".</li>
+<li><strong>Field parameters</strong> turned one bar chart into sixteen questions, with each measure's formatting intact. Behind the dialog is a small DAX table built with <code>NAMEOF</code>.</li>
+<li>The <strong>scatter</strong> showed a relationship, and <strong>DAX query view</strong> put numbers on it: r = 0.93, and Iced Share rising from 8.0% to 59.6% across temperature bands. The menu team gets a rule, not an argument.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-4-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 4.2 · Behind the counter</div></a>
+        <a class="next" href="lab-4-4.html"><div class="dir">Next →</div><div class="ttl">Lab 4.4 · Quality control</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-a-hoticed-toggle-with-bookmarks-15-min" class="lvl2">Part A · A hot/iced toggle with bookmarks (15 min)</a><a href="#part-b-one-chart-sixteen-questions-20-min" class="lvl2">Part B · One chart, sixteen questions (20 min)</a><a href="#part-c-the-heat-check-15-min" class="lvl2">Part C · The heat check (15 min)</a><a href="#part-d-put-a-number-on-it-10-min" class="lvl2">Part D · Put a number on it (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

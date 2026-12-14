@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.4 · Sabotage &amp; swap · Bean Counters</title>
+<meta name="description" content="Every model breaks eventually: an upstream file changes, a colleague tidies up, or you click the wrong thing at six in the evening. Build an instrument panel, quietly break three things in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 2.4 · Sabotage &amp; swap · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-2-4" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class="active"><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="active" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 2 · The Roast</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 2 · Lab 4 of 4</div>
+        <h1>Lab 2.4 · Sabotage &amp; swap</h1>
+        <p class="subtitle">Every model breaks eventually: an upstream file changes, a colleague tidies up, or you click the wrong thing at six in the evening. Build an instrument panel, quietly break three things in a copy of your model, then swap with a partner and diagnose theirs from the symptoms alone.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core · pairs</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Model view · Power Query</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM (pair with someone who has one), or run the casebook as a paper exercise</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"The sales report looked fine yesterday. This morning half of it is (Blank), the months are in a strange order, and the member count changes when I pick a store. Nobody admits to touching anything."</em>
+— every BI team's inbox, eventually</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li>An <strong>instrument panel</strong>: one report page whose numbers you know by heart, so any change jumps out</li>
+<li>Three sabotages, hidden in a copy of your own model</li>
+<li>A diagnosis of your partner's three, and a shared <strong>casebook</strong> linking each symptom to its cause</li>
+</ul>
+<p><strong>Skills:</strong> reading symptoms · relationship properties · sort by column · default summarization · referential integrity · Power Query applied steps · systematic debugging</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>Work in pairs. Each of you breaks <strong>your own copy</strong>, then you swap.</li>
+<li>Pick <strong>three</strong> cards from the menu in Part B. Don't tell your partner which. Cards 1 and 5 can't be combined.</li>
+<li>Your partner gets <strong>15 minutes</strong> to find and fix all three, using only what the model shows them.</li>
+<li>Then you swap roles in the debrief, and open the casebook together.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title"><span class="ttl">Copies only</span></p>
+<p>Everything in this lab happens in <code>BeanCounter_Sabotage.pbix</code>. Your real <code>BeanCounter_Day2.pbix</code> stays untouched. Tomorrow starts from it.</p>
+</div>
+<h2 id="part-a-build-the-instrument-panel-10-min">Part A · Build the instrument panel (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>File → Save as</strong> <code>BeanCounter_Sabotage.pbix</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a new report page named <code>Instruments</code>, and build these six visuals. Keep them small. They're gauges, not a dashboard.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Visual</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Card</td>
+<td><code>Line Count</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Table</td>
+<td><code>Date[Year]</code>, <code>Line Count</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Table</td>
+<td><code>Products[Category]</code>, <code>Line Count</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Table</td>
+<td><code>Date[Month]</code>, <code>Line Count</code> (sorted by Month)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Card + slicer</td>
+<td>Card: <code>Members[MemberID]</code> set to <strong>Count</strong>. Slicer: <code>Stores[StoreName]</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Table</td>
+<td><code>Date[Date]</code>, <code>BudgetAmount</code>, with a visual-level filter <code>Date[Year Month]</code> = <code>2025-07</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · baseline readings</span></p>
+<table>
+<thead>
+<tr>
+<th>Instrument</th>
+<th>Healthy reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Line Count</td>
+<td>383,088</td>
+</tr>
+<tr>
+<td>2 · 2024 / 2025 / 2026</td>
+<td>136,892 / 163,708 / 82,488</td>
+</tr>
+<tr>
+<td>3 · Categories</td>
+<td>five rows, no (Blank)</td>
+</tr>
+<tr>
+<td>4 · First month listed</td>
+<td>Jan</td>
+</tr>
+<tr>
+<td>5 · Members, nothing selected</td>
+<td>5,001</td>
+</tr>
+<tr>
+<td>5 · Members, <em>Ballard</em> selected</td>
+<td>5,001 (a store doesn't filter members)</td>
+</tr>
+<tr>
+<td>6 · Rows shown / Total</td>
+<td>one row, 2025-07-01 / $100,400</td>
+</tr>
+</tbody>
+</table>
+<p>Write these on paper. The detective gets the same list.</p>
+</div>
+<h2 id="part-b-the-sabotage-menu-5-min">Part B · The sabotage menu (5 min)</h2>
+<p>Pick three. Apply them, then <strong>Close &amp; Apply</strong> or <strong>Refresh</strong> as needed, close any dialogs, and leave the file on the <code>Instruments</code> page. Write your three card numbers on a piece of paper and turn it over.</p>
+<details class="example">
+<summary><span class="ttl">Card 1 · The ship has sailed</span></summary>
+<p><strong>Modeling → Manage relationships.</strong> Untick <strong>Active</strong> on <code>Sales[OrderDate]</code> → <code>Date[Date]</code>, then tick <strong>Active</strong> on <code>Sales[ShipDate]</code> → <code>Date[Date]</code>. Close.</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 2 · Alphabet soup</span></summary>
+<p>Select <code>Date[Month]</code> → <strong>Column tools → Sort by column → Month</strong> (sort it by itself).</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 3 · The missing latte</span></summary>
+<p><strong>Transform data</strong> → <code>Products</code>. Click <strong>fx</strong> to add a step at the end:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Seasonal, <span class="tok-k">each</span> <span class="tok-col">[ProductName]</span> <span class="tok-op">&lt;&gt;</span> <span class="tok-s">&quot;Latte&quot;</span>)</code></pre></div>
+<p>(<code>Seasonal</code> was the last step in Lab 1.2's solution. Use your own last step's name.) <strong>Close &amp; Apply.</strong></p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 4 · Everyone's a regular</span></summary>
+<p>Open the <code>Sales[MemberID]</code> → <code>Members[MemberID]</code> relationship and set <strong>Cross-filter direction</strong> to <strong>Both</strong>.</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 5 · Unplugged</span></summary>
+<p><strong>Manage relationships.</strong> Untick <strong>Active</strong> on <code>Sales[OrderDate]</code> → <code>Date[Date]</code>. Leave <code>ShipDate</code> inactive too.</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 6 · Double shot</span></summary>
+<p><strong>Transform data</strong> → <code>Stores</code>. Add a step that appends a second copy of the first store:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.Combine</span>({<span class="tok-id">#&quot;Changed Type&quot;</span>, <span class="tok-f">Table.FirstN</span>(<span class="tok-id">#&quot;Changed Type&quot;</span>, <span class="tok-n">1</span>)})</code></pre></div>
+<p>(Use your own last step's name.) <strong>Close &amp; Apply</strong>, and dismiss the error that appears. Your partner will meet it again.</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 7 · Sum of everything</span></summary>
+<p>Select <code>Date[Year]</code> → <strong>Column tools → Summarization → Sum</strong>. Then remove <code>Year</code> from instrument 2 and drag it back in.</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 8 · The dud</span></summary>
+<p>Select the <code>Date</code> table → <strong>Table tools → Mark as date table</strong> and switch it <strong>off</strong>.</p>
+</details>
+<details class="example">
+<summary><span class="ttl">Card 9 · Wrong grain</span></summary>
+<p>Delete the <code>Date[Date]</code> → <code>Budget[MonthStart]</code> relationship. Create a new one from <code>Date[Month Start]</code> to <code>Budget[MonthStart]</code>. Desktop proposes <strong>many to many</strong>: accept it, with <strong>Single (Date filters Budget)</strong>.</p>
+</details>
+<h2 id="part-c-swap-and-investigate-15-min">Part C · Swap and investigate (15 min)</h2>
+<p>Swap laptops. You're the detective now. Work through the protocol in order: most wasted time in real debugging comes from jumping to step 4.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>1 · Refresh.</strong> <strong>Home → Refresh.</strong> Does anything fail? Read the whole error message: it usually names the table and column.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>2 · Read the instruments.</strong> Compare each with the baseline. Write down every difference as a <em>symptom</em>, in plain words ("2025 shows the same number as 2024"), before guessing at causes.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>3 · Classify each symptom.</strong> Use the rules of thumb below.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>4 · Inspect.</strong> Go to the place the rule points to, and find the change.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>5 · Fix and verify.</strong> Undo the change, then re-check <em>every</em> instrument against the baseline, not just the one you were looking at.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First place to look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <strong>(Blank)</strong> row appears</td>
+<td>Keys: a fact value with no partner in the dimension (Power Query steps on the dimension, or the source file)</td>
+</tr>
+<tr>
+<td><strong>The same number on every row</strong></td>
+<td>Relationships: missing, inactive, or pointing the wrong way</td>
+</tr>
+<tr>
+<td>Numbers <strong>change when they shouldn't</strong> with a slicer</td>
+<td>Cross-filter direction: something set to <em>Both</em></td>
+</tr>
+<tr>
+<td><strong>Wrong order</strong> on an axis</td>
+<td><em>Sort by column</em> on the text column</td>
+</tr>
+<tr>
+<td>A column becomes <strong>one big number</strong></td>
+<td><em>Summarization</em> on that column</td>
+</tr>
+<tr>
+<td><strong>Refresh fails</strong></td>
+<td>The error text, then the Power Query steps of the table it names</td>
+</tr>
+<tr>
+<td>A finer-grained visual shows a <strong>coarse total on every row</strong></td>
+<td>A relationship at the wrong grain</td>
+</tr>
+<tr>
+<td>Nothing at all</td>
+<td>Not every change has a symptom <em>yet</em>. Check the model settings anyway.</td>
+</tr>
+</tbody>
+</table>
+<details class="hint">
+<summary><span class="ttl">Stuck after ten minutes? Buy a hint.</span></summary>
+<p>Ask the saboteur for the <strong>area</strong> of one card, not the card itself: <em>relationships</em>, <em>Power Query</em>, or <em>column/table settings</em>.</p>
+</details>
+<h2 id="part-d-debrief-10-min">Part D · Debrief (10 min)</h2>
+<p>Swap back. For each card that was played in your pair, the detective explains the symptom and the fix; the saboteur confirms. Then open the casebook.</p>
+<details class="solution">
+<summary><span class="ttl">The casebook: open after you've tried</span></summary>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What the instruments showed</th>
+<th>Cause</th>
+<th>Fix</th>
+<th>Where it happens for real</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · The ship has sailed</td>
+<td>Instrument 2: 2024 5,530, 2025 6,357, 2026 2,879, plus a <strong>(Blank)</strong> year with 368,322 lines (96.1%). Only online orders have a ship date.</td>
+<td>Wrong date relationship active</td>
+<td>Make <code>OrderDate</code> active and <code>ShipDate</code> inactive</td>
+<td>Someone "fixes" shipping reports by switching the active date for the whole model, instead of using <code>USERELATIONSHIP</code> in one measure</td>
+</tr>
+<tr>
+<td>2 · Alphabet soup</td>
+<td>Instrument 4 starts Apr, Aug, Dec, Feb…</td>
+<td>Month no longer sorted by Month Number</td>
+<td><strong>Sort by column → Month Number</strong></td>
+<td>Any new text column (month names, size bands, tiers) added without a sort column</td>
+</tr>
+<tr>
+<td>3 · The missing latte</td>
+<td>Instrument 3 grows a <strong>(Blank)</strong> row with 29,318 lines. Instrument 1 is unchanged.</td>
+<td>Sales lines for P104 no longer find a product, so they attach to the blank row</td>
+<td>Remove the filter step</td>
+<td>A product launches in the tills before it reaches the product master file</td>
+</tr>
+<tr>
+<td>4 · Everyone's a regular</td>
+<td>Instrument 5 drops from 5,001 to 1,686 when Ballard is selected</td>
+<td>Bidirectional filter: the store filters Sales, which now filters Members</td>
+<td>Set direction back to <strong>Single</strong></td>
+<td>Someone wanted a member slicer to "only show members who bought something" and changed the whole model to get it</td>
+</tr>
+<tr>
+<td>5 · Unplugged</td>
+<td>Instrument 2 shows 383,088 on every one of the 3 years</td>
+<td>No active relationship from Date to Sales: the repeating number</td>
+<td>Make <code>OrderDate</code> active again</td>
+<td>A relationship deleted during a "cleanup", or a model rebuilt without it</td>
+</tr>
+<tr>
+<td>6 · Double shot</td>
+<td>Refresh fails: <em>Column 'StoreID' in Table 'Stores' contains a duplicate value 'S01' and this is not allowed for columns on the one side of a many-to-one relationship…</em></td>
+<td>A duplicate key on the one side</td>
+<td>Remove the append step</td>
+<td>Source systems that re-use an ID, or keep history rows in the same table</td>
+</tr>
+<tr>
+<td>7 · Sum of everything</td>
+<td>Instrument 2 collapses to a single row: <strong>2,219,399</strong></td>
+<td>Year's default summarization set to Sum</td>
+<td><strong>Summarization → Don't summarize</strong>, then re-add the field</td>
+<td>Numeric attributes (years, ZIP codes, store numbers) left on the default</td>
+</tr>
+<tr>
+<td>8 · The dud</td>
+<td>Nothing visible</td>
+<td>Date table unmarked</td>
+<td>Mark it again</td>
+<td>It bites later: models keyed on an integer date key, or someone turning auto date/time back on. Marking also checks the calendar is unique and gap-free.</td>
+</tr>
+<tr>
+<td>9 · Wrong grain</td>
+<td>Instrument 6 lists <strong>every day</strong> of July 2025, each showing $100,400. The Total is still right.</td>
+<td>Budget related on Month Start, so each day "belongs" to the whole month</td>
+<td>Relate <code>Date[Date]</code> → <code>Budget[MonthStart]</code> again</td>
+<td>Monthly or weekly facts joined at a grain that looks right in a monthly visual and lies in a daily one</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · back to baseline</span></p>
+<ul>
+<li>All six instruments match Checkpoint A again</li>
+<li>No dashed line except <code>Sales[ShipDate]</code>, and no double-headed arrows in Model view</li>
+<li><strong>Home → Refresh</strong> completes without errors</li>
+</ul>
+</div>
+<details class="instructor">
+<summary><span class="ttl">Facilitation notes</span></summary>
+<ul>
+<li>Walk the room during Part B and make sure each pair plays at least one <em>relationship</em> card (1, 4, 5 or 9) and one <em>Power Query</em> card (3 or 6). Those are the ones people meet in real life most.</li>
+<li>Card 8 is a deliberate dud. If a detective says "I couldn't find a third problem, and I checked the date table is marked", that's a full-marks answer.</li>
+<li>Card 6 is the only one that produces an error message. Use it to make the point that <em>errors are the kind failures</em>: the silent ones (1, 3, 4, 7, 9) are the dangerous ones.</li>
+<li>If time is short, run Part D as a whole-room debrief: ask which pairs played each card, and get the detective to describe the symptom.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>Turn the instruments into a test.</strong> Run this in DAX query view on a healthy model and note the results. Run it again on a sabotaged copy. Which cards does it catch, and which slip through?</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// A model health check: compare every value with your healthy baseline</span>
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">ROW</span> (
+    <span class="tok-s">&quot;Lines&quot;</span>, <span class="tok-f">COUNTROWS</span> ( Sales ),
+    <span class="tok-s">&quot;Lines in 2025&quot;</span>, <span class="tok-f">CALCULATE</span> ( <span class="tok-f">COUNTROWS</span> ( Sales ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span> <span class="tok-op">=</span> <span class="tok-n">2025</span> ),
+    <span class="tok-s">&quot;Orphan products&quot;</span>, <span class="tok-f">COUNTROWS</span> ( <span class="tok-f">FILTER</span> ( Sales, <span class="tok-f">ISBLANK</span> ( <span class="tok-f">RELATED</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductID]</span> ) ) ) ) <span class="tok-op">+</span> <span class="tok-n">0</span>,
+    <span class="tok-s">&quot;Orphan stores&quot;</span>, <span class="tok-f">COUNTROWS</span> ( <span class="tok-f">FILTER</span> ( Sales, <span class="tok-f">ISBLANK</span> ( <span class="tok-f">RELATED</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreID]</span> ) ) ) ) <span class="tok-op">+</span> <span class="tok-n">0</span>,
+    <span class="tok-s">&quot;Orphan members&quot;</span>, <span class="tok-f">COUNTROWS</span> ( <span class="tok-f">FILTER</span> ( Sales, <span class="tok-f">ISBLANK</span> ( <span class="tok-f">RELATED</span> ( <span class="tok-t">Members</span><span class="tok-col">[MemberID]</span> ) ) ) ) <span class="tok-op">+</span> <span class="tok-n">0</span>,
+    <span class="tok-s">&quot;Members&quot;</span>, <span class="tok-f">COUNTROWS</span> ( Members )
+)</code></pre></div>
+<p>Healthy: 383,088 lines, 163,708 in 2025, zero orphans of each kind, 5,001 members. This is the same idea as the course's own test kitchen: known answers, checked automatically.</p>
+</li>
+<li>
+<p><strong>Design a tenth card.</strong> Invent a sabotage that isn't on the menu, write its symptom and fix as a casebook row, and try it on another pair.</p>
+</li>
+<li><strong>The ambiguity card.</strong> Try setting <code>Products[Category]</code> → <code>Budget[Category]</code> to <em>Both</em>. Read Desktop's response carefully, and explain in one sentence which two routes it's protecting you from.</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>You learned to <strong>read symptoms before hunting causes</strong>. A (Blank) row, a repeating number, a wrong order and a suddenly enormous number each point at a different part of the model.</li>
+<li>Most model failures are <strong>silent</strong>: the numbers change and nothing errors. Known baselines, checked deliberately, are how professionals catch them.</li>
+<li>You've now built, extended, slimmed and repaired a model. Tomorrow you'll teach it to calculate.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-2-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 2.3 · The VertiPaq diet</div></a>
+        <a class="next" href="day3.html"><div class="dir">Next →</div><div class="ttl">Day 3 · The Grind</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#how-it-works" class="lvl2">How it works</a><a href="#part-a-build-the-instrument-panel-10-min" class="lvl2">Part A · Build the instrument panel (10 min)</a><a href="#part-b-the-sabotage-menu-5-min" class="lvl2">Part B · The sabotage menu (5 min)</a><a href="#part-c-swap-and-investigate-15-min" class="lvl2">Part C · Swap and investigate (15 min)</a><a href="#part-d-debrief-10-min" class="lvl2">Part D · Debrief (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

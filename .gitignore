@@ -1,0 +1,17 @@
+# local tooling
+.venv/
+__pycache__/
+*.pyc
+tools/mlint/node_modules/
+build/
+
+# generated data (rebuild with tools/generate_data.py; also shipped in docs/downloads/BeanCounter.zip)
+data/
+
+# OS / editor
+.DS_Store
+.vscode/
+*.pbix.bak
+
+# local Claude Code settings
+.claude/

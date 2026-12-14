@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4.4 · Quality control · Bean Counters</title>
+<meta name="description" content="Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it with a keyboard, opens it on a phone and asks whether a chart is telling the truth. Today that someone is you.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 4.4 · Quality control · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-4-4" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class="active"><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="active" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 4 · The Pour</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 4 · Lab 4 of 4</div>
+        <h1>Lab 4.4 · Quality control</h1>
+        <p class="subtitle">Before a roast ships, someone cups it. Before a report ships, someone times it, tabs through it with a keyboard, opens it on a phone and asks whether a chart is telling the truth. Today that someone is you.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Performance analyzer · Selection pane · Mobile layout</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM. Performance analyzer and mobile layout are Desktop features. Do Part D on paper.</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Two complaints this week. The finance team says the report 'spins' every time they touch a slicer. And one of our area managers uses a screen reader and says the exec page is just 'chart, chart, chart'. Also, someone sent me this page from another team and asked if we could 'do something like it'. Please don't."</em>
+— BI Lead, Bean Counter Coffee Co.</p>
+</div>
+<h2 id="what-youll-do">What you'll do</h2>
+<ol>
+<li><strong>Time</strong> every visual on the exec page, find what's slow and why, and take the slow query into DAX query view</li>
+<li><strong>Audit</strong> the page for accessibility: alt text, tab order, contrast and colour</li>
+<li><strong>Lay out</strong> a phone version of the exec page</li>
+<li><strong>Critique</strong> a deliberately bad page and sketch a better one</li>
+</ol>
+<p><strong>Skills:</strong> Performance analyzer · DAX query view · alt text from a measure · tab order · contrast checks · mobile layout · visual critique</p>
+<h2 id="part-a-time-it-12-min">Part A · Time it (12 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open <strong>Exec Overview</strong>. Then <strong>Optimize → Performance analyzer</strong> (in older builds it's under <strong>View</strong>).</li>
+<li class="task-list-item"><input type="checkbox"/> In the pane, click <strong>Start recording</strong>, then <strong>Refresh visuals</strong>. Every visual on the page re-runs and reports its time.</li>
+<li class="task-list-item"><input type="checkbox"/> Expand the slowest entry. Note the three numbers: <strong>DAX query</strong>, <strong>Visual display</strong> and <strong>Other</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Now add a page-killer on purpose. Insert a <strong>Table</strong> with <code>Sales[OrderID]</code>, <code>Sales[OrderLine]</code>, <code>Products[ProductName]</code>, <code>Net Sales</code> and <code>Net Sales YoY %</code>. That's one row per order line, with a time-intelligence measure in every row.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Refresh visuals</strong> again and compare.</li>
+<li class="task-list-item"><input type="checkbox"/> Expand the table's entry and click <strong>Run in DAX query view</strong>. Desktop opens the exact query the visual sent. Run it there. You'll usually find a <code>TOPN</code> that limits it to the first few hundred rows: a table visual fetches a page of rows and asks for more as you scroll.</li>
+<li class="task-list-item"><input type="checkbox"/> Delete the table.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · what you should notice</span></p>
+<ul>
+<li>The order-line table is the slowest visual on the page by a wide margin, and most of its time is <strong>DAX query</strong></li>
+<li>The card holding five KPIs typically shows as one entry with one query. Five separate cards would each send their own</li>
+<li>Visuals further down the list show more <strong>Other</strong> time: they were waiting their turn</li>
+<li>The query in DAX query view starts with <code>DEFINE</code> and <code>EVALUATE</code>, the same shape as the queries you wrote on Day 3</li>
+</ul>
+</div>
+<details class="why">
+<summary><span class="ttl">Why do the numbers differ between runs?</span></summary>
+<p>The first run after opening the file is <em>cold</em>: the engine may need to load data into memory. Later runs can be served from cache. When you're comparing two versions of a measure, refresh several times and compare the steady-state numbers, not the first. For a truly cold test, close and reopen the file, or use a free external tool such as DAX Studio, which can clear the cache between runs.</p>
+</details>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">The fix is usually design, not DAX</span></p>
+<p>Most slow pages are slow because there's too much on them. Move order-level detail to a drill-through page, where it's filtered to one store before it runs. Combine KPI cards into one card visual. Turn off <em>Show items with no data</em> unless you need it. Only then start tuning measures.</p>
+</div>
+<h2 id="part-b-can-everyone-use-it-12-min">Part B · Can everyone use it? (12 min)</h2>
+<p><strong>1. Alt text that says something</strong></p>
+<p>A screen reader announces a visual's alt text. "Card" tells the listener nothing. "Net Sales $1.2M, up 18% on last year" tells them everything.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Create a measure:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Exec Alt Text <span class="tok-op">=</span>
+<span class="tok-s">&quot;Net Sales &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;$#,0&quot;</span> )
+    <span class="tok-op">&amp;</span> <span class="tok-s">&quot;, &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Net Sales YoY %]</span>, <span class="tok-s">&quot;+0.0%;-0.0%&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot; on last year&quot;</span>
+    <span class="tok-op">&amp;</span> <span class="tok-s">&quot;; gross margin &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Gross Margin %]</span>, <span class="tok-s">&quot;0.0%&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot;.&quot;</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Select the KPI card → <strong>Format → General → Alt text</strong> → click <strong>fx</strong> → <strong>Format style: Field value</strong> → <code>Exec Alt Text</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Write plain alt text for the line chart and the matrix too. Say the takeaway, not the field list. For example: <em>"Monthly net sales vs last year. Every month is up, but the gap narrows from July to June."</em></li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B1 · alt text (Fiscal Year = FY2026)</span></p>
+<p>The card's alt text should read: <em>Net Sales $1,165,849, +18.3% on last year; gross margin 76.6%.</em> Change the slicer and it updates, because it's a measure.</p>
+</div>
+<p><strong>2. Tab order follows reading order</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>View → Selection</strong>, then switch the pane to <strong>Tab order</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag the items into reading order: title, Fiscal Year slicer, Channel slicer, card, line chart, matrix.</li>
+<li class="task-list-item"><input type="checkbox"/> Hide decorative items (background shapes, images used as decoration) from the tab order with the toggle beside each one.</li>
+<li class="task-list-item"><input type="checkbox"/> Test it: click a blank spot on the canvas and press <strong>Tab</strong> repeatedly. Focus should move the way your eye does. On a focused visual, <strong>Alt+Shift+F11</strong> opens it as a data table, which is how many keyboard and screen-reader users read charts.</li>
+</ul>
+<p><strong>3. Contrast and colour</strong></p>
+<p>The course theme was checked against the WCAG 2 contrast guidelines (4.5:1 for normal text, 3:1 for icons and chart elements):</p>
+<table>
+<thead>
+<tr>
+<th>Colour pair</th>
+<th>Contrast</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body text (ink) on the visual background</td>
+<td>16.5 : 1</td>
+<td>Passes easily</td>
+</tr>
+<tr>
+<td>Label text on the visual background</td>
+<td>9.4 : 1</td>
+<td>Passes</td>
+</tr>
+<tr>
+<td>Copper (first data colour) on the visual background</td>
+<td>4.54 : 1</td>
+<td>Just passes for text</td>
+</tr>
+<tr>
+<td>Copper on the page background</td>
+<td>4.29 : 1</td>
+<td><strong>Fails for text</strong>: fine for bars, not for words</td>
+</tr>
+<tr>
+<td>Amber "neutral" sentiment colour on the visual background</td>
+<td>4.0 : 1</td>
+<td>Fine for icons; don't use for text</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Find any text on your pages in copper or amber placed directly on the page background (a text box with no background, for example) and change it to the ink colour.</li>
+<li class="task-list-item"><input type="checkbox"/> Check that nothing relies on colour alone. The Budget Var % icons have different <strong>shapes</strong> (tick, exclamation, cross) as well as colours. The line chart's actual series has <strong>markers</strong>, and the PY series is <strong>dashed</strong>.</li>
+</ul>
+<details class="hint">
+<summary><span class="ttl">How do I check a colour pair myself?</span></summary>
+<p>Any WCAG contrast checker works: paste the two hex codes. The theme file holds the codes: <code>foreground</code> and <code>textClasses</code> for text, <code>background</code> for visuals, <code>backgroundLight</code> for the page.</p>
+</details>
+<h2 id="part-c-the-phone-version-6-min">Part C · The phone version (6 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> On <strong>Exec Overview</strong>: <strong>View → Mobile layout</strong>. A phone-shaped canvas appears, with your visuals listed in the <strong>Page visuals</strong> pane.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag on: the title, the card, the line chart. Leave the matrix off. It's 300-second material, and nobody reads a 14-row matrix on a phone.</li>
+<li class="task-list-item"><input type="checkbox"/> Make the card one column of five values for the phone. Formatting changes you make in mobile layout apply only to the phone version.</li>
+<li class="task-list-item"><input type="checkbox"/> Switch back with <strong>View → Mobile layout</strong> again.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">Same report, different arrangement</span></p>
+<p>Mobile layout doesn't create a new report. It's a second arrangement of the same visuals, used by the Power BI mobile apps in portrait mode. Pages without a mobile layout still open on phones, as a small version of the desktop page.</p>
+</div>
+<h2 id="part-d-critique-and-redesign-10-min">Part D · Critique and redesign (10 min)</h2>
+<p>Another team built this page. It uses the same FY26 data as yours. Spend <strong>four minutes</strong> listing everything wrong with it, then <strong>four minutes</strong> sketching a better version on paper. Then open the solution.</p>
+<figure class="diagram">
+<svg viewBox="0 0 760 330" role="img" aria-label="A deliberately bad report page. Title: SALES DASHBOARD!!! A pie chart with fourteen rainbow-coloured slices, one per store, with a legend. A column chart of gross margin by category with a vertical axis that starts at 65 percent, drawn with fake 3D depth. A gauge. A small table of regions with numbers in red and green text.">
+<rect x="6" y="6" width="748" height="318" rx="10" fill="#ffffff" stroke="var(--line-2)"/>
+<text x="380" y="36" text-anchor="middle" font-family="Comic Sans MS, cursive" font-size="22" font-weight="700" fill="#ff0000">SALES DASHBOARD!!!</text>
+<g transform="translate(0,20)">
+<path d="M120 130L120.0 38.0A92 92 0 0 1 151.0 43.4z" fill="#ff0000"/>
+<path d="M120 130L151.0 43.4A92 92 0 0 1 187.5 67.5z" fill="#ff7f00"/>
+<path d="M120 130L187.5 67.5A92 92 0 0 1 212.0 131.2z" fill="#ffd400"/>
+<path d="M120 130L212.0 131.2A92 92 0 0 1 190.9 188.6z" fill="#7fff00"/>
+<path d="M120 130L190.9 188.6A92 92 0 0 1 158.8 213.4z" fill="#00c800"/>
+<path d="M120 130L158.8 213.4A92 92 0 0 1 128.4 221.6z" fill="#00e5c8"/>
+<path d="M120 130L128.4 221.6A92 92 0 0 1 96.5 219.0z" fill="#00bfff"/>
+<path d="M120 130L96.5 219.0A92 92 0 0 1 51.8 191.8z" fill="#0050ff"/>
+<path d="M120 130L51.8 191.8A92 92 0 0 1 33.4 160.9z" fill="#7f00ff"/>
+<path d="M120 130L33.4 160.9A92 92 0 0 1 28.5 120.4z" fill="#d000ff"/>
+<path d="M120 130L28.5 120.4A92 92 0 0 1 38.6 87.1z" fill="#ff00b4"/>
+<path d="M120 130L38.6 87.1A92 92 0 0 1 75.1 49.7z" fill="#ff5e7e"/>
+<path d="M120 130L75.1 49.7A92 92 0 0 1 81.9 46.3z" fill="#a0522d"/>
+<path d="M120 130L81.9 46.3A92 92 0 0 1 120.0 38.0z" fill="#808000"/>
+<g font-size="7.5" fill="#333">
+<rect x="226" y="46" width="7" height="7" fill="#ff0000"/><text x="236" y="53">Alberta Arts</text>
+<rect x="226" y="58" width="7" height="7" fill="#ff7f00"/><text x="236" y="65">Ballard</text>
+<rect x="226" y="70" width="7" height="7" fill="#ffd400"/><text x="236" y="77">Bean Club Online</text>
+<rect x="226" y="82" width="7" height="7" fill="#7fff00"/><text x="236" y="89">Capitol Hill</text>
+<rect x="226" y="94" width="7" height="7" fill="#00c800"/><text x="236" y="101">Deep Ellum</text>
+<rect x="226" y="106" width="7" height="7" fill="#00e5c8"/><text x="236" y="113">East Sixth</text>
+<rect x="226" y="118" width="7" height="7" fill="#00bfff"/><text x="236" y="125">Highlands</text>
+<rect x="226" y="130" width="7" height="7" fill="#0050ff"/><text x="236" y="137">LoDo</text>
+<rect x="226" y="142" width="7" height="7" fill="#7f00ff"/><text x="236" y="149">North Loop</text>
+<rect x="226" y="154" width="7" height="7" fill="#d000ff"/><text x="236" y="161">Pearl District</text>
+<rect x="226" y="166" width="7" height="7" fill="#ff00b4"/><text x="236" y="173">Pearl Street</text>
+<rect x="226" y="178" width="7" height="7" fill="#ff5e7e"/><text x="236" y="185">South Congress</text>
+<rect x="226" y="190" width="7" height="7" fill="#a0522d"/><text x="236" y="197">The Loop Kiosk</text>
+<rect x="226" y="202" width="7" height="7" fill="#808000"/><text x="236" y="209">Wicker Park</text>
+</g>
+<text x="120" y="250" text-anchor="middle" font-size="10" fill="#333">Sales by Store</text>
+</g>
+<g transform="translate(330,60)">
+<text x="110" y="0" text-anchor="middle" font-size="10" fill="#333">GM% by Category</text>
+<line x1="20" y1="200" x2="220" y2="200" stroke="#999"/>
+<line x1="20" y1="30" x2="20" y2="200" stroke="#999"/>
+<g font-size="8" fill="#666" text-anchor="end"><text x="16" y="203">65%</text><text x="16" y="123">75%</text><text x="16" y="43">85%</text></g>
+<g>
+<path d="M30 200V46h28v154z" fill="#00c800"/><path d="M58 46l8-7v154l-8 7z" fill="#008800"/><path d="M30 46l8-7h28l-8 7z" fill="#66ff66"/>
+<path d="M70 200V82h28v118z" fill="#ff7f00"/><path d="M98 82l8-7v118l-8 7z" fill="#b35900"/><path d="M70 82l8-7h28l-8 7z" fill="#ffb366"/>
+<path d="M110 200V115h28v85z" fill="#0050ff"/><path d="M138 115l8-7v85l-8 7z" fill="#0033a0"/><path d="M110 115l8-7h28l-8 7z" fill="#6699ff"/>
+<path d="M150 200V154h28v46z" fill="#d000ff"/><path d="M178 154l8-7v46l-8 7z" fill="#8a00a8"/><path d="M150 154l8-7h28l-8 7z" fill="#e680ff"/>
+<path d="M190 200V182h28v18z" fill="#ff0000"/><path d="M218 182l8-7v18l-8 7z" fill="#a00000"/><path d="M190 182l8-7h28l-8 7z" fill="#ff8080"/>
+</g>
+<g font-size="7" fill="#333" text-anchor="middle"><text x="44" y="212">Brewed</text><text x="84" y="212">Espresso</text><text x="124" y="212">Bakery</text><text x="164" y="212">Merch</text><text x="204" y="212">Beans</text></g>
+</g>
+<g transform="translate(590,70)">
+<path d="M10 80A60 60 0 0 1 130 80" fill="none" stroke="#ff0000" stroke-width="14"/>
+<path d="M70 80L40 40" stroke="#333" stroke-width="3"/>
+<text x="70" y="104" text-anchor="middle" font-size="10" fill="#333">Margin</text>
+<rect x="0" y="130" width="140" height="96" fill="#f6f6f6" stroke="#ccc"/>
+<g font-size="9"><text x="8" y="148" fill="#333">Region</text><text x="96" y="148" fill="#333">vs Bud</text>
+<text x="8" y="166" fill="#333">Northwest</text><text x="96" y="166" fill="#e00000">▬▬</text>
+<text x="8" y="182" fill="#333">Mountain</text><text x="96" y="182" fill="#e00000">▬▬</text>
+<text x="8" y="198" fill="#333">South</text><text x="96" y="198" fill="#00b000">▬▬</text>
+<text x="8" y="214" fill="#333">Midwest</text><text x="96" y="214" fill="#e00000">▬▬</text></g>
+</g>
+</svg>
+<figcaption>Don't build this. The region table really does show only coloured bars: that's how the original author left it.</figcaption>
+</figure>
+
+<details class="solution">
+<summary><span class="ttl">What's wrong with it</span></summary>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Why it hurts</th>
+<th>Numbers that prove it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pie with 14 slices</strong></td>
+<td>Nobody can compare angles that close</td>
+<td>9 slices fall between 5.5% and 7.6%. They look identical</td>
+</tr>
+<tr>
+<td><strong>Rainbow colours</strong></td>
+<td>Colour means nothing, and the legend forces the eye back and forth 14 times</td>
+<td>Red is the legend's first store, not a problem store</td>
+</tr>
+<tr>
+<td><strong>Online mixed in with cafés</strong></td>
+<td>Compares a web shop with coffee shops</td>
+<td>Bean Club Online is the biggest slice (12.1%), and it sells no drinks at all</td>
+</tr>
+<tr>
+<td><strong>Closed store shown as if current</strong></td>
+<td>The Loop Kiosk is a sliver (1.3%) because it closed in October, not because it failed slowly</td>
+<td>Context is missing</td>
+</tr>
+<tr>
+<td><strong>Truncated axis on bars</strong></td>
+<td>Bar length is read as value</td>
+<td>With the axis at 65%, Brewed &amp; Tea (84.3%) looks <strong>8.9×</strong> the size of Whole Bean (67.2%). The real ratio is 1.26×</td>
+</tr>
+<tr>
+<td><strong>Fake 3D</strong></td>
+<td>The side and top faces add ink and make bar tops ambiguous</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Gauge with no target or scale</strong></td>
+<td>Takes a lot of space to show one number with no context</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Red/green only, no numbers</strong></td>
+<td>Unreadable for many colour-blind readers, and meaningless without the values</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Title that says nothing (in red, in a novelty font)</strong></td>
+<td>The most valuable words on the page are wasted</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>No time context</strong></td>
+<td>Which year? Compared with what?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="solution">
+<summary><span class="ttl">One good redesign</span></summary>
+<ul>
+<li>Title that states the finding: <em>FY2026: sales up +18.3%, but $63,851 short of budget</em>.</li>
+<li>KPI card row with prior-year reference labels (you built this in Lab 4.1).</li>
+<li><strong>Sorted horizontal bar chart</strong> of Net Sales by store, cafés only, in one colour, with the closed kiosk greyed out and labelled <em>closed Oct 2025</em>. Bean Club Online gets its own card, because it's a different business.</li>
+<li><strong>Gross Margin % by category</strong> as bars starting at zero with data labels, or as a dot plot if the differences are what matter. Either way, label the values.</li>
+<li>Region vs budget as your Lab 4.1 matrix: numbers, plus icons with distinct shapes.</li>
+<li>No gauge. If a target matters, show it as a reference line or as a card's reference label.</li>
+</ul>
+</details>
+<details class="instructor">
+<summary><span class="ttl">Running the critique</span></summary>
+<p>Give pairs four minutes, then go round the room collecting one problem per pair until the list is exhausted. Most groups find the pie, the 3D and the rainbow. Few spot the truncated axis until someone reads the axis labels aloud. Fewer still notice that the online store is in the pie. That's the best discussion: a chart can be well drawn and still answer the wrong question.</p>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Measure the measure.</strong> In DAX query view, write two versions of <code>Net Sales PY</code> (one with <code>SAMEPERIODLASTYEAR</code>, one with <code>DATEADD ( 'Date'[Date], -1, YEAR )</code>). Run each inside a query grouped by store and month, several times. Is there a difference you can actually measure?</li>
+<li><strong>Accessibility in the service.</strong> Read about how report readers can turn on high-contrast mode, and check how your theme looks with Windows high-contrast turned on.</li>
+<li><strong>Redesign it for real.</strong> Build your paper redesign as a fifth page and put it next to your Lab 4.1 page. Which one would you hand the COO?</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li><strong>Performance analyzer</strong> turned "the report spins" into a list of visuals with times, and <strong>Run in DAX query view</strong> handed you the exact query to tune. Usually the fix was design: fewer visuals, and detail moved behind a drill-through.</li>
+<li><strong>Accessibility</strong> came down to habits: alt text from a measure, tab order that matches reading order, contrast you've checked rather than guessed, and shapes and labels so colour is never the only signal.</li>
+<li><strong>Mobile layout</strong> gave phone users the 3-second view, and nothing more.</li>
+<li>The <strong>critique</strong> showed that the worst charts aren't ugly by accident. Every problem hid or distorted a number you know to be true.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-4-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 4.3 · The heat check</div></a>
+        <a class="next" href="day5.html"><div class="dir">Next →</div><div class="ttl">Day 5 · The Café</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-do" class="lvl2">What you&#39;ll do</a><a href="#part-a-time-it-12-min" class="lvl2">Part A · Time it (12 min)</a><a href="#part-b-can-everyone-use-it-12-min" class="lvl2">Part B · Can everyone use it? (12 min)</a><a href="#part-c-the-phone-version-6-min" class="lvl2">Part C · The phone version (6 min)</a><a href="#part-d-critique-and-redesign-10-min" class="lvl2">Part D · Critique and redesign (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

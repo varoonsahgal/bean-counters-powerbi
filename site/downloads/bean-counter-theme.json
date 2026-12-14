@@ -1,0 +1,47 @@
+{
+  "name": "Bean Counter Crema",
+  "dataColors": ["#B0602A", "#3B6A8A", "#E8B468", "#47704F", "#6D4A7E", "#D48A48", "#8C5226", "#7FA8C4", "#A3393D", "#C9A77F"],
+  "background": "#FFFDF9",
+  "foreground": "#2A1A12",
+  "foregroundNeutralSecondary": "#57412F",
+  "foregroundNeutralTertiary": "#7A6853",
+  "backgroundLight": "#FBF6EE",
+  "backgroundNeutral": "#E8DBC8",
+  "tableAccent": "#B0602A",
+  "hyperlink": "#3B6A8A",
+  "visitedHyperlink": "#6D4A7E",
+  "good": "#47704F",
+  "neutral": "#A87318",
+  "bad": "#A3393D",
+  "maximum": "#8C5226",
+  "center": "#E8B468",
+  "minimum": "#F4EBDD",
+  "null": "#BFB3A5",
+  "textClasses": {
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#2A1A12" },
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#2A1A12" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#57412F" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#57412F" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFDF9" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E8DBC8" } }, "radius": 10 }],
+        "dropShadow": [{ "show": false }],
+        "visualHeader": [{ "show": true }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FBF6EE" } }, "transparency": 0 }],
+        "outspace": [{ "color": { "solid": { "color": "#F4EBDD" } } }]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [{ "strokeWidth": 3 }]
+      }
+    }
+  }
+}

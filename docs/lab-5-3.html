@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5.3 · The night shift · Bean Counters</title>
+<meta name="description" content="Every night the refresh re-reads thirty months of files to pick up one new day. Teach it to open only the month that changed, then save the model as a Power BI Project and put it under version control, so the next change is a one-line diff instead of a mystery.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 5.3 · The night shift · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-5-3" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class="active"><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="active" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 5 · The Café</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 5 · Lab 3 of 3</div>
+        <h1>Lab 5.3 · The night shift</h1>
+        <p class="subtitle">Every night the refresh re-reads thirty months of files to pick up one new day. Teach it to open only the month that changed, then save the model as a Power BI Project and put it under version control, so the next change is a one-line diff instead of a mystery.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Intermediate</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · VS Code · Git</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Parts D–E (PBIP, TMDL, Git) work natively on a Mac; Parts A–C need Desktop</span>
+          <span class="chip svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg>Optional (incremental refresh takes effect after publishing)</span>
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Refresh takes longer every month, and in two years it'll run past the timeout. Also, someone changed the Avg Ticket format last week and nobody knows who, or what it was before."</em>
+— BI Team Lead</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li><code>RangeStart</code> and <code>RangeEnd</code> parameters, and a <strong>file-level</strong> filter that keeps only the monthly files inside the refresh window, applied <em>before</em> combining</li>
+<li>an <strong>incremental refresh policy</strong> on <code>Sales</code>: keep 3 years, refresh the last month</li>
+<li>your model saved as a <strong>Power BI Project (PBIP)</strong>, read and edited as <strong>TMDL</strong>, and committed to <strong>Git</strong></li>
+</ul>
+<p><strong>Skills:</strong> incremental refresh parameters and policy · non-folding sources · partitions · PBIP · TMDL · Git basics</p>
+<h2 id="part-a-why-bother-5-min">Part A · Why bother? (5 min)</h2>
+<p>Your <code>Sales</code> query opens every monthly file on every refresh. Here's what incremental refresh changes for this data:</p>
+<table>
+<thead>
+<tr>
+<th>Refresh</th>
+<th>Files opened</th>
+<th>Rows read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today, every night</td>
+<td>30</td>
+<td>383,088</td>
+</tr>
+<tr>
+<td>With incremental refresh, a nightly refresh in June 2026</td>
+<td>1</td>
+<td>14,140 (3.7%)</td>
+</tr>
+</tbody>
+</table>
+<p>Thirty files is small. But every month adds one, real point-of-sale data is a hundred times bigger, and a Pro refresh is cancelled after two hours. Incremental refresh keeps the nightly work roughly constant while history keeps growing.</p>
+<h2 id="part-b-the-two-magic-parameters-10-min">Part B · The two magic parameters (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item">
+<p><input type="checkbox"/> <strong>Home → Transform data</strong>. Then <strong>Manage Parameters → New</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Current value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RangeStart</code></td>
+<td>Date/Time</td>
+<td><strong>1 May 2026, midnight</strong></td>
+</tr>
+<tr>
+<td><code>RangeEnd</code></td>
+<td>Date/Time</td>
+<td><strong>1 July 2026, midnight</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Type the dates in your PC's date format: <code>5/1/2026 12:00:00 AM</code> on a US-English PC, <code>01/05/2026 00:00:00</code> on a UK one. After you click <strong>OK</strong>, open the parameter again and check the month is May, not January.</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title"><span class="ttl">The names and the type are not suggestions</span></p>
+<p>Power BI looks for parameters called exactly <code>RangeStart</code> and <code>RangeEnd</code> (case-sensitive), of type <strong>Date/Time</strong>. <code>rangeStart</code>, or a <em>Date</em> parameter, and the incremental refresh dialog won't let you continue.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In the Advanced Editor, each parameter is a one-liner:</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">#datetime</span>(<span class="tok-n">2026</span>, <span class="tok-n">5</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>) <span class="tok-k">meta</span> <span class="tok-col">[IsParameterQuery = true, Type = &quot;DateTime&quot;, IsParameterQueryRequired = true]</span></code></pre></div>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why only two months in Desktop?</span></p>
+<p>In Desktop, the parameter values decide what loads into <em>your</em> file. A short window keeps the <code>.pbix</code> small and quick to work with. After publishing, the service ignores these values. It sets <code>RangeStart</code> and <code>RangeEnd</code> itself, once for each partition it builds.</p>
+</div>
+<h2 id="part-c-filter-files-not-rows-15-min">Part C · Filter files, not rows (15 min)</h2>
+<p>The usual recipe filters a date column, and on a database that filter folds into a <code>WHERE</code> clause. <strong>Files can't fold.</strong> If you filtered <code>OrderDate</code> after combining, every partition would still open all 30 files and throw most rows away. Instead, read the month from each <strong>file name</strong> and filter the <em>file list</em>.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open the <code>Sales</code> query. In <strong>Applied steps</strong>, select the step that keeps the monthly CSVs (Lab 1.1 called it <code>KeepMonthlyCsv</code>).</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Add Column → Custom Column</strong>. Name it <code>FileMonth</code>, with this formula. Click <strong>Insert</strong> when Power Query asks about inserting a step:</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">#datetime</span>(
+    <span class="tok-f">Number.FromText</span>(<span class="tok-f">Text.Middle</span>(<span class="tok-col">[Name]</span>, <span class="tok-n">6</span>, <span class="tok-n">4</span>)),
+    <span class="tok-f">Number.FromText</span>(<span class="tok-f">Text.Middle</span>(<span class="tok-col">[Name]</span>, <span class="tok-n">11</span>, <span class="tok-n">2</span>)),
+    <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>)</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Set the new column's type to <strong>Date/Time</strong>. <code>sales_2025_03.csv</code> should give <code>01/03/2025 00:00:00</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Filter <code>FileMonth</code>: <strong>Date/Time Filters → Custom Filter</strong>: <em>is after or equal to</em> → parameter <code>RangeStart</code>, <strong>And</strong> <em>is before</em> → parameter <code>RangeEnd</code>. (In the dialog, switch the value box from a fixed value to <strong>Parameter</strong>.)</li>
+<li class="task-list-item"><input type="checkbox"/> Check the formula. It should read like this:</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(<span class="tok-id">#&quot;Changed Type FileMonth&quot;</span>, <span class="tok-k">each</span> <span class="tok-col">[FileMonth]</span> <span class="tok-op">&gt;=</span> RangeStart <span class="tok-k">and</span> <span class="tok-col">[FileMonth]</span> <span class="tok-op">&lt;</span> RangeEnd)</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Click the last step. The combine steps after your filter don't change, and they now only see the files in the window.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · what Desktop loads now</span></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files after the window filter</td>
+<td>2 (<code>sales_2026_05.csv</code>, <code>sales_2026_06.csv</code>)</td>
+</tr>
+<tr>
+<td>Sales rows after Close &amp; Apply</td>
+<td>29,009</td>
+</tr>
+<tr>
+<td>Rows when published and fully refreshed</td>
+<td>383,088</td>
+</tr>
+</tbody>
+</table>
+<p>Your Desktop visuals now show only May–June 2026. That's expected. The service loads the full history.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">The filter dialog only offers fixed dates</span></summary>
+<p>Use the small type button on the left of each value box and switch it to <strong>Parameter</strong>, or type the <code>Table.SelectRows</code> formula above straight into the formula bar. Use your own previous step's name.</p>
+</details>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl"><code>&gt;=</code> on one end, <code>&lt;</code> on the other</span></p>
+<p>The partition for June 2026 runs from 1 June 00:00 to 1 July 00:00. With <code>&lt;=</code> on both ends, the July file would belong to two partitions and be counted twice. This only works because each file holds exactly its own month. The test kitchen checks all 30 files for that on every build. If your real exports overlap months, add a second filter on <code>OrderDate</code> after combining, using the same <code>&gt;=</code>/<code>&lt;</code> rule.</p>
+</div>
+<details class="solution">
+<summary><span class="ttl">Full M for the incremental Sales query</span></summary>
+<p><div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Folder.Files</span>(DataFolder <span class="tok-op">&amp;</span> <span class="tok-s">&quot;sales&quot;</span>),
+    KeepMonthlyCsv <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Source, <span class="tok-k">each</span> <span class="tok-col">[Extension]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;.csv&quot;</span> <span class="tok-k">and</span> <span class="tok-k">not</span> <span class="tok-f">Text.Contains</span>(<span class="tok-col">[Name]</span>, <span class="tok-s">&quot;Copy&quot;</span>)),
+    AddFileMonth <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(KeepMonthlyCsv, <span class="tok-s">&quot;FileMonth&quot;</span>,
+        <span class="tok-k">each</span> <span class="tok-f">#datetime</span>(<span class="tok-f">Number.FromText</span>(<span class="tok-f">Text.Middle</span>(<span class="tok-col">[Name]</span>, <span class="tok-n">6</span>, <span class="tok-n">4</span>)), <span class="tok-f">Number.FromText</span>(<span class="tok-f">Text.Middle</span>(<span class="tok-col">[Name]</span>, <span class="tok-n">11</span>, <span class="tok-n">2</span>)), <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>),
+        <span class="tok-k">type</span> datetime),
+    InRefreshWindow <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(AddFileMonth, <span class="tok-k">each</span> <span class="tok-col">[FileMonth]</span> <span class="tok-op">&gt;=</span> RangeStart <span class="tok-k">and</span> <span class="tok-col">[FileMonth]</span> <span class="tok-op">&lt;</span> RangeEnd),
+    <span class="tok-id">#&quot;Filtered Hidden Files1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(InRefreshWindow, <span class="tok-k">each</span> <span class="tok-col">[Attributes]</span>?<span class="tok-col">[Hidden]</span>? <span class="tok-op">&lt;&gt;</span> <span class="tok-k">true</span>),
+    <span class="tok-id">#&quot;Invoke Custom Function1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Filtered Hidden Files1&quot;</span>, <span class="tok-s">&quot;Transform File from Sales&quot;</span>, <span class="tok-k">each</span> <span class="tok-id">#&quot;Transform File from Sales&quot;</span>(<span class="tok-col">[Content]</span>)),
+    <span class="tok-id">#&quot;Removed Other Columns1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.SelectColumns</span>(<span class="tok-id">#&quot;Invoke Custom Function1&quot;</span>, {<span class="tok-s">&quot;Transform File from Sales&quot;</span>}),
+    <span class="tok-id">#&quot;Expanded Table Column1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.ExpandTableColumn</span>(<span class="tok-id">#&quot;Removed Other Columns1&quot;</span>, <span class="tok-s">&quot;Transform File from Sales&quot;</span>,
+        {<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-s">&quot;OrderLine&quot;</span>, <span class="tok-s">&quot;OrderDateTime&quot;</span>, <span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-s">&quot;Channel&quot;</span>, <span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-s">&quot;UnitPrice&quot;</span>, <span class="tok-s">&quot;DiscountAmount&quot;</span>, <span class="tok-s">&quot;ShipDate&quot;</span>}),
+    <span class="tok-id">#&quot;Changed Type&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.TransformColumnTypes</span>(<span class="tok-id">#&quot;Expanded Table Column1&quot;</span>, {
+        {<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;OrderLine&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;OrderDateTime&quot;</span>, <span class="tok-k">type</span> datetime}, {<span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-k">type</span> text},
+        {<span class="tok-s">&quot;Channel&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-f">Int64.Type</span>},
+        {<span class="tok-s">&quot;UnitPrice&quot;</span>, <span class="tok-f">Currency.Type</span>}, {<span class="tok-s">&quot;DiscountAmount&quot;</span>, <span class="tok-f">Currency.Type</span>}, {<span class="tok-s">&quot;ShipDate&quot;</span>, <span class="tok-k">type</span> date}}),
+    <span class="tok-id">#&quot;Inserted Date&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Changed Type&quot;</span>, <span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">DateTime.Date</span>(<span class="tok-col">[OrderDateTime]</span>), <span class="tok-k">type</span> date),
+    <span class="tok-id">#&quot;Inserted Time&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Inserted Date&quot;</span>, <span class="tok-s">&quot;OrderTime&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">DateTime.Time</span>(<span class="tok-col">[OrderDateTime]</span>), <span class="tok-k">type</span> time),
+    <span class="tok-id">#&quot;Added Order Hour&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Inserted Time&quot;</span>, <span class="tok-s">&quot;Order Hour&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Time.Hour</span>(<span class="tok-col">[OrderTime]</span>), <span class="tok-f">Int64.Type</span>),
+    <span class="tok-id">#&quot;Removed Columns1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.RemoveColumns</span>(<span class="tok-id">#&quot;Added Order Hour&quot;</span>, {<span class="tok-s">&quot;OrderDateTime&quot;</span>}),
+    <span class="tok-id">#&quot;Replaced Value&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.ReplaceValue</span>(<span class="tok-id">#&quot;Removed Columns1&quot;</span>, <span class="tok-s">&quot;&quot;</span>, <span class="tok-s">&quot;GUEST&quot;</span>, <span class="tok-f">Replacer.ReplaceValue</span>, {<span class="tok-s">&quot;MemberID&quot;</span>})
+<span class="tok-k">in</span>
+    <span class="tok-id">#&quot;Replaced Value&quot;</span></code></pre></div>
+Your generated step names will differ. The order is what matters: <strong>find files → tag each with its month → keep the window → combine → type → derive columns</strong>.</p>
+</details>
+<h2 id="part-d-the-policy-10-min">Part D · The policy (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Close &amp; Apply</strong>. In the <strong>Data</strong> pane (or Table view), right-click <code>Sales</code> → <strong>Incremental refresh</strong>.</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Switch on <strong>Incrementally refresh this table</strong> and set:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Archive data starting</td>
+<td><strong>3 Years</strong> before refresh date</td>
+</tr>
+<tr>
+<td>Incrementally refresh data starting</td>
+<td><strong>1 Months</strong> before refresh date</td>
+</tr>
+<tr>
+<td>Get the latest data in real time with DirectQuery</td>
+<td>Off (needs Premium, and a source that folds)</td>
+</tr>
+<tr>
+<td>Only refresh complete days</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Detect data changes</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Read the dialog's warning that it can't confirm the query folds. For a file source, that's expected. Your file-name filter is what keeps each partition small. Click <strong>Apply</strong>.</p>
+</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · what the service will do</span></p>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>What happens</th>
+<th>Files</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First refresh after publishing</td>
+<td>Builds every partition, period by period, in one go</td>
+<td>30</td>
+<td>383,088</td>
+</tr>
+<tr>
+<td>…for example the 2024 partition</td>
+<td>Built once from the 2024 files, then left alone</td>
+<td>12</td>
+<td>136,892</td>
+</tr>
+<tr>
+<td>Nightly refresh in June 2026</td>
+<td>Reloads only the partition holding the refresh date</td>
+<td>1</td>
+<td>14,140</td>
+</tr>
+<tr>
+<td>Rows <em>not</em> re-read that night</td>
+<td></td>
+<td></td>
+<td>368,948</td>
+</tr>
+</tbody>
+</table>
+<p>Partitions older than the 3-year archive window are dropped automatically as time moves on.</p>
+</div>
+<div class="admonition service">
+<p class="admonition-title"><span class="ttl">Seeing it work</span></p>
+<p>Publish the model and refresh it once in the service. Desktop can't run the policy itself. On Premium, PPU or Fabric capacity you can connect to the model's <strong>XMLA endpoint</strong> with SQL Server Management Studio or Tabular Editor and see the partitions. On Pro, compare the refresh history durations: the first refresh is the long one.</p>
+</div>
+<details class="question">
+<summary><span class="ttl">June's online orders ship in early July. Does the 1-month window miss the ship dates?</span></summary>
+<p>No. Partitions are decided by <strong>file month</strong> (the order month), and each order's row arrives complete with its <code>ShipDate</code> in that month's file. If your source <em>updated</em> old rows later, for example returns posted against last month, you'd widen the window to 2 or 3 months, or turn on <strong>Detect data changes</strong> with a last-modified column.</p>
+</details>
+<h2 id="part-e-the-model-as-code-10-min">Part E · The model as code (10 min)</h2>
+<p>A <code>.pbix</code> is a sealed box. A <strong>Power BI Project</strong> is the same model and report saved as a folder of text files.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>File → Save as</strong>, choose the file type <strong>Power BI project files (*.pbip)</strong>, and save as <code>C:\BeanCounter\pbip\BeanCounter_Day5.pbip</code>.</li>
+</ul>
+<details class="hint">
+<summary><span class="ttl">No .pbip option, or the folder has a model.bim instead of a definition folder</span></summary>
+<p>Some versions still treat parts of this as preview. Under <strong>File → Options and settings → Options → Preview features</strong>, tick the <strong>Power BI Project (.pbip) save option</strong> if you see it, and <strong>Store semantic model using TMDL format</strong>, then restart Desktop and save again. Upgrading a project to TMDL is one-way, so save a copy first.</p>
+</details>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Close Desktop. Open the <code>pbip</code> folder in <strong>VS Code</strong>. Microsoft's TMDL extension adds highlighting. The layout is roughly:</li>
+</ul>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>pbip\
+├─ BeanCounter_Day5.pbip
+├─ .gitignore                         ← written by Desktop: keeps local caches out of Git
+├─ BeanCounter_Day5.SemanticModel\
+│  ├─ definition.pbism
+│  └─ definition\
+│     ├─ model.tmdl
+│     ├─ relationships.tmdl           ← every line you drew on Day 2
+│     ├─ expressions.tmdl             ← DataFolder, RangeStart, RangeEnd
+│     ├─ roles\Region Manager.tmdl    ← Lab 5.1
+│     └─ tables\Sales.tmdl, Stores.tmdl, _Measures.tmdl, …
+└─ BeanCounter_Day5.Report\
+   ├─ definition.pbir
+   └─ definition\pages\…              ← PBIR: one JSON file per page and visual
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open <code>tables\_Measures.tmdl</code> and find <code>Avg Ticket</code>. You'll see something like this (plus <code>lineageTag</code> lines, which you should leave alone):</li>
+</ul>
+<div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">table</span> _Measures
+
+    <span class="tok-k">measure</span> &#x27;Avg Ticket&#x27; = <span class="tok-f">DIVIDE</span> ( <span class="tok-col">[Net Sales]</span>, <span class="tok-col">[Orders]</span> )
+        <span class="tok-k">formatString</span>: \$#,<span class="tok-n">0</span>
+        <span class="tok-k">displayFolder</span>: Sales</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open <code>tables\Sales.tmdl</code> and scroll to the bottom. The policy from Part D is there in plain text, roughly:</li>
+</ul>
+<div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code>    refreshPolicy
+        policyType: basic
+        rollingWindowGranularity: year
+        rollingWindowPeriods: <span class="tok-n">3</span>
+        incrementalGranularity: month
+        incrementalPeriods: <span class="tok-n">1</span></code></pre></div>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">This part works on a Mac</span></p>
+<p>PBIP folders are just text. Copy the <code>pbip</code> folder from your VM's shared folder (or a classmate's) to your Mac, and VS Code and Git work natively. You can read, diff and review a whole model, and edit it, without Windows. You only need Desktop to <em>see</em> the result.</p>
+</div>
+<h2 id="part-f-git-who-changed-the-format-5-min">Part F · Git: who changed the format? (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In a terminal (Git Bash or PowerShell on Windows, Terminal on a Mac), from the <code>pbip</code> folder:</li>
+</ul>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>git<span class="w"> </span>init
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Bean Counter model: Day 5 baseline"</span>
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In VS Code, change the <code>Avg Ticket</code> format string to show cents, <code>\$#,0.00</code>, and save.</li>
+<li class="task-list-item"><input type="checkbox"/> Back in the terminal:</li>
+</ul>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>git<span class="w"> </span>diff
+</code></pre></div>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>--- a/BeanCounter_Day5.SemanticModel/definition/tables/_Measures.tmdl
++++ b/BeanCounter_Day5.SemanticModel/definition/tables/_Measures.tmdl
+@@
+    measure 'Avg Ticket' = DIVIDE ( [Net Sales], [Orders] )
+-       formatString: \$#,0
++       formatString: \$#,0.00
+        displayFolder: Sales
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Commit it: <code>git commit -am "Avg Ticket shows cents"</code>. Then reopen <code>BeanCounter_Day5.pbip</code> in Desktop and check that a card with Avg Ticket now shows two decimals, for example the FY26 value $10.60.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint F · the answer to the ticket</span></p>
+<p><code>git log</code> shows two commits. <code>git log -p --follow</code> on <code>_Measures.tmdl</code> shows <strong>who</strong> changed Avg Ticket, <strong>when</strong>, and <strong>what it was before</strong>. That's last week's mystery, solved for every future change.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title"><span class="ttl">Edit outside Desktop only while Desktop is closed</span></p>
+<p>Desktop doesn't watch the folder. If you edit TMDL while the project is open in Desktop and then save from Desktop, Desktop's copy overwrites yours. Close, edit, reopen.</p>
+</div>
+<div class="admonition service">
+<p class="admonition-title"><span class="ttl">Git integration in the service</span></p>
+<p>On a workspace backed by Premium, PPU or Fabric capacity, <strong>Workspace settings → Git integration</strong> connects the workspace to a branch in GitHub or Azure DevOps. Commits from Desktop then flow into the Dev workspace, and changes made in the service flow back as commits. Together with a deployment pipeline, that's the Dev → Test → Prod picture from the Day 5 overview.</p>
+</div>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Read the history like a reviewer.</strong> Change a relationship or a role filter in Desktop, save, and run <code>git diff</code>. Which file changed? Could a colleague review the change without opening Desktop?</li>
+<li><strong>A deployment rule's job.</strong> In Prod, <code>DataFolder</code> should point to <code>\\server\BeanCounter\raw\</code>. Find the parameter in <code>expressions.tmdl</code>. That value is exactly what a deployment pipeline's <em>parameter rule</em> overrides per stage.</li>
+<li><strong>Refresh only what changed.</strong> Suppose old monthly files were sometimes re-exported with corrections. Which policy setting, and which file property from <code>Folder.Files</code>, could drive <strong>Detect data changes</strong>? <em>(Hint: look at the columns next to <code>Name</code>.)</em></li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>Incremental refresh is <strong>parameters + filter + policy</strong>. On a database the filter folds. On files, you make it cheap by filtering the <strong>file list</strong> first.</li>
+<li>The service, not your Desktop file, builds and manages the partitions. Desktop only needs a small development window.</li>
+<li><strong>PBIP + TMDL</strong> turns a model into readable text, and <strong>Git</strong> gives it a memory. Every change gets an author, a date, a reason and an undo.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-5-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 5.2 · Opening the doors</div></a>
+        <a class="next" href="capstone.html"><div class="dir">Next →</div><div class="ttl">Capstone · FY26 Year in Review</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-why-bother-5-min" class="lvl2">Part A · Why bother? (5 min)</a><a href="#part-b-the-two-magic-parameters-10-min" class="lvl2">Part B · The two magic parameters (10 min)</a><a href="#part-c-filter-files-not-rows-15-min" class="lvl2">Part C · Filter files, not rows (15 min)</a><a href="#part-d-the-policy-10-min" class="lvl2">Part D · The policy (10 min)</a><a href="#part-e-the-model-as-code-10-min" class="lvl2">Part E · The model as code (10 min)</a><a href="#part-f-git-who-changed-the-format-5-min" class="lvl2">Part F · Git: who changed the format? (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.3 · The VertiPaq diet · Bean Counters</title>
+<meta name="description" content="Before anyone deletes columns at random, weigh the model. Find out where the memory really goes, count the distinct values that drive it, add the one column Day 4 needs, and decide (with evidence) what stays.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 2.3 · The VertiPaq diet · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-2-3" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class="active"><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="active" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 2 · The Roast</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 2 · Lab 3 of 4</div>
+        <h1>Lab 2.3 · The VertiPaq diet</h1>
+        <p class="subtitle">Before anyone deletes columns at random, weigh the model. Find out where the memory really goes, count the distinct values that drive it, add the one column Day 4 needs, and decide (with evidence) what stays.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · DAX query view · DAX Studio (optional)</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: pbixray inspector on a saved .pbix; everything else in a Windows VM</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Someone said the model is 'too big' and suggested we drop half the columns. I'd rather not find out on Monday which half the store managers needed. Can you tell us where the weight actually is?"</em>
+— Head of Data, Bean Counter Coffee Co.</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li>A size report for your model, from DAX query view, DAX Studio or (on a Mac) the course's pbix inspector</li>
+<li>A cardinality census of <code>Sales</code>, so you can predict size instead of guessing</li>
+<li>A new <code>Sales[Order Hour]</code> column, which Day 4's tooltips use</li>
+<li>A short, evidence-based decision on what to keep, trim or drop, and a model-hygiene pass</li>
+</ul>
+<p><strong>Skills:</strong> <code>INFO</code> functions · VertiPaq Analyzer · <code>DISTINCTCOUNT</code> · Add Column from Time · default summarization · data categories · formats</p>
+<h2 id="part-a-weigh-it-first-10-min">Part A · Weigh it first (10 min)</h2>
+<p>Pick whichever tab matches your setup. All three read the same numbers out of the VertiPaq engine.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">DAX query view</label><label for="__tabbed_1_2">DAX Studio (Windows)</label><label for="__tabbed_1_3">Mac: pbix inspector</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Click the <strong>DAX query view</strong> icon (fourth down the left edge). Paste this query and click <strong>Run</strong>:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// INFO.STORAGETABLECOLUMNS returns the engine&#x27;s own column statistics. Columns used here:</span>
+<span class="tok-c">// &quot;DIMENSION_NAME&quot; (table), &quot;ATTRIBUTE_NAME&quot; (column), &quot;COLUMN_TYPE&quot;, &quot;ISROWNUMBER&quot;,</span>
+<span class="tok-c">// &quot;DICTIONARY_SIZE&quot; (bytes) and &quot;COLUMN_ENCODING&quot; (1 = hash, 2 = value)</span>
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SELECTCOLUMNS</span> (
+    <span class="tok-f">FILTER</span> (
+        <span class="tok-f">INFO.STORAGETABLECOLUMNS</span> (),
+        <span class="tok-m">[COLUMN_TYPE]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;BASIC_DATA&quot;</span> <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-m">[ISROWNUMBER]</span>
+    ),
+    <span class="tok-s">&quot;Table&quot;</span>, <span class="tok-m">[DIMENSION_NAME]</span>,
+    <span class="tok-s">&quot;Column&quot;</span>, <span class="tok-m">[ATTRIBUTE_NAME]</span>,
+    <span class="tok-s">&quot;Dictionary bytes&quot;</span>, <span class="tok-m">[DICTIONARY_SIZE]</span>,
+    <span class="tok-s">&quot;Encoding&quot;</span>, <span class="tok-f">IF</span> ( <span class="tok-m">[COLUMN_ENCODING]</span> <span class="tok-op">=</span> <span class="tok-n">1</span>, <span class="tok-s">&quot;hash&quot;</span>, <span class="tok-s">&quot;value&quot;</span> )
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-m">[Dictionary bytes]</span> <span class="tok-k">DESC</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Read the top ten rows. Note which tables and columns they belong to.</li>
+</ul>
+<p>The dictionary is only part of a column's cost (the data itself and its segments are the rest), but for text and time columns it's the best single clue. The number is memory <em>allocated</em>, so it can read higher straight after a refresh.</p>
+</div>
+<div class="tabbed-block">
+<p>DAX Studio is a free, widely used community tool for Power BI developers.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Start it from Desktop's <strong>External Tools</strong> ribbon, or open DAX Studio and connect to your open <code>BeanCounter_Day2</code> model.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Advanced → View Metrics.</strong> This is <em>VertiPaq Analyzer</em>.</li>
+<li class="task-list-item"><input type="checkbox"/> On the <strong>Columns</strong> tab, sort by <strong>Total Size</strong>. Note the cardinality, dictionary size and data size of the top ten.</li>
+</ul>
+<p>VertiPaq Analyzer shows the whole cost of each column and its share of the table. It's the tool most professionals reach for first.</p>
+</div>
+<div class="tabbed-block">
+<p>If you have a saved <code>.pbix</code> (from a VM, a classmate, or the instructor), the course's inspector reads the VertiPaq statistics straight from the file, with no Windows needed:</p>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>.venv/bin/python<span class="w"> </span>tools/inspect_pbix.py<span class="w"> </span>BeanCounter_Day2.pbix
+</code></pre></div>
+<p>It lists every table's row count and every column's cardinality and size, plus relationships and measures. Add <code>--json</code> for machine-readable output. See <a href="mac.html">Mac test kitchen</a> for setup.</p>
+</div>
+</div>
+</div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · where's the weight?</span></p>
+<p>Whichever tool you used, you should find:</p>
+<ul>
+<li><code>Sales</code> holds almost all of the model. The dimensions are crumbs.</li>
+<li>The heaviest single column is <strong><code>Sales[OrderID]</code></strong>: 247,744 distinct text values, each stored in full in its dictionary.</li>
+<li>High-cardinality columns (<code>OrderTime</code>, <code>Sales[MemberID]</code>, and <code>Members[Email]</code> and <code>Members[FullName]</code>) rank well above columns with hundreds of thousands of <em>rows</em> but few <em>values</em>, like <code>Quantity</code>.</li>
+</ul>
+</div>
+<h2 id="part-b-a-cardinality-census-10-min">Part B · A cardinality census (10 min)</h2>
+<p>Cardinality predicts size, so measure it directly.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In DAX query view, open a new query tab and run:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-f">ROW</span> (
+    <span class="tok-s">&quot;Lines&quot;</span>, <span class="tok-f">COUNTROWS</span> ( Sales ),
+    <span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderID]</span> ),
+    <span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ),
+    <span class="tok-s">&quot;OrderTime&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderTime]</span> ),
+    <span class="tok-s">&quot;ShipDate&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[ShipDate]</span> ),
+    <span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[MemberID]</span> ),
+    <span class="tok-s">&quot;UnitPrice&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> ),
+    <span class="tok-s">&quot;DiscountAmount&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[DiscountAmount]</span> ),
+    <span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> ),
+    <span class="tok-s">&quot;OrderLine&quot;</span>, <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderLine]</span> )
+)</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · the census</span></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Distinct values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lines <em>(rows)</em></td>
+<td>383,088</td>
+</tr>
+<tr>
+<td>OrderID</td>
+<td>247,744</td>
+</tr>
+<tr>
+<td>OrderTime</td>
+<td>47,195</td>
+</tr>
+<tr>
+<td>MemberID</td>
+<td>4,848</td>
+</tr>
+<tr>
+<td>OrderDate</td>
+<td>912</td>
+</tr>
+<tr>
+<td>ShipDate</td>
+<td>915</td>
+</tr>
+<tr>
+<td>DiscountAmount</td>
+<td>145</td>
+</tr>
+<tr>
+<td>UnitPrice</td>
+<td>42</td>
+</tr>
+<tr>
+<td>OrderLine</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Quantity</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="hint">
+<summary><span class="ttl">Why does ShipDate say 915 when there are only 914 ship dates?</span></summary>
+<p><code>DISTINCTCOUNT</code> counts <strong>blank as a value</strong>. Every in-store and mobile line has no ship date, so blank is one of the values. <code>DISTINCTCOUNTNOBLANK</code> returns 914. Remember this tomorrow: a distinct count of members that includes "no member" is a classic off-by-one.</p>
+</details>
+<p>Read the census like a bill:</p>
+<ul>
+<li><strong>OrderID</strong> is nearly unique: one distinct value per 1.55 lines. It's the most expensive column in the model, and the only way to count orders.</li>
+<li><strong>OrderTime</strong> has 47,195 values because it keeps seconds. Who analyses coffee sales to the second?</li>
+<li><strong>Quantity</strong>, <strong>OrderLine</strong> and <strong>UnitPrice</strong> have a handful of values across 383,088 rows. They cost almost nothing.</li>
+</ul>
+<h2 id="part-c-add-order-hour-10-min">Part C · Add Order Hour (10 min)</h2>
+<p>Day 4 needs sales by hour of day for a tooltip. That's a 24-value column, far cheaper to slice by than a time with seconds.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Home → Transform data</strong>. Select the <code>Sales</code> query and click the <strong>OrderTime</strong> column.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Add Column → Time → Hour → Hour.</strong> Rename the new column <code>Order Hour</code> (with a space) and check its type is <strong>Whole number</strong>.</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Replaced Value&quot;</span>, <span class="tok-s">&quot;Order Hour&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Time.Hour</span>(<span class="tok-col">[OrderTime]</span>), <span class="tok-f">Int64.Type</span>)</code></pre></div>
+<p>(Your previous step name may differ. If you did Lab 1.1's stretch goal and already have <code>OrderHour</code>, just rename it to <code>Order Hour</code>.)</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Close &amp; Apply.</strong> Then add <code>"Order Hour", DISTINCTCOUNT ( Sales[Order Hour] ),</code> to your census query and run it again.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · Order Hour</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct Order Hour</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Columns in Sales</td>
+<td>13 (was 12)</td>
+</tr>
+</tbody>
+</table>
+<p>All 24 hours appear: the cafés open early, and Bean Club Online takes orders around the clock.</p>
+</div>
+<h2 id="part-d-diet-experiments-on-a-copy-10-min">Part D · Diet experiments, on a copy (10 min)</h2>
+<p>You don't cut a production model on instinct. Try each option on a <strong>copy</strong>, measure it, and then decide.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>File → Save as</strong> <code>BeanCounter_DietTest.pbix</code>. Work in this copy until Part E.</li>
+<li class="task-list-item"><input type="checkbox"/> Try one or more of these in Power Query. After each, <strong>Close &amp; Apply</strong>, re-run your Part A size query, and note the change.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Experiment</th>
+<th>How (in Power Query, on <code>Sales</code>)</th>
+<th>Cardinality after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Time to the minute</td>
+<td>Replace <code>OrderTime</code> with a minute-precision time (formula below)</td>
+<td>1,439</td>
+</tr>
+<tr>
+<td>2. Hour only</td>
+<td>Remove <code>OrderTime</code> entirely, keep <code>Order Hour</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td>3. Numeric order ID</td>
+<td>Turn <code>BC10000001</code> into the number <code>10000001</code> (formula below)</td>
+<td>247,744 (same count, cheaper encoding)</td>
+</tr>
+</tbody>
+</table>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.TransformColumns</span>(<span class="tok-id">#&quot;Inserted Hour&quot;</span>, {{<span class="tok-s">&quot;OrderTime&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">#time</span>(<span class="tok-f">Time.Hour</span>(_), <span class="tok-f">Time.Minute</span>(_), <span class="tok-n">0</span>), <span class="tok-k">type</span> time}})</code></pre></div>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.TransformColumns</span>(<span class="tok-id">#&quot;Rounded Time&quot;</span>, {{<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Number.From</span>(<span class="tok-f">Text.Middle</span>(_, <span class="tok-n">2</span>)), <span class="tok-f">Int64.Type</span>}})</code></pre></div>
+<p>(As always, the step names in these formulas are examples: use the name of the step above yours.)</p>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why does experiment 3 help if the count doesn't change?</span></p>
+<p>A text column always needs a dictionary: every one of the 247,744 receipt numbers stored as a string. A whole-number column in a tight range can use <strong>value encoding</strong>: no dictionary at all, just arithmetic. Same information, different storage. <code>DISTINCTCOUNT</code> works on either.</p>
+</div>
+<p>Now decide. Here's what this course's model keeps, and why. You may reasonably disagree on a real project:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sales[Order Hour]</code></td>
+<td><strong>Add</strong></td>
+<td>Day 4 needs it; 24 values cost almost nothing</td>
+</tr>
+<tr>
+<td><code>Sales[OrderTime]</code></td>
+<td><strong>Keep</strong> (for now)</td>
+<td>Ops wants rush-window analysis. At this volume it's affordable. At 50 million rows, round it to the minute or drop it.</td>
+</tr>
+<tr>
+<td><code>Sales[OrderID]</code></td>
+<td><strong>Keep as text</strong></td>
+<td>It's the receipt number people search for, and it matches the source. A numeric copy would be a fine optimisation in a larger model.</td>
+</tr>
+<tr>
+<td><code>Members[Email]</code></td>
+<td><strong>Keep</strong></td>
+<td>Marketing uses it. Who should <em>see</em> it is a security question, covered on Day 5. Don't load personal data nobody needs, though.</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Close the test copy <strong>without</strong> applying anything to your real file, and reopen <code>BeanCounter_Day2.pbix</code>. (It already has <code>Order Hour</code> from Part C.)</li>
+</ul>
+<h2 id="part-e-the-hygiene-pass-5-min">Part E · The hygiene pass (5 min)</h2>
+<p>Small settings, big difference to whoever builds the reports.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Don't summarize.</strong> Set <strong>Column tools → Summarization → Don't summarize</strong> on: <code>Sales[Order Hour]</code>, <code>Date[Month Number]</code>, <code>Date[Weekday Number]</code>, <code>Date[Fiscal Month Number]</code>, <code>Members[BirthYear]</code>, <code>Stores[SquareFeet]</code>, <code>Stores[Latitude]</code>, <code>Stores[Longitude]</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Data categories.</strong> Set <strong>Column tools → Data category</strong>: <code>Stores[City]</code> → <em>City</em>, <code>Stores[State]</code> → <em>State or Province</em>, <code>Stores[Latitude]</code> → <em>Latitude</em>, <code>Stores[Longitude]</code> → <em>Longitude</em>. Do the same for <code>Members[City]</code> and <code>Members[State]</code>. Day 4's map depends on these.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Formats.</strong> Set <code>Sales[UnitPrice]</code>, <code>Sales[DiscountAmount]</code>, <code>Products[UnitCost]</code>, <code>Products[ListPrice]</code> and <code>Budget[BudgetAmount]</code> to <strong>Currency</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Save.</strong></li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint E · hygiene ticket</span></p>
+<ul>
+<li><code>Order Hour</code>, <code>Year</code>, <code>BirthYear</code> and the sort helpers don't sum when dragged into a visual</li>
+<li><code>HighTempF</code> and <code>LowTempF</code> average (Lab 2.2)</li>
+<li>Store cities, states and coordinates have data categories (a globe icon in the Data pane)</li>
+<li>Money columns show as currency</li>
+<li>Keys, fact dates and sort helpers are hidden</li>
+<li><code>_Measures</code> sits at the top of the Data pane</li>
+</ul>
+</div>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">On a Mac</span></p>
+<p>No VM? You can still do the thinking. Use the census numbers in Checkpoint B and the inspector output from the instructor's file to fill in the decision table, and argue for one change you'd make that this course didn't.</p>
+</div>
+<details class="instructor">
+<summary><span class="ttl">Facilitation notes</span></summary>
+<ul>
+<li>DAX Studio may not be installed on locked-down lab machines. DAX query view needs nothing extra and is enough for this lab.</li>
+<li>Exact byte counts differ between Desktop versions and depend on when the model was last refreshed, so the checkpoints are about <em>ranking</em>, not bytes. Resist the urge to compare numbers across laptops.</li>
+<li>Experiment 3 is a good place to discuss why <code>Value.NativeQuery</code> or a warehouse view would do this conversion upstream in a real project (Roche's Maxim again).</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Which tables are hidden weight?</strong> Run <code>EVALUATE INFO.VIEW.TABLES ()</code> and <code>EVALUATE INFO.VIEW.COLUMNS ()</code>. Find every hidden column. Are any of them big? Hidden columns still use memory: hiding is for usability, removing is for size.</li>
+<li><strong>Save the evidence.</strong> In DAX Studio, <strong>Advanced → Export Metrics</strong> writes a <code>.vpax</code> file: a snapshot of the model's statistics without any data. Comparing two <code>.vpax</code> files is how teams prove a change made a model smaller.</li>
+<li><strong>Scale it up.</strong> Imagine Bean Counter opens 400 cafés and Sales reaches 50 million lines. Using the census, rank the columns you'd worry about first and say what you'd do with each.</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>You <strong>measured before cutting</strong>, and found the weight where cardinality predicted: a near-unique text key and a time with seconds.</li>
+<li><strong>Cardinality, not row count, is the bill.</strong> Columns with a handful of values cost almost nothing, whatever the row count.</li>
+<li>You added a cheap column (<code>Order Hour</code>) that serves a known need, and kept an expensive one (<code>OrderTime</code>) for a stated reason. Diet decisions are trade-offs you can explain.</li>
+<li>The hygiene pass makes the model harder to misuse. That pays off every time someone builds a visual on it.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-2-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 2.2 · Budget meets the weather</div></a>
+        <a class="next" href="lab-2-4.html"><div class="dir">Next →</div><div class="ttl">Lab 2.4 · Sabotage &amp; swap</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-weigh-it-first-10-min" class="lvl2">Part A · Weigh it first (10 min)</a><a href="#part-b-a-cardinality-census-10-min" class="lvl2">Part B · A cardinality census (10 min)</a><a href="#part-c-add-order-hour-10-min" class="lvl2">Part C · Add Order Hour (10 min)</a><a href="#part-d-diet-experiments-on-a-copy-10-min" class="lvl2">Part D · Diet experiments, on a copy (10 min)</a><a href="#part-e-the-hygiene-pass-5-min" class="lvl2">Part E · The hygiene pass (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

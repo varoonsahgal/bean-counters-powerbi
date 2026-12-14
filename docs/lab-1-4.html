@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.4 · Folding detective · Bean Counters</title>
+<meta name="description" content="Query folding is invisible when it works and expensive when it doesn&#39;t. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it the professional way: upstream.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 1.4 · Folding detective · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-1-4" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class="active"><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="active" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 1 · Green Beans</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 1 · Lab 4 of 4</div>
+        <h1>Lab 1.4 · Folding detective</h1>
+        <p class="subtitle">Query folding is invisible when it works and expensive when it doesn&#39;t. Predict where it breaks, prove it with View Native Query and Query Diagnostics, then fix it the professional way: upstream.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Intermediate</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · SQL Server (Track A) or a public OData feed (Track B)</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Track C in Power Query Online, or the paper warm-up</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"The nightly refresh used to take four minutes. Now it takes forty, and it's getting worse every month. Nobody changed anything."</em>
+— Every data team, eventually</p>
+</div>
+<p>Someone <em>did</em> change something, months ago, and it only hurt once the data grew. This lab trains your eye to spot it.</p>
+<h2 id="warm-up-predict-the-fold-everyone-10-min">Warm-up · Predict the fold (everyone, 10 min)</h2>
+<p>Each query below reads <code>dbo.Sales</code> from SQL Server. For each one, write down <strong>the first step that does not fold</strong>, or "all fold". Then open the answer.</p>
+<p><strong>Q1</strong>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>),
+    Sales <span class="tok-op">=</span> Source{<span class="tok-col">[Schema = &quot;dbo&quot;, Item = &quot;Sales&quot;]</span>}<span class="tok-col">[Data]</span>,
+    FY26 <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Sales, <span class="tok-k">each</span> <span class="tok-col">[OrderDate]</span> <span class="tok-op">&gt;=</span> <span class="tok-f">#date</span>(<span class="tok-n">2025</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span>)),
+    Slim <span class="tok-op">=</span> <span class="tok-f">Table.SelectColumns</span>(FY26, {<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-s">&quot;UnitPrice&quot;</span>}),
+    Sorted <span class="tok-op">=</span> <span class="tok-f">Table.Sort</span>(Slim, {{<span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-f">Order.Ascending</span>}})
+<span class="tok-k">in</span>
+    Sorted</code></pre></div></p>
+<details class="answer">
+<summary><span class="ttl">Answer Q1</span></summary>
+<p><strong>All fold.</strong> Filter → <code>WHERE</code>, choose columns → <code>SELECT</code> list, sort → <code>ORDER BY</code>. Power Query sends one SQL statement.</p>
+</details>
+<p><strong>Q2</strong>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>),
+    Sales <span class="tok-op">=</span> Source{<span class="tok-col">[Schema = &quot;dbo&quot;, Item = &quot;Sales&quot;]</span>}<span class="tok-col">[Data]</span>,
+    Indexed <span class="tok-op">=</span> <span class="tok-f">Table.AddIndexColumn</span>(Sales, <span class="tok-s">&quot;Row&quot;</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>, <span class="tok-f">Int64.Type</span>),
+    FY26 <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Indexed, <span class="tok-k">each</span> <span class="tok-col">[OrderDate]</span> <span class="tok-op">&gt;=</span> <span class="tok-f">#date</span>(<span class="tok-n">2025</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span>))
+<span class="tok-k">in</span>
+    FY26</code></pre></div></p>
+<details class="answer">
+<summary><span class="ttl">Answer Q2</span></summary>
+<p><strong><code>Indexed</code> breaks folding</strong>, so the date filter after it runs locally too. Power Query reads <em>all</em> 383,088 rows to keep the FY26 ones. Moving the index <em>after</em> the filter would fold the filter, and only the index would run locally.</p>
+</details>
+<p><strong>Q3</strong>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>),
+    Sales <span class="tok-op">=</span> Source{<span class="tok-col">[Schema = &quot;dbo&quot;, Item = &quot;Sales&quot;]</span>}<span class="tok-col">[Data]</span>,
+    Net <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Sales, <span class="tok-s">&quot;NetAmount&quot;</span>, <span class="tok-k">each</span> <span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-col">[UnitPrice]</span> <span class="tok-op">-</span> <span class="tok-col">[DiscountAmount]</span>, <span class="tok-k">type</span> number),
+    Loud <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Net, <span class="tok-s">&quot;ChannelUpper&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Text.Upper</span>(<span class="tok-col">[Channel]</span>), <span class="tok-k">type</span> text),
+    Pretty <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Loud, <span class="tok-s">&quot;ChannelProper&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Text.Proper</span>(<span class="tok-col">[Channel]</span>), <span class="tok-k">type</span> text)
+<span class="tok-k">in</span>
+    Pretty</code></pre></div></p>
+<details class="answer">
+<summary><span class="ttl">Answer Q3</span></summary>
+<p><code>Net</code> folds (arithmetic becomes a computed column in SQL). <code>Loud</code> folds (<code>Text.Upper</code> → <code>UPPER()</code>). <strong><code>Pretty</code> breaks folding</strong>, because T-SQL has no proper-case function. One innocent-looking text function turns the whole query local.</p>
+</details>
+<p><strong>Q4</strong>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>),
+    Sales <span class="tok-op">=</span> Source{<span class="tok-col">[Schema = &quot;dbo&quot;, Item = &quot;Sales&quot;]</span>}<span class="tok-col">[Data]</span>,
+    Targets <span class="tok-op">=</span> <span class="tok-f">Excel.Workbook</span>(<span class="tok-f">File.Contents</span>(<span class="tok-s">&quot;C:\BeanCounter\extras\targets.xlsx&quot;</span>), <span class="tok-k">true</span>){<span class="tok-col">[Item = &quot;Targets&quot;]</span>}<span class="tok-col">[Data]</span>,
+    Joined <span class="tok-op">=</span> <span class="tok-f">Table.NestedJoin</span>(Sales, {<span class="tok-s">&quot;StoreID&quot;</span>}, Targets, {<span class="tok-s">&quot;StoreID&quot;</span>}, <span class="tok-s">&quot;T&quot;</span>, <span class="tok-f">JoinKind.LeftOuter</span>)
+<span class="tok-k">in</span>
+    Joined</code></pre></div></p>
+<details class="answer">
+<summary><span class="ttl">Answer Q4</span></summary>
+<p><strong><code>Joined</code> breaks folding.</strong> One side of the merge is an Excel file, and SQL Server can't join to a file on your laptop. (This file doesn't exist in the course zip. The point is the pattern.) Bring the targets into the database, or merge in the model with a relationship instead.</p>
+</details>
+<p><strong>Q5</strong>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>),
+    Sales <span class="tok-op">=</span> Source{<span class="tok-col">[Schema = &quot;dbo&quot;, Item = &quot;Sales&quot;]</span>}<span class="tok-col">[Data]</span>,
+    Daily <span class="tok-op">=</span> <span class="tok-f">Table.Group</span>(Sales, {<span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-s">&quot;StoreID&quot;</span>}, {{<span class="tok-s">&quot;Units&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">List.Sum</span>(<span class="tok-col">[Quantity]</span>), <span class="tok-k">type</span> number}}),
+    Buffered <span class="tok-op">=</span> <span class="tok-f">Table.Buffer</span>(Daily),
+    Recent <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Buffered, <span class="tok-k">each</span> <span class="tok-col">[OrderDate]</span> <span class="tok-op">&gt;=</span> <span class="tok-f">#date</span>(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>))
+<span class="tok-k">in</span>
+    Recent</code></pre></div></p>
+<details class="answer">
+<summary><span class="ttl">Answer Q5</span></summary>
+<p><code>Daily</code> folds into a <code>GROUP BY</code>. <strong><code>Buffered</code> breaks folding</strong>, because <code>Table.Buffer</code> exists to pull data into memory. The filter after it runs locally. Better: filter first, group second, and only buffer when a real performance problem calls for it.</p>
+</details>
+<h2 id="track-a-sql-server-25-min">Track A · SQL Server (25 min)</h2>
+<p>Use this track if your machine or classroom VM has SQL Server (Express and Developer editions are free).</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run <code>C:\BeanCounter\extras\load_beancounter.sql</code> in SSMS or VS Code. The smoke-test query at the end should report <strong>383,088</strong> Sales rows.</li>
+<li class="task-list-item"><input type="checkbox"/> In a <strong>new</strong> Power BI file: <strong>Get data → SQL Server</strong> → Server <code>localhost</code> (or <code>.\SQLEXPRESS</code>), Database <code>BeanCounter</code>, mode <strong>Import</strong> → <strong>OK</strong>. Select <code>dbo.Sales</code> → <strong>Transform Data</strong>.</li>
+</ul>
+<p><strong>Step 1: watch SQL being written</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Filter <strong>OrderDate</strong> → <em>is after or equal to</em> <code>1/7/2025</code> (1 July 2025 in your locale's format).</li>
+<li class="task-list-item"><input type="checkbox"/> Right-click the new <strong>Filtered Rows</strong> step → <strong>View Native Query</strong>. You'll see a <code>select … from [dbo].[Sales] … where [_].[OrderDate] &gt;= …</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Remove the columns <code>OrderTime</code>, <code>ShipDate</code>, <code>OrderLine</code>. View Native Query again: the <code>select</code> list shrank.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Group By</strong> <code>StoreID</code>, new column <code>Units</code> = <strong>Sum</strong> of <code>Quantity</code>. View Native Query shows a <code>group by</code>.</li>
+</ul>
+<p><strong>Step 2: break it</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Click the step <em>before</em> Group By, then <strong>Add Column → Index Column → From 1</strong> (insert the step there).</li>
+<li class="task-list-item"><input type="checkbox"/> Right-click Group By → <strong>View Native Query</strong> is <strong>greyed out</strong>. Click back up the steps until it's enabled again. The last enabled step is where folding stopped.</li>
+</ul>
+<p><strong>Step 3: prove it with Query Diagnostics</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Select the last step → <strong>Tools → Diagnose Step</strong>. Two diagnostic queries appear (<em>Detailed</em> and <em>Aggregated</em>).</li>
+<li class="task-list-item"><input type="checkbox"/> In the <strong>Aggregated</strong> diagnostic, find the <strong>Data Source Query</strong> column. With the index in place, the query sent to SQL Server has <strong>no <code>where</code> clause</strong>: every row is pulled. Delete the index step, diagnose again, and the <code>where</code> and <code>group by</code> are back.</li>
+</ul>
+<p><strong>Step 4: fix it upstream</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> The script created a view, <code>dbo.vw_DailyStoreSales</code>, that does the grouping <em>in the database</em>. Connect to it instead (<strong>Get data → SQL Server → BeanCounter → vw_DailyStoreSales</strong>) and filter it to FY26. Everything folds, and the SQL is simple enough for a DBA to index.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A</span></p>
+<ul>
+<li>View Native Query showed <code>where</code>, a narrower <code>select</code>, then <code>group by</code> as you added steps</li>
+<li>Adding an Index column greyed out View Native Query for every later step</li>
+<li>The diagnostics' Data Source Query lost its <code>where</code> clause while the index was present</li>
+<li>The view-based query folds end to end</li>
+</ul>
+</div>
+<details class="tip">
+<summary><span class="ttl">Stretch: native SQL <em>with</em> folding</span></summary>
+<p>Sometimes you must start from hand-written SQL. On SQL Server you can keep folding the steps <em>after</em> it:
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>),
+    Lines <span class="tok-op">=</span> <span class="tok-f">Value.NativeQuery</span>(Source, <span class="tok-s">&quot;SELECT OrderID, OrderDate, StoreID, NetAmount FROM dbo.vw_SalesLine&quot;</span>, <span class="tok-k">null</span>, <span class="tok-col">[EnableFolding = true]</span>),
+    FY26 <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Lines, <span class="tok-k">each</span> <span class="tok-col">[OrderDate]</span> <span class="tok-op">&gt;=</span> <span class="tok-f">#date</span>(<span class="tok-n">2025</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span>))
+<span class="tok-k">in</span>
+    FY26</code></pre></div>
+View Native Query on <code>FY26</code> shows your SQL wrapped in a sub-query with the <code>where</code> added outside it.</p>
+</details>
+<h2 id="track-b-public-odata-feed-25-min">Track B · Public OData feed (25 min)</h2>
+<p>No database? An <strong>OData</strong> feed is a queryable web API, and Power Query folds filters and column choices into its URL. This track uses Microsoft's long-running public Northwind sample service.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Get data → OData feed</strong> → <code>https://services.odata.org/V4/Northwind/Northwind.svc/</code> → <strong>OK</strong> → <em>Anonymous</em>. Select <strong>Orders</strong> → <strong>Transform Data</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Filter <strong>ShipCountry</strong> = <code>Germany</code>. Remove all columns except <code>OrderID</code>, <code>CustomerID</code>, <code>OrderDate</code>, <code>ShipCity</code>, <code>Freight</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select the last step → <strong>Tools → Diagnose Step</strong>. In the diagnostic, find the request URL (the <em>Data Source Query</em> column). It contains <code>$filter=ShipCountry eq 'Germany'</code> and a <code>$select=</code> list. The service did the filtering.</li>
+<li class="task-list-item"><input type="checkbox"/> Now add <strong>Add Column → Custom Column</strong> <code>CityLabel = Text.Proper([ShipCity]) &amp; " (DE)"</code>, then filter <strong>Freight</strong> &gt; 50 <em>after</em> it.</li>
+<li class="task-list-item"><input type="checkbox"/> Diagnose again. The <code>Freight</code> filter is <strong>not</strong> in the URL. Once the custom column was added, everything after it ran locally.</li>
+<li class="task-list-item"><input type="checkbox"/> Fix: drag the Freight filter step <em>above</em> the custom column (or delete and redo it there). Diagnose: <code>Freight gt 50</code> is back in the URL.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">View Native Query and OData</span></p>
+<p>For OData, <em>View Native Query</em> is often greyed out <strong>even when folding works</strong>. The connector doesn't expose a "native query" in that dialog. That's why Query Diagnostics is the more reliable tool. It records what was actually sent.</p>
+</div>
+<h2 id="track-c-mac-or-browser-folding-indicators-20-min">Track C · Mac or browser: folding indicators (20 min)</h2>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">Power Query Online shows folding at a glance</span></p>
+<p>If you have a work account with Power BI access, open the service → a workspace → <strong>New item → Dataflow Gen2</strong> (Fabric) or <strong>semantic model editing on the web</strong>, then <strong>Get data → OData</strong> with the Northwind URL above. Power Query Online shows a <strong>step folding indicator</strong> beside each applied step: one icon for <em>folded</em>, another for <em>not folded</em>. Repeat Track B's steps and watch the indicators flip when you add <code>Text.Proper</code>, then flip back when you reorder. No Windows needed.</p>
+<p>No account? Do the warm-up thoroughly and pair with someone on Track A for Steps 2–3.</p>
+</div>
+<h2 id="debrief">Debrief</h2>
+<table>
+<thead>
+<tr>
+<th>Habit</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter and remove columns <strong>first</strong></td>
+<td>They're the steps most likely to fold, and they shrink everything after them</td>
+</tr>
+<tr>
+<td>Put fold-breaking steps (<strong>index, Text.Proper, cross-source merges, buffer</strong>) <strong>last</strong></td>
+<td>Only the final steps run locally</td>
+</tr>
+<tr>
+<td><strong>Check</strong> View Native Query or diagnostics after each new step on a database source</td>
+<td>Folding failures are silent. The numbers stay right while the refresh slows down.</td>
+</tr>
+<tr>
+<td>Prefer <strong>views</strong> or upstream models for heavy logic</td>
+<td>One definition, indexed by the database, reused by every tool</td>
+</tr>
+<tr>
+<td><strong>Files never fold</strong></td>
+<td>For CSV and Excel, keep Power Query light and push big files into a database or lakehouse</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition service">
+<p class="admonition-title"><span class="ttl">Why this matters on Day 5</span></p>
+<p><strong>Incremental refresh</strong> filters each partition with <code>RangeStart</code> and <code>RangeEnd</code>. If that filter folds, refreshing the last 10 days reads 10 days of data. If it doesn't, <em>every</em> refresh reads <em>all</em> history and then throws most of it away. Folding is the difference between a cheap refresh and a slow, expensive one.</p>
+</div>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-1-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 1.3 · The sideways budget</div></a>
+        <a class="next" href="day2.html"><div class="dir">Next →</div><div class="ttl">Day 2 · The Roast</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#warm-up-predict-the-fold-everyone-10-min" class="lvl2">Warm-up · Predict the fold (everyone, 10 min)</a><a href="#track-a-sql-server-25-min" class="lvl2">Track A · SQL Server (25 min)</a><a href="#track-b-public-odata-feed-25-min" class="lvl2">Track B · Public OData feed (25 min)</a><a href="#track-c-mac-or-browser-folding-indicators-20-min" class="lvl2">Track C · Mac or browser: folding indicators (20 min)</a><a href="#debrief" class="lvl2">Debrief</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Bean Counters</title>
+<meta name="description" content="The vocabulary of the week, A to Z, in plain English. Each entry links to where the course teaches it.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Glossary · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="glossary" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="active">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="active" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Reference</span></div>
+      <div class="page-head">
+        <div class="kicker">Reference · Words</div>
+        <h1>Glossary</h1>
+        <p class="subtitle">The vocabulary of the week, A to Z, in plain English. Each entry links to where the course teaches it.</p>
+        
+      </div>
+      
+      <p class="glossary-nav"><a href="#a">A</a> · <a href="#b">B</a> · <a href="#c">C</a> · <a href="#d">D</a> · <a href="#e">E</a> · <a href="#f">F</a> · <a href="#g">G</a> · <a href="#h">H</a> · <a href="#i">I</a> · <a href="#l">L</a> · <a href="#m">M</a> · <a href="#o">O</a> · <a href="#p">P</a> · <a href="#q">Q</a> · <a href="#r">R</a> · <a href="#s">S</a> · <a href="#t">T</a> · <a href="#u">U</a> · <a href="#v">V</a> · <a href="#w">W</a> · <a href="#y">Y</a></p>
+
+<h2 id="a">A</h2>
+<dl>
+<dt>Advanced Editor</dt>
+<dd>The Power Query window that shows a whole query as M code (<strong>Home → Advanced Editor</strong>). The place to fix a hard-coded path or read what the buttons wrote. <a href="day1.html#power-query-the-shaping-engine">Day 1</a></dd>
+<dt>Append</dt>
+<dd>Stacking tables with the same columns on top of each other, like SQL <code>UNION ALL</code>. <em>Combine Files</em> is an append over a folder. <a href="lab-1-1.html">Lab 1.1</a></dd>
+<dt>App</dt>
+<dd>A packaged, versioned bundle of reports and dashboards published from a workspace to an audience. The front door for most report consumers. <a href="day5.html">Day 5</a>, <a href="lab-5-2.html">Lab 5.2</a></dd>
+<dt>Applied steps</dt>
+<dd>The list of recorded transformations in a Power Query query. Each step is one M expression. Click a step to see the data as of that step. <a href="lab-1-1.html">Lab 1.1</a></dd>
+<dt>Audience</dt>
+<dd>A group of people inside an app who see a chosen subset of its content. One app can serve finance and store managers differently. <a href="lab-5-2.html">Lab 5.2</a></dd>
+<dt>Auto date/time</dt>
+<dd>A Desktop option that silently builds a hidden date table for every date column. Turn it off and build one proper Date table instead. <a href="lab-2-1.html">Lab 2.1</a>, <a href="troubleshooting.html#auto-date">Troubleshooting</a></dd>
+</dl>
+<h2 id="b">B</h2>
+<dl>
+<dt>Bidirectional filtering</dt>
+<dd>A relationship whose cross-filter direction is <em>Both</em>, so filters flow from the many side back to the one side too. Occasionally useful, often the cause of ambiguity and slow models. <a href="day2.html">Day 2</a></dd>
+<dt>Blank row</dt>
+<dd>The automatic <em>(Blank)</em> member a dimension gains when fact rows have keys it doesn't contain. A data-quality signal, not decoration. <a href="troubleshooting.html#blank-row">Troubleshooting</a>, <a href="lab-2-4.html">Lab 2.4</a></dd>
+<dt>Bookmark</dt>
+<dd>A saved state of a report page (filters, slicers, visibility, selection) that a button can restore. The basis of toggles and guided stories. <a href="lab-4-3.html">Lab 4.3</a></dd>
+</dl>
+<h2 id="c">C</h2>
+<dl>
+<dt>CALCULATE</dt>
+<dd>The DAX function that evaluates an expression in a <strong>modified filter context</strong>. Nearly every interesting measure uses it. <a href="lab-3-2.html">Lab 3.2</a>, <a href="ref-dax.html#evaluation-context-in-one-table">DAX cookbook</a></dd>
+<dt>Calculated column</dt>
+<dd>A DAX column computed row by row at refresh time and stored in the model. Prefer Power Query for columns. Use DAX columns when the logic needs the model, such as relationships. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dt>Calculated table</dt>
+<dd>A table defined by a DAX expression, such as the <code>CALENDAR</code>-based Date table. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Cardinality</dt>
+<dd>Two meanings. (1) For a <strong>relationship</strong>: one-to-many, one-to-one or many-to-many. (2) For a <strong>column</strong>: how many distinct values it has, which is the main driver of model size. <a href="day2.html">Day 2</a>, <a href="lab-2-3.html">Lab 2.3</a></dd>
+<dt>Composite model</dt>
+<dd>A model that mixes storage modes, for example imported history with a DirectQuery table, or local tables added to a published model. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Context transition</dt>
+<dd>What happens when <code>CALCULATE</code>, or a measure reference, runs inside a row context: the current row becomes a filter. It's why <code>[Orders]</code> inside <code>FILTER ( VALUES ( Sales[MemberID] ), … )</code> gives a per-member count. <a href="lab-3-2.html">Lab 3.2</a></dd>
+<dt>Cross-filter direction</dt>
+<dd>Which way filters flow across a relationship: <em>Single</em> (one side filters many side) or <em>Both</em>. Single is the default and the safe choice. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Cross-highlight</dt>
+<dd>The default interaction where selecting a data point shades the rest of the other visuals instead of filtering them. Changed with <em>Edit interactions</em>. <a href="troubleshooting.html#highlight">Troubleshooting</a></dd>
+<dt>Custom function (M)</dt>
+<dd>A Power Query query whose body is a function, e.g. <code>(fileName as text) =&gt; …</code>, reused across queries. <a href="ref-m.html#custom-functions">M cheat sheet</a></dd>
+</dl>
+<h2 id="d">D</h2>
+<dl>
+<dt>Dashboard</dt>
+<dd>A single canvas of tiles pinned from one or more reports, available only in the service. Different from a report. <a href="day1.html#the-power-bi-landscape">Day 1</a></dd>
+<dt>Data gateway</dt>
+<dd>The <em>on-premises data gateway</em>: software on a machine inside your network that lets the service refresh from sources it can't reach directly, like local files or an on-premises SQL Server. <a href="lab-5-2.html">Lab 5.2</a>, <a href="troubleshooting.html#gateway">Troubleshooting</a></dd>
+<dt>Dataflow</dt>
+<dd>Power Query that runs in the service and saves its output for many models to reuse. <em>Dataflow Gen2</em> is the Fabric version, which writes to destinations such as a lakehouse. <a href="day5.html">Day 5</a></dd>
+<dt>DAX</dt>
+<dd>Data Analysis Expressions, the formula language of semantic models: measures, calculated columns and tables, security rules and queries. <a href="day3.html">Day 3</a></dd>
+<dt>DAX query view</dt>
+<dd>The Desktop view for writing and running DAX queries (<code>EVALUATE …</code>), testing measures with <code>DEFINE MEASURE</code>, and saving them to the model with a click. <a href="lab-3-1.html">Lab 3.1</a>, <a href="ref-dax.html#testing-in-dax-query-view">DAX cookbook</a></dd>
+<dt>Date table</dt>
+<dd>A table with one row per day, no gaps, covering whole years, <strong>marked as a date table</strong> and related to the facts. Required for time intelligence. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Deployment pipeline</dt>
+<dd>A service feature that promotes content through stages (development, test, production) with rules that swap data sources per stage. Needs Premium Per User or capacity. <a href="day5.html">Day 5</a></dd>
+<dt>Dimension table</dt>
+<dd>A table that describes things (stores, products, members, dates) and is used to filter and group. The "one" side of relationships. <a href="day2.html">Day 2</a></dd>
+<dt>DirectQuery</dt>
+<dd>A storage mode where data stays in the source and every visual sends a query to it. Fresh, but only as fast as the source. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Direct Lake</dt>
+<dd>A Fabric storage mode that reads Delta tables in OneLake straight into memory: near-import speed without a scheduled import. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Display folder</dt>
+<dd>A folder for organising measures and columns in the field list. Purely cosmetic, and very helpful. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Drill-through</dt>
+<dd>Right-click a data point to jump to a detail page filtered to that item, e.g. from a store's bar to the store's own page. <a href="lab-4-2.html">Lab 4.2</a></dd>
+<dt>Dual</dt>
+<dd>A storage mode for dimension tables in composite models: the engine uses the imported copy or the source, whichever suits the query. <a href="day1.html#getting-data-in">Day 1</a></dd>
+</dl>
+<h2 id="e">E</h2>
+<dl>
+<dt>Enable load</dt>
+<dd>The per-query setting that decides whether a Power Query result becomes a model table. Untick it for staging queries. <a href="lab-1-3.html">Lab 1.3</a></dd>
+<dt>Endorsement</dt>
+<dd>Labelling content as <strong>Promoted</strong> (the owner recommends it) or <strong>Certified</strong> (an authorised reviewer vouches for it), so people can find the trustworthy version. <a href="day5.html">Day 5</a></dd>
+</dl>
+<h2 id="f">F</h2>
+<dl>
+<dt>Fabric</dt>
+<dd>Microsoft's analytics platform, of which Power BI is one part, alongside data engineering, warehousing and real-time tools, all storing data in OneLake. Capacities are bought as F SKUs. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
+<dt>Fact table</dt>
+<dd>A table of events or measurements (sales lines, budget amounts, daily weather) with keys to dimensions and numbers to aggregate. The "many" side. <a href="day2.html">Day 2</a></dd>
+<dt>Field parameter</dt>
+<dd>A special table that lets report users switch which field or measure a visual shows, using a slicer. Created with <strong>Modeling → New parameter → Fields</strong>. <a href="lab-4-3.html">Lab 4.3</a></dd>
+<dt>Filter context</dt>
+<dd>The set of filters in force when a measure is evaluated: from the visual, slicers, the filter pane, <code>CALCULATE</code> and security. <a href="lab-3-1.html">Lab 3.1</a>, <a href="ref-dax.html#evaluation-context-in-one-table">DAX cookbook</a></dd>
+<dt>Fiscal year</dt>
+<dd>Bean Counter's financial year runs <strong>1 July – 30 June</strong> and is named for the year it ends in: FY2026 is July 2025 to June 2026. <a href="data.html#date">Data dictionary</a></dd>
+<dt>Formula.Firewall</dt>
+<dd>The Power Query error raised when one query combines sources whose privacy levels haven't been set. <a href="troubleshooting.html#formula-firewall">Troubleshooting</a></dd>
+</dl>
+<h2 id="g">G</h2>
+<dl>
+<dt>Grain</dt>
+<dd>What exactly one row of a table represents: "one sales line", "one store × category × month". Decide it first. Mixed grains in one table cause most double-counting. <a href="day2.html">Day 2</a></dd>
+<dt>Group By</dt>
+<dd>Collapsing many rows into one per key with aggregations, in Power Query (<code>Table.Group</code>) or SQL. <a href="lab-1-2.html">Lab 1.2</a></dd>
+</dl>
+<h2 id="h">H</h2>
+<dl>
+<dt>Hierarchy</dt>
+<dd>An ordered set of columns (Year → Quarter → Month → Date) that visuals can drill up and down. <a href="lab-2-1.html">Lab 2.1</a></dd>
+</dl>
+<h2 id="i">I</h2>
+<dl>
+<dt>Import mode</dt>
+<dd>The default storage mode: data is copied into the model's compressed in-memory engine at refresh time. Fastest to query, and supports all of DAX. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Inactive relationship</dt>
+<dd>A relationship that exists but doesn't filter unless a measure switches it on with <code>USERELATIONSHIP</code>. Drawn as a dashed line. In this course, <code>'Date'</code> to <code>Sales[ShipDate]</code>. <a href="lab-2-1.html">Lab 2.1</a>, <a href="lab-3-3.html">Lab 3.3</a></dd>
+<dt>Incremental refresh</dt>
+<dd>A policy that splits a table into date partitions and refreshes only recent ones, keeping the history. Driven by the <code>RangeStart</code> / <code>RangeEnd</code> parameters. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dt>Iterator</dt>
+<dd>A DAX function that evaluates an expression once per row of a table, then aggregates: <code>SUMX</code>, <code>AVERAGEX</code>, <code>RANKX</code>, <code>FILTER</code>… <a href="lab-3-1.html">Lab 3.1</a></dd>
+</dl>
+<h2 id="l">L</h2>
+<dl>
+<dt>Lakehouse</dt>
+<dd>A Fabric item that stores data as files and Delta tables in OneLake, queryable with Spark and SQL. A common upstream home for data that Power BI reports on. <a href="day5.html">Day 5</a></dd>
+<dt>Like-for-like (LFL)</dt>
+<dd>Comparing only stores that traded in both periods, so new openings and closures don't masquerade as growth. <a href="lab-3-2.html">Lab 3.2</a></dd>
+<dt>Live connection</dt>
+<dd>A report connected to a semantic model that's already published. You can build visuals and report-level measures, but you can't change the model. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Locale</dt>
+<dd>The cultural conventions for reading dates and numbers (dd/mm vs mm/dd, decimal point vs comma). Set it to match the <strong>source</strong>. <a href="lab-1-2.html">Lab 1.2</a>, <a href="ref-m.html#locale-say-what-the-source-means">M cheat sheet</a></dd>
+</dl>
+<h2 id="m">M</h2>
+<dl>
+<dt>M</dt>
+<dd>The Power Query formula language. Functional and case-sensitive, written as <code>let … in</code> expressions. <a href="ref-m.html">M cheat sheet</a></dd>
+<dt>Many-to-many relationship</dt>
+<dd>A relationship where the key repeats on both sides, like <code>Products[Category]</code> to <code>Budget[Category]</code>. Legitimate for mixed-grain facts, and a red flag anywhere else. <a href="lab-2-2.html">Lab 2.2</a></dd>
+<dt>Mark as date table</dt>
+<dd>Telling the model which table and column are the calendar, so time-intelligence functions work and auto date/time steps aside. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Measure</dt>
+<dd>A named DAX calculation evaluated at query time in the current filter context. Not stored per row. The way to put numbers on visuals. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dt>Merge</dt>
+<dd>A join in Power Query: bringing columns from another table by matching keys (left outer, inner, anti…). <a href="ref-m.html#merge-and-check-for-orphans">M cheat sheet</a></dd>
+<dt>My workspace</dt>
+<dd>Your personal area in the service. Fine for drafts, wrong for anything shared. <a href="lab-5-2.html">Lab 5.2</a></dd>
+</dl>
+<h2 id="o">O</h2>
+<dl>
+<dt>Object-level security (OLS)</dt>
+<dd>Security that hides whole tables or columns from a role, rather than filtering rows. <a href="day5.html">Day 5</a></dd>
+<dt>OneLake</dt>
+<dd>The single, organisation-wide data lake under Microsoft Fabric. Lakehouses, warehouses and Direct Lake models store and read their data there. <a href="day5.html">Day 5</a></dd>
+</dl>
+<h2 id="p">P</h2>
+<dl>
+<dt>Parameter</dt>
+<dd>A named Power Query value (like <code>DataFolder</code>) that queries reference, so a path or setting changes in one place. <a href="lab-1-1.html">Lab 1.1</a></dd>
+<dt>PBIP</dt>
+<dd><em>Power BI Project</em>: saving a report as a folder of text files (TMDL for the model, PBIR for the report) instead of one binary <code>.pbix</code>, so it can be versioned in Git and diffed. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dt>PBIR</dt>
+<dd>The folder-based, JSON report format inside a PBIP: one file per page and visual. The default report format in 2026. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dt>Performance Analyzer</dt>
+<dd>A Desktop pane that records how long each visual takes, split into DAX query, visual display and other, and lets you copy the query. <a href="lab-4-4.html">Lab 4.4</a></dd>
+<dt>Power Query</dt>
+<dd>The data-shaping engine in Power BI, Excel, dataflows and Fabric. You click, it records M. <a href="day1.html#power-query-the-shaping-engine">Day 1</a></dd>
+<dt>Power Query Online</dt>
+<dd>Power Query in the browser (dataflows, web model editing). It shows step folding indicators, which Desktop doesn't. <a href="lab-1-4.html">Lab 1.4</a></dd>
+<dt>Premium Per User (PPU)</dt>
+<dd>A per-person licence that unlocks Premium features (larger models, more refreshes, deployment pipelines) without buying capacity. Sharing requires the other people to have PPU too. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
+<dt>Privacy levels</dt>
+<dd><em>Private</em>, <em>Organizational</em> or <em>Public</em> labels on data sources that control whether Power Query may send data from one source to another. <a href="ref-m.html#privacy-levels-and-the-formulafirewall">M cheat sheet</a></dd>
+<dt>Pro</dt>
+<dd>The standard per-person Power BI licence for sharing and collaborating in workspaces. <a href="day1.html#licensing-in-one-table-late-2026">Day 1</a></dd>
+</dl>
+<h2 id="q">Q</h2>
+<dl>
+<dt>Query diagnostics</dt>
+<dd>Power Query's recorder (<strong>Tools → Diagnose Step</strong>) that shows exactly what was sent to the source. The second way to check folding. <a href="lab-1-4.html">Lab 1.4</a></dd>
+<dt>Query folding</dt>
+<dd>Power Query translating your steps into the source's own query language (usually SQL) so the source does the work. Files never fold. <a href="day1.html#upstream-thinking-and-query-folding">Day 1</a>, <a href="lab-1-4.html">Lab 1.4</a></dd>
+</dl>
+<h2 id="r">R</h2>
+<dl>
+<dt>RangeStart / RangeEnd</dt>
+<dd>The two case-sensitive Date/Time parameters that incremental refresh fills in for each partition. Filter with <code>&gt;=</code> on one and <code>&lt;</code> on the other. <a href="lab-5-3.html">Lab 5.3</a>, <a href="ref-m.html#parameters">M cheat sheet</a></dd>
+<dt>Reference (query)</dt>
+<dd>A new query that starts from another query's output, so fixes flow downstream. Compare <em>Duplicate</em>, which copies the steps. <a href="lab-1-3.html">Lab 1.3</a></dd>
+<dt>Referential integrity</dt>
+<dd>Every key in a fact table exists in its dimension. Broken integrity shows up as blank rows. <a href="lab-2-4.html">Lab 2.4</a></dd>
+<dt>Relationship</dt>
+<dd>A link between a column in one table and a column in another, along which filters flow. Defined in Model view. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Report</dt>
+<dd>Pages of interactive visuals built on one semantic model. <a href="day4.html">Day 4</a></dd>
+<dt>Report page tooltip</dt>
+<dd>A small report page shown when you hover over a data point, instead of the default tooltip. <a href="lab-4-2.html">Lab 4.2</a></dd>
+<dt>Roche's Maxim</dt>
+<dd>"Data should be transformed as far upstream as possible, and as far downstream as necessary." <a href="day1.html#upstream-thinking-and-query-folding">Day 1</a></dd>
+<dt>Row context</dt>
+<dd>"The current row", present in calculated columns and iterators. On its own, it doesn't filter anything. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dt>Row-level security (RLS)</dt>
+<dd>Roles with DAX filter rules that limit which rows a viewer can see, e.g. a regional manager sees only their region. Static (hard-coded) or dynamic (<code>USERPRINCIPALNAME</code>). <a href="lab-5-1.html">Lab 5.1</a></dd>
+</dl>
+<h2 id="s">S</h2>
+<dl>
+<dt>Semantic model</dt>
+<dd>The tables, relationships, measures and security that reports are built on. Formerly called a <em>dataset</em>. <a href="day1.html#the-power-bi-landscape">Day 1</a></dd>
+<dt>Sensitivity label</dt>
+<dd>A Microsoft Purview classification (e.g. <em>Confidential</em>) applied to Power BI content, which can follow data exported to Office files. <a href="day5.html">Day 5</a></dd>
+<dt>Slicer</dt>
+<dd>An on-canvas visual for filtering the page. <a href="day4.html">Day 4</a></dd>
+<dt>Snowflake schema</dt>
+<dd>A star schema whose dimensions are split into chains of tables. <code>RegionManagers → Stores</code> is a small, deliberate one. <a href="day2.html">Day 2</a></dd>
+<dt>Sort by column</dt>
+<dd>Telling a text column to sort by another column, such as <code>Month</code> by <code>Month Number</code>. <a href="lab-2-1.html">Lab 2.1</a></dd>
+<dt>Staging query</dt>
+<dd>A Power Query query that does shared preparation for others to reference, with <em>Enable load</em> off. <a href="lab-1-3.html">Lab 1.3</a></dd>
+<dt>Star schema</dt>
+<dd>Fact tables in the middle, dimension tables around them, one-to-many relationships between. The shape VertiPaq and DAX are designed for. <a href="day2.html">Day 2</a></dd>
+<dt>Storage mode</dt>
+<dd>Where a table's data lives at query time: Import, DirectQuery, Dual or Direct Lake. <a href="day1.html#getting-data-in">Day 1</a></dd>
+<dt>Subscription</dt>
+<dd>A scheduled email of a report page or dashboard snapshot, with a link back to the live report. <a href="lab-5-2.html">Lab 5.2</a></dd>
+</dl>
+<h2 id="t">T</h2>
+<dl>
+<dt>Theme</dt>
+<dd>A JSON file that sets a report's colours, fonts and default visual formatting in one go. <a href="lab-4-1.html">Lab 4.1</a></dd>
+<dt>TMDL</dt>
+<dd><em>Tabular Model Definition Language</em>: a readable text format for a whole semantic model (tables, measures, relationships, roles). Used in PBIP folders and in Desktop's TMDL view. <a href="lab-5-3.html">Lab 5.3</a></dd>
+<dt>Tooltip</dt>
+<dd>The pop-up shown when hovering over a data point. It can be the default list of values or a custom report page. <a href="lab-4-2.html">Lab 4.2</a></dd>
+<dt>TREATAS</dt>
+<dd>A DAX function that applies the values of one column as a filter on another, a <em>virtual relationship</em>. Used to filter <code>Weather</code> by store city. <a href="ref-dax.html#virtual-relationship-treatas">DAX cookbook</a></dd>
+</dl>
+<h2 id="u">U</h2>
+<dl>
+<dt>Unpivot</dt>
+<dd>Turning columns into rows, e.g. thirty month columns into a <code>Month</code> column and a value column. <a href="lab-1-3.html">Lab 1.3</a></dd>
+<dt>User-defined function (UDF)</dt>
+<dd>A reusable DAX function defined in the model with <code>FUNCTION Name = ( params ) =&gt; expression</code>, generally available since June 2026. <a href="lab-3-4.html">Lab 3.4</a>, <a href="ref-dax.html#user-defined-functions">DAX cookbook</a></dd>
+<dt>USERELATIONSHIP</dt>
+<dd>A <code>CALCULATE</code> modifier that activates an inactive relationship for one calculation. <a href="ref-dax.html#inactive-relationship">DAX cookbook</a></dd>
+<dt>USERPRINCIPALNAME</dt>
+<dd>A DAX function that returns the signed-in user's sign-in name (UPN), the key to dynamic RLS. <a href="lab-5-1.html">Lab 5.1</a></dd>
+</dl>
+<h2 id="v">V</h2>
+<dl>
+<dt>VAR</dt>
+<dd>A named value inside a DAX expression, evaluated once where it's defined. It makes measures readable and often faster. <a href="lab-3-1.html">Lab 3.1</a></dd>
+<dt>VertiPaq</dt>
+<dd>The in-memory, columnar, compressed engine behind Import mode. Columns with fewer distinct values compress better. <a href="lab-2-3.html">Lab 2.3</a></dd>
+<dt>View Native Query</dt>
+<dd>The right-click option on a Power Query step that shows the SQL sent to the source. Greyed out means the step didn't fold, or the connector won't say. <a href="lab-1-4.html">Lab 1.4</a></dd>
+<dt>Visual calculation</dt>
+<dd>DAX that runs on a single visual's result grid, with functions like <code>RUNNINGSUM</code> and <code>PREVIOUS</code>. Easy and local, and not reusable. <a href="lab-3-4.html">Lab 3.4</a>, <a href="ref-dax.html#visual-calculations">DAX cookbook</a></dd>
+</dl>
+<h2 id="w">W</h2>
+<dl>
+<dt>Workspace</dt>
+<dd>A shared container in the service for semantic models, reports, dashboards and other items, and the people who work on them. <a href="lab-5-2.html">Lab 5.2</a></dd>
+<dt>Workspace roles</dt>
+<dd><strong>Admin</strong>, <strong>Member</strong>, <strong>Contributor</strong> and <strong>Viewer</strong>, in decreasing order of power. Only Viewers are restricted by RLS. <a href="day5.html">Day 5</a>, <a href="troubleshooting.html#rls">Troubleshooting</a></dd>
+</dl>
+<h2 id="y">Y</h2>
+<dl>
+<dt>YoY</dt>
+<dd>Year over year: a period compared with the same period a year earlier, as a difference (<code>Net Sales YoY</code>) or a percentage (<code>Net Sales YoY %</code>). <a href="lab-3-3.html">Lab 3.3</a></dd>
+</dl>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="troubleshooting.html"><div class="dir">← Previous</div><div class="ttl">Troubleshooting</div></a>
+        <a class="next" href="instructor.html"><div class="dir">Next →</div><div class="ttl">Instructor guide</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#a" class="lvl2">A</a><a href="#b" class="lvl2">B</a><a href="#c" class="lvl2">C</a><a href="#d" class="lvl2">D</a><a href="#e" class="lvl2">E</a><a href="#f" class="lvl2">F</a><a href="#g" class="lvl2">G</a><a href="#h" class="lvl2">H</a><a href="#i" class="lvl2">I</a><a href="#l" class="lvl2">L</a><a href="#m" class="lvl2">M</a><a href="#o" class="lvl2">O</a><a href="#p" class="lvl2">P</a><a href="#q" class="lvl2">Q</a><a href="#r" class="lvl2">R</a><a href="#s" class="lvl2">S</a><a href="#t" class="lvl2">T</a><a href="#u" class="lvl2">U</a><a href="#v" class="lvl2">V</a><a href="#w" class="lvl2">W</a><a href="#y" class="lvl2">Y</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

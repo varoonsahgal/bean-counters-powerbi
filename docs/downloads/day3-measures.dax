@@ -1,0 +1,156 @@
+// Bean Counters · Day 3 catch-up script
+// Every Day 3 measure (canonical names) plus the BC.PctChange function.
+//
+// How to use
+//   1. Open your Day 2 model. It needs Sales, Products, Stores, Members, Date (marked as a date table),
+//      Budget, Weather, the relationships from Lab 2.1 / 2.2, and a _Measures table.
+//   2. Desktop: DAX query view -> paste this whole script -> Run. The query at the bottom should return
+//      FY2024, FY2025 and FY2026.
+//   3. Click "Update model with changes" above DEFINE. Everything below is added to (or overwrites) the model.
+//   4. Set formats and display folders (Lab 3.1, Part E). A script can't set those.
+DEFINE
+    // ---------------------------------------------------------------- function (Lab 3.4)
+    FUNCTION BC.PctChange = ( newValue, oldValue ) =>
+        IF (
+            NOT ISBLANK ( newValue ) && NOT ISBLANK ( oldValue ),
+            DIVIDE ( newValue - oldValue, oldValue )
+        )
+
+    // ---------------------------------------------------------------- 1 · Sales / 2 · Margin (Lab 3.1)
+    MEASURE '_Measures'[Gross Sales] = SUMX ( Sales, Sales[Quantity] * Sales[UnitPrice] )
+    MEASURE '_Measures'[Discounts] = SUM ( Sales[DiscountAmount] )
+    MEASURE '_Measures'[Net Sales] = [Gross Sales] - [Discounts]
+    MEASURE '_Measures'[Units Sold] = SUM ( Sales[Quantity] )
+    MEASURE '_Measures'[Orders] = DISTINCTCOUNT ( Sales[OrderID] )
+    MEASURE '_Measures'[Avg Ticket] = DIVIDE ( [Net Sales], [Orders] )
+    MEASURE '_Measures'[Items per Order] = DIVIDE ( [Units Sold], [Orders] )
+    MEASURE '_Measures'[COGS] = SUMX ( Sales, Sales[Quantity] * RELATED ( Products[UnitCost] ) )
+    MEASURE '_Measures'[Gross Profit] = [Net Sales] - [COGS]
+    MEASURE '_Measures'[Gross Margin %] = DIVIDE ( [Gross Profit], [Net Sales] )
+
+    // ---------------------------------------------------------------- 3 · Customers / 4 · Mix (Lab 3.2)
+    MEASURE '_Measures'[Member Sales] = CALCULATE ( [Net Sales], KEEPFILTERS ( Sales[MemberID] <> "GUEST" ) )
+    MEASURE '_Measures'[Member Share] = DIVIDE ( [Member Sales], [Net Sales] )
+    MEASURE '_Measures'[Iced Sales] = CALCULATE ( [Net Sales], KEEPFILTERS ( Products[Temperature] = "Iced" ) )
+    MEASURE '_Measures'[Hot Sales] = CALCULATE ( [Net Sales], KEEPFILTERS ( Products[Temperature] = "Hot" ) )
+    MEASURE '_Measures'[Iced Share] = DIVIDE ( [Iced Sales], [Iced Sales] + [Hot Sales] )
+    MEASURE '_Measures'[Mobile Share] =
+        DIVIDE ( CALCULATE ( [Net Sales], KEEPFILTERS ( Sales[Channel] = "Mobile Order" ) ), [Net Sales] )
+    MEASURE '_Measures'[Online Sales] = CALCULATE ( [Net Sales], KEEPFILTERS ( Sales[Channel] = "Online" ) )
+
+    // ---------------------------------------------------------------- 5 · Share of total (Lab 3.2)
+    MEASURE '_Measures'[% of All Stores] =
+        DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], REMOVEFILTERS ( Stores ) ) )
+    MEASURE '_Measures'[% of Category] =
+        DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], REMOVEFILTERS ( Products ), VALUES ( Products[Category] ) ) )
+    MEASURE '_Measures'[% of Selected] =
+        DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED ( Stores ) ) )
+    MEASURE '_Measures'[LFL Net Sales] =
+        VAR WindowStart = DATE ( 2024, 7, 1 )
+        VAR WindowEnd = DATE ( 2026, 6, 30 )
+        VAR LFLStores =
+            FILTER (
+                Stores,
+                Stores[OpenDate] <= WindowStart
+                    && ( ISBLANK ( Stores[CloseDate] ) || Stores[CloseDate] >= WindowEnd )
+            )
+        RETURN
+            CALCULATE ( [Net Sales], LFLStores )
+
+    // ---------------------------------------------------------------- 6 · Time (Lab 3.3; YoY % from Lab 3.4)
+    MEASURE '_Measures'[Net Sales PY] =
+        VAR LastSale = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+        VAR DatesWithSales = FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= LastSale )
+        RETURN
+            CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( DatesWithSales ) )
+    MEASURE '_Measures'[Net Sales YoY] =
+        VAR Cur = [Net Sales]
+        VAR Prev = [Net Sales PY]
+        RETURN
+            IF ( NOT ISBLANK ( Cur ) && NOT ISBLANK ( Prev ), Cur - Prev )
+    MEASURE '_Measures'[Net Sales YoY %] = BC.PctChange ( [Net Sales], [Net Sales PY] )
+    MEASURE '_Measures'[Net Sales FYTD] = TOTALYTD ( [Net Sales], 'Date'[Date], "6-30" )
+    MEASURE '_Measures'[Net Sales PYTD] =
+        VAR LastSale = CALCULATE ( MAX ( Sales[OrderDate] ), REMOVEFILTERS () )
+        VAR DatesWithSales = FILTER ( VALUES ( 'Date'[Date] ), 'Date'[Date] <= LastSale )
+        RETURN
+            CALCULATE ( [Net Sales FYTD], SAMEPERIODLASTYEAR ( DatesWithSales ) )
+    MEASURE '_Measures'[Net Sales 28D] =
+        CALCULATE ( [Net Sales], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -28, DAY ) )
+    MEASURE '_Measures'[Shipped Sales] =
+        CALCULATE ( [Net Sales], USERELATIONSHIP ( Sales[ShipDate], 'Date'[Date] ) )
+
+    // ---------------------------------------------------------------- 7 · Budget & weather (Lab 3.3)
+    MEASURE '_Measures'[Budget Amount] =
+        IF (
+            ISINSCOPE ( Products[ProductName] )
+                || ISINSCOPE ( Products[Subcategory] )
+                || ISINSCOPE ( 'Date'[Date] ),
+            BLANK (),
+            SUM ( Budget[BudgetAmount] )
+        )
+    MEASURE '_Measures'[Budget Var] =
+        VAR Bud = [Budget Amount]
+        RETURN
+            IF ( NOT ISBLANK ( Bud ), [Net Sales] - Bud )
+    MEASURE '_Measures'[Budget Var %] = DIVIDE ( [Budget Var], [Budget Amount] )
+    MEASURE '_Measures'[Avg High Temp] =
+        CALCULATE ( AVERAGE ( Weather[HighTempF] ), TREATAS ( VALUES ( Stores[City] ), Weather[City] ) )
+
+    // ---------------------------------------------------------------- 8 · Ranking & labels (Lab 3.4)
+    MEASURE '_Measures'[Store Rank] =
+        IF (
+            ISINSCOPE ( Stores[StoreName] ) && NOT ISBLANK ( [Net Sales] ),
+            RANKX ( ALL ( Stores[StoreName] ), [Net Sales], , DESC, DENSE )
+        )
+    MEASURE '_Measures'[Product Rank] =
+        IF (
+            ISINSCOPE ( Products[ProductName] ) && NOT ISBLANK ( [Net Sales] ),
+            RANKX ( ALL ( Products[ProductName] ), [Net Sales], , DESC, DENSE )
+        )
+    MEASURE '_Measures'[Top Product] =
+        IF (
+            NOT ISBLANK ( [Net Sales] ),
+            CONCATENATEX (
+                TOPN ( 1, VALUES ( Products[ProductName] ), [Net Sales] ),
+                Products[ProductName],
+                " & ",
+                Products[ProductName], ASC
+            )
+        )
+    MEASURE '_Measures'[Store Status] =
+        VAR Growth = [Net Sales YoY %]
+        RETURN
+            SWITCH (
+                TRUE (),
+                ISBLANK ( [Net Sales] ), BLANK (),
+                ISBLANK ( Growth ), "New",
+                Growth >= 0.20, "Hot streak",
+                Growth >= 0.05, "Steady",
+                Growth >= 0, "Flat",
+                "Cooling"
+            )
+    MEASURE '_Measures'[Report Title] =
+        VAR StoreCount = COUNTROWS ( VALUES ( Stores[StoreName] ) )
+        VAR StoreLabel =
+            SWITCH (
+                TRUE (),
+                NOT ISFILTERED ( Stores ), "All stores",
+                StoreCount = 1, SELECTEDVALUE ( Stores[StoreName] ),
+                FORMAT ( StoreCount, "0" ) & " stores"
+            )
+        VAR YearLabel = SELECTEDVALUE ( 'Date'[Fiscal Year], "All years" )
+        RETURN
+            StoreLabel & " · " & YearLabel & " · " & FORMAT ( [Net Sales], "$#,0" ) & " net sales"
+
+// ---------------------------------------------------------------- smoke test
+EVALUATE
+SUMMARIZECOLUMNS (
+    'Date'[Fiscal Year],
+    "Net Sales", [Net Sales],
+    "YoY %", [Net Sales YoY %],
+    "Iced Share", [Iced Share],
+    "Budget Var %", [Budget Var %],
+    "Top Product", [Top Product]
+)
+ORDER BY 'Date'[Fiscal Year]

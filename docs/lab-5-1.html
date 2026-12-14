@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5.1 · Staff only · Bean Counters</title>
+<meta name="description" content="Five regional managers are about to get the report. Each of them should see their own cafés and nothing else, and the loyalty list shouldn&#39;t leak to anyone. Build row-level security two ways, test it as each manager, then find the hole RLS leaves open.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 5.1 · Staff only · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-5-1" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class="active"><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="active" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 5 · The Café</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 5 · Lab 1 of 3</div>
+        <h1>Lab 5.1 · Staff only</h1>
+        <p class="subtitle">Five regional managers are about to get the report. Each of them should see their own cafés and nothing else, and the loyalty list shouldn&#39;t leak to anyone. Build row-level security two ways, test it as each manager, then find the hole RLS leaves open.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>55 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · TMDL view</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM; the RLS logic can be checked on paper against the answer key</span>
+          <span class="chip svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg>Optional (assigning people to roles is shown in Lab 5.2)</span>
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Region managers get the store report from Monday. Avery runs the Northwest and doesn't need to see Denver's numbers, and none of them should be browsing the member list. Can you lock it down before the app goes out?"</em>
+— Head of Operations</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li>two <strong>static</strong> roles (<code>Northwest</code>, <code>Mountain</code>) that filter <code>Stores</code> by region</li>
+<li>one <strong>dynamic</strong> role, <code>Region Manager</code>, driven by the <code>RegionManagers</code> security table and <code>USERPRINCIPALNAME()</code></li>
+<li>a small <strong>security test page</strong> that shows exactly what the current viewer can see</li>
+<li>an <strong>object-level security</strong> rule that hides <code>Members[Email]</code></li>
+</ul>
+<p><strong>Skills:</strong> Manage roles · DAX role filters · security tables · <code>USERPRINCIPALNAME()</code> · View as (role and other user) · filter flow and its limits · OLS in TMDL view</p>
+<figure class="diagram">
+<svg viewBox="0 0 760 210" role="img" aria-label="The Region Manager role filters RegionManagers to the signed-in user's row. That filter flows to Stores, then to Sales and Budget. Members, Products and Weather are not downstream of Stores, so they are not filtered.">
+<defs><marker id="ar51" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect x="10" y="70" width="150" height="70" rx="12" fill="var(--surface)" stroke="var(--copper)" stroke-width="2"/>
+<text x="85" y="94" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">RegionManagers</text>
+<text x="85" y="113" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--copper)">ManagerEmail =</text>
+<text x="85" y="127" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--copper)">USERPRINCIPALNAME()</text>
+<path d="M162 105H214" stroke="var(--copper)" stroke-width="2.5" marker-end="url(#ar51)"/>
+<text x="188" y="96" text-anchor="middle" font-size="10" fill="var(--muted)">Region</text>
+<rect x="218" y="70" width="120" height="70" rx="12" fill="var(--surface)" stroke="var(--copper)" stroke-width="2"/>
+<text x="278" y="100" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Stores</text>
+<text x="278" y="120" text-anchor="middle" font-size="11" fill="var(--ink-2)">filtered</text>
+<path d="M340 92C380 60 400 50 440 46" stroke="var(--copper)" stroke-width="2.5" fill="none" marker-end="url(#ar51)"/>
+<path d="M340 118C380 150 400 160 440 164" stroke="var(--copper)" stroke-width="2.5" fill="none" marker-end="url(#ar51)"/>
+<rect x="444" y="16" width="120" height="58" rx="12" fill="var(--surface)" stroke="var(--copper)" stroke-width="2"/>
+<text x="504" y="42" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Sales</text>
+<text x="504" y="60" text-anchor="middle" font-size="11" fill="var(--ink-2)">filtered</text>
+<rect x="444" y="136" width="120" height="58" rx="12" fill="var(--surface)" stroke="var(--copper)" stroke-width="2"/>
+<text x="504" y="162" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Budget</text>
+<text x="504" y="180" text-anchor="middle" font-size="11" fill="var(--ink-2)">filtered</text>
+<rect x="620" y="16" width="130" height="178" rx="12" fill="var(--surface-2)" stroke="var(--line-2)" stroke-dasharray="5 4"/>
+<text x="685" y="40" text-anchor="middle" font-weight="700" font-size="12" fill="var(--berry)">NOT filtered</text>
+<text x="685" y="70" text-anchor="middle" font-size="12" fill="var(--ink)">Members</text>
+<text x="685" y="92" text-anchor="middle" font-size="12" fill="var(--ink)">Products</text>
+<text x="685" y="114" text-anchor="middle" font-size="12" fill="var(--ink)">Weather</text>
+<text x="685" y="136" text-anchor="middle" font-size="12" fill="var(--ink)">Date</text>
+<text x="685" y="166" text-anchor="middle" font-size="10" fill="var(--muted)">filters don't flow</text>
+<text x="685" y="180" text-anchor="middle" font-size="10" fill="var(--muted)">from Sales to them</text>
+<path d="M566 45H612" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="589" y="38" text-anchor="middle" font-size="14" fill="var(--berry)">✕</text>
+</svg>
+<figcaption>Security filters travel the same one-way relationships as every other filter. Anything not downstream of the filtered table is visible in full.</figcaption>
+</figure>
+
+<h2 id="part-a-a-test-page-first-10-min">Part A · A test page first (10 min)</h2>
+<p>Before you secure anything, build a page that will tell you what a viewer can see. You'll use it after every change.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open your Day 4 file and save a copy as <code>BeanCounter_Day5.pbix</code>. (Behind? Use the Day 3 catch-up script on any Day 2 model. See <a href="lab-3-1.html">Lab 3.1</a>.)</li>
+<li class="task-list-item"><input type="checkbox"/> Add four helper measures to <code>_Measures</code>. In <strong>DAX query view</strong>, run this and click <strong>Update model: Add new measure</strong> on each one (or create them with <strong>New measure</strong>):</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Visible Stores]</span> <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( Stores )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Visible Members]</span> <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( Members )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Visible Products]</span> <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( Products )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Signed In As]</span> <span class="tok-op">=</span> <span class="tok-f">USERPRINCIPALNAME</span> ()
+<span class="tok-k">EVALUATE</span>
+{ ( <span class="tok-m">[Visible Stores]</span>, <span class="tok-m">[Visible Members]</span>, <span class="tok-m">[Visible Products]</span>, <span class="tok-m">[Signed In As]</span> ) }</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Add a new page called <strong>Security test</strong>. On it, add:<ol>
+<li>A <strong>slicer</strong> on <code>Date[Fiscal Year]</code>, set to <code>FY2026</code>.</li>
+<li>A <strong>table</strong> with <code>Stores[Region]</code>, <code>Net Sales</code>, <code>Budget Amount</code> and <code>Visible Stores</code>.</li>
+<li>A <strong>card</strong> (or multi-row card) with <code>Signed In As</code>, <code>Visible Members</code> and <code>Visible Products</code>.</li>
+</ol>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Hide the page (right-click the tab → <strong>Hide page</strong>). It's for you, not for managers.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · unsecured baseline (FY2026)</span></p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Net Sales</th>
+<th>Budget Amount</th>
+<th>Visible Stores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northwest</td>
+<td>$361,499</td>
+<td>$376,300</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>$242,603</td>
+<td>$255,100</td>
+<td>3</td>
+</tr>
+<tr>
+<td>South</td>
+<td>$253,156</td>
+<td>$265,300</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Midwest</td>
+<td>$167,506</td>
+<td>$181,400</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>$141,085</td>
+<td>$151,600</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$1,165,849</strong></td>
+<td><strong>$1,229,700</strong></td>
+<td><strong>14</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Visible Members = 5,001 (the members plus the <code>GUEST</code> row). Visible Products = 42.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">Budget Amount is blank, or the same on every row</span></summary>
+<p>Check the Day 2 relationship <strong>Stores → Budget</strong> on <code>StoreID</code>. Without it, nothing filters <code>Budget</code> by store or region, so every row shows the grand total. If the measure doesn't exist yet, it's <code>Budget Amount = SUM ( Budget[BudgetAmount] )</code>.</p>
+</details>
+<h2 id="part-b-static-roles-10-min">Part B · Static roles (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → Manage roles → New</strong>. Name the role <code>Northwest</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Under <strong>Select tables</strong>, pick <strong>Stores</strong>. In the filter builder, choose <strong>Region</strong> <em>equals</em> <code>Northwest</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Click <strong>Switch to DAX editor</strong> to see what the builder wrote:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// Role: Northwest · table: Stores</span>
+<span class="tok-col">[Region]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Northwest&quot;</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Create a second role, <code>Mountain</code>, the same way. <strong>Save</strong> and close.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → View as</strong> → tick <strong>Northwest</strong> → <strong>OK</strong>. A yellow bar across the top shows you're viewing as a role.</li>
+<li class="task-list-item"><input type="checkbox"/> Look at the Security test page, then click <strong>Stop viewing</strong>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · viewing as Northwest</span></p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regions in the table</td>
+<td>Northwest only</td>
+</tr>
+<tr>
+<td>Net Sales (FY2026)</td>
+<td>$361,499</td>
+</tr>
+<tr>
+<td>Budget Amount (FY2026)</td>
+<td>$376,300</td>
+</tr>
+<tr>
+<td>Visible Stores</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Visible Members</td>
+<td><strong>5,001</strong> ← still everyone</td>
+</tr>
+<tr>
+<td>Visible Products</td>
+<td>42</td>
+</tr>
+</tbody>
+</table>
+<p><code>Budget</code> is filtered because <code>Stores</code> filters it. <code>Members</code> isn't, which you'll fix in Part E.</p>
+</div>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why not stop here?</span></p>
+<p>Static roles work, but they scale badly. Five regions means five roles. A sixth region means editing the model, republishing, and remembering to add people to a new role in the service. A reorganisation means doing it all again. Dynamic security moves <em>who sees what</em> out of the model and into data.</p>
+</div>
+<h2 id="part-c-dynamic-security-15-min">Part C · Dynamic security (15 min)</h2>
+<p><code>RegionManagers</code> has been in your model since Lab 1.3: one row per region, with the manager's name and sign-in email.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In <strong>Model view</strong>, drag <code>RegionManagers[Region]</code> onto <code>Stores[Region]</code>. Check the relationship: <strong>One to many</strong> (RegionManagers is the <em>one</em> side), <strong>cross-filter direction Single</strong>, active.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → Manage roles → New</strong>. Name it <code>Region Manager</code>. Select the <strong>RegionManagers</strong> table, switch to the DAX editor and enter:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// Role: Region Manager · table: RegionManagers</span>
+<span class="tok-col">[ManagerEmail]</span> <span class="tok-op">=</span> <span class="tok-f">USERPRINCIPALNAME</span> ()</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Save.</strong> Here's what happens for a signed-in user: the filter keeps the one <code>RegionManagers</code> row whose email matches, that row's region filters <code>Stores</code>, and <code>Stores</code> filters <code>Sales</code> and <code>Budget</code>.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">USERPRINCIPALNAME, not USERNAME</span></p>
+<p>In the service both return the sign-in name (<code>avery.lindqvist@beancounter.example</code>). In Desktop, <code>USERNAME()</code> returns <code>DOMAIN\user</code> and <code>USERPRINCIPALNAME()</code> returns the email-style name, so only <code>USERPRINCIPALNAME()</code> behaves the same in both places. Sign-in names compare case-insensitively in DAX, but keep the security table lower-case anyway. It's tidier, and other tools may be stricter.</p>
+</div>
+<h2 id="part-d-test-as-each-manager-10-min">Part D · Test as each manager (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Modeling → View as</strong>. Tick <strong>Other user</strong> and type <code>avery.lindqvist@beancounter.example</code>. Also tick the <strong>Region Manager</strong> role. Both boxes matter: <em>Other user</em> sets what <code>USERPRINCIPALNAME()</code> returns, and the role tick applies the filter. Click <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Check that <code>Signed In As</code> shows Avery's email and the table shows only the Northwest.</li>
+<li class="task-list-item"><input type="checkbox"/> Repeat for each manager in <code>RegionManagers</code>, then once with <strong>your own</strong> email.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · one model, five views (FY2026)</span></p>
+<table>
+<thead>
+<tr>
+<th>Other user</th>
+<th>Region</th>
+<th>Net Sales</th>
+<th>Visible Stores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>avery.lindqvist@beancounter.example</code></td>
+<td>Northwest</td>
+<td>$361,499</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>mateo.reyes@beancounter.example</code></td>
+<td>Mountain</td>
+<td>$242,603</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>priya.raman@beancounter.example</code></td>
+<td>South</td>
+<td>$253,156</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>jordan.okafor@beancounter.example</code></td>
+<td>Midwest</td>
+<td>$167,506</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>sam.whitfield@beancounter.example</code></td>
+<td>Online</td>
+<td>$141,085</td>
+<td>1</td>
+</tr>
+<tr>
+<td><em>your own email</em></td>
+<td>(none)</td>
+<td><em>(blank)</em></td>
+<td><em>(blank)</em></td>
+</tr>
+</tbody>
+</table>
+<p>The five rows add up to $1,165,849, so no store is in two regions and none is missing. Jordan sees <strong>3</strong> stores, because the closed Loop Kiosk is still a row in <code>Stores</code>.</p>
+</div>
+<details class="question">
+<summary><span class="ttl">Why does your own email see nothing at all? Isn't that a bug?</span></summary>
+<p>It's the most important property of RLS: <strong>once someone is in a role, they see only the rows the role allows</strong>. Your email matches no row in <code>RegionManagers</code>, so no region passes the filter, and every visual is empty. That's the safe failure. The unsafe version is a role filter that returns TRUE when it can't find the user, for example one that handles a blank with <code>OR</code>. Never write a "default to everything" branch into a role.</p>
+</details>
+<details class="instructor">
+<summary><span class="ttl">If View as shows everything</span></summary>
+<p>The usual causes, in order: (1) only <em>Other user</em> was ticked, not the role; (2) the relationship is missing or points the wrong way (Stores → RegionManagers), so the filter doesn't reach <code>Stores</code>; (3) the role filter was put on <code>Stores</code> with a column name that doesn't exist there. The Security test page makes all three obvious within seconds, which is why it comes first.</p>
+</details>
+<h2 id="part-e-what-rls-doesnt-protect-10-min">Part E · What RLS doesn't protect (10 min)</h2>
+<p>View as Avery again and look at <strong>Visible Members</strong>: 5,001. Avery can't see Denver's sales, but a table visual on <code>Members</code> would list every loyalty member in the company, <strong>with email addresses</strong>. Filters only travel one way, from <code>Members</code> to <code>Sales</code>, never back.</p>
+<p>You have three options. Think about each before you read the verdict.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect for Avery</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tick <strong>Apply security filter in both directions</strong> on the Sales–Members relationship</td>
+<td>Members shrink to those who have <em>ever bought</em> at a Northwest café: 3,699 people</td>
+<td>❌ Still most of the list, because people buy coffee all over town. It also adds ambiguity and slows the model.</td>
+</tr>
+<tr>
+<td>Filter Members by home store (a second relationship or a role filter on <code>Members[HomeStoreID]</code>)</td>
+<td>1,641 members with a Northwest home store</td>
+<td>⚠️ Defensible if managers really need their local members. Otherwise they still see personal data they don't need.</td>
+</tr>
+<tr>
+<td><strong>Don't expose the column</strong>: remove <code>Email</code> in Power Query if no report needs it, or hide it with object-level security</td>
+<td>No emails, for anyone in the role</td>
+<td>✅ The least-privilege answer. Data nobody can see can't leak.</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Use object-level security to hide the column from the <code>Region Manager</code> role. Open <strong>TMDL view</strong>, start a new tab, paste the script below, and click <strong>Apply</strong>:</li>
+</ul>
+<div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">createOrReplace</span>
+
+    <span class="tok-k">role</span> &#x27;Region Manager&#x27;
+        <span class="tok-k">modelPermission</span>: read
+
+        <span class="tok-k">tablePermission</span> RegionManagers = <span class="tok-col">[ManagerEmail]</span> = <span class="tok-f">USERPRINCIPALNAME</span>()
+
+        <span class="tok-k">tablePermission</span> Members
+
+            columnPermission Email
+                metadataPermission: none</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> View as Avery with the Region Manager role. Any visual that uses <code>Members[Email]</code> now shows an error instead of data, and the column is gone from the Data pane. Everything else still works.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title"><span class="ttl">OLS breaks visuals on purpose</span></p>
+<p>For a secured role, a hidden column doesn't exist. Any visual or measure that uses it fails for that role. Keep personal data out of shared pages entirely, and use OLS as the safety net, not the design.</p>
+</div>
+<details class="solution">
+<summary><span class="ttl">The finished roles, as TMDL</span></summary>
+<p>After Parts B–E, TMDL view (drag the <strong>Roles</strong> folder from the Data pane into the editor) shows something like:
+<div class="codeblock lang-tmdl"><div class="code-head"><span class="lang">TMDL</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">role</span> Northwest
+    <span class="tok-k">modelPermission</span>: read
+
+    <span class="tok-k">tablePermission</span> Stores = <span class="tok-col">[Region]</span> = <span class="tok-s">&quot;Northwest&quot;</span>
+
+<span class="tok-k">role</span> Mountain
+    <span class="tok-k">modelPermission</span>: read
+
+    <span class="tok-k">tablePermission</span> Stores = <span class="tok-col">[Region]</span> = <span class="tok-s">&quot;Mountain&quot;</span>
+
+<span class="tok-k">role</span> &#x27;Region Manager&#x27;
+    <span class="tok-k">modelPermission</span>: read
+
+    <span class="tok-k">tablePermission</span> RegionManagers = <span class="tok-col">[ManagerEmail]</span> = <span class="tok-f">USERPRINCIPALNAME</span>()
+
+    <span class="tok-k">tablePermission</span> Members
+
+        columnPermission Email
+            metadataPermission: none</code></pre></div>
+Once you've confirmed the dynamic role works, delete the two static roles. A model with one dynamic role is easier to audit than one with a role per region.</p>
+</details>
+<div class="admonition service">
+<p class="admonition-title"><span class="ttl">In the service</span></p>
+<p>Roles are defined in Desktop, but <strong>membership</strong> lives in the service: semantic model → <strong>Security</strong> → choose the role → add people or, better, <strong>security groups</strong>. For dynamic RLS, add one group containing all managers to <code>Region Manager</code>. The <code>RegionManagers</code> table decides who sees what. You'll do this in <a href="lab-5-2.html">Lab 5.2</a>. You can also test there with <strong>Test as role</strong>.</p>
+</div>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">On a Mac</span></p>
+<p>RLS needs Desktop (or web modelling with a work account). Without either, work through the checkpoints as a reasoning exercise: for each manager, trace the filter from <code>RegionManagers</code> to <code>Stores</code> to <code>Sales</code>, and explain each number in Checkpoint D. The answer key was computed from the same data on a Mac by the course's test kitchen.</p>
+</div>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>One manager, two regions.</strong> Sam Whitfield is asked to cover the South as well as Online. In Power Query, append a row <code>South · Sam Whitfield · sam.whitfield@beancounter.example</code> to <code>RegionManagers</code> (<strong>Enter data</strong> plus <strong>Append</strong>), and close and apply. What happens?</p>
+<details class="answer">
+<summary><span class="ttl">What happens, and the fix</span></summary>
+<p>The refresh fails. <code>Region</code> now contains <code>South</code> twice, and the <em>one</em> side of a one-to-many relationship must be unique. You have two ways out:</p>
+<ul>
+<li>Change the relationship to <strong>many-to-many</strong>, still single direction with RegionManagers filtering Stores. It works, but many-to-many relationships are easy to misread later.</li>
+<li>Better: <strong>delete the relationship</strong> and filter <code>Stores</code> directly with a lookup, so the security table can hold any number of person-region pairs:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// Role: Region Manager · table: Stores (no RegionManagers relationship needed)</span>
+<span class="tok-m">[Region]</span>
+    <span class="tok-k">IN</span> <span class="tok-f">CALCULATETABLE</span> (
+        <span class="tok-f">VALUES</span> ( <span class="tok-t">RegionManagers</span><span class="tok-col">[Region]</span> ),
+        <span class="tok-t">RegionManagers</span><span class="tok-col">[ManagerEmail]</span> <span class="tok-op">=</span> <span class="tok-f">USERPRINCIPALNAME</span> ()
+    )</code></pre></div>
+<p>Viewed as Sam, the Security test page now shows Online and South: <strong>$394,241</strong> of FY2026 Net Sales across <strong>4</strong> stores. Priya still sees only the South.</p>
+</details>
+</li>
+<li>
+<p><strong>Execs see everything.</strong> Add a role <code>All Regions</code> with no table filters, for executives who use the app. Why is a role with no filter better than leaving executives out of all roles? <em>(Hint: what does someone in <strong>no</strong> role see in an app built on a model with RLS?)</em></p>
+</li>
+<li><strong>Who is the manager?</strong> Use <code>LOOKUPVALUE ( RegionManagers[ManagerName], RegionManagers[ManagerEmail], USERPRINCIPALNAME () )</code> in a measure to greet the viewer by name in the report title.</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>RLS is <strong>just a filter</strong>, applied before anything else and impossible for a viewer to remove. It obeys the same relationship rules you learned on Day 2.</li>
+<li>A <strong>security table</strong> turns access control into data: a reorganisation becomes an edit to a CSV, not a model change.</li>
+<li><strong>Test as someone else, every time.</strong> The developer always sees everything.</li>
+<li>RLS protects rows of data along relationships. It does <strong>not</strong> hide tables that sit upstream, or sensitive columns. Least privilege means not exposing those at all.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="day5.html"><div class="dir">← Previous</div><div class="ttl">Day 5 · The Café</div></a>
+        <a class="next" href="lab-5-2.html"><div class="dir">Next →</div><div class="ttl">Lab 5.2 · Opening the doors</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-a-test-page-first-10-min" class="lvl2">Part A · A test page first (10 min)</a><a href="#part-b-static-roles-10-min" class="lvl2">Part B · Static roles (10 min)</a><a href="#part-c-dynamic-security-15-min" class="lvl2">Part C · Dynamic security (15 min)</a><a href="#part-d-test-as-each-manager-10-min" class="lvl2">Part D · Test as each manager (10 min)</a><a href="#part-e-what-rls-doesnt-protect-10-min" class="lvl2">Part E · What RLS doesn&#39;t protect (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

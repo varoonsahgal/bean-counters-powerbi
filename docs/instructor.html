@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor guide · Bean Counters</title>
+<meta name="description" content="How to run the five days: what to set up beforehand, what to say, where learners get stuck, how to get them unstuck without doing it for them, and how to keep the course&#39;s numbers honest when you change it.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Instructor guide · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="instructor" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="active">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="active" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Reference</span></div>
+      <div class="page-head">
+        <div class="kicker">Reference · For whoever is at the front of the room</div>
+        <h1>Instructor guide</h1>
+        <p class="subtitle">How to run the five days: what to set up beforehand, what to say, where learners get stuck, how to get them unstuck without doing it for them, and how to keep the course&#39;s numbers honest when you change it.</p>
+        
+      </div>
+      
+      <h2 id="the-course-on-one-page">The course on one page</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Theme</th>
+<th>Labs</th>
+<th>Learners leave with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="day1.html">1 · Green Beans</a></td>
+<td>Connect &amp; shape</td>
+<td><a href="lab-1-1.html">1.1</a> receiving dock · <a href="lab-1-2.html">1.2</a> sorting the beans · <a href="lab-1-3.html">1.3</a> sideways budget · <a href="lab-1-4.html">1.4</a> folding detective</td>
+<td><code>BeanCounter_Day1.pbix</code>: seven clean queries driven by one <code>DataFolder</code> parameter</td>
+</tr>
+<tr>
+<td><a href="day2.html">2 · The Roast</a></td>
+<td>Model</td>
+<td><a href="lab-2-1.html">2.1</a> build the star · <a href="lab-2-2.html">2.2</a> two facts · <a href="lab-2-3.html">2.3</a> VertiPaq diet · <a href="lab-2-4.html">2.4</a> sabotage &amp; swap</td>
+<td>A star schema with a Date table, two fact tables at different grains, and a lean model</td>
+</tr>
+<tr>
+<td><a href="day3.html">3 · The Grind</a></td>
+<td>DAX</td>
+<td><a href="lab-3-1.html">3.1</a> core measures · <a href="lab-3-2.html">3.2</a> CALCULATE · <a href="lab-3-3.html">3.3</a> time intelligence · <a href="lab-3-4.html">3.4</a> ranking, UDFs, visual calcs</td>
+<td>A <code>_Measures</code> table everyone's report will stand on</td>
+</tr>
+<tr>
+<td><a href="day4.html">4 · The Pour</a></td>
+<td>Visualize</td>
+<td><a href="lab-4-1.html">4.1</a> exec overview · <a href="lab-4-2.html">4.2</a> drill-through &amp; tooltips · <a href="lab-4-3.html">4.3</a> bookmarks, field parameters, heat check · <a href="lab-4-4.html">4.4</a> performance &amp; accessibility</td>
+<td>A multi-page report someone would actually open</td>
+</tr>
+<tr>
+<td><a href="day5.html">5 · The Café</a></td>
+<td>Publish, secure &amp; scale</td>
+<td><a href="lab-5-1.html">5.1</a> row-level security · <a href="lab-5-2.html">5.2</a> publish &amp; share · <a href="lab-5-3.html">5.3</a> incremental refresh, PBIP &amp; Git · <a href="capstone.html">capstone</a></td>
+<td>A secured, published model and a capstone "FY26 year in review"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The rhythm of a day:</strong> 09:00 to 16:45, with two 15-minute breaks and 45 minutes for lunch. No talk block runs longer than 45 minutes, and about half of each day is lab time. Each day page opens with its agenda. Treat the times as a plan, not a contract.</p>
+<p><strong>The design idea:</strong> one fictional company, one dataset, five days. Every lab builds on the one before, so learners finish with <em>one</em> coherent model and report, not twenty disconnected exercises. The catch-up paths below keep anyone from being stranded by Tuesday's mistakes.</p>
+<h2 id="before-the-course">Before the course</h2>
+<h3 id="two-weeks-out">Two weeks out</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Decide everyone's environment.</strong> Windows PCs, Mac VMs, cloud PCs or a provider's lab VMs. Mac users should read the <a href="mac.html">Mac guide</a> <em>now</em>, not on the morning of Day 1. A VM needs about 64 GB of free disk.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Decide the Day 5 accounts.</strong> This has the longest lead time. Pick one:<ul>
+<li><em>Your organisation's tenant</em>, with a Pro or Premium Per User licence per learner, or a training workspace on Fabric capacity.</li>
+<li><em>Fabric trials</em>, if your tenant admin allows users to start them. Check this before you rely on it.</li>
+<li><em>No service access.</em> Labs 5.1 and 5.3 still run in Desktop. Lab 5.2 becomes an instructor demo plus a design exercise.</li>
+</ul>
+</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Create a training workspace</strong> if you'll publish. You are Admin. Add learners as <strong>Contributor</strong> so they can publish, and add one or two test users as <strong>Viewer</strong> to demonstrate row-level security (see the Day 5 notes on why the role matters).</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Pick Lab 1.4's track.</strong> Track A needs a SQL Server that learners can reach (one instructor-hosted server is fine; the load script is in <code>extras\</code>). Track B needs only internet access to a public OData feed. Track C runs in the browser.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Send the pre-course email</strong> (template below).</li>
+</ul>
+<h3 id="the-pre-course-email">The pre-course email</h3>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>Subject: Power BI bootcamp — 20 minutes of setup before Day 1
+
+Hi all,
+
+Our five-day Power BI course starts on [DATE] at 09:00. To make sure Day 1 starts
+with data rather than installers, please do the 20-minute setup before then:
+
+  [COURSE SITE URL]/start.html
+
+That page covers:
+  1. Installing Power BI Desktop (Microsoft Store version recommended)
+  2. Downloading the course data (one zip) and unzipping it to C:\BeanCounter\
+  3. A two-minute smoke test
+
+On a Mac? Power BI Desktop is Windows-only. Please read [COURSE SITE URL]/mac.html
+this week: the VM route needs about 64 GB of free disk and some setup time.
+
+For Day 5 (publishing and security) you'll need [ACCOUNT ARRANGEMENT, e.g. "your
+work account with a Power BI Pro licence" / "a training account we'll send you"].
+
+If anything in the setup fails, reply to this email before [DATE - 2 DAYS] and
+we'll sort it out together.
+
+See you on [DATE],
+[YOUR NAME]
+</code></pre></div>
+<h3 id="the-day-before">The day before</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Every machine runs the <strong>same monthly release</strong> of Power BI Desktop (<strong>File → About</strong>). Menus move between releases, and a mixed room means two sets of instructions.</li>
+<li class="task-list-item"><input type="checkbox"/> <code>C:\BeanCounter\</code> exists with <code>raw\</code>, <code>clean\</code> and <code>extras\</code>. Keep a copy of <code>BeanCounter.zip</code> on a USB stick for when the Wi-Fi falls over.</li>
+<li class="task-list-item"><input type="checkbox"/> <em>Auto date/time</em> is off (see <a href="start.html">Setup</a>).</li>
+<li class="task-list-item"><input type="checkbox"/> You've done <strong>every lab yourself, on the room's setup</strong>, and your checkpoint numbers match the tickets. If yours don't match, theirs won't either.</li>
+<li class="task-list-item"><input type="checkbox"/> Projector: 1920×1080, Desktop at 100–125% zoom, and Power Query's formula bar turned on. Learners copy what they can read.</li>
+</ul>
+<h2 id="teaching-it">Teaching it</h2>
+<p>Some habits that make the five days work:</p>
+<ul>
+<li><strong>Checkpoint tickets are sync points.</strong> When most of the room has a ticket's numbers, move on, and let the stragglers use the catch-up path. Never wait for the last person, and never leave anyone without a path.</li>
+<li><strong>Predict, then run.</strong> Before clicking, ask the room "how many rows will this return?" Five seconds of prediction turns a demo into a lesson.</li>
+<li><strong>Hints before solutions.</strong> Every lab folds its hints above its solutions. Point people at the hint first.</li>
+<li><strong>Stretch goals absorb the fast finishers.</strong> Every lab has them. Your fastest learner shouldn't be bored, and shouldn't be helping their neighbour by grabbing the mouse.</li>
+<li><strong>Say why, every time.</strong> "We split the datetime because VertiPaq stores distinct values" sticks. "Click Split Column" doesn't.</li>
+</ul>
+<h3 id="day-1-green-beans">Day 1 · Green Beans</h3>
+<p><strong>Goal:</strong> clean, repeatable Power Query that someone else could open on another PC tomorrow, plus the instinct to push heavy work upstream.</p>
+<p><strong>Talking points:</strong> the four artifacts (model, report, dashboard, app). Few models, many reports. Import is the default and DirectQuery needs a reason. Power Query steps rerun on every refresh, which is why cleaning there beats cleaning in Excel. Roche's Maxim.</p>
+<p><strong>Demo outline (Lab 1.1 set-up, 10 minutes):</strong> create the <code>DataFolder</code> parameter, connect with <strong>Folder</strong>, and ask the room to predict the row count before you combine. Combine <em>everything</em> first, including the trap files, and show the total that "felt high". Then filter out the copy and show the drop. The phantom-sales moment (<strong>$84,822</strong> that never happened) is the hook for the whole day.</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Watch for</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1</td>
+<td><strong>The <code>- Copy</code> file</strong> combined anyway: 396,063 rows instead of 383,088</td>
+<td>"Filter the file list by rule <em>before</em> you combine. Next month's stray file won't announce itself."</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td><code>DataFolder</code> without its trailing backslash, so paths like <code>C:\BeanCounter\rawsales</code></td>
+<td>Show the path the formula builds. One character, one place to fix it.</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>Replace "" → <code>GUEST</code> <strong>without "Match entire cell contents"</strong></td>
+<td>Check the step's M: it should say <code>Replacer.ReplaceValue</code>, not <code>Replacer.ReplaceText</code>.</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>Column profile "looks fine"</td>
+<td>The status bar says <em>based on top 1000 rows</em>. Switch to the entire data set.</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Splitting names after the <strong>automatic Changed Type</strong> step has already guessed the types</td>
+<td>Delete auto Changed Type first, and set types on purpose.</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td><code>dd/mm/yyyy</code> dates parsed as US dates: some become errors, others are silently wrong</td>
+<td><strong>Change Type → Using Locale → English (United Kingdom)</strong>. Locale describes the data, not the PC.</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Remove Duplicates after a sort, expecting it to keep the newest row</td>
+<td>It isn't guaranteed. Group By with <code>Table.Max(_, "Last Updated")</code> says what you mean.</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Unpivoting before removing <strong>Total</strong>, so <code>Total</code> turns up as a month</td>
+<td>Step order matters. Remove the column, then unpivot.</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td><strong>Unpivot Columns</strong> (selected) instead of <strong>Unpivot Other Columns</strong></td>
+<td>Ask what happens when finance adds July. "Other columns" survives new months.</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>"View Native Query is greyed out, so it's broken"</td>
+<td>Greyed out means <em>not folding</em> (or a source that can't fold). Files never fold. That's the point of Tracks A–C.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Catch-up into Day 2:</strong> the <code>clean\</code> folder holds every table already shaped. Point <code>DataFolder</code> at <code>C:\BeanCounter\clean\</code> and load the CSVs. Lab 2.1 walks through it. Using it isn't failing. It's how teams pick up someone else's work.</p>
+<h3 id="day-2-the-roast">Day 2 · The Roast</h3>
+<p><strong>Goal:</strong> a star schema learners can explain: what the grain of each table is, which way filters flow, and why.</p>
+<p><strong>Talking points:</strong> facts are verbs and dimensions are nouns. One flat table hurts. A Date table is non-negotiable, and auto date/time quietly adds hidden tables. Single-direction filters are the default for good reasons. VertiPaq stores <em>distinct values</em>, so cardinality is cost.</p>
+<p><strong>Demo outline:</strong> draw the star on a whiteboard <em>before</em> opening Model view. Then show one bad relationship, a bidirectional filter, producing a number that looks plausible but is wrong. Fix it and compare.</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Watch for</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1</td>
+<td>Relationships auto-detected on load, some of them wrong</td>
+<td>Check each relationship's columns and cardinality. Autodetect guesses.</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>Month names sorting alphabetically: Apr, Aug, Dec…</td>
+<td><strong>Sort by column</strong> → Month Number. Same for weekdays.</td>
+</tr>
+<tr>
+<td>2.1</td>
+<td>Forgetting <strong>Mark as date table</strong></td>
+<td>Time intelligence on Day 3 depends on it.</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Wanting to relate Weather straight to Stores on City</td>
+<td>Several stores share a city, so it's many-to-many. Day 3 solves it with <code>TREATAS</code>.</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Budget at product level showing the category total on every product</td>
+<td>Budget's grain is store × category × month. Below that grain there's nothing to show. Day 3 adds a guard.</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>Setting relationships to <strong>Both</strong> "to make it work"</td>
+<td>Ask what else now filters what. Ambiguous paths and slow models start here.</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>Skipping the measurement</td>
+<td>Measure first (on Windows with DAX Studio / VertiPaq Analyzer, or the <code>INFO</code> functions in DAX query view; on a Mac with <code>tools/inspect_pbix.py</code>), then change one thing, then measure again.</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Pairs "fixing" by rebuilding from scratch</td>
+<td>The skill is diagnosis: symptom → cause → fix. Make them say the cause out loud.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Catch-up into Day 3:</strong> a neighbour's saved Day 2 file, or rebuild from <code>clean\</code> by following Lab 2.1's steps (about 25 minutes for someone who has done it once).</p>
+<h3 id="day-3-the-grind">Day 3 · The Grind</h3>
+<p><strong>Goal:</strong> measures that are correct at every level of every visual, and learners who can explain <em>why</em> using the words row context, filter context and context transition.</p>
+<p><strong>Talking points:</strong> measures, not calculated columns, for anything that aggregates. <code>SUM</code> vs <code>SUMX</code>. <code>CALCULATE</code> means "change the filters, then evaluate." Context transition is why a measure inside an iterator behaves differently from the same expression written inline. Time intelligence assumes a marked, contiguous Date table.</p>
+<p><strong>Demo outline:</strong> build <code>Net Sales</code> in <strong>DAX query view</strong> with <code>EVALUATE SUMMARIZECOLUMNS</code>, test it at year, store and product level, then use the CodeLens <strong>Update model: Add new measure</strong>. Showing the test before the commit is the habit you want them to keep.</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Watch for</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>Implicit measures (dragging a numeric column into a visual)</td>
+<td>Explicit measures can be reused, formatted and secured. Hide numeric columns that shouldn't be summed.</td>
+</tr>
+<tr>
+<td>3.1</td>
+<td>Measures scattered across fact tables</td>
+<td>Home every measure in <code>_Measures</code>. Future-you will search for them there.</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td><code>ALL</code> vs <code>REMOVEFILTERS</code> vs <code>ALLSELECTED</code>: "they look the same"</td>
+<td>Put all three in one matrix with a slicer, then move the slicer.</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>A filter argument wiping out the visual's filter when they wanted to intersect</td>
+<td>That's the moment to introduce <code>KEEPFILTERS</code>.</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Fiscal year-to-date not resetting in July</td>
+<td>The year-end argument: the fiscal year ends 30 June.</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>Time intelligence returning blanks</td>
+<td>Usually an unmarked Date table, or a Date table with gaps. Check both.</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td><code>USERELATIONSHIP</code> "not working"</td>
+<td>It only activates a relationship that exists, as inactive, in the model.</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td><code>RANKX</code> ranking every store 1</td>
+<td>The table argument needs <code>ALL(...)</code>/<code>ALLSELECTED(...)</code>. Otherwise each row is ranked against itself.</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>User-defined functions missing from the menu</td>
+<td>UDFs need a current Desktop release (<strong>File → About</strong>) and a model at compatibility level 1702 or higher.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Catch-up into Day 4:</strong> <code>downloads/day3-measures.dax</code> (also in <code>extras\</code> in the zip) defines every Day 3 measure. Paste it into <strong>DAX query view</strong> and click <strong>Update model with changes</strong> in the CodeLens, and a learner who lost Day 3 starts Day 4 with the same <code>_Measures</code> as everyone else.</p>
+<h3 id="day-4-the-pour">Day 4 · The Pour</h3>
+<p><strong>Goal:</strong> a report that answers its audience's questions in seconds, built with a theme rather than by hand-formatting 40 visuals.</p>
+<p><strong>Talking points:</strong> start from the audience and their three questions, not from the visual gallery. Big numbers top-left, detail lower and right. Colour carries meaning, so stop decorating with it. Interactivity (drill-through, tooltips, field parameters) beats extra pages. Performance and accessibility are design requirements, not polish.</p>
+<p><strong>Demo outline:</strong> show a cluttered "everything" page (twelve visuals, five colours, three fonts), ask the room what the page says, then rebuild it in five minutes with the theme and four visuals.</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Watch for</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1</td>
+<td><strong>Too many visuals</strong> on the overview</td>
+<td>"What's the one question this visual answers? If you can't say it, delete it."</td>
+</tr>
+<tr>
+<td>4.1</td>
+<td>Hand-formatting each visual</td>
+<td>Import the theme JSON first. Format once, apply everywhere.</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Drill-through button greyed out</td>
+<td>The drill-through field must be on the <em>target</em> page's drill-through well, and the source visual must use that field.</td>
+</tr>
+<tr>
+<td>4.2</td>
+<td>Tooltip page showing as a normal page, or at the wrong size</td>
+<td>Page information → <strong>Allow use as tooltip</strong>. Page size → Tooltip.</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>A bookmark that "forgets" or overwrites a slicer selection</td>
+<td>Each bookmark captures <strong>Data</strong>, <strong>Display</strong> and <strong>Current page</strong> separately. Untick what it shouldn't control.</td>
+</tr>
+<tr>
+<td>4.3</td>
+<td>Reading the heat-check scatter as causation</td>
+<td>It's a relationship between temperature and iced share, not proof. Ask what else changes in summer.</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Optimising without measuring</td>
+<td>Performance Analyzer first: copy the query, find the slow visual, change one thing, re-measure.</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Accessibility treated as optional</td>
+<td>Alt text, tab order, contrast, and never colour alone. Run the checks on their <em>own</em> report.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="day-5-the-cafe">Day 5 · The Café</h3>
+<p><strong>Goal:</strong> a model that can be trusted in production: the right people see the right rows, data refreshes without anyone babysitting it, and changes are reviewable.</p>
+<p><strong>Talking points:</strong> workspaces are for building and apps are for consuming. Licensing decides who can see what. Row-level security is model logic, enforced by the service. Gateways exist because the cloud can't see your file share. Incremental refresh is a partition policy. PBIP, TMDL and Git make a model reviewable like any other code.</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Watch for</th>
+<th>What to say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>"RLS isn't working for me in the service"</td>
+<td><strong>RLS doesn't apply to workspace Admins, Members or Contributors.</strong> Test with <strong>View as</strong> in Desktop, <strong>Test as role</strong> in the service, or a Viewer account.</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>Dynamic RLS matching no rows</td>
+<td>Compare the email in <code>RegionManagers</code> to what <code>USERPRINCIPALNAME()</code> returns. <strong>View as → Other user</strong> shows exactly what the filter sees.</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>Expecting a role on <code>Stores</code> to secure every table</td>
+<td>Filters flow along relationships. Ask what a filter on <code>Stores</code> does to <code>Members</code>, then check.</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Scheduled refresh failing on a published file</td>
+<td>Local files need an <strong>on-premises data gateway</strong>. Cloud sources don't. Draw the decision tree.</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Sharing reports one by one</td>
+<td>Publish an <strong>app</strong> with audiences. One front door, versioned, and you can update it without re-sharing.</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><code>RangeStart</code>/<code>RangeEnd</code> "not found"</td>
+<td>They're case-sensitive and must be <strong>Date/Time</strong> parameters.</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Rows counted twice at partition edges</td>
+<td>One boundary inclusive, one exclusive: <code>&gt;= RangeStart</code> and <code>&lt; RangeEnd</code>.</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Expecting incremental refresh to speed up Desktop</td>
+<td>Desktop loads only the parameter window. The policy creates partitions <em>after</em> publishing.</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Fear of the PBIP folder</td>
+<td>Open it in VS Code. It's text: show a one-measure change as a Git diff.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Capstone:</strong> brief it before lunch on Day 5, give it the afternoon, and finish with five-minute presentations. The brief, requirements and rubric are on the <a href="capstone.html">capstone page</a>. Keep the hidden-question answers folded until presentations are over.</p>
+<h2 id="catch-up-paths-at-a-glance">Catch-up paths at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Starting…</th>
+<th>If a learner is behind or their file is broken</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 2</td>
+<td>Day 1 queries incomplete or broken</td>
+<td>Point <code>DataFolder</code> at <code>clean\</code> (Lab 2.1)</td>
+</tr>
+<tr>
+<td>Day 3</td>
+<td>Model missing relationships or the Date table</td>
+<td>A neighbour's Day 2 file, or rebuild from <code>clean\</code> with Lab 2.1 (≈25 min)</td>
+</tr>
+<tr>
+<td>Day 4</td>
+<td>Measures missing or wrong</td>
+<td><code>downloads/day3-measures.dax</code> in DAX query view → <strong>Update model with changes</strong></td>
+</tr>
+<tr>
+<td>Day 5</td>
+<td>Report incomplete</td>
+<td>That's fine. Day 5's labs need the model, not a finished report</td>
+</tr>
+<tr>
+<td>Any time</td>
+<td>"I want to know whether my model is right"</td>
+<td><code>inspect_pbix.py --rubric --day N</code> on a Mac or PC (<a href="mac.html#self-check-a-pbix-on-your-mac">Mac guide</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="assessment">Assessment</h2>
+<ul>
+<li><strong>Checkpoint tickets</strong>, in every lab: immediate and self-marking. If a learner's numbers match, the work is right.</li>
+<li><strong>Knowledge checks</strong>: five questions at the end of each day page, with folded answers. Use them as a 10-minute closing quiz: pairs answer first, then the room discusses.</li>
+<li><strong>Model rubric</strong>: <code>tools/inspect_pbix.py --rubric</code> marks a <code>.pbix</code> against the course model (tables, row counts, Date table, relationships, hygiene, core measures) and prints a score. For a pile of submissions:</li>
+</ul>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>submissions/*.pbix<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span>.venv/bin/python<span class="w"> </span>tools/inspect_pbix.py<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span>--rubric<span class="w"> </span>--day<span class="w"> </span><span class="m">5</span><span class="w"> </span>--json<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">f</span><span class="p">%.pbix</span><span class="si">}</span><span class="s2">.json"</span>
+<span class="k">done</span>
+</code></pre></div>
+<ul>
+<li><strong>Capstone</strong>: the rubric on the <a href="capstone.html">capstone page</a> covers correctness (numbers that match the hidden answers), model design, report design and the story told in the presentation.</li>
+</ul>
+<h2 id="maintaining-the-course">Maintaining the course</h2>
+<h3 id="how-the-repository-fits-together">How the repository fits together</h3>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>content/          one Markdown file per page (what you edit)
+tools/
+  generate_data.py  seeded synthetic data: data/raw (messy) and data/clean (star schema)
+  checks/           one module per day: DuckDB "DAX twin" answers + data tests
+  validate.py       recomputes every answer, lints every DAX/M/SQL block
+  build_site.py     Markdown → this site, in docs/
+  inspect_pbix.py   .pbix inspector and rubric
+site/             CSS, JS, images, downloads (theme JSON, catch-up scripts)
+sql/              optional SQL Server load script
+docs/             the built site that GitHub Pages serves
+</code></pre></div>
+<h3 id="regenerate-the-data">Regenerate the data</h3>
+<p>The generator is seeded (<code>SEED</code> near the top of <code>tools/generate_data.py</code>), so the same seed always produces the same files and the same numbers. To give a cohort fresh data, perhaps so last cohort's answers don't circulate, change the seed and rebuild:</p>
+<div class="codeblock lang-bash"><div class="code-head"><span class="lang">Terminal</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>.venv/bin/python<span class="w"> </span>tools/generate_data.py<span class="w">   </span><span class="c1"># rewrites data/raw and data/clean</span>
+.venv/bin/python<span class="w"> </span>tools/build_site.py<span class="w">      </span><span class="c1"># re-validates, recomputes every number, rebuilds docs/ and the zip</span>
+</code></pre></div>
+<p>Every number on every checkpoint ticket updates on its own. If a data test fails afterwards, for example a new seed produces an edge case the generator didn't expect, the build stops and tells you which one.</p>
+<h3 id="add-or-change-a-checkpoint-number">Add or change a checkpoint number</h3>
+<p>Never type a number into a page. Compute it.</p>
+<ol>
+<li>In the right <code>tools/checks/dayN.py</code>, add a key to <code>answers()</code>. Use SQL against the twin's tables (<code>sales</code>, <code>products</code>, <code>stores</code>, <code>members</code>, <code>dates</code>, <code>budget</code>, <code>weather</code>, or the joined view <code>s</code>):</li>
+</ol>
+<div class="codeblock lang-python"><div class="code-head"><span class="lang">Python</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code><span class="n">a</span><span class="p">[</span><span class="s2">"d3_top_store"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">one</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="s2">"""</span>
+<span class="s2">    select StoreName from s where FY = 'FY26'</span>
+<span class="s2">    group by StoreName order by sum(net) desc limit 1"""</span><span class="p">),</span> <span class="s2">"text"</span><span class="p">)</span>
+</code></pre></div>
+<ol start="2">
+<li>In the Markdown, write <code>&#123;&#123;ans:d3_top_store&#125;&#125;</code> wherever the value should appear.</li>
+<li>Run <code>.venv/bin/python tools/validate.py</code>. An unknown key, a failing test or a broken snippet means <strong>RESULT: FAIL</strong>, and <code>build_site.py</code> refuses to publish.</li>
+</ol>
+<p>Formats include <code>money</code> ($1,234), <code>money2</code> ($12.34), <code>moneyk</code> ($1.23M), <code>int</code>, <code>dec1</code>, <code>pct1</code> (12.3%), <code>spct1</code> (+12.3%) and <code>text</code>.</p>
+<h3 id="add-a-dax-m-or-sql-snippet">Add a DAX, M or SQL snippet</h3>
+<p>Fence it as <code>dax</code>, <code>m</code> or <code>sql</code>, and the validator checks it on the next run. If a DAX snippet uses a column the labs create (a calculated column or helper table), declare it in that day's check module as <code>EXTRA_COLUMNS</code> or <code>EXTRA_TABLES</code>, so the linter knows it exists. While editing one day, <code>tools/validate.py --only day3 -v</code> checks just that day's pages and shows warnings.</p>
+<h3 id="rebrand-it">Rebrand it</h3>
+<ul>
+<li><strong>Name and links:</strong> the <code>COURSE</code> dictionary at the top of <code>tools/build_site.py</code></li>
+<li><strong>Colours and fonts:</strong> the CSS variables at the top of <code>site/assets/css/site.css</code> (<code>--roast-1</code> … <code>--roast-5</code> are the day colours, and there's a dark-mode block below)</li>
+<li><strong>Power BI report theme:</strong> <code>site/downloads/bean-counter-theme.json</code></li>
+<li><strong>The story:</strong> company, store and product names live in <code>tools/generate_data.py</code>. Change them there and rebuild, and the numbers follow.</li>
+</ul>
+<h3 id="publish">Publish</h3>
+<p><code>build_site.py</code> writes a static site to <code>docs/</code>. Commit it, and in the repository's GitHub settings choose <strong>Pages → Deploy from a branch → main → /docs</strong>. There's no server and no build step on GitHub's side.</p>
+<h3 id="keep-it-current">Keep it current</h3>
+<p>Power BI Desktop ships monthly. Once a quarter, do one lab per day on the current release and fix any menu names that have moved. Those fixes are one-line edits in <code>content/</code>. The <a href="start.html">Setup page</a> says which releases the labs were written against. Update that line when you re-verify. The <a href="mac.html#what-we-did-not-test">Mac guide</a> lists what the automated checks can't see.</p>
+<details class="instructor">
+<summary><span class="ttl">If you only have four days</span></summary>
+<p>Merge Day 4 into Days 3 and 5: teach Lab 4.1 on the afternoon of Day 3 using the Day 3 measures, and fold Lab 4.2 into the capstone. Keep Day 2 whole. A bad model makes every later day harder, and it's the day learners most often say changed how they work.</p>
+</details>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="glossary.html"><div class="dir">← Previous</div><div class="ttl">Glossary</div></a>
+        
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#the-course-on-one-page" class="lvl2">The course on one page</a><a href="#before-the-course" class="lvl2">Before the course</a><a href="#two-weeks-out" class="lvl3">Two weeks out</a><a href="#the-pre-course-email" class="lvl3">The pre-course email</a><a href="#the-day-before" class="lvl3">The day before</a><a href="#teaching-it" class="lvl2">Teaching it</a><a href="#day-1-green-beans" class="lvl3">Day 1 · Green Beans</a><a href="#day-2-the-roast" class="lvl3">Day 2 · The Roast</a><a href="#day-3-the-grind" class="lvl3">Day 3 · The Grind</a><a href="#day-4-the-pour" class="lvl3">Day 4 · The Pour</a><a href="#day-5-the-cafe" class="lvl3">Day 5 · The Café</a><a href="#catch-up-paths-at-a-glance" class="lvl2">Catch-up paths at a glance</a><a href="#assessment" class="lvl2">Assessment</a><a href="#maintaining-the-course" class="lvl2">Maintaining the course</a><a href="#how-the-repository-fits-together" class="lvl3">How the repository fits together</a><a href="#regenerate-the-data" class="lvl3">Regenerate the data</a><a href="#add-or-change-a-checkpoint-number" class="lvl3">Add or change a checkpoint number</a><a href="#add-a-dax-m-or-sql-snippet" class="lvl3">Add a DAX, M or SQL snippet</a><a href="#rebrand-it" class="lvl3">Rebrand it</a><a href="#publish" class="lvl3">Publish</a><a href="#keep-it-current" class="lvl3">Keep it current</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

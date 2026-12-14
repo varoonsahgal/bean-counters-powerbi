@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3.3 · The roast log · Bean Counters</title>
+<meta name="description" content="Every roaster keeps a log: this batch compared with the same batch last year. Build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of the data, then reach the ship dates, the budget and the weather.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 3.3 · The roast log · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-3-3" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class="active"><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="active" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 3 · The Grind</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 3 · Lab 3 of 4</div>
+        <h1>Lab 3.3 · The roast log</h1>
+        <p class="subtitle">Every roaster keeps a log: this batch compared with the same batch last year. Build year-over-year, fiscal year-to-date and rolling measures that stay honest at the edges of the data, then reach the ship dates, the budget and the weather.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>70 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core → Advanced</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · DAX query view</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM, or web modeling in the service</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"For the board pack I need FY2026 against last year, fiscal year-to-date by month, a rolling four-week trend for the ops team, how online looks by the day orders actually ship, where we landed against budget by region, and something on the weather. Last year's pack said we fell off a cliff in 2026. We didn't."</em>
+— Finance Director</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>6 · Time</code></td>
+<td>Net Sales PY, Net Sales YoY, Net Sales YoY %, Net Sales FYTD, Net Sales PYTD, Net Sales 28D, Shipped Sales</td>
+</tr>
+<tr>
+<td><code>7 · Budget &amp; weather</code></td>
+<td>Budget Amount, Budget Var, Budget Var %, Avg High Temp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Skills:</strong> <code>SAMEPERIODLASTYEAR</code> · <code>TOTALYTD</code> with a fiscal year end · <code>DATESINPERIOD</code> · guarding against partial periods · <code>USERELATIONSHIP</code> · measures at a different grain (<code>ISINSCOPE</code>) · virtual relationships (<code>TREATAS</code>) · custom format strings</p>
+<h2 id="part-a-check-the-calendar-5-min">Part A · Check the calendar (5 min)</h2>
+<p>Time intelligence silently returns wrong numbers on a bad date table. Thirty seconds of checking saves an afternoon.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In Model view, select <code>Date</code>. Confirm it's <strong>marked as a date table</strong> (<strong>Table tools → Mark as date table</strong> should show it's already marked, with <code>Date</code> as the date column) and that <code>Date[Date]</code> is type <em>Date</em>.</li>
+<li class="task-list-item"><input type="checkbox"/> Confirm the relationships: <code>Date[Date]</code> → <code>Sales[OrderDate]</code> <strong>active</strong>, <code>Date[Date]</code> → <code>Sales[ShipDate]</code> <strong>inactive</strong> (dashed line), <code>Date[Date]</code> → <code>Budget[MonthStart]</code>, <code>Date[Date]</code> → <code>Weather[Date]</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> In DAX query view, run:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-f">ROW</span> (
+    <span class="tok-s">&quot;First date&quot;</span>, <span class="tok-f">MIN</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ),
+    <span class="tok-s">&quot;Last date&quot;</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ),
+    <span class="tok-s">&quot;Days&quot;</span>, <span class="tok-f">COUNTROWS</span> ( &#x27;Date&#x27; ),
+    <span class="tok-s">&quot;Last sale&quot;</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ),
+    <span class="tok-s">&quot;Last ship&quot;</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[ShipDate]</span> )
+)</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · know your edges</span></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First date / last date</td>
+<td>2024-01-01 / 2026-12-31</td>
+</tr>
+<tr>
+<td>Last sale</td>
+<td>2026-06-30</td>
+</tr>
+<tr>
+<td>Last ship</td>
+<td>2026-07-03</td>
+</tr>
+</tbody>
+</table>
+<p>The calendar runs six months past the last sale. That's normal (calendars should cover whole years), and it's exactly what trips up the next part.</p>
+</div>
+<h2 id="part-b-last-year-the-naive-way-10-min">Part B · Last year, the naive way (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run this query. <strong>Don't</strong> add the measure to the model yet:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales PY]</span> <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales YoY %]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> <span class="tok-m">[Net Sales PY]</span>, <span class="tok-m">[Net Sales PY]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span>,
+    <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+    <span class="tok-s">&quot;Net Sales PY&quot;</span>, <span class="tok-m">[Net Sales PY]</span>,
+    <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span></code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · the cliff that wasn't</span></p>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Net Sales</th>
+<th>Net Sales PY</th>
+<th>YoY %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>$878,259</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2025</td>
+<td>$1,119,480</td>
+<td>$878,259</td>
+<td>+27.5%</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>$549,331</td>
+<td>$1,119,480</td>
+<td><strong>-50.9%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That's last year's board pack: a -50.9% "collapse" in 2026.</p>
+</div>
+<details class="answer">
+<summary><span class="ttl">What went wrong?</span></summary>
+<p>At the <em>Year = 2026</em> level, the filter context holds every date of 2026, including July to December, which haven't happened yet. <code>SAMEPERIODLASTYEAR</code> shifts <strong>all</strong> of them back a year, so the measure compares <strong>six months</strong> of 2026 sales with <strong>twelve months</strong> of 2025. Nothing is wrong with the function. The question it was asked was wrong.</p>
+<p>Put <code>Date[Year Month]</code> on the rows and you'll also see Net Sales PY showing values for July–December 2026, months that have no sales at all.</p>
+</details>
+<h2 id="part-c-only-compare-dates-that-have-sales-10-min">Part C · Only compare dates that have sales (10 min)</h2>
+<p>The fix: before shifting the dates back a year, keep only the dates up to the last sale.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run the corrected versions:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales PY]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> LastSale <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-f">REMOVEFILTERS</span> () )
+        <span class="tok-k">VAR</span> DatesWithSales <span class="tok-op">=</span> <span class="tok-f">FILTER</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-op">&lt;=</span> LastSale )
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( DatesWithSales ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales YoY]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> Cur <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span>
+        <span class="tok-k">VAR</span> Prev <span class="tok-op">=</span> <span class="tok-m">[Net Sales PY]</span>
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Cur ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Prev ), Cur <span class="tok-op">-</span> Prev )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales YoY %]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales YoY]</span>, <span class="tok-m">[Net Sales PY]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span>,
+    <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+    <span class="tok-s">&quot;Net Sales PY&quot;</span>, <span class="tok-m">[Net Sales PY]</span>,
+    <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run it, then change <code>'Date'[Year]</code> to <code>'Date'[Fiscal Year]</code> (in both places) and run again.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · honest growth</span></p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Net Sales</th>
+<th>Net Sales PY</th>
+<th>YoY %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026 (Jan–Jun)</td>
+<td>$549,331</td>
+<td>$502,962</td>
+<td><strong>+9.2%</strong></td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>$985,408</td>
+<td>$395,813</td>
+<td>+149.0%</td>
+</tr>
+<tr>
+<td>FY2026</td>
+<td>$1,165,849</td>
+<td>$985,408</td>
+<td><strong>+18.3%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>2026 now compares January–June with January–June. FY2026 is a complete fiscal year, so it was right all along, and it's the headline number for the board: <strong>+18.3%</strong>, or $180,441.</p>
+</div>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Look hard at FY2025's growth</span></p>
+<p>+149.0% is arithmetically correct and completely misleading. The data starts in January 2024, so FY2024 holds only six months (Jan–Jun 2024). The DAX did its job. The data simply doesn't cover a full prior year. Before quoting any growth rate, ask: <strong>does the comparison period have the same coverage?</strong> If it doesn't, say so on the page, or don't show the number.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>. Format Net Sales PY and Net Sales YoY as currency (0 decimals). For Net Sales YoY %, choose <strong>Custom</strong> format and enter <code>+0.0%;-0.0%;0.0%</code> so growth shows a sign.</li>
+</ul>
+<details class="why">
+<summary><span class="ttl">Why <code>REMOVEFILTERS ()</code> inside LastSale?</span></summary>
+<p>You want the <strong>company's</strong> last sale date, whatever the visual is filtered to. With no arguments, <code>REMOVEFILTERS ()</code> clears every filter for that one inner calculation. Without it, a matrix row for, say, March 2025 would compute "last sale in March 2025" and the guard would mean nothing.</p>
+</details>
+<h2 id="part-d-fiscal-year-to-date-10-min">Part D · Fiscal year to date (10 min)</h2>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales FYTD]</span> <span class="tok-op">=</span> <span class="tok-f">TOTALYTD</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-s">&quot;6-30&quot;</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales PYTD]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> LastSale <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-f">REMOVEFILTERS</span> () )
+        <span class="tok-k">VAR</span> DatesWithSales <span class="tok-op">=</span> <span class="tok-f">FILTER</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-op">&lt;=</span> LastSale )
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales FYTD]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( DatesWithSales ) )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">CALCULATETABLE</span> (
+    <span class="tok-f">SUMMARIZECOLUMNS</span> (
+        <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span>,
+        <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+        <span class="tok-s">&quot;FYTD&quot;</span>, <span class="tok-m">[Net Sales FYTD]</span>,
+        <span class="tok-s">&quot;PYTD&quot;</span>, <span class="tok-m">[Net Sales PYTD]</span>
+    ),
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run it. The <code>"6-30"</code> tells <code>TOTALYTD</code> that the year ends on 30 June, so the running total restarts every 1 July.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · the fiscal year so far</span></p>
+<table>
+<thead>
+<tr>
+<th>Year Month</th>
+<th>FYTD</th>
+<th>PYTD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12 (half year)</td>
+<td>$616,519</td>
+<td>$482,446</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td>$876,399</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-06 (year end)</td>
+<td>$1,165,849</td>
+<td>$985,408</td>
+</tr>
+</tbody>
+</table>
+<p>The first half of FY2026 was +27.8% ahead of the first half of FY2025, and FYTD at June equals the full fiscal year.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">The year-end text is read in your locale</span></p>
+<p><code>"6-30"</code> means 30 June to US-English Desktop. If your locale rejects it, spell the month out (<code>"30 June"</code>). When you move to calendar-based time intelligence (preview), you won't pass a year end at all: the fiscal calendar defines it.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
+</ul>
+<h2 id="part-e-rolling-28-days-5-min">Part E · Rolling 28 days (5 min)</h2>
+<p>Calendar months have different lengths and different numbers of weekends. Ops teams prefer a rolling window of whole weeks.</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales 28D]</span> <span class="tok-op">=</span>
+        <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">DATESINPERIOD</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-op">-</span><span class="tok-n">28</span>, DAY ) )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>,
+    <span class="tok-f">FILTER</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-k">IN</span> { <span class="tok-f">DATE</span> ( <span class="tok-n">2025</span>, <span class="tok-n">6</span>, <span class="tok-n">30</span> ), <span class="tok-f">DATE</span> ( <span class="tok-n">2026</span>, <span class="tok-n">6</span>, <span class="tok-n">30</span> ) } ),
+    <span class="tok-s">&quot;Net Sales 28D&quot;</span>, <span class="tok-m">[Net Sales 28D]</span>
+)</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint E · four weeks to 30 June</span></p>
+<table>
+<thead>
+<tr>
+<th>28 days ending</th>
+<th>Net Sales 28D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 Jun 2025</td>
+<td>$88,104</td>
+</tr>
+<tr>
+<td>30 Jun 2026</td>
+<td>$89,474</td>
+</tr>
+</tbody>
+</table>
+<p>For comparison, the whole of June 2026 was $95,390.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>. On a monthly visual, the 28-day value is the 28 days ending on the <strong>last day of the month</strong> (<code>MAX ( 'Date'[Date] )</code>). It's most useful on a daily line chart.</li>
+</ul>
+<h2 id="part-f-by-the-day-it-ships-5-min">Part F · By the day it ships (5 min)</h2>
+<p>Online orders ship a few days after they're placed (at most 4 days). The warehouse wants sales by <strong>ship date</strong>, which is the inactive relationship from Day 2.</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Shipped Sales]</span> <span class="tok-op">=</span>
+        <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">USERELATIONSHIP</span> ( <span class="tok-t">Sales</span><span class="tok-col">[ShipDate]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span>,
+    <span class="tok-f">FILTER</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span> <span class="tok-k">IN</span> { <span class="tok-s">&quot;2026-06&quot;</span>, <span class="tok-s">&quot;2026-07&quot;</span> } ),
+    <span class="tok-s">&quot;Online Sales&quot;</span>, <span class="tok-m">[Online Sales]</span>,
+    <span class="tok-s">&quot;Shipped Sales&quot;</span>, <span class="tok-m">[Shipped Sales]</span>
+)</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint F · June and the July tail</span></p>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Online Sales (by order date)</th>
+<th>Shipped Sales (by ship date)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-06</td>
+<td>$10,547</td>
+<td>$10,629</td>
+</tr>
+<tr>
+<td>2026-07</td>
+<td></td>
+<td>$550</td>
+</tr>
+</tbody>
+</table>
+<p>July 2026 shows $550 shipped across 27 lines, though nothing was <em>sold</em> in July: they're late-June orders that shipped on 1–3 July. That's why the Day 2 date table runs past the last sale. If it stopped on 30 June, those rows would have no date to land on.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">Shipped Sales only ever shows online</span></p>
+<p>Only online lines have a <code>ShipDate</code>. In-store and mobile lines have it blank, so they never match a date when the ship-date relationship is active. Over all dates, Shipped Sales equals Online Sales exactly.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>6 · Time</code>, currency.</li>
+</ul>
+<h2 id="part-g-budget-10-min">Part G · Budget (10 min)</h2>
+<p>The budget is set per <strong>store × category × month</strong>. There's no product in it. Day 2 related it to <code>Products</code> on Category (many-to-many, Products filters Budget), to <code>Stores</code> and to <code>Date[Date]</code> via <code>MonthStart</code>.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Start with the naive measure, and look at it at product level:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Amount]</span> <span class="tok-op">=</span> <span class="tok-f">SUM</span> ( <span class="tok-t">Budget</span><span class="tok-col">[BudgetAmount]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">CALCULATETABLE</span> (
+    <span class="tok-f">SUMMARIZECOLUMNS</span> (
+        <span class="tok-t">Products</span><span class="tok-col">[Category]</span>,
+        <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span>,
+        <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+        <span class="tok-s">&quot;Budget Amount&quot;</span>, <span class="tok-m">[Budget Amount]</span>
+    ),
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>,
+    <span class="tok-t">Products</span><span class="tok-col">[Category]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Espresso Bar&quot;</span>
+)</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint G1 · a latte with a half-million budget</span></p>
+<table>
+<thead>
+<tr>
+<th>Product (FY2026)</th>
+<th>Net Sales</th>
+<th>Budget Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latte</td>
+<td>$68,008</td>
+<td>$464,800</td>
+</tr>
+<tr>
+<td><em>every Espresso Bar product</em></td>
+<td><em>its own sales</em></td>
+<td>$464,800</td>
+</tr>
+</tbody>
+</table>
+<p>Every product shows the whole category's budget, because filtering one product filters <code>Budget</code> to that product's <strong>category</strong>. The number isn't a bug in the relationship. The question is below the budget's grain.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Guard it, so the budget shows only at levels where it means something, and add the variances:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Amount]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> )
+                <span class="tok-op">||</span> <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[Subcategory]</span> )
+                <span class="tok-op">||</span> <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ),
+            <span class="tok-f">BLANK</span> (),
+            <span class="tok-f">SUM</span> ( <span class="tok-t">Budget</span><span class="tok-col">[BudgetAmount]</span> )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Var]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> Bud <span class="tok-op">=</span> <span class="tok-m">[Budget Amount]</span>
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Bud ), <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> Bud )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Var %]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Budget Var]</span>, <span class="tok-m">[Budget Amount]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">CALCULATETABLE</span> (
+    <span class="tok-f">SUMMARIZECOLUMNS</span> (
+        <span class="tok-t">Stores</span><span class="tok-col">[Region]</span>,
+        <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+        <span class="tok-s">&quot;Budget Amount&quot;</span>, <span class="tok-m">[Budget Amount]</span>,
+        <span class="tok-s">&quot;Budget Var&quot;</span>, <span class="tok-m">[Budget Var]</span>,
+        <span class="tok-s">&quot;Budget Var %&quot;</span>, <span class="tok-m">[Budget Var %]</span>
+    ),
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
+)</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint G2 · FY2026 against budget</span></p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Budget Var %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northwest</td>
+<td>-3.9%</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>-4.9%</td>
+</tr>
+<tr>
+<td>South</td>
+<td>-4.6%</td>
+</tr>
+<tr>
+<td>Midwest</td>
+<td>-7.7%</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>-6.9%</td>
+</tr>
+<tr>
+<td><strong>Company</strong></td>
+<td><strong>-5.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The FY2026 budget was $1,229,700, and Net Sales came in $63,851 short. Every region missed. <strong>Northwest</strong> came closest and <strong>Midwest</strong> missed by the most. Growth of +18.3% <em>and</em> a budget miss can both be true: the budget assumed more.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>7 · Budget &amp; weather</code>. Currency for Budget Amount and Budget Var, and <code>+0.0%;-0.0%;0.0%</code> for Budget Var %.</li>
+<li class="task-list-item"><input type="checkbox"/> Put <code>Products[Category]</code> and <code>Products[ProductName]</code> on the rows of a matrix with the budget measures. Category rows show a budget, product rows are blank.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why guard Subcategory and Date too?</span></p>
+<p>Anything finer than the budget's grain (store × <strong>category</strong> × <strong>month</strong>) gets the same trap. A Subcategory row would repeat its whole category's budget, and a day-level visual would pile the month's entire budget onto the 1<sup>st</sup>. <code>ISINSCOPE</code> is true only when a visual <em>groups by</em> that column, so monthly, quarterly and yearly totals still show.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">A ghost in the budget</span></p>
+<p>The Loop Kiosk closed on 31 October 2025, but its budget runs to December: $8,300 for November–December 2025 with no sales against it. <code>Budget Var</code> shows that as a full miss, because BLANK minus the budget is minus the budget. Whether that's right is a business question (should a closed store's budget be removed?), and you'll meet it again in the capstone.</p>
+</div>
+<details class="why">
+<summary><span class="ttl">ISINSCOPE only catches the product <em>rows</em></span></summary>
+<p><code>ISINSCOPE ( Products[ProductName] )</code> is true when the visual <strong>groups by</strong> product name. Put product name in a <em>slicer</em> instead, or put <code>Products[Temperature]</code> on the rows, and the category budget leaks through again. Stretch goal 2 has a guard that handles every Products attribute.</p>
+</details>
+<h2 id="part-h-the-weather-5-min">Part H · The weather (5 min)</h2>
+<p><code>Weather</code> has one row per <strong>city</strong> per day. It's related to <code>Date</code>, but not to <code>Stores</code>: a city has several stores (Seattle has 3), so a relationship on City would be many-to-many. Instead, a measure can <strong>apply the stores' cities as a filter</strong> on <code>Weather</code>, as if there were a relationship:</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Avg High Temp]</span> <span class="tok-op">=</span>
+        <span class="tok-f">CALCULATE</span> ( <span class="tok-f">AVERAGE</span> ( <span class="tok-t">Weather</span><span class="tok-col">[HighTempF]</span> ), <span class="tok-f">TREATAS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> ), <span class="tok-t">Weather</span><span class="tok-col">[City]</span> ) )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span>,
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span>,
+    <span class="tok-f">FILTER</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span> <span class="tok-k">IN</span> { <span class="tok-s">&quot;2025-07&quot;</span>, <span class="tok-s">&quot;2026-01&quot;</span> } ),
+    <span class="tok-f">FILTER</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ), <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> <span class="tok-k">IN</span> { <span class="tok-s">&quot;South Congress&quot;</span>, <span class="tok-s">&quot;Capitol Hill&quot;</span>, <span class="tok-s">&quot;North Loop&quot;</span> } ),
+    <span class="tok-s">&quot;Avg High Temp&quot;</span>, <span class="tok-m">[Avg High Temp]</span>,
+    <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-m">[Iced Share]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Year Month]</span></code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint H · it really does follow the weather</span></p>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Month</th>
+<th>Avg High Temp (°F)</th>
+<th>Iced Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>South Congress (Austin)</td>
+<td>2025-07</td>
+<td>98.0</td>
+<td>65.4%</td>
+</tr>
+<tr>
+<td>Capitol Hill (Seattle)</td>
+<td>2026-01</td>
+<td>51.0</td>
+<td>9.6%</td>
+</tr>
+<tr>
+<td>North Loop (Minneapolis)</td>
+<td>2026-01</td>
+<td>22.3</td>
+<td>8.7%</td>
+</tr>
+</tbody>
+</table>
+<p>With no store filter, Avg High Temp averages all 8 cities: 65.6°F.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Update model with changes</strong>. Folder <code>7 · Budget &amp; weather</code>, decimal with 1 place.</li>
+</ul>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Mind the gaps</span></p>
+<p>On Day 1 you found 26 missing city-days in the weather feed. <code>AVERAGE</code> ignores missing rows, which is what you want for a temperature. A <em>sum</em> (total rainfall, say) would quietly undercount those months. The 185 trace (<code>T</code>) values you turned into 0.00 only affect precipitation, not temperature.</p>
+</div>
+<details class="solution">
+<summary><span class="ttl">All Lab 3.3 measures, final versions</span></summary>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Net Sales PY <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> LastSale <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-f">REMOVEFILTERS</span> () )
+<span class="tok-k">VAR</span> DatesWithSales <span class="tok-op">=</span> <span class="tok-f">FILTER</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-op">&lt;=</span> LastSale )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( DatesWithSales ) )
+
+Net Sales YoY <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> Cur <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span>
+<span class="tok-k">VAR</span> Prev <span class="tok-op">=</span> <span class="tok-m">[Net Sales PY]</span>
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Cur ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Prev ), Cur <span class="tok-op">-</span> Prev )
+
+Net Sales YoY % <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales YoY]</span>, <span class="tok-m">[Net Sales PY]</span> )
+
+Net Sales FYTD <span class="tok-op">=</span> <span class="tok-f">TOTALYTD</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-s">&quot;6-30&quot;</span> )
+
+Net Sales PYTD <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> LastSale <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-f">REMOVEFILTERS</span> () )
+<span class="tok-k">VAR</span> DatesWithSales <span class="tok-op">=</span> <span class="tok-f">FILTER</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-op">&lt;=</span> LastSale )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales FYTD]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( DatesWithSales ) )
+
+Net Sales 28D <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">DATESINPERIOD</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-op">-</span><span class="tok-n">28</span>, DAY ) )
+
+Shipped Sales <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">USERELATIONSHIP</span> ( <span class="tok-t">Sales</span><span class="tok-col">[ShipDate]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
+
+Budget Amount <span class="tok-op">=</span>
+<span class="tok-f">IF</span> (
+    <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> )
+        <span class="tok-op">||</span> <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[Subcategory]</span> )
+        <span class="tok-op">||</span> <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ),
+    <span class="tok-f">BLANK</span> (),
+    <span class="tok-f">SUM</span> ( <span class="tok-t">Budget</span><span class="tok-col">[BudgetAmount]</span> )
+)
+
+Budget <span class="tok-k">Var</span> <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> Bud <span class="tok-op">=</span> <span class="tok-m">[Budget Amount]</span>
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Bud ), <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> Bud )
+
+Budget <span class="tok-k">Var</span> % <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Budget Var]</span>, <span class="tok-m">[Budget Amount]</span> )
+
+Avg High Temp <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">AVERAGE</span> ( <span class="tok-t">Weather</span><span class="tok-col">[HighTempF]</span> ), <span class="tok-f">TREATAS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> ), <span class="tok-t">Weather</span><span class="tok-col">[City]</span> ) )</code></pre></div>
+</details>
+<details class="instructor">
+<summary><span class="ttl">Teaching notes</span></summary>
+<ul>
+<li>Show Checkpoint B on the projector <em>before</em> anyone writes the fix, and ask the room to diagnose it. Someone always says "the function is broken". It isn't.</li>
+<li>FY2025's growth figure is the best five-minute data-literacy discussion of the week. Ask: "Would you put this number on a slide?"</li>
+<li>Some people ask why not just hide July–December 2026 with a report filter. That works for one report. A guard in the measure works for every report built on the model.</li>
+<li>If the budget relationship from Day 2 is missing or bidirectional, Part G gives different numbers. Have the Day 2 catch-up ready.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>Heat bands.</strong> Run this query to group every store-day by that day's high temperature and compute iced share per band. It uses <code>ADDCOLUMNS</code> with context transition, <code>LOOKUPVALUE</code> across an unrelated table, and <code>GROUPBY</code>:</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-k">VAR</span> CityDays <span class="tok-op">=</span>
+    <span class="tok-f">ADDCOLUMNS</span> (
+        <span class="tok-f">SUMMARIZE</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span>, <span class="tok-t">Stores</span><span class="tok-col">[City]</span> ),
+        <span class="tok-s">&quot;@High&quot;</span>, <span class="tok-f">LOOKUPVALUE</span> ( <span class="tok-t">Weather</span><span class="tok-col">[HighTempF]</span>, <span class="tok-t">Weather</span><span class="tok-col">[Date]</span>, <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span>, <span class="tok-t">Weather</span><span class="tok-col">[City]</span>, <span class="tok-t">Stores</span><span class="tok-col">[City]</span> ),
+        <span class="tok-s">&quot;@Iced&quot;</span>, <span class="tok-m">[Iced Sales]</span>,
+        <span class="tok-s">&quot;@HotIced&quot;</span>, <span class="tok-m">[Iced Sales]</span> <span class="tok-op">+</span> <span class="tok-m">[Hot Sales]</span>
+    )
+<span class="tok-k">VAR</span> Banded <span class="tok-op">=</span>
+    <span class="tok-f">ADDCOLUMNS</span> (
+        CityDays,
+        <span class="tok-s">&quot;@Band&quot;</span>,
+            <span class="tok-f">SWITCH</span> (
+                <span class="tok-f">TRUE</span> (),
+                <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[@High]</span> ), <span class="tok-s">&quot;0 · no reading&quot;</span>,
+                <span class="tok-m">[@High]</span> <span class="tok-op">&lt;</span> <span class="tok-n">50</span>, <span class="tok-s">&quot;1 · under 50°F&quot;</span>,
+                <span class="tok-m">[@High]</span> <span class="tok-op">&lt;</span> <span class="tok-n">65</span>, <span class="tok-s">&quot;2 · 50–64°F&quot;</span>,
+                <span class="tok-m">[@High]</span> <span class="tok-op">&lt;</span> <span class="tok-n">80</span>, <span class="tok-s">&quot;3 · 65–79°F&quot;</span>,
+                <span class="tok-s">&quot;4 · 80°F and up&quot;</span>
+            )
+    )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">GROUPBY</span> (
+        Banded,
+        <span class="tok-m">[@Band]</span>,
+        <span class="tok-s">&quot;City-days&quot;</span>, <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-n">1</span> ),
+        <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-f">DIVIDE</span> ( <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[@Iced]</span> ), <span class="tok-f">SUMX</span> ( <span class="tok-f">CURRENTGROUP</span> (), <span class="tok-m">[@HotIced]</span> ) )
+    )
+<span class="tok-k">ORDER BY</span> <span class="tok-m">[@Band]</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th>City-days</th>
+<th>Iced Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>under 50°F</td>
+<td>1,209</td>
+<td>8.0%</td>
+</tr>
+<tr>
+<td>50–64°F</td>
+<td>1,755</td>
+<td>11.6%</td>
+</tr>
+<tr>
+<td>65–79°F</td>
+<td>1,873</td>
+<td>30.2%</td>
+</tr>
+<tr>
+<td>80°F and up</td>
+<td>1,693</td>
+<td>59.6%</td>
+</tr>
+<tr>
+<td>no reading</td>
+<td>23</td>
+<td>31.1%</td>
+</tr>
+</tbody>
+</table>
+<p>Day 4 turns this relationship into a scatter chart.</p>
+</li>
+<li>
+<p><strong>A guard for the budget's grain.</strong> Replace the <code>ISINSCOPE</code> test with one that blanks the budget whenever fewer products are visible than the visible categories contain:</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Budget Amount Safe <span class="tok-op">=</span>
+<span class="tok-k">VAR</span> VisibleProducts <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( Products )
+<span class="tok-k">VAR</span> ProductsInCategories <span class="tok-op">=</span>
+    <span class="tok-f">CALCULATE</span> ( <span class="tok-f">COUNTROWS</span> ( Products ), <span class="tok-f">REMOVEFILTERS</span> ( Products ), <span class="tok-f">VALUES</span> ( <span class="tok-t">Products</span><span class="tok-col">[Category]</span> ) )
+<span class="tok-k">RETURN</span>
+    <span class="tok-f">IF</span> ( VisibleProducts <span class="tok-op">=</span> ProductsInCategories, <span class="tok-f">SUM</span> ( <span class="tok-t">Budget</span><span class="tok-col">[BudgetAmount]</span> ) )</code></pre></div>
+<p>Test it with a <code>Products[Temperature]</code> slicer. Why does Iced make the budget disappear?</p>
+</li>
+<li>
+<p><strong>Month over month.</strong> Write <code>Net Sales PM</code> with <code>DATEADD ( …, -1, MONTH )</code>, applying the same last-sale guard as Net Sales PY.</p>
+</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li><strong>Time intelligence is only as honest as its edges.</strong> You guarded "last year" so that it compares only dates that have sales, and learned to check the coverage of the comparison period before quoting growth.</li>
+<li><strong><code>TOTALYTD</code> with <code>"6-30"</code></strong> gives a fiscal year to date. <code>DATESINPERIOD</code> gives a rolling window.</li>
+<li><strong><code>USERELATIONSHIP</code></strong> switched on an inactive relationship for one measure, and the calendar's extra days had somewhere to put the July shipments.</li>
+<li><strong>Grain matters.</strong> The budget lives at store × category × month, and the measure refuses to answer below that level.</li>
+<li><strong><code>TREATAS</code></strong> let <code>Stores</code> filter <code>Weather</code> with no relationship at all.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-3-2.html"><div class="dir">← Previous</div><div class="ttl">Lab 3.2 · Dialing in</div></a>
+        <a class="next" href="lab-3-4.html"><div class="dir">Next →</div><div class="ttl">Lab 3.4 · House specials</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-check-the-calendar-5-min" class="lvl2">Part A · Check the calendar (5 min)</a><a href="#part-b-last-year-the-naive-way-10-min" class="lvl2">Part B · Last year, the naive way (10 min)</a><a href="#part-c-only-compare-dates-that-have-sales-10-min" class="lvl2">Part C · Only compare dates that have sales (10 min)</a><a href="#part-d-fiscal-year-to-date-10-min" class="lvl2">Part D · Fiscal year to date (10 min)</a><a href="#part-e-rolling-28-days-5-min" class="lvl2">Part E · Rolling 28 days (5 min)</a><a href="#part-f-by-the-day-it-ships-5-min" class="lvl2">Part F · By the day it ships (5 min)</a><a href="#part-g-budget-10-min" class="lvl2">Part G · Budget (10 min)</a><a href="#part-h-the-weather-5-min" class="lvl2">Part H · The weather (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

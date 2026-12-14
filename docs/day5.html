@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 5 · The Café · Bean Counters</title>
+<meta name="description" content="A great roast is wasted if it never leaves the roastery. Today the model goes to work. You&#39;ll lock it down so each manager sees only their own region, publish it to the people who need it, keep it fresh without reloading the world every night, and put it under version control. Then you&#39;ll present the year to the board.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Day 5 · The Café · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="day5" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class="active"><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="active" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 5 · The Café</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 5 · Publish, secure &amp; scale · Espresso</div>
+        <h1>Day 5 · The Café</h1>
+        <p class="subtitle">A great roast is wasted if it never leaves the roastery. Today the model goes to work. You&#39;ll lock it down so each manager sees only their own region, publish it to the people who need it, keep it fresh without reloading the world every night, and put it under version control. Then you&#39;ll present the year to the board.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6.5 hours</span>
+          
+          
+          
+          
+        </div>
+        
+      </div>
+      
+      <h2 id="today-at-a-glance">Today at a glance</h2>
+<ul class="agenda">
+<li><span class="t">09:00 – 09:40</span><span class="a"><a href="#workspaces-apps-and-sharing">Workspaces, apps &amp; sharing</a></span><span class="d">Workspace roles, apps and audiences, the ways to share (and the one never to use), licensing recap</span></li>
+<li><span class="t">09:40 – 10:00</span><span class="a"><a href="#row-level-and-object-level-security">Row-level &amp; object-level security</a></span><span class="d">Roles, static vs dynamic filters, USERPRINCIPALNAME(), who RLS does and doesn't apply to</span></li>
+<li><span class="t">10:00 – 10:55</span><span class="a"><a href="lab-5-1.html">Lab 5.1 · Staff only</a></span><span class="d">Static roles, a dynamic security table, testing with View as, and what RLS leaves exposed</span></li>
+<li class="brk"><span class="t">10:55 – 11:10</span><span class="a">Break</span></li>
+<li><span class="t">11:10 – 11:40</span><span class="a"><a href="#keeping-it-fresh">Keeping it fresh</a></span><span class="d">Scheduled refresh, gateways, credentials and privacy levels, incremental refresh</span></li>
+<li><span class="t">11:40 – 12:25</span><span class="a"><a href="lab-5-2.html">Lab 5.2 · Opening the doors</a></span><span class="d">Publish, a workspace, an app with two audiences, refresh and endorsement (service or paper track)</span></li>
+<li class="brk"><span class="t">12:25 – 13:10</span><span class="a">Lunch</span></li>
+<li><span class="t">13:10 – 13:40</span><span class="a"><a href="#scaling-up">Scaling up</a></span><span class="d">Layered architecture, dataflows, deployment pipelines, PBIP, TMDL and Git</span></li>
+<li><span class="t">13:40 – 14:30</span><span class="a"><a href="lab-5-3.html">Lab 5.3 · The night shift</a></span><span class="d">Incremental refresh on a folder of files, then the model as code in Git</span></li>
+<li class="brk"><span class="t">14:30 – 14:40</span><span class="a">Break</span></li>
+<li><span class="t">14:40 – 16:05</span><span class="a"><a href="capstone.html">Capstone · FY26 Year in Review</a></span><span class="d">Build the board pack from the model you've made all week</span></li>
+<li><span class="t">16:05 – 16:35</span><span class="a"><a href="capstone.html#presentation-format">Capstone presentations</a></span><span class="d">Five minutes each: the story, the demo, the finding</span></li>
+<li><span class="t">16:35 – 16:45</span><span class="a"><a href="#knowledge-check">Knowledge check &amp; farewell</a></span></li>
+</ul>
+
+<p>By the end of today you can:</p>
+<ul>
+<li>choose the right workspace role, app audience and sharing method for each kind of user, and explain why <em>Publish to web</em> isn't a sharing method for internal data</li>
+<li>build static and dynamic row-level security, test it as another user, and name what it does <em>not</em> protect</li>
+<li>decide whether a refresh needs a gateway, and design a refresh schedule that fits your licence</li>
+<li>set up incremental refresh, including on a folder of files that can't fold</li>
+<li>save a model as a Power BI Project (PBIP), read its TMDL, and track changes in Git</li>
+<li>present an evidence-based story from a model you built yourself</li>
+</ul>
+<h2 id="workspaces-apps-and-sharing">Workspaces, apps and sharing</h2>
+<p>Until now everything has lived in one <code>.pbix</code> file on your machine. Publishing moves the <strong>semantic model</strong> and the <strong>report</strong> into a <strong>workspace</strong> in the Power BI service, where other people can use them and the model can refresh on a schedule.</p>
+<h3 id="workspaces-and-roles">Workspaces and roles</h3>
+<p><em>My workspace</em> is your private sandbox. Never share production content from it: it belongs to one person and leaves with them. Real work goes into a shared <strong>workspace</strong>, and everyone in it has one of four roles:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Can view &amp; interact</th>
+<th>Create, edit, delete content</th>
+<th>Publish or update the app</th>
+<th>Add people</th>
+<th>Manage the workspace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Viewer</strong></td>
+<td>✅ (with RLS applied)</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Contributor</strong></td>
+<td>✅</td>
+<td>✅</td>
+<td>Only if an admin allows it</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Member</strong></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅ (Member and below)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Admin</strong></td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅ (settings, delete)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Workspace roles are for builders, not readers</span></p>
+<p>Giving fifty store managers the <em>Member</em> role so they can "see the report" also lets them edit and delete it. It also <strong>switches off row-level security for them</strong>: RLS only applies to people with read-only access. Readers belong in the <strong>app</strong>, or at most in the <em>Viewer</em> role.</p>
+</div>
+<h3 id="apps-and-audiences">Apps and audiences</h3>
+<p>An <strong>app</strong> is the front door. It's a packaged, read-only copy of chosen reports from one workspace, with its own navigation, and you update it deliberately by republishing. Inside one app you can define several <strong>audiences</strong>, each seeing a different subset of the content. For example, <em>Executives</em> see every page while <em>Store Managers</em> see only the store pages.</p>
+<p>Audiences control <strong>which content</strong> someone sees. <strong>RLS</strong> controls <strong>which rows</strong>. You'll usually need both.</p>
+<h3 id="ways-to-share-ranked">Ways to share, ranked</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Good for</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App</strong> (with audiences)</td>
+<td>Most consumers. It's versioned and curated.</td>
+<td>One app per workspace; you republish to push changes</td>
+</tr>
+<tr>
+<td><strong>Workspace access</strong></td>
+<td>The people who build and maintain content</td>
+<td>See the pitfall above</td>
+</tr>
+<tr>
+<td><strong>Direct share / share link</strong></td>
+<td>One report for a few colleagues, quickly</td>
+<td>Easy to lose track of who has access; links can be set to <em>people in your organization</em></td>
+</tr>
+<tr>
+<td><strong>Embed</strong> in Teams or SharePoint</td>
+<td>Putting reports where people already work</td>
+<td>Still needs licences; access is still checked</td>
+</tr>
+<tr>
+<td><strong>Analyze in Excel / build from the model</strong></td>
+<td>Analysts reusing the certified model</td>
+<td>Needs <em>Build</em> permission on the semantic model</td>
+</tr>
+<tr>
+<td><strong>Publish to web</strong></td>
+<td>Genuinely public data only</td>
+<td>⚠️ <strong>Anyone on the internet</strong> can see it, with no sign-in. It doesn't support RLS. Most tenants disable it.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title"><span class="ttl">Publish to web is not a sharing feature</span></p>
+<p>It creates a public URL and embed code. Search engines can find it, and people forward it. If an executive asks for "a link I can send to the board", the answer is the app, or an export with a sensitivity label. Never use Publish to web.</p>
+</div>
+<h3 id="licensing-one-more-time">Licensing, one more time</h3>
+<p>Sharing is where licences bite:</p>
+<ul>
+<li><strong>Everyone needs a work or school account.</strong> The service doesn't accept personal Gmail or Outlook.com addresses.</li>
+<li><strong>Pro</strong> (list price $14 per user per month since April 2025): share and collaborate with other Pro users.</li>
+<li><strong>Premium Per User</strong> ($24): Premium features such as more refreshes, deployment pipelines and larger models, shared with other PPU users.</li>
+<li><strong>Fabric capacity (F SKUs)</strong>: the organisation pays for compute. On <strong>F64 and above</strong>, people with a <em>free</em> licence can view content in workspaces on that capacity. Smaller F SKUs still need Pro for viewers.</li>
+</ul>
+<h3 id="trust-signals-endorsement-and-labels">Trust signals: endorsement and labels</h3>
+<ul>
+<li><strong>Endorsement</strong> tells people which semantic model to build on. <em>Promoted</em> means the owner thinks it's ready. <em>Certified</em> means a person your admins have authorised has checked it.</li>
+<li><strong>Sensitivity labels</strong> (from Microsoft Purview) classify content, for example <em>Confidential</em>. The label travels with exports to Excel, PowerPoint and PDF.</li>
+</ul>
+<h2 id="row-level-and-object-level-security">Row-level and object-level security</h2>
+<p><strong>Row-level security (RLS)</strong> is a filter the engine applies <em>before</em> any measure runs, for everyone in a <strong>role</strong>. It isn't a visual-level filter that someone could clear. It's part of the model.</p>
+<ul>
+<li>A <strong>role</strong> has one DAX filter per table, an expression that returns TRUE for the rows a member may see. For example, on <code>Stores</code>: <code>[Region] = "Northwest"</code>.</li>
+<li>The filter then <strong>flows along relationships</strong> like any other filter. Filter <code>Stores</code>, and <code>Sales</code> and <code>Budget</code> follow, because <code>Stores</code> filters both. Tables "upstream" of the filter, such as <code>Members</code> or <code>Products</code>, are <strong>not</strong> filtered unless a relationship carries the filter to them.</li>
+<li><strong>Static RLS</strong> hard-codes values, which means one role per region. <strong>Dynamic RLS</strong> uses one role whose filter compares a column with <code>USERPRINCIPALNAME()</code>, the signed-in user's email-style sign-in name. A small <strong>security table</strong> (<code>RegionManagers</code>) maps people to regions.</li>
+<li>You <strong>test</strong> in Desktop with <strong>Modeling → View as</strong>, either as a role or as another user. In the service you add people or security groups to roles on the semantic model's <strong>Security</strong> page.</li>
+</ul>
+<p>RLS applies to <strong>Viewers and app users</strong>. Workspace Admins, Members and Contributors can edit the model, so they always see everything. Check your security as a test Viewer, not as yourself.</p>
+<p><strong>Object-level security (OLS)</strong> hides whole tables or columns from a role. For that role the object behaves as if it doesn't exist, and any visual that uses it shows an error. Desktop has no OLS dialog. You define it in <strong>TMDL view</strong> or with an external tool such as Tabular Editor. Lab 5.1 hides <code>Members[Email]</code> this way.</p>
+<h2 id="keeping-it-fresh">Keeping it fresh</h2>
+<p>An imported model is a snapshot, so it needs a <strong>refresh</strong> to see new data.</p>
+<table>
+<thead>
+<tr>
+<th>Refresh option</th>
+<th>How often</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scheduled</strong></td>
+<td>Up to <strong>8 a day</strong> on Pro; up to <strong>48 a day</strong> on PPU, Premium or Fabric capacity</td>
+<td>Set on the semantic model's settings page, along with failure notifications</td>
+</tr>
+<tr>
+<td><strong>On demand</strong></td>
+<td>When you click <em>Refresh now</em></td>
+<td>Same daily limits as scheduled refresh</td>
+</tr>
+<tr>
+<td><strong>Automated</strong></td>
+<td>Triggered by a pipeline, Power Automate or the REST API</td>
+<td>Good for "refresh after the warehouse load finishes"</td>
+</tr>
+</tbody>
+</table>
+<p>A refresh that runs too long is cancelled: after <strong>2 hours</strong> on shared (Pro) capacity, or 5 hours on Premium. That's one more reason to make refreshes small.</p>
+<h3 id="gateways">Gateways</h3>
+<p>The service runs in Microsoft's cloud. It can't see <code>C:\BeanCounter</code> on your laptop or a SQL Server in your office. An <strong>on-premises data gateway</strong> is a small Windows service that sits inside your network and carries refresh queries across.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Gateway needed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files in SharePoint or OneDrive for work</td>
+<td>No, because they're cloud sources</td>
+</tr>
+<tr>
+<td>Azure SQL, Snowflake, Databricks and other cloud databases</td>
+<td>Usually no (unless private networking blocks the service)</td>
+</tr>
+<tr>
+<td>SQL Server in your own data centre</td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Files on a local disk or file share (<code>C:\BeanCounter</code>, <code>\\server\share</code>)</td>
+<td><strong>Yes</strong>, and the gateway machine must be switched on and able to reach the path</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Standard mode</strong> is the shared, IT-managed gateway, with many users, DirectQuery and many data sources. <strong>Personal mode</strong> runs as one person on their own PC, for import refresh only. It's fine for learning but fragile in production, because the refresh fails when the laptop is closed.</p>
+<p>Each connection also needs <strong>credentials</strong>, stored in the service, and a <strong>privacy level</strong> (<em>Private</em>, <em>Organizational</em> or <em>Public</em>). Privacy levels stop Power Query sending data from a private source into a query against another source. A <code>Formula.Firewall</code> error means two sources with incompatible privacy levels are combined in one query.</p>
+<h3 id="incremental-refresh">Incremental refresh</h3>
+<p>On a big table, reloading every row every night is wasteful, because last year's sales don't change. <strong>Incremental refresh</strong> splits a table into <strong>partitions</strong> by date. Old partitions are kept as they are, and only the recent ones are reloaded.</p>
+<p>The recipe is always the same:</p>
+<ol>
+<li>Two parameters named exactly <strong><code>RangeStart</code></strong> and <strong><code>RangeEnd</code></strong> (case-sensitive), both of type <strong>Date/Time</strong>.</li>
+<li>A filter step that keeps rows where the date is <code>&gt;= RangeStart</code> and <code>&lt; RangeEnd</code>. It must be a <code>Table.SelectRows</code> filter, which is what <em>Filter rows</em> writes. Use <code>&gt;=</code> on one end and <code>&lt;</code> on the other, or rows on the boundary land in two partitions.</li>
+<li>A <strong>policy</strong> on the table, for example <em>keep 3 years, refresh the last 1 month</em>.</li>
+<li><strong>Publish.</strong> The first refresh in the service builds the partitions and loads the history. Later refreshes reload only the recent window.</li>
+</ol>
+<p>On a database the filter <strong>folds</strong> into a <code>WHERE</code> clause, so each partition asks for just its own rows. A query that doesn't fold still works, but each partition then reads <em>everything</em> and throws most of it away. Files never fold, so in <a href="lab-5-3.html">Lab 5.3</a> you'll filter the <strong>file list</strong> by the month in each file name <em>before</em> combining. A refresh then opens one file instead of thirty, about 3.7% of the rows.</p>
+<p>Incremental refresh works on Pro. The optional <em>real-time DirectQuery partition</em> needs Premium, PPU or Fabric capacity.</p>
+<h2 id="scaling-up">Scaling up</h2>
+<h3 id="layers-not-one-giant-file">Layers, not one giant file</h3>
+<p>As a BI estate grows, the healthiest shape is <strong>layered</strong>:</p>
+<ul>
+<li><strong>Bronze</strong>: raw data, landed as delivered (your <code>raw\</code> folder).</li>
+<li><strong>Silver</strong>: cleaned and conformed tables (your <code>clean\</code> folder, or a warehouse or lakehouse). In Fabric, <strong>Dataflows Gen2</strong> run Power Query in the cloud and write the results to a lakehouse or warehouse, so the Day 1 cleaning is done <em>once</em> and reused by many models.</li>
+<li><strong>Gold</strong>: a few <strong>shared, endorsed semantic models</strong>. Report authors connect <em>live</em> to them and add pages, not new copies of the data.</li>
+</ul>
+<p>This is Roche's Maxim from Day 1 at organisation scale: clean upstream, model once, report many times.</p>
+<h3 id="dev-test-prod">Dev, test, prod</h3>
+<figure class="diagram">
+<svg viewBox="0 0 760 270" role="img" aria-label="Power BI Desktop saves a PBIP project to a Git repository. The Dev workspace syncs with Git. A deployment pipeline promotes content from Dev to Test to Prod, where an app serves two audiences. Below, an on-premises data gateway carries refresh queries from the service to local files and SQL Server.">
+<defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+<rect x="8" y="22" width="122" height="96" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="69" y="48" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Desktop</text>
+<text x="69" y="70" text-anchor="middle" font-size="11" fill="var(--ink-2)">BeanCounter.pbip</text>
+<text x="69" y="88" text-anchor="middle" font-size="11" fill="var(--ink-2)">TMDL + PBIR</text>
+<text x="69" y="106" text-anchor="middle" font-size="11" fill="var(--ink-2)">files you can diff</text>
+<rect x="8" y="150" width="122" height="62" rx="12" fill="var(--surface-2)" stroke="var(--line-2)"/>
+<text x="69" y="176" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Git repo</text>
+<text x="69" y="196" text-anchor="middle" font-size="10" fill="var(--ink-2)">GitHub / Azure DevOps</text>
+<path d="M69 120V146" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar5)"/>
+<text x="76" y="138" font-size="10" fill="var(--muted)">commit</text>
+<rect x="160" y="10" width="440" height="140" rx="16" fill="none" stroke="var(--copper)" stroke-dasharray="6 5"/>
+<text x="176" y="32" font-size="11" font-weight="700" letter-spacing="1.5" fill="var(--copper)">POWER BI SERVICE · DEPLOYMENT PIPELINE</text>
+<rect x="178" y="50" width="118" height="80" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="237" y="78" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Dev</text>
+<text x="237" y="98" text-anchor="middle" font-size="11" fill="var(--ink-2)">workspace</text>
+<text x="237" y="116" text-anchor="middle" font-size="11" fill="var(--ink-2)">synced to Git</text>
+<rect x="320" y="50" width="118" height="80" rx="12" fill="var(--surface)" stroke="var(--line-2)"/>
+<text x="379" y="78" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Test</text>
+<text x="379" y="98" text-anchor="middle" font-size="11" fill="var(--ink-2)">real data,</text>
+<text x="379" y="116" text-anchor="middle" font-size="11" fill="var(--ink-2)">real users try it</text>
+<rect x="462" y="50" width="118" height="80" rx="12" fill="var(--surface)" stroke="var(--sage)" stroke-width="2"/>
+<text x="521" y="78" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Prod</text>
+<text x="521" y="98" text-anchor="middle" font-size="11" fill="var(--ink-2)">certified model</text>
+<text x="521" y="116" text-anchor="middle" font-size="11" fill="var(--ink-2)">scheduled refresh</text>
+<path d="M298 90H316M440 90H458" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar5)"/>
+<text x="307" y="146" text-anchor="middle" font-size="10" fill="var(--muted)">deploy</text>
+<text x="449" y="146" text-anchor="middle" font-size="10" fill="var(--muted)">deploy</text>
+<path d="M132 181C150 181 160 160 200 134" stroke="var(--muted)" stroke-width="2" fill="none" marker-end="url(#ar5)"/>
+<text x="150" y="168" font-size="10" fill="var(--muted)">sync</text>
+<rect x="628" y="30" width="124" height="120" rx="12" fill="var(--surface-2)" stroke="var(--line-2)"/>
+<text x="690" y="56" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">App</text>
+<text x="690" y="82" text-anchor="middle" font-size="11" fill="var(--ink-2)">Audience: Execs</text>
+<text x="690" y="102" text-anchor="middle" font-size="11" fill="var(--ink-2)">Audience: Store</text>
+<text x="690" y="118" text-anchor="middle" font-size="11" fill="var(--ink-2)">Managers</text>
+<text x="690" y="138" text-anchor="middle" font-size="10" fill="var(--muted)">+ RLS on the model</text>
+<path d="M582 90H624" stroke="var(--muted)" stroke-width="2" marker-end="url(#ar5)"/>
+<line x1="160" y1="176" x2="752" y2="176" stroke="var(--line-2)" stroke-dasharray="3 4"/>
+<text x="230" y="170" font-size="10" fill="var(--muted)">cloud ▲</text>
+<text x="230" y="190" font-size="10" fill="var(--muted)">your network ▼</text>
+<rect x="420" y="190" width="160" height="72" rx="12" fill="var(--surface)" stroke="var(--plum)" stroke-width="2"/>
+<text x="500" y="216" text-anchor="middle" font-weight="700" font-size="13" fill="var(--ink)">Data gateway</text>
+<text x="500" y="236" text-anchor="middle" font-size="11" fill="var(--ink-2)">standard mode,</text>
+<text x="500" y="252" text-anchor="middle" font-size="11" fill="var(--ink-2)">on an always-on server</text>
+<path d="M521 132V186" stroke="var(--plum)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<text x="528" y="162" font-size="10" fill="var(--plum)">refresh</text>
+<rect x="612" y="196" width="140" height="60" rx="10" fill="var(--surface-2)" stroke="var(--line-2)"/>
+<text x="682" y="220" text-anchor="middle" font-size="11" fill="var(--ink)">\\server\BeanCounter</text>
+<text x="682" y="240" text-anchor="middle" font-size="11" fill="var(--ink)">SQL Server</text>
+<path d="M582 226H608" stroke="var(--plum)" stroke-width="2" marker-end="url(#ar5)"/>
+</svg>
+<figcaption>Changes flow left to right: code in Git, promoted through Dev, Test and Prod, delivered through an app. Refresh queries go down through the gateway to sources the cloud can't see.</figcaption>
+</figure>
+
+<ul>
+<li>A <strong>deployment pipeline</strong> (needs Premium, PPU or Fabric capacity) links Dev, Test and Prod workspaces and copies content forward on a click. <strong>Deployment rules</strong> swap values per stage, for example a different <code>DataFolder</code> parameter or server name in Prod. This is the payoff for parameterising everything on Day 1.</li>
+<li><strong>Power BI Projects (PBIP)</strong> save a model as a folder of text files instead of one binary <code>.pbix</code>. The semantic model is in <strong>TMDL</strong>, a readable, indented format, one file per table. The report is in <strong>PBIR</strong> (JSON per page and visual), the default report format in 2026. Text means <code>git diff</code>, code review and merges.</li>
+<li><strong>Git integration</strong> connects a workspace on capacity to a branch in GitHub or Azure DevOps, so the service and the repo stay in sync. Lab 5.3 does the local half: PBIP plus Git on your own machine.</li>
+</ul>
+<h3 id="subscriptions-and-alerts">Subscriptions and alerts</h3>
+<ul>
+<li>A <strong>subscription</strong> emails a snapshot of a report page on a schedule, or after each refresh. It's good for the Monday-morning numbers. If the model has RLS, test what each recipient will see before you subscribe other people.</li>
+<li><strong>Data alerts</strong> watch a single number, such as a card, KPI or gauge tile on a dashboard, and notify you when it crosses a threshold. In Fabric-enabled tenants, report visuals can also raise alerts through <em>Activator</em>.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">A word on Copilot</span></p>
+<p>In the November 2026 update, Microsoft announced that the standalone Copilot experience in Power BI is retiring by the end of January 2027. Check the current documentation before you build training or processes around any particular Copilot entry point. One thing doesn't change: AI features answer from your <strong>semantic model</strong>. Clear table and measure names, descriptions, hidden keys and a marked date table (all Day 2 habits) are what make those answers right.</p>
+</div>
+<h2 id="knowledge-check">Knowledge check</h2>
+<details class="question">
+<summary><span class="ttl">1. A store manager has the Member role in the workspace and complains they can see every region, even though RLS is set up. What's wrong?</span></summary>
+<p>RLS only applies to people with <strong>read-only</strong> access to the semantic model, meaning Viewers and app users. Admins, Members and Contributors can edit the model, so security doesn't filter them. Take the manager out of the workspace and give them the <strong>app</strong> (or the Viewer role), then check that they're in the right RLS role, or in the security table for dynamic RLS.</p>
+</details>
+<details class="question">
+<summary><span class="ttl">2. The scheduled refresh fails with a message that the data source needs a gateway. The queries read C:\BeanCounter. What are your two options?</span></summary>
+<p>Either <strong>install and configure an on-premises data gateway</strong> (standard mode, on a machine that's always on and can reach the folder, ideally through a UNC path such as <code>\\server\BeanCounter</code>), or <strong>move the files to a cloud location</strong> such as SharePoint or OneDrive for work and change the source to the SharePoint folder connector, which doesn't need a gateway. The second option is usually simpler for files.</p>
+</details>
+<details class="question">
+<summary><span class="ttl">3. When you set up incremental refresh on the sales folder, Desktop warns that it can't confirm the query will fold. Is the setup broken?</span></summary>
+<p>No. Incremental refresh works on queries that don't fold. The warning means the engine can't push the date filter to the source, so each partition might read all of the source. With files there's nothing to fold to, which is why Lab 5.3 filters the <strong>file list</strong> by the month in the name <em>before</em> combining. Each partition then opens only its own files.</p>
+</details>
+<details class="question">
+<summary><span class="ttl">4. The CEO wants the FY26 dashboard on the investor-relations website by Friday, using Publish to web. What do you say?</span></summary>
+<p>Publish to web makes the report <strong>public to anyone on the internet</strong>, with no sign-in. It can't use RLS and is usually disabled by admins. Only publish data that's already public, prepared as a separate, deliberately public report built on a model that contains nothing confidential. For investors, prepare a static, approved export, or publish the public figures through the company's normal disclosure process.</p>
+</details>
+<details class="question">
+<summary><span class="ttl">5. Why save as PBIP rather than PBIX before you put a model in Git?</span></summary>
+<p>A <code>.pbix</code> is a single binary file. Git can store it but can't show what changed or merge two people's edits. A PBIP project is a folder of <strong>text</strong> files (TMDL for the model, PBIR for the report), so changing a measure's format string shows up as a one-line diff you can review, comment on and roll back.</p>
+</details>
+<h2 id="wrap-what-to-take-home">Wrap: what to take home</h2>
+<p>You started the week with dusty sacks of raw files. You end it with a parameterised, documented, secured, versioned model and a report that answers real questions. That's the whole job.</p>
+<p><strong>Keep going:</strong></p>
+<ul>
+<li>Rebuild this week's model from the raw files without the lab pages. It's the fastest way to find what you haven't yet made your own.</li>
+<li>Take one report from work and run the Day 4 critique on it, then the Day 2 model checks.</li>
+<li>Put your next real model in PBIP and Git from day one.</li>
+<li>Pick one Day 3 pattern a week (ranking, time intelligence, the budget guard) and use it on your own data.</li>
+</ul>
+<p>The <a href="ref-dax.html">reference pages</a> and the <a href="troubleshooting.html">troubleshooting guide</a> stay online after the course. Thanks for spending the week in the café.</p>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-4-4.html"><div class="dir">← Previous</div><div class="ttl">Lab 4.4 · Quality control</div></a>
+        <a class="next" href="lab-5-1.html"><div class="dir">Next →</div><div class="ttl">Lab 5.1 · Staff only</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#today-at-a-glance" class="lvl2">Today at a glance</a><a href="#workspaces-apps-and-sharing" class="lvl2">Workspaces, apps and sharing</a><a href="#workspaces-and-roles" class="lvl3">Workspaces and roles</a><a href="#apps-and-audiences" class="lvl3">Apps and audiences</a><a href="#ways-to-share-ranked" class="lvl3">Ways to share, ranked</a><a href="#licensing-one-more-time" class="lvl3">Licensing, one more time</a><a href="#trust-signals-endorsement-and-labels" class="lvl3">Trust signals: endorsement and labels</a><a href="#row-level-and-object-level-security" class="lvl2">Row-level and object-level security</a><a href="#keeping-it-fresh" class="lvl2">Keeping it fresh</a><a href="#gateways" class="lvl3">Gateways</a><a href="#incremental-refresh" class="lvl3">Incremental refresh</a><a href="#scaling-up" class="lvl2">Scaling up</a><a href="#layers-not-one-giant-file" class="lvl3">Layers, not one giant file</a><a href="#dev-test-prod" class="lvl3">Dev, test, prod</a><a href="#subscriptions-and-alerts" class="lvl3">Subscriptions and alerts</a><a href="#knowledge-check" class="lvl2">Knowledge check</a><a href="#wrap-what-to-take-home" class="lvl2">Wrap: what to take home</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · FY26 Year in Review · Bean Counters</title>
+<meta name="description" content="The fiscal year closed on 30 June 2026. The board meets next week, and the CEO wants the story of FY26 from the model you&#39;ve built all week: what grew, what didn&#39;t, what we got wrong in the plan, and what to do next. Build it, check it, and present it in five minutes.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Capstone · FY26 Year in Review · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="capstone" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class="active"><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="active" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 5 · The Café</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 5 · Capstone</div>
+        <h1>Capstone · FY26 Year in Review</h1>
+        <p class="subtitle">The fiscal year closed on 30 June 2026. The board meets next week, and the CEO wants the story of FY26 from the model you&#39;ve built all week: what grew, what didn&#39;t, what we got wrong in the plan, and what to do next. Build it, check it, and present it in five minutes.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 h 25 min build + 5 min presentation (full-day version below)</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Capstone</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Everything from the week</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Build in your Windows VM; the board questions and answers can be prepared anywhere</span>
+          <span class="chip svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg>Optional (publish, or hand in the paper distribution plan from Lab 5.2)</span>
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The brief</span></p>
+<p><em>"FY26 is closed. I don't want forty charts. I want to walk into the board meeting knowing how we did, where the growth really came from, what closing the Loop kiosk cost us, whether North Loop is working, and whether we can trust our own budget. Give me something I can click through in five minutes, and that each region manager can open afterwards and see their own patch."</em>
+— CEO, Bean Counter Coffee Co.</p>
+</div>
+<h2 id="the-deliverable">The deliverable</h2>
+<p>A Power BI report called <strong>FY26 Year in Review</strong>, built on <em>your</em> week's model, with:</p>
+<ol>
+<li><strong>Three pages</strong>, each answering one question:<ul>
+<li><strong>The year</strong>: how FY26 went against FY25 and against budget, company-wide.</li>
+<li><strong>The regions</strong>: where growth came from, including the store openings and the closure.</li>
+<li><strong>The plan</strong>: budget accuracy, and the budget-hygiene problem you'll find.</li>
+</ul>
+</li>
+<li>A model that passes the Day 2 checks, with <strong>at least 10 measures</strong> in <code>_Measures</code>, all formatted and in display folders.</li>
+<li><strong>Dynamic RLS</strong> from Lab 5.1, so each region manager sees only their region.</li>
+<li>A <strong>distribution plan</strong>: either published to a workspace and app (Lab 5.2 service track), or the Lab 5.2 paper worksheet completed for this report.</li>
+<li>A <strong>five-minute presentation</strong> (see <a href="#presentation-format">Presentation format</a>).</li>
+</ol>
+<h2 id="requirements-checklist">Requirements checklist</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Model: star schema, <code>Date</code> marked as the date table, auto date/time off, keys hidden, <code>Month</code> sorted by <code>Month Number</code></li>
+<li class="task-list-item"><input type="checkbox"/> Measures: at least 10, including <code>Net Sales</code>, <code>Net Sales PY</code>, <code>Net Sales YoY %</code>, <code>Budget Amount</code>, <code>Budget Var %</code>, <code>Iced Share</code> and one ranking or <code>SWITCH</code> measure</li>
+<li class="task-list-item"><input type="checkbox"/> Every number on a page is a <strong>measure</strong>, never an implicit sum of a column</li>
+<li class="task-list-item"><input type="checkbox"/> Page 1 <em>The year</em>: KPI cards (Net Sales, YoY %, Budget Var %, Gross Margin %), a monthly trend against prior year, a title that states the finding</li>
+<li class="task-list-item"><input type="checkbox"/> Page 2 <em>The regions</em>: region and store comparison, with drill-through to a store page or a report-page tooltip</li>
+<li class="task-list-item"><input type="checkbox"/> Page 3 <em>The plan</em>: budget against actual by region and month, with the budget-hygiene finding called out</li>
+<li class="task-list-item"><input type="checkbox"/> Theme applied, alt text on every visual, tab order set, nothing that relies on colour alone</li>
+<li class="task-list-item"><input type="checkbox"/> RLS tested with <strong>View as</strong> for at least two managers (screenshot or demo)</li>
+<li class="task-list-item"><input type="checkbox"/> Distribution: published app, or completed paper plan</li>
+<li class="task-list-item"><input type="checkbox"/> Performance Analyzer run on each page, with no visual slower than you can explain</li>
+</ul>
+<h2 id="timebox">Timebox</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">In class (Day 5 afternoon)</label><label for="__tabbed_1_2">Full-day version (09:00 – 15:30)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Do</th>
+<th>Checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14:40</td>
+<td>Read the brief and the board questions. Sketch three pages on paper.</td>
+<td>Sketch approved by a neighbour</td>
+</tr>
+<tr>
+<td>14:50</td>
+<td>Measures: add the ones you're missing, then check them against the answers below</td>
+<td>Your FY26 Net Sales and YoY match</td>
+</tr>
+<tr>
+<td>15:15</td>
+<td>Build page 1 and page 3, reusing your Day 4 visuals</td>
+<td>Two pages with finding-style titles</td>
+</tr>
+<tr>
+<td>15:40</td>
+<td>Build page 2, test RLS as two managers, run Performance Analyzer</td>
+<td><strong>Pencils down at 16:00</strong></td>
+</tr>
+<tr>
+<td>16:00</td>
+<td>Save and pick your one-sentence headline</td>
+<td></td>
+</tr>
+<tr>
+<td>16:05</td>
+<td>Presentations, five minutes each</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabbed-block">
+<p>For a sixth day, a follow-up workshop, or a take-home assessment.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Do</th>
+<th>Checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00</td>
+<td>Brief, questions, paper sketch of three pages</td>
+<td><strong>CP1 09:30</strong>: sketch reviewed with the instructor</td>
+</tr>
+<tr>
+<td>09:30</td>
+<td>Model check: Day 2 rules, Date table, relationships, RLS</td>
+<td><strong>CP2 10:30</strong>: model passes the requirements checklist's first line</td>
+</tr>
+<tr>
+<td>10:30</td>
+<td>Measures, verified against the board-question answers</td>
+<td><strong>CP3 11:45</strong>: at least 10 measures, numbers match</td>
+</tr>
+<tr>
+<td>11:45</td>
+<td>Lunch</td>
+<td></td>
+</tr>
+<tr>
+<td>12:30</td>
+<td>Pages 1–3, theme, drill-through and tooltips</td>
+<td><strong>CP4 14:00</strong>: three pages, peer feedback swap</td>
+</tr>
+<tr>
+<td>14:00</td>
+<td>Polish: accessibility, Performance Analyzer, RLS test, publish or paper plan</td>
+<td><strong>CP5 14:45</strong>: hand in</td>
+</tr>
+<tr>
+<td>14:45</td>
+<td>Presentations, five minutes each, plus feedback</td>
+<td>15:30 close</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<h2 id="questions-the-board-will-ask">Questions the board will ask</h2>
+<p>Answer each from your model <em>before</em> opening the answer. If your number differs, the difference is your best clue: a filter you forgot, a relationship pointing the wrong way, or a definition you chose differently. Say which definition you used.</p>
+<details class="hint">
+<summary><span class="ttl">Measures you may still need</span></summary>
+<p><div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Net Sales FY26 <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span> )
+
+S12 Same Months Last Year <span class="tok-op">=</span>
+<span class="tok-f">CALCULATE</span> (
+    <span class="tok-m">[Net Sales]</span>,
+    <span class="tok-t">Stores</span><span class="tok-col">[StoreID]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;S12&quot;</span>,
+    <span class="tok-f">DATESBETWEEN</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-f">DATE</span> ( <span class="tok-n">2024</span>, <span class="tok-n">11</span>, <span class="tok-n">1</span> ), <span class="tok-f">DATE</span> ( <span class="tok-n">2025</span>, <span class="tok-n">6</span>, <span class="tok-n">30</span> ) )
+)
+
+Budget Without Sales <span class="tok-op">=</span>
+<span class="tok-f">SUMX</span> (
+    <span class="tok-f">FILTER</span> (
+        <span class="tok-f">SUMMARIZE</span> ( Budget, <span class="tok-t">Stores</span><span class="tok-col">[StoreID]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Month Start]</span> ),
+        <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> )
+    ),
+    <span class="tok-m">[Budget Amount]</span>
+)</code></pre></div>
+<code>Budget Without Sales</code> returns budget that sits in a store and month with no sales at all. It groups by the <strong>dimension</strong> columns (<code>Stores[StoreID]</code>, <code>'Date'[Month Start]</code>), not by <code>Budget</code>'s own columns, because only dimension filters reach <code>Sales</code>. Grouping by <code>Budget[StoreID]</code> would compare every budget row against total company sales. Put it in a matrix by store and month and see what lights up.</p>
+</details>
+<h3 id="1-how-did-fy26-go">1. How did FY26 go?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>FY26 Net Sales were <strong>$1,165,849</strong>, up <strong>+18.3%</strong> on FY25 ($985,408).</p>
+<p>Part of that growth is new cafés, so the board will ask about <strong>like-for-like</strong>. Taking the 11 stores that traded for the whole of both years (this leaves out Deep Ellum, opened September 2024, the Loop Kiosk, closed, and North Loop, opened April 2025), growth is <strong>+13.5%</strong>. That's the same rule as the <code>LFL Net Sales</code> measure from Lab 3.2, so the measure's FY2026 vs FY2025 change should give you this number directly.</p>
+</details>
+<h3 id="2-which-region-grew-fastest-and-which-slowest">2. Which region grew fastest, and which slowest?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>FY25</th>
+<th>FY26</th>
+<th>YoY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northwest</td>
+<td>$319,924</td>
+<td>$361,499</td>
+<td>+13.0%</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>$211,590</td>
+<td>$242,603</td>
+<td>+14.7%</td>
+</tr>
+<tr>
+<td>South</td>
+<td>$203,180</td>
+<td>$253,156</td>
+<td>+24.6%</td>
+</tr>
+<tr>
+<td>Midwest</td>
+<td>$126,006</td>
+<td>$167,506</td>
+<td>+32.9%</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>$124,708</td>
+<td>$141,085</td>
+<td>+13.1%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fastest: Midwest (+32.9%). Slowest: Northwest (+13.0%).</strong> But don't stop at the ranking:</p>
+<ul>
+<li>The Midwest's growth is almost all <strong>North Loop</strong>, which sold $72,899 in FY26 against $13,303 in its first quarter of trading in FY25. Meanwhile the kiosk closed. The one Midwest café that traded through both years, Wicker Park, grew <strong>+10.6%</strong>, below the company's like-for-like rate.</li>
+<li>The Northwest is "slowest" but still the biggest region, with 31.0% of FY26 sales.</li>
+</ul>
+<p>A good page 2 shows <em>both</em>: the growth rate, and what drove it.</p>
+</details>
+<h3 id="3-what-did-closing-the-loop-kiosk-cost-us">3. What did closing the Loop kiosk cost us?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>The kiosk closed on <strong>31 Oct 2025</strong>. Its last month, Oct 2025, brought in $4,015. Its sales fell from $41,117 in FY25 to $15,428 in FY26.</p>
+<p>The fairest measure of what FY26 lost is what the kiosk sold in the <strong>same months a year earlier</strong> (November 2024 to June 2025): <strong>$27,424</strong>. Some of those customers may now buy at Wicker Park or North Loop. That's a good stretch question for the loyalty data (see the stretch goals).</p>
+</details>
+<h3 id="4-is-north-loop-working">4. Is North Loop working?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>North Loop opened on <strong>5 Apr 2025</strong>, so May 2025 is its first full month. It averaged <strong>$5,284</strong> a month over its first three full months (May–July 2025) and <strong>$6,138</strong> a month in April–June 2026, a ramp of <strong>+16.2%</strong>.</p>
+<p>For context, established neighbourhood cafés (open since before July 2024) averaged <strong>$6,259</strong> a month in that same April–June 2026 quarter. North Loop is close to a mature café after about a year. That's a "yes, it's working" with evidence.</p>
+</details>
+<h3 id="5-did-we-hit-budget">5. Did we hit budget?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>No region did. The company finished <strong>$63,851 under</strong> the FY26 budget of $1,229,700 (-5.2%).</p>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Budget</th>
+<th>Under by</th>
+<th>Budget Var %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northwest</td>
+<td>$376,300</td>
+<td>$14,801</td>
+<td>-3.9%</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>$255,100</td>
+<td>$12,497</td>
+<td>-4.9%</td>
+</tr>
+<tr>
+<td>South</td>
+<td>$265,300</td>
+<td>$12,144</td>
+<td>-4.6%</td>
+</tr>
+<tr>
+<td>Midwest</td>
+<td>$181,400</td>
+<td>$13,894</td>
+<td>-7.7%</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>$151,600</td>
+<td>$10,515</td>
+<td>-6.9%</td>
+</tr>
+</tbody>
+</table>
+<p>The Midwest looks worst, which leads straight to question 9.</p>
+</details>
+<h3 id="6-when-does-iced-coffee-take-over">6. When does iced coffee take over?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>Across FY26, iced drinks were <strong>30.1%</strong> of hot-plus-iced drink sales. The peak was <strong>Jul 2025</strong> at <strong>56.1%</strong>. Iced outsold hot in 3 months (Jul 2025, Aug 2025 and Jun 2026). The low was <strong>Dec 2025</strong> at 10.1%.</p>
+<p>Pair this with <code>Avg High Temp</code> (Day 3) or the Day 4 heat-check scatter. The board will remember a chart that shows temperature driving the menu mix, which matters for stock, staffing and summer promotions.</p>
+</details>
+<h3 id="7-are-our-top-loyalty-tiers-our-top-customers">7. Are our top loyalty tiers our top customers?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>Loyalty members drove <strong>63.5%</strong> of FY26 sales ($740,695). Gold and Reserve members make up 30.3% of the membership and brought in <strong>28.4%</strong> of member sales, which is slightly <em>less</em> than their share of heads.</p>
+<p>Per member who bought in FY26, spend was $157.03 for Bean, $147.28 for Gold and <strong>$129.53</strong> for Reserve. <strong>Tier doesn't track spend.</strong> That's a real finding: the tiers may reward tenure or sign-up offers rather than value, and the loyalty programme deserves a review. It's exactly the kind of insight a board pays attention to.</p>
+</details>
+<h3 id="8-how-big-is-online">8. How big is online?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer</span></summary>
+<p>Bean Club Online (the <code>Online</code> channel, which is store S14) brought in <strong>$141,085</strong>, or <strong>12.1%</strong> of FY26 Net Sales. The bigger digital story is <strong>Mobile Order</strong>, at 24.8% of FY26 sales, collected in the cafés.</p>
+</details>
+<h3 id="9-can-we-trust-the-budget">9. Can we trust the budget?</h3>
+<details class="answer">
+<summary><span class="ttl">Answer: the budget-hygiene finding</span></summary>
+<p>Not entirely. Finance budgeted the Loop Kiosk for <strong>2 months after it closed</strong> (November and December 2025): <strong>$8,300</strong> of budget with no possible sales behind it. That makes the Midwest look -7.7% against budget. Remove the phantom budget and it's <strong>-3.2%</strong>, in line with the other regions.</p>
+<p>The recommendation writes itself: tie the budget process to the store master data (open and close dates), and add a <code>Budget Without Sales</code> check to the monthly pack. The <code>Budget Without Sales</code> measure in the hint above finds this in seconds.</p>
+</details>
+<h2 id="rubric">Rubric</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Points</th>
+<th>What earns full marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model</strong></td>
+<td>20</td>
+<td>Clean star schema; correct cardinality and direction; marked date table; inactive ship-date relationship used through <code>USERELATIONSHIP</code>; keys hidden; tidy names</td>
+</tr>
+<tr>
+<td><strong>Measures</strong></td>
+<td>20</td>
+<td>10 or more explicit, formatted measures in display folders; time intelligence correct; budget measure guarded against meaningless levels</td>
+</tr>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td>15</td>
+<td>Board-question numbers match the answer key, or differ only because of a stated, sensible definition</td>
+</tr>
+<tr>
+<td><strong>Report design</strong></td>
+<td>20</td>
+<td>Three focused pages; finding-style titles; consistent theme; drill-through or tooltip; nothing decorative that doesn't inform</td>
+</tr>
+<tr>
+<td><strong>Accessibility &amp; performance</strong></td>
+<td>5</td>
+<td>Alt text, tab order, contrast, no colour-only meaning; Performance Analyzer run and explained</td>
+</tr>
+<tr>
+<td><strong>Security &amp; distribution</strong></td>
+<td>10</td>
+<td>Dynamic RLS tested for two managers; email not exposed; app or paper plan with audiences vs roles right</td>
+</tr>
+<tr>
+<td><strong>Presentation</strong></td>
+<td>10</td>
+<td>Under five minutes; leads with the answer; one memorable finding; handles a question with the model live</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">Marking on a Mac</span></p>
+<p>Instructors can check a submitted <code>.pbix</code> without Windows. <code>.venv/bin/python tools/inspect_pbix.py student.pbix --rubric</code> lists the tables, relationships, measures and column cardinalities, and flags gaps against the course's expected model: a missing date table, a bidirectional relationship, fewer than 10 measures, and so on. It reads the file only. The visuals still need a human eye.</p>
+</div>
+<h2 id="presentation-format">Presentation format</h2>
+<p>Five minutes, strictly. Use the report itself, not slides.</p>
+<ol>
+<li><strong>The headline (30 s).</strong> One sentence, for example: "FY26 sales were up +18.3%, and +13.5% like-for-like. New cafés did the rest."</li>
+<li><strong>The year and the regions (2 min).</strong> Click through pages 1 and 2. Show one drill-through.</li>
+<li><strong>The finding (1 min).</strong> Page 3, or the loyalty-tier insight: something the CEO didn't know.</li>
+<li><strong>Security (30 s).</strong> <strong>View as</strong> one region manager. Show that their numbers add up to their region only.</li>
+<li><strong>Questions (1 min).</strong> Answer from the model, live.</li>
+</ol>
+<details class="instructor">
+<summary><span class="ttl">Running the presentations</span></summary>
+<p>Keep time visibly, with a phone timer on the projector. Ask every presenter the same follow-up so the room can compare: <em>"How do you know that number is right?"</em> The best answers point to a reconciliation (to the checkpoint totals, to the budget file, to a second measure written another way). That habit is the course's real outcome. With large groups, run presentations in two parallel rooms or have pairs present.</p>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Where did the kiosk's customers go?</strong> Find members who bought at S12 in FY25. Where did they buy in FY26, if anywhere? (A calculated table, or a measure with <code>TREATAS</code> over their <code>MemberID</code> values.)</li>
+<li><strong>Forecast FY27.</strong> Use the line chart's <strong>Analytics</strong> pane forecast on monthly Net Sales. Is it believable, given North Loop's ramp and the kiosk closure?</li>
+<li><strong>The one-page version.</strong> Build a mobile layout of page 1 for executives reading on their phones.</li>
+<li><strong>Ship it properly.</strong> Save as PBIP, commit to Git, and write a short <code>README.md</code> in the repo that explains each measure's business definition.</li>
+</ol>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-5-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 5.3 · The night shift</div></a>
+        <a class="next" href="ref-dax.html"><div class="dir">Next →</div><div class="ttl">DAX cookbook</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#the-deliverable" class="lvl2">The deliverable</a><a href="#requirements-checklist" class="lvl2">Requirements checklist</a><a href="#timebox" class="lvl2">Timebox</a><a href="#questions-the-board-will-ask" class="lvl2">Questions the board will ask</a><a href="#1-how-did-fy26-go" class="lvl3">1. How did FY26 go?</a><a href="#2-which-region-grew-fastest-and-which-slowest" class="lvl3">2. Which region grew fastest, and which slowest?</a><a href="#3-what-did-closing-the-loop-kiosk-cost-us" class="lvl3">3. What did closing the Loop kiosk cost us?</a><a href="#4-is-north-loop-working" class="lvl3">4. Is North Loop working?</a><a href="#5-did-we-hit-budget" class="lvl3">5. Did we hit budget?</a><a href="#6-when-does-iced-coffee-take-over" class="lvl3">6. When does iced coffee take over?</a><a href="#7-are-our-top-loyalty-tiers-our-top-customers" class="lvl3">7. Are our top loyalty tiers our top customers?</a><a href="#8-how-big-is-online" class="lvl3">8. How big is online?</a><a href="#9-can-we-trust-the-budget" class="lvl3">9. Can we trust the budget?</a><a href="#rubric" class="lvl2">Rubric</a><a href="#presentation-format" class="lvl2">Presentation format</a><a href="#stretch-goals" class="lvl2">Stretch goals</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

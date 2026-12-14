@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5.2 · Opening the doors · Bean Counters</title>
+<meta name="description" content="The model is secured. Now get it to people. Publish to a workspace, package an app with two audiences, plan the refresh (gateway or not), assign the security roles and endorse the model. No work account? The paper track designs the same thing and checks it against a model answer.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 5.2 · Opening the doors · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-5-2" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class="active"><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="active" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 5 · The Café</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 5 · Lab 2 of 3</div>
+        <h1>Lab 5.2 · Opening the doors</h1>
+        <p class="subtitle">The model is secured. Now get it to people. Publish to a workspace, package an app with two audiences, plan the refresh (gateway or not), assign the security roles and endorse the model. No work account? The paper track designs the same thing and checks it against a model answer.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>45 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI service · Power BI Desktop</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: The service runs in any browser, including on a Mac. Paper track for everyone else.</span>
+          <span class="chip svc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7z"/></svg>Service track needs a work or school account with Pro, PPU or a Fabric trial</span>
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Execs want the whole picture on their phones by Monday. The five region managers want their own stores, refreshed before they open at six. And I'd like to stop emailing PBIX files around, please."</em>
+— Head of Operations</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<p><strong>Service track:</strong> a <code>Bean Counter – Dev</code> workspace containing your published model and report, an app called <strong>Bean Counter Insights</strong> with two audiences, RLS role membership, a refresh plan, a subscription and an endorsed model.</p>
+<p><strong>Paper track:</strong> a one-page distribution design covering workspaces, roles, the app and its audiences, security, refresh and endorsement, checked against the model answer at the end.</p>
+<p>Choose a track now. Both finish at the same debrief.</p>
+<div class="admonition service">
+<p class="admonition-title"><span class="ttl">Which track?</span></p>
+<p>You need a <strong>work or school account</strong> that can sign in to the Power BI service with a Pro, PPU or trial licence. Personal Gmail or Outlook.com addresses can't sign up. If you don't have one, take the paper track and watch the instructor run the service track on screen. The decisions are the same, and the decisions are what this lab is about.</p>
+</div>
+<h2 id="service-track">Service track</h2>
+<h3 id="part-a-workspace-and-publish-10-min">Part A · Workspace and publish (10 min)</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In a browser, open the Power BI service and sign in with your work account.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Workspaces → New workspace</strong>. Name it <code>Bean Counter – Dev – &lt;your initials&gt;</code> and add a description. If you see a licence mode option, leave the default your trial or organisation gives you.</li>
+<li class="task-list-item"><input type="checkbox"/> In Desktop, sign in with the same account (top-right corner), then <strong>Home → Publish</strong> and choose the new workspace.</li>
+<li class="task-list-item"><input type="checkbox"/> When it finishes, click the link to open the report in the service. The workspace now holds <strong>two</strong> items: the report and the semantic model, with the same name.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why two items?</span></p>
+<p>The semantic model is the product and the report is one view of it. Later, other reports, Excel workbooks and new pages can connect <em>live</em> to this one model. That's "few models, many reports" from Day 1, made real.</p>
+</div>
+<h3 id="part-b-refresh-does-this-need-a-gateway-10-min">Part B · Refresh: does this need a gateway? (10 min)</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open the semantic model's <strong>Settings</strong> (⋯ → <strong>Settings</strong>). Expand <strong>Data source credentials</strong> and <strong>Gateway and cloud connections</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Read what the service says about your source. Your queries read <code>C:\BeanCounter\…</code>, a folder on <em>your</em> machine. Work through the decision tree:</li>
+</ul>
+<div class="codeblock lang-text"><div class="code-head"><span class="lang">Text</span><button class="copy" type="button">Copy</button></div><pre class="highlight"><code>Where do the files live?
+│
+├─ SharePoint / OneDrive for work ─────────▶ No gateway. Edit credentials (OAuth), schedule refresh. Done.
+│
+└─ A disk or file share inside the network (C:\BeanCounter, \\server\BeanCounter)
+   │
+   ├─ Is there an IT-managed gateway (standard mode) that can reach the path?
+   │     └─ yes ──▶ Use a UNC path (\\server\share\…), add the data source to that gateway,
+   │                map the model to it, schedule refresh.
+   │
+   └─ no ──▶ Is this a personal or learning model?
+         ├─ yes ──▶ Personal-mode gateway on your PC (refresh only works while the PC is on).
+         └─ no ───▶ Move the files to SharePoint, or ask IT for a standard gateway.
+                    Don't put production on someone's laptop.
+</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Write down your decision. For this course, most people will land on "no gateway, so no scheduled refresh", which is fine.</li>
+<li class="task-list-item"><input type="checkbox"/> If you <em>can</em> schedule refresh (cloud files, or a gateway your instructor provides): open <strong>Refresh</strong>, turn on <strong>Configure a refresh schedule</strong>, set <strong>Daily at 05:30</strong> in your local time zone (managers open at six), and tick <strong>Send refresh failure notifications</strong> to yourself.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Moving the files to SharePoint is a small M change</span></p>
+<p>The <code>DataFolder</code> parameter made paths easy, but SharePoint uses a different connector. The Sales source step becomes something like this (your site URL goes in the string):
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">SharePoint.Files</span>(<span class="tok-s">&quot;https://your-tenant.sharepoint.com/sites/your-site&quot;</span>, <span class="tok-col">[ApiVersion = 15]</span>),
+    SalesFiles <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Source, <span class="tok-k">each</span> <span class="tok-f">Text.Contains</span>(<span class="tok-col">[Folder Path]</span>, <span class="tok-s">&quot;/BeanCounter/raw/sales/&quot;</span>))
+<span class="tok-k">in</span>
+    SalesFiles</code></pre></div>
+Every step after the file list (filter, combine, type) stays the same. That's the payoff for keeping "where" separate from "how".</p>
+</div>
+<h3 id="part-c-who-can-do-what-10-min">Part C · Who can do what (10 min)</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Security roles.</strong> On the semantic model: ⋯ → <strong>Security</strong>. Select <code>Region Manager</code> and add your own account. (In real life you'd add a security group containing all five managers.) Click <strong>Save</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Still on the Security page, use ⋯ next to the role → <strong>Test as role</strong>. You see nothing, because your email isn't in <code>RegionManagers</code>. That's correct, as you saw in Lab 5.1.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Endorse the model.</strong> Semantic model settings → <strong>Endorsement</strong> → <strong>Promoted</strong> → <strong>Apply</strong>. (<em>Certified</em> is greyed out unless your admins have made you a certifier.)</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Workspace access.</strong> Click <strong>Manage access</strong> on the workspace and look at the four roles. Don't add the managers here. Say out loud why not.</li>
+</ul>
+<details class="answer">
+<summary><span class="ttl">Why not add managers to the workspace?</span></summary>
+<p>Workspace roles are for people who build content. Even as Viewers, managers would see the raw workspace with every item in it, not a curated app. As Contributors or above, they'd also be able to edit, and RLS wouldn't apply to them.</p>
+</details>
+<h3 id="part-d-the-app-and-its-audiences-10-min">Part D · The app and its audiences (10 min)</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In the workspace, click <strong>Create app</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Setup:</strong> name <code>Bean Counter Insights</code>, a one-line description, and a theme colour. Use the espresso brown from the course theme if you like.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Content:</strong> add the report. Hide the <strong>Security test</strong> page from Lab 5.1, because nobody outside the team should see it.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Audience:</strong> rename the default audience to <code>Executives</code> and give it every page. Add a second audience, <code>Store Managers</code>, and hide the executive-only pages, such as the Day 4 overview, so they see only the store detail and drill-through pages.</li>
+<li class="task-list-item"><input type="checkbox"/> Add yourself to both audiences, then <strong>Publish app</strong>. Open it from <strong>Apps</strong> and switch audiences to compare.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · what each person gets</span></p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Gets content through</th>
+<th>Sees which pages</th>
+<th>Sees which rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CEO</td>
+<td>App · Executives audience (+ an <code>All Regions</code> role, or no RLS role if your design gives execs the full model)</td>
+<td>All report pages</td>
+<td>All 14 stores</td>
+</tr>
+<tr>
+<td>Avery (Northwest)</td>
+<td>App · Store Managers audience + <code>Region Manager</code> role</td>
+<td>Store pages only</td>
+<td>4 Northwest stores, FY26 net $361,499</td>
+</tr>
+<tr>
+<td>You (developer)</td>
+<td>Workspace · Admin</td>
+<td>Everything, including hidden pages</td>
+<td>Everything. RLS doesn't apply to you.</td>
+</tr>
+</tbody>
+</table>
+<p>Audiences decide <strong>pages</strong>. Roles decide <strong>rows</strong>. If you mixed those up, fix it before the debrief.</p>
+</div>
+<h3 id="part-e-subscriptions-and-the-last-mile-5-min">Part E · Subscriptions and the last mile (5 min)</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open the report and click <strong>Subscribe to report</strong> → <strong>Create a subscription</strong>. Send the overview page to yourself every Monday at 07:00.</li>
+<li class="task-list-item"><input type="checkbox"/> Optional: from the semantic model, choose <strong>Create a report</strong> or <strong>Analyze in Excel</strong> to see that a second report can be built on the same published model without copying any data.</li>
+</ul>
+<h2 id="paper-track">Paper track</h2>
+<p>Work in pairs. Fill in the worksheet for Bean Counter Coffee Co.: 14 cafés in five regions, 5 regional managers, an executive team of six, and a four-person BI team. The source files currently sit in <code>C:\BeanCounter</code> on one analyst's laptop.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>How many workspaces, named what, and why?</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Who gets which <strong>workspace role</strong>?</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>What's in the <strong>app</strong>? Which <strong>audiences</strong>, and which pages does each see?</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>How does RLS work, and who is assigned to which <strong>role</strong> (people or groups)?</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Where should the source files live, and is a <strong>gateway</strong> needed?</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Refresh</strong> schedule, failure alerts, and which licence limits apply?</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Endorsement</strong> and <strong>sensitivity label</strong> for the model</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>What do you say when the CFO asks for a public link for the board?</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<details class="solution">
+<summary><span class="ttl">Model answer</span></summary>
+<ol>
+<li><strong>Three workspaces</strong>, <code>Bean Counter – Dev</code>, <code>– Test</code> and <code>– Prod</code>, connected by a deployment pipeline if the licence allows (PPU or capacity). Otherwise, at minimum a Dev workspace and a Prod workspace, so nothing half-built reaches users.</li>
+<li>The <strong>BI team</strong> are Admins (two people) and Members in Dev and Test. Prod has two Admins only. Nobody outside BI has a workspace role.</li>
+<li><strong>One app</strong> from Prod, <code>Bean Counter Insights</code>. The <strong>Executives</strong> audience sees all pages. The <strong>Store Managers</strong> audience sees the store detail, drill-through and tooltip pages. The <strong>Security test</strong> page is hidden from both.</li>
+<li><strong>One dynamic role</strong>, <code>Region Manager</code> (the <code>RegionManagers</code> table plus <code>USERPRINCIPALNAME()</code>), with an Entra ID security group of the five managers as its member. An <code>All Regions</code> role with no filter, with an executives group as member. No individuals assigned directly, so joiners and leavers are handled by group membership.</li>
+<li>Move the files off the laptop. <strong>SharePoint/OneDrive for work</strong> means no gateway at all. If they must stay on-premises, put them on a file share reached by a <strong>standard-mode gateway</strong> on an always-on server, using a UNC path.</li>
+<li><strong>Daily at 05:30</strong> local time, before the cafés open, with failure notifications to a BI team mailbox or group rather than one person. On Pro that's 1 of the 8 daily refreshes allowed. Add incremental refresh (Lab 5.3) so the refresh stays short as history grows.</li>
+<li><strong>Certified</strong> once reviewed (Promoted until then), labelled <strong>Confidential</strong> or your organisation's equivalent, because it holds personal loyalty data.</li>
+<li><strong>No Publish to web.</strong> Board members get the app (if they have accounts) or a labelled PDF or PowerPoint export of approved pages.</li>
+</ol>
+</details>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">On a Mac</span></p>
+<p>The service track works in any modern browser, so a Mac is fine. Only <em>publishing from Desktop</em> needs Windows. If your instructor shares a ready-made workspace with you, you can do Parts B to E entirely from a Mac.</p>
+</div>
+<details class="instructor">
+<summary><span class="ttl">Running both tracks in one room</span></summary>
+<p>Run the service track on the projector while paper-track pairs work, and pause at each Part heading so paper pairs can check their decision against what they see. The debrief question that matters most is <strong>audiences vs roles</strong>. Ask a paper-track pair to explain it back to the room.</p>
+</details>
+<h2 id="debrief-everyone-5-min">Debrief (everyone, 5 min)</h2>
+<ol>
+<li>What did you decide about the gateway, and what would make you change your mind?</li>
+<li>Name one thing an <strong>audience</strong> can't protect that a <strong>role</strong> can, and one thing a role can't protect that an audience can.</li>
+<li>Your app is live. The CFO asks for a new KPI on the exec page. Walk through how that change reaches users. (Desktop → Dev → … → <em>Update app</em>.)</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>A workspace is a <strong>team's workbench</strong>, and an app is the <strong>shop window</strong>. Readers belong in the app.</li>
+<li><strong>Audiences</strong> curate pages, <strong>RLS</strong> restricts rows, and <strong>endorsement</strong> tells everyone which model to trust.</li>
+<li>Refresh is an architecture decision. Where the data lives decides whether you need a gateway, and a gateway on a laptop isn't a production plan.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-5-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 5.1 · Staff only</div></a>
+        <a class="next" href="lab-5-3.html"><div class="dir">Next →</div><div class="ttl">Lab 5.3 · The night shift</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#service-track" class="lvl2">Service track</a><a href="#part-a-workspace-and-publish-10-min" class="lvl3">Part A · Workspace and publish (10 min)</a><a href="#part-b-refresh-does-this-need-a-gateway-10-min" class="lvl3">Part B · Refresh: does this need a gateway? (10 min)</a><a href="#part-c-who-can-do-what-10-min" class="lvl3">Part C · Who can do what (10 min)</a><a href="#part-d-the-app-and-its-audiences-10-min" class="lvl3">Part D · The app and its audiences (10 min)</a><a href="#part-e-subscriptions-and-the-last-mile-5-min" class="lvl3">Part E · Subscriptions and the last mile (5 min)</a><a href="#paper-track" class="lvl2">Paper track</a><a href="#debrief-everyone-5-min" class="lvl2">Debrief (everyone, 5 min)</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

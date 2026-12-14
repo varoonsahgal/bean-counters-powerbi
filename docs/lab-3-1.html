@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3.1 · First pull · Bean Counters</title>
+<meta name="description" content="The first shot of the morning tells you whether the grinder is set right. Write the nine core measures every report this week depends on, test them in DAX query view before they touch a visual, and file them so nobody ever writes their own Sum of Quantity again.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 3.1 · First pull · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-3-1" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class="active"><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="active" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 3 · The Grind</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 3 · Lab 1 of 4</div>
+        <h1>Lab 3.1 · First pull</h1>
+        <p class="subtitle">The first shot of the morning tells you whether the grinder is set right. Write the nine core measures every report this week depends on, test them in DAX query view before they touch a visual, and file them so nobody ever writes their own Sum of Quantity again.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>60 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · DAX query view</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM, or web modeling in the service (check measures with a table visual)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Finance says revenue is one number, Ops says another, and Marketing has a third from a spreadsheet. I don't care whose is right. I want one definition of each number, written down once, that every report uses."</em>
+— Chief Financial Officer, Bean Counter Coffee Co.</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<p>A <code>_Measures</code> table holding twelve explicit, formatted, foldered measures: the nine core sales and margin measures, plus Member Sales, Member Share and Items per Order. Each one is proven in DAX query view against the numbers on this page before it's added to the model.</p>
+<p><strong>Skills:</strong> calculated column vs measure · implicit vs explicit measures · <code>SUM</code>, <code>SUMX</code>, <code>DISTINCTCOUNT</code>, <code>DIVIDE</code>, <code>RELATED</code>, <code>FILTER</code> · DAX query view: <code>DEFINE MEASURE</code>, <code>EVALUATE</code>, <code>SUMMARIZECOLUMNS</code>, CodeLens · format strings · display folders</p>
+<h2 id="part-a-set-up-the-bench-5-min">Part A · Set up the bench (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open <code>BeanCounter_Day2.pbix</code> and immediately <strong>File → Save as</strong> <code>BeanCounter_Day3.pbix</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> In the <strong>Data</strong> pane, check the model from Day 2: <code>Sales</code>, <code>Products</code>, <code>Stores</code>, <code>Members</code>, <code>Date</code>, <code>Budget</code>, <code>Weather</code> and the <code>_Measures</code> table that will hold your measures. <code>Date</code> should be marked as a date table.</li>
+<li class="task-list-item"><input type="checkbox"/> Open <strong>DAX query view</strong> (fourth icon down the left edge). You'll do most of today's work here.</li>
+</ul>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">On a Mac without a VM</span></p>
+<p>Open the published semantic model in the service and choose <strong>Open data model</strong> to edit it in the browser. You can create measures there (<strong>New measure</strong>) and check them with a table visual on a report. DAX query view is a Desktop feature first. If your tenant offers DAX queries in the browser, use them; if not, the checkpoint tables work just as well as a table visual.</p>
+</div>
+<h2 id="part-b-a-column-vs-a-measure-10-min">Part B · A column vs a measure (10 min)</h2>
+<p>You'll do it the tempting way first, so you can see exactly what it costs.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Go to <strong>Table view</strong>, select <code>Sales</code>, then <strong>Table tools → New column</strong> and enter:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Line Net <span class="tok-op">=</span> <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> <span class="tok-op">-</span> <span class="tok-t">Sales</span><span class="tok-col">[DiscountAmount]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Look at the new column. It holds a value for each of the 383,088 rows, computed at refresh and <strong>stored</strong> in the model.</li>
+<li class="task-list-item"><input type="checkbox"/> Switch to <strong>Report view</strong> and drag <code>Line Net</code> into a new <strong>card</strong>. Power BI shows <em>Sum of Line Net</em>. That's an <strong>implicit measure</strong>: Power BI decided to sum it for you.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · the tempting way</span></p>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Card: Sum of Line Net</td>
+<td>$2,547,071</td>
+</tr>
+</tbody>
+</table>
+<p>The number is right. The approach isn't: a stored column for every row, and an unnamed "sum of" that each report author can recreate differently (average? count?).</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Delete the card, then delete the <code>Line Net</code> column (right-click it in the Data pane → <strong>Delete from model</strong>). Everything it gave you, a measure will give you without storing anything.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">When <em>is</em> a column right?</span></p>
+<p>When you need to <strong>slice or group</strong> by the value: put it on an axis, in a slicer, or in a relationship. "Price band", "Is weekend" and "Order hour" are good columns (and ideally made in Power Query or upstream). "Line net amount" is only ever summed, so it's a measure.</p>
+</div>
+<h2 id="part-c-the-nine-core-measures-20-min">Part C · The nine core measures (20 min)</h2>
+<p>You'll define all nine in one query, check the results, and then add them to the model in one click.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In DAX query view, paste this and press <strong>Run</strong> (or <kbd>F5</kbd>):</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Sales]</span> <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Discounts]</span> <span class="tok-op">=</span> <span class="tok-f">SUM</span> ( <span class="tok-t">Sales</span><span class="tok-col">[DiscountAmount]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales]</span> <span class="tok-op">=</span> <span class="tok-m">[Gross Sales]</span> <span class="tok-op">-</span> <span class="tok-m">[Discounts]</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Units Sold]</span> <span class="tok-op">=</span> <span class="tok-f">SUM</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Orders]</span> <span class="tok-op">=</span> <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderID]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Avg Ticket]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-m">[Orders]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[COGS]</span> <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-f">RELATED</span> ( <span class="tok-t">Products</span><span class="tok-col">[UnitCost]</span> ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Profit]</span> <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> <span class="tok-m">[COGS]</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Margin %]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Gross Profit]</span>, <span class="tok-m">[Net Sales]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>,
+    <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+    <span class="tok-s">&quot;Orders&quot;</span>, <span class="tok-m">[Orders]</span>,
+    <span class="tok-s">&quot;Avg Ticket&quot;</span>, <span class="tok-m">[Avg Ticket]</span>,
+    <span class="tok-s">&quot;Gross Margin %&quot;</span>, <span class="tok-m">[Gross Margin %]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Compare the result grid with the ticket. (The grid may show raw decimals. Formatting comes in Part E.)</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · the first pull, by fiscal year</span></p>
+<table>
+<thead>
+<tr>
+<th>Fiscal Year</th>
+<th>Net Sales</th>
+<th>Orders</th>
+<th>Avg Ticket</th>
+<th>Gross Margin %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024</td>
+<td>$395,813</td>
+<td>41,223</td>
+<td>$9.60</td>
+<td>75.6%</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>$985,408</td>
+<td>96,507</td>
+<td>$10.21</td>
+<td>76.0%</td>
+</tr>
+<tr>
+<td>FY2026</td>
+<td>$1,165,849</td>
+<td>110,014</td>
+<td>$10.60</td>
+<td>76.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Only three rows: FY2027 exists in the <code>Date</code> table (it runs to December 2026) but has no sales, so <code>SUMMARIZECOLUMNS</code> drops it. FY2024 is small because the data starts in January 2024: it's a six-month fiscal year.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">My numbers are different</span></summary>
+<ul>
+<li><strong>Net Sales too high by a few percent?</strong> Check that your Day 1 <code>Sales</code> query still filters out <code>sales_2025_03 - Copy.csv</code>.</li>
+<li><strong>Orders far too high?</strong> You used <code>COUNTROWS ( Sales )</code> (lines) instead of <code>DISTINCTCOUNT ( Sales[OrderID] )</code> (orders). An order has 1.69 items on average, spread over one or more lines.</li>
+<li><strong>COGS errors with "column cannot be found"?</strong> <code>RELATED</code> needs a relationship from <code>Sales</code> to <code>Products</code> and a row context. It works inside <code>SUMX</code>, not on its own in a measure.</li>
+<li><strong>Every fiscal year shows the same total?</strong> <code>Date</code> isn't related to <code>Sales[OrderDate]</code>, or the relationship is inactive. Check Model view.</li>
+</ul>
+</details>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Look above <code>DEFINE</code>: CodeLens shows <strong>Update model with changes</strong>. Click it. All nine measures are now in <code>_Measures</code>. Check the Data pane.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why SUMX for Gross Sales but SUM for Discounts?</span></p>
+<p><code>DiscountAmount</code> is already an amount per line, so adding it up is a plain <code>SUM</code>. Gross sales don't exist as a column. Each line's quantity × price has to be computed <em>before</em> adding, which needs an iterator. <code>SUM ( Sales[Quantity] ) * SUM ( Sales[UnitPrice] )</code> would multiply two totals and give $998,618,148,208, which is nonsense.</p>
+</div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C2 · all-time totals</span></p>
+<p>Add a table visual with the nine measures and no other fields:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>All time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gross Sales</td>
+<td>$2,599,636</td>
+</tr>
+<tr>
+<td>Discounts</td>
+<td>$52,566</td>
+</tr>
+<tr>
+<td>Net Sales</td>
+<td>$2,547,071</td>
+</tr>
+<tr>
+<td>Units Sold</td>
+<td>418,344</td>
+</tr>
+<tr>
+<td>Orders</td>
+<td>247,744</td>
+</tr>
+<tr>
+<td>Avg Ticket</td>
+<td>$10.28</td>
+</tr>
+<tr>
+<td>COGS</td>
+<td>$605,248</td>
+</tr>
+<tr>
+<td>Gross Profit</td>
+<td>$1,941,822</td>
+</tr>
+<tr>
+<td>Gross Margin %</td>
+<td>76.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="part-d-members-and-baskets-10-min">Part D · Members and baskets (10 min)</h2>
+<p>The loyalty team wants to know how much of the business comes from members. Walk-in customers are the <code>GUEST</code> member you created on Day 1.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Write Member Sales with an <strong>iterator over a filtered table</strong>. Back in DAX query view:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Member Sales]</span> <span class="tok-op">=</span>
+        <span class="tok-f">SUMX</span> (
+            <span class="tok-f">FILTER</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[MemberID]</span> <span class="tok-op">&lt;&gt;</span> <span class="tok-s">&quot;GUEST&quot;</span> ),
+            <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> <span class="tok-op">-</span> <span class="tok-t">Sales</span><span class="tok-col">[DiscountAmount]</span>
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Member Share]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Member Sales]</span>, <span class="tok-m">[Net Sales]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Items per Order]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Units Sold]</span>, <span class="tok-m">[Orders]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>,
+    <span class="tok-s">&quot;Member Sales&quot;</span>, <span class="tok-m">[Member Sales]</span>,
+    <span class="tok-s">&quot;Member Share&quot;</span>, <span class="tok-m">[Member Share]</span>,
+    <span class="tok-s">&quot;Items per Order&quot;</span>, <span class="tok-m">[Items per Order]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run it, check the ticket, then click <strong>Update model with changes</strong>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · members and baskets</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member Sales, all time</td>
+<td>$1,571,022</td>
+</tr>
+<tr>
+<td>Member Share, all time</td>
+<td>61.7%</td>
+</tr>
+<tr>
+<td>Member Share, FY2025 → FY2026</td>
+<td>60.8% → 63.5%</td>
+</tr>
+<tr>
+<td>Items per Order (every fiscal year)</td>
+<td>1.69</td>
+</tr>
+</tbody>
+</table>
+<p>Members are a growing share of sales, while basket size hasn't moved at all. That's a useful thing to tell the Loyalty Manager: the program brings people back, but it isn't making baskets bigger.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">You'll rewrite Member Sales after lunch</span></p>
+<p><code>FILTER ( Sales, … )</code> iterates every visible sales row. It's correct, and it's the clearest way to see what an iterator does. In Lab 3.2 you'll rewrite it with <code>CALCULATE</code>, which is shorter, faster on big tables, and reuses <code>[Net Sales]</code> instead of repeating its logic.</p>
+</div>
+<h2 id="part-e-format-and-file-10-min">Part E · Format and file (10 min)</h2>
+<p>A measure without a format is a number nobody trusts. A model with fifty unfoldered measures is a model nobody can use.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Go to <strong>Model view</strong>. In the Data pane, expand <code>_Measures</code>, hold <kbd>Ctrl</kbd> and click several measures to multi-select them. The <strong>Properties</strong> pane edits them all at once.</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Set formats:</p>
+<table>
+<thead>
+<tr>
+<th>Measures</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gross Sales, Discounts, Net Sales, COGS, Gross Profit, Member Sales</td>
+<td>Currency, 0 decimals</td>
+</tr>
+<tr>
+<td>Avg Ticket</td>
+<td>Currency, 2 decimals</td>
+</tr>
+<tr>
+<td>Units Sold, Orders</td>
+<td>Whole number, thousands separator</td>
+</tr>
+<tr>
+<td>Items per Order</td>
+<td>Decimal, 2 decimals</td>
+</tr>
+<tr>
+<td>Gross Margin %, Member Share</td>
+<td>Percentage, 1 decimal</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Set <strong>Display folder</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 · Sales</code></td>
+<td>Gross Sales, Discounts, Net Sales, Units Sold, Orders, Avg Ticket, Items per Order</td>
+</tr>
+<tr>
+<td><code>2 · Margin</code></td>
+<td>COGS, Gross Profit, Gross Margin %</td>
+</tr>
+<tr>
+<td><code>3 · Customers</code></td>
+<td>Member Sales, Member Share</td>
+</tr>
+</tbody>
+</table>
+<p>You'll add <code>4 · Mix</code>, <code>5 · Share of total</code>, <code>6 · Time</code>, <code>7 · Budget &amp; weather</code> and <code>8 · Ranking &amp; labels</code> as the day goes on.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Give <code>Net Sales</code> a <strong>Description</strong>: <em>Quantity × unit price, minus discounts. Excludes tax. The company's definition of revenue.</em> Descriptions show as tooltips in the Data pane, and Copilot and other tools read them.</p>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Stop implicit measures. In <code>Sales</code>, hide <code>Quantity</code>, <code>UnitPrice</code> and <code>DiscountAmount</code> (right-click → <strong>Hide in report view</strong>). Then select the model itself in Model view and set <strong>Discourage implicit measures</strong> to <strong>On</strong> in Properties.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint E · the menu board</span></p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <code>_Measures</code> shows three folders and twelve measures</li>
+<li class="task-list-item"><input type="checkbox"/> A card with <code>Net Sales</code> shows a dollar sign and no decimals</li>
+<li class="task-list-item"><input type="checkbox"/> Dragging <code>Sales[Quantity]</code> onto the canvas is no longer possible (it's hidden)</li>
+<li class="task-list-item"><input type="checkbox"/> Hovering over <code>Net Sales</code> in the Data pane shows your description</li>
+</ul>
+</div>
+<h2 id="part-f-prove-it-on-a-page-5-min">Part F · Prove it on a page (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Build a <strong>matrix</strong>: <code>Products[Category]</code> on rows, and <code>Net Sales</code>, <code>Gross Margin %</code> in values.</li>
+<li class="task-list-item"><input type="checkbox"/> Build a <strong>table</strong>: <code>Stores[StoreName]</code> and <code>Net Sales</code>, sorted by Net Sales, descending.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint F · category and store</span></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Net Sales</th>
+<th>Gross Margin %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espresso Bar</td>
+<td>$968,030</td>
+<td>79.4%</td>
+</tr>
+<tr>
+<td>Bakery</td>
+<td>$452,282</td>
+<td>75.4%</td>
+</tr>
+<tr>
+<td>Whole Bean</td>
+<td>$435,302</td>
+<td>66.2%</td>
+</tr>
+<tr>
+<td>Brewed &amp; Tea</td>
+<td>$417,294</td>
+<td>84.0%</td>
+</tr>
+<tr>
+<td>Merch</td>
+<td>$274,162</td>
+<td>70.7%</td>
+</tr>
+</tbody>
+</table>
+<p>Top of the store table: <strong>Bean Club Online</strong> with $312,901, then <strong>Capitol Hill</strong> with $288,987. The best "store" isn't a café at all. Hold that thought for Lab 3.2.</p>
+</div>
+<details class="instructor">
+<summary><span class="ttl">Teaching notes</span></summary>
+<ul>
+<li>Part B is worth the five minutes. Several people will defend the column ("it works!"). Let the Day 2 VertiPaq numbers do the arguing.</li>
+<li>The most common mistake in Part C is a typo in a table name. DAX query view underlines it. Show people how to read the error panel.</li>
+<li>If someone's Day 2 model is broken, give them the Day 2 catch-up and the <a href="downloads/day3-measures.dax">Day 3 catch-up script</a> rather than debugging relationships now.</li>
+<li>Brewed &amp; Tea has the best margin but the smallest sales of the drink categories. That's a good discussion prompt about which number matters.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>List your measures with DAX.</strong> In DAX query view, run <code>EVALUATE INFO.VIEW.MEASURES()</code>. You get one row per measure with its expression, format string and display folder. That's documentation you can paste into a wiki.</li>
+<li><strong>Average units per line.</strong> Write <code>Units per Line = DIVIDE ( [Units Sold], COUNTROWS ( Sales ) )</code> and compare it with Items per Order. What does the difference tell you about how orders are structured?</li>
+<li><strong>A margin without COGS.</strong> Rewrite <code>Gross Margin %</code> with variables (<code>VAR Profit = …</code>, <code>VAR Revenue = …</code>), as on the <a href="day3.html#var-return-and-divide">day page</a>. Confirm it returns 76.2%.</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li><strong>Measures, not columns</strong>, for anything you add up. You removed a stored column and lost nothing.</li>
+<li><strong>Iterators</strong> (<code>SUMX</code>) compute row by row, then aggregate, and that's how Gross Sales and COGS come out right. <code>RELATED</code> reads across a relationship inside that row context.</li>
+<li><strong>DAX query view</strong> let you see a whole table of results and compare it with known answers before anything reached a visual. Make that a habit: <em>query first, visual second</em>.</li>
+<li><strong>Formats, folders, descriptions and hidden columns</strong> turned a pile of formulas into a model other people can use safely.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="day3.html"><div class="dir">← Previous</div><div class="ttl">Day 3 · The Grind</div></a>
+        <a class="next" href="lab-3-2.html"><div class="dir">Next →</div><div class="ttl">Lab 3.2 · Dialing in</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-set-up-the-bench-5-min" class="lvl2">Part A · Set up the bench (5 min)</a><a href="#part-b-a-column-vs-a-measure-10-min" class="lvl2">Part B · A column vs a measure (10 min)</a><a href="#part-c-the-nine-core-measures-20-min" class="lvl2">Part C · The nine core measures (20 min)</a><a href="#part-d-members-and-baskets-10-min" class="lvl2">Part D · Members and baskets (10 min)</a><a href="#part-e-format-and-file-10-min" class="lvl2">Part E · Format and file (10 min)</a><a href="#part-f-prove-it-on-a-page-5-min" class="lvl2">Part F · Prove it on a page (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

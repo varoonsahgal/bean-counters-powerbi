@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.2 · Budget meets the weather · Bean Counters</title>
+<meta name="description" content="Two more fact tables join the model, and neither shares Sales&#39; grain. Connect the budget through the dimensions it does share, watch Power BI confidently answer questions the data can&#39;t, and work out why the weather can&#39;t simply be related to the stores.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 2.2 · Budget meets the weather · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-2-2" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class="active"><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="active" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 2 · The Roast</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 2 · Lab 2 of 4</div>
+        <h1>Lab 2.2 · Budget meets the weather</h1>
+        <p class="subtitle">Two more fact tables join the model, and neither shares Sales&#39; grain. Connect the budget through the dimensions it does share, watch Power BI confidently answer questions the data can&#39;t, and work out why the weather can&#39;t simply be related to the stores.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>50 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Model view</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM; web model editing for relationships (work account)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"I need budget vs actual by store and by month, same as the board pack. And Ops keeps telling me hot weather sells iced drinks. Can the model hold both without me getting two different answers to the same question?"</em>
+— Finance Business Partner</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li>Three relationships that let <code>Stores</code>, <code>Date</code> and <code>Products</code> filter <code>Budget</code>, including a deliberate <strong>many-to-many</strong> on Category</li>
+<li>A relationship from <code>Date</code> to <code>Weather</code>, and a reasoned decision <strong>not</strong> to relate <code>Weather</code> to <code>Stores</code></li>
+<li>A list of the traps this model sets for report authors, with the numbers that prove each one</li>
+</ul>
+<p><strong>Skills:</strong> reading grain · many-to-many relationships · cross-filter direction · conformed dimensions · the repeating-number symptom · default summarization</p>
+<h2 id="part-a-read-the-grain-first-5-min">Part A · Read the grain first (5 min)</h2>
+<p>Before touching Model view, answer three questions about each new table. Use <strong>Table view</strong> and the column profile.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Budget</th>
+<th>Weather</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What does one row represent?</td>
+<td>one store × one category × one month</td>
+<td>one city × one day</td>
+</tr>
+<tr>
+<td>Which columns identify a row?</td>
+<td><code>StoreID</code>, <code>Category</code>, <code>MonthStart</code></td>
+<td><code>Date</code>, <code>City</code></td>
+</tr>
+<tr>
+<td>Which dimensions share those columns?</td>
+<td><code>Stores</code> (StoreID), <code>Products</code> (Category, <em>not unique there</em>), <code>Date</code> (MonthStart is a date)</td>
+<td><code>Date</code> (Date). City is in <code>Stores</code>, <em>not unique there</em></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · grain proven</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budget rows</td>
+<td>1,865</td>
+</tr>
+<tr>
+<td>Distinct StoreID × Category × MonthStart combinations</td>
+<td>1,865</td>
+</tr>
+<tr>
+<td>Weather rows</td>
+<td>7,270</td>
+</tr>
+<tr>
+<td>Cities in Weather / distinct cities in Stores</td>
+<td>8 / 8</td>
+</tr>
+</tbody>
+</table>
+<p>The first two numbers match, so no two budget rows describe the same store, category and month. That's what <em>grain</em> means in practice.</p>
+</div>
+<h2 id="part-b-connect-the-budget-15-min">Part B · Connect the budget (15 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In <strong>Model view</strong>, drag <code>Budget[StoreID]</code> onto <code>Stores[StoreID]</code>. Check it's <strong>Many to one</strong>, <strong>Single</strong>, active.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag <code>Budget[MonthStart]</code> onto <code>Date[Date]</code>. Many to one, Single.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">A month-level fact on a daily calendar?</span></p>
+<p><code>MonthStart</code> is always the <strong>1<sup>st</sup></strong> of the month, so each budget row attaches to one real day in <code>Date</code>. Filter <code>Date</code> to <em>July 2025</em> (any day, week, month or quarter that includes the 1<sup>st</sup>) and the budget arrives. It only goes wrong at grains finer than a month. You'll see exactly how in Part C.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item">
+<p><input type="checkbox"/> Drag <code>Budget[Category]</code> onto <code>Products[Category]</code>. Desktop warns that <strong>neither column has unique values</strong> and proposes <strong>Many to many</strong>. That's correct here. Read the warning, then set:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cardinality</td>
+<td>Many to many (*:*)</td>
+</tr>
+<tr>
+<td>Cross-filter direction</td>
+<td><strong>Single (Products filters Budget)</strong></td>
+</tr>
+<tr>
+<td>Active</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Why not Both?</span></p>
+<p>With <em>Both</em>, Budget could filter Products, and Products filters Sales. <code>Date</code> would then reach <code>Sales</code> by two routes: directly, and via Budget → Products. Same for <code>Stores</code>. Desktop won't allow a second active route, so it refuses the change. Even where it would let you, a budget table deciding which products count as sold is never what you want.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Build a <strong>matrix</strong>: rows <code>Date[Fiscal Year]</code>, values <code>BudgetAmount</code> (Power BI sums it automatically) and your <code>Line Count</code> measure.</li>
+<li class="task-list-item"><input type="checkbox"/> Build a <strong>table</strong>: <code>Products[Category]</code>, <code>BudgetAmount</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · budget by year and category</span></p>
+<table>
+<thead>
+<tr>
+<th>Fiscal Year</th>
+<th>Sum of BudgetAmount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024 <em>(Jan–Jun 2024 only)</em></td>
+<td>$412,100</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>$1,040,400</td>
+</tr>
+<tr>
+<td>FY2026</td>
+<td>$1,229,700</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>$2,682,200</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Sum of BudgetAmount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espresso Bar</td>
+<td>$1,015,500</td>
+</tr>
+<tr>
+<td>Bakery</td>
+<td>$473,700</td>
+</tr>
+<tr>
+<td>Whole Bean</td>
+<td>$468,300</td>
+</tr>
+<tr>
+<td>Brewed &amp; Tea</td>
+<td>$435,100</td>
+</tr>
+<tr>
+<td>Merch</td>
+<td>$289,600</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="part-c-four-traps-10-min">Part C · Four traps (10 min)</h2>
+<p>The model is right. Now see how easily a report author can still get a wrong answer. Build each visual, look at it, then delete it.</p>
+<h3 id="trap-1-budget-by-product">Trap 1 · Budget by product</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Change the Category table's rows from <code>Products[Category]</code> to <code>Products[ProductName]</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C1 · the confident wrong answer</span></p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Latte</td>
+<td>$1,015,500</td>
+</tr>
+<tr>
+<td>Any other Espresso Bar product</td>
+<td>$1,015,500 as well</td>
+</tr>
+<tr>
+<td>Sum of all 42 product rows, if you added them up</td>
+<td>$26,760,700</td>
+</tr>
+<tr>
+<td>The visual's Total row</td>
+<td>$2,682,200</td>
+</tr>
+</tbody>
+</table>
+<p>Every product shows <strong>its whole category's budget</strong>, because the filter on <code>ProductName</code> reaches <code>Budget</code> only as "the category this product belongs to". The rows add up to about 10.0× the real budget, while the Total row, calculated separately, is right. Nobody sets a budget for the latte. The data can't answer the question, and Power BI answers it anyway.</p>
+</div>
+<p>The fix is a measure that returns BLANK when a product is in scope (Day 3's <code>Budget Amount</code> uses <code>ISINSCOPE</code> for exactly this). The model can't stop people asking. The measure can refuse to answer.</p>
+<h3 id="trap-2-budget-by-weekday">Trap 2 · Budget by weekday</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Make a table of <code>Date[Weekday]</code> and <code>BudgetAmount</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C2 · nonsense, precisely</span></p>
+<table>
+<thead>
+<tr>
+<th>Weekday</th>
+<th>Sum of BudgetAmount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mon (highest)</td>
+<td>$537,300</td>
+</tr>
+<tr>
+<td>Tue (lowest)</td>
+<td>$271,000</td>
+</tr>
+</tbody>
+</table>
+<p>Each month's budget sits on the 1<sup>st</sup>, so this chart only tells you which weekdays happened to be the 1<sup>st</sup> of a month between 2024 and 2026. Same trap with <code>Date[Date]</code>: 1 July 2025 shows $100,400 and the other 30 days of July show nothing. <strong>Compare budget only at month, quarter or year.</strong></p>
+</div>
+<h3 id="trap-3-budget-by-member-tier">Trap 3 · Budget by member tier</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Make a table of <code>Members[Tier]</code> and <code>BudgetAmount</code>.</li>
+</ul>
+<p>Every row, Bean, Gold, Guest and Reserve, shows $2,682,200. That's <strong>the repeating number</strong>: there's no path from <code>Members</code> to <code>Budget</code>, so the tier can't filter it, and each row shows the grand total. When you see the same value on every row, look for a missing relationship.</p>
+<h3 id="trap-4-the-kiosk-that-kept-its-budget">Trap 4 · The kiosk that kept its budget</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Make a matrix: rows <code>Stores[StoreName]</code>, columns <code>Date[Year Month]</code>, values <code>BudgetAmount</code> and <code>Line Count</code>. Filter the visual to <code>Year Month</code> 2025-09 to 2025-12, and find <em>The Loop Kiosk</em>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C4 · ghost budget</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Loop Kiosk closed on</td>
+<td>2025-10-31</td>
+</tr>
+<tr>
+<td>Its last sale</td>
+<td>2025-10-31</td>
+</tr>
+<tr>
+<td>Budget for Nov 2025 / Dec 2025</td>
+<td>$4,000 / $4,300</td>
+</tr>
+<tr>
+<td>Line Count for Nov–Dec 2025</td>
+<td>(blank)</td>
+</tr>
+</tbody>
+</table>
+<p>Finance's plan didn't get the memo: $8,300 of budget for a store with no doors. This isn't a modeling error. The model faithfully shows that the plan and reality disagree. It <em>will</em> show up as a variance on Day 3, and a good report explains it rather than hiding it.</p>
+</div>
+<h2 id="part-d-the-weather-problem-15-min">Part D · The weather problem (15 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Drag <code>Weather[Date]</code> onto <code>Date[Date]</code>: Many to one, Single, active.</li>
+<li class="task-list-item"><input type="checkbox"/> Make a table of <code>Weather[City]</code> and <code>HighTempF</code>. Look at the numbers. Power BI <strong>summed</strong> the daily highs.</li>
+</ul>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Sum of temperature</span></p>
+<p>Seattle's "Sum of HighTempF" is 57,490, the total of 911 daily highs. Correct arithmetic, meaningless number. Fix it at the column so nobody else trips on it: select <code>Weather[HighTempF]</code> → <strong>Column tools → Summarization → Average</strong>. Do the same for <code>LowTempF</code>. (<code>PrecipIn</code> can stay as Sum: total rainfall is meaningful.)</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Remove and re-add <code>HighTempF</code> to the table so it picks up the new default.</li>
+<li class="task-list-item"><input type="checkbox"/> Now make a second table: <code>Stores[City]</code> and <code>HighTempF</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · whose weather?</span></p>
+<table>
+<thead>
+<tr>
+<th>Visual</th>
+<th>Row</th>
+<th>Average of HighTempF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>by <code>Weather[City]</code></td>
+<td>Austin (warmest)</td>
+<td>80.0</td>
+</tr>
+<tr>
+<td>by <code>Weather[City]</code></td>
+<td>Seattle</td>
+<td>63.1</td>
+</tr>
+<tr>
+<td>by <code>Weather[City]</code></td>
+<td>Minneapolis (coolest)</td>
+<td>52.3</td>
+</tr>
+<tr>
+<td>by <code>Stores[City]</code></td>
+<td><em>every</em> row</td>
+<td>65.6</td>
+</tr>
+</tbody>
+</table>
+<p>The second table is the repeating number again: <code>Stores</code> can't filter <code>Weather</code>.</p>
+</div>
+<p>So why not just drag <code>Stores[City]</code> onto <code>Weather[City]</code>?</p>
+<ul>
+<li><strong>City repeats on both sides.</strong> 5 of the 8 cities have more than one store, and Seattle has 3. Weather repeats each city every day. It would be another many-to-many.</li>
+<li><strong>The online store has an address, not a climate.</strong> <code>Bean Club Online</code> is registered in Seattle. A relationship would hand it Seattle's weather, and every "temperature vs sales" chart would include online orders shipped across the country.</li>
+<li><strong>It invites ambiguity.</strong> One careless switch to <em>Both</em> and <code>Date</code> reaches <code>Sales</code> through <code>Weather</code> and <code>Stores</code> as well as directly.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>How</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many-to-many <code>Stores[City]</code>–<code>Weather[City]</code></td>
+<td>One drag</td>
+<td>Works for simple visuals; fragile, and wrong for the online store</td>
+</tr>
+<tr>
+<td>A <code>Cities</code> bridge dimension</td>
+<td>A small table of cities filtering both <code>Stores</code> and <code>Weather</code></td>
+<td>Clean when you slice by city; see stretch goal 1</td>
+</tr>
+<tr>
+<td><strong>No relationship; <code>TREATAS</code> in a measure</strong></td>
+<td>Day 3's <code>Avg High Temp</code> passes the selected stores' cities to <code>Weather</code></td>
+<td><strong>What this course does.</strong> The logic lives in one visible measure, and the measure can exclude the online store</td>
+</tr>
+</tbody>
+</table>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Leave <code>Weather</code> related to <code>Date</code> only.</li>
+</ul>
+<h2 id="part-e-tidy-up-5-min">Part E · Tidy up (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item">
+<p><input type="checkbox"/> Hide the fact-side columns that dimensions now supply:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Hide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Budget</td>
+<td><code>StoreID</code>, <code>Category</code>, <code>MonthStart</code></td>
+</tr>
+<tr>
+<td>Weather</td>
+<td><code>Date</code></td>
+</tr>
+</tbody>
+</table>
+<p>Leave <code>Weather[City]</code> visible: it's the honest way to slice weather on its own.</p>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Open <strong>Manage relationships</strong> one last time.</p>
+</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint E · the finished star</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relationships</td>
+<td>9 (5 from Lab 2.1 + 4 new)</td>
+</tr>
+<tr>
+<td>Active / inactive</td>
+<td>8 / 1</td>
+</tr>
+<tr>
+<td>Many-to-many</td>
+<td>1: <code>Budget[Category]</code> ↔ <code>Products[Category]</code>, Products filters Budget</td>
+</tr>
+<tr>
+<td>Bidirectional</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>RegionManagers</code></td>
+<td>still unrelated (it joins <code>Stores</code> on Day 5, for security)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="instructor">
+<summary><span class="ttl">Facilitation notes</span></summary>
+<ul>
+<li>Trap 1 is the moment of the day. Ask the room to predict the Latte row <em>before</em> they build the visual. Most people expect blank or an error.</li>
+<li>Expect someone to ask "so should I add ProductID to the budget?" The answer is a conversation with Finance, not a modeling trick. A model can't invent a grain the business doesn't plan at.</li>
+<li>If a learner's many-to-many relationship was autodetected as <em>Both</em>, Desktop may have made another relationship inactive to avoid ambiguity. Check for unexpected dashed lines.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li>
+<p><strong>A Cities bridge.</strong> <strong>Modeling → New table</strong>:</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Cities <span class="tok-op">=</span> <span class="tok-f">DISTINCT</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> )</code></pre></div>
+<p>Relate <code>Cities[City]</code> → <code>Stores[City]</code> and <code>Cities[City]</code> → <code>Weather[City]</code> (both one-to-many, single). Slice by <code>Cities[City]</code>: both sales and weather respond. Now slice by <code>Stores[StoreName]</code>: weather doesn't, because filters flow <em>down</em> from Cities, not up from Stores. That's precisely why Day 3 reaches for <code>TREATAS</code>. Delete the bridge when you're done, so your model matches tomorrow's.</p>
+</li>
+<li>
+<p><strong>Kill the many-to-many.</strong> Do the same for Category, related one-to-many to both <code>Products[Category]</code> and <code>Budget[Category]</code>:</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Categories <span class="tok-op">=</span> <span class="tok-f">DISTINCT</span> ( <span class="tok-t">Products</span><span class="tok-col">[Category]</span> )</code></pre></div>
+<p>Compare the two designs. Which one would you rather explain to a new colleague? (Many teams prefer the bridge. This course keeps the many-to-many so you see how one behaves. Delete the bridge afterwards.)</p>
+</li>
+<li>
+<p><strong>Predict, then check.</strong> Without building it: what does a table of <code>Stores[StoreType]</code> and <code>BudgetAmount</code> show? Is it trustworthy? Why does it work when the Members one didn't?</p>
+</li>
+</ol>
+<details class="answer">
+<summary><span class="ttl">Stretch 3</span></summary>
+<p>It works and it's trustworthy: <code>Stores</code> filters <code>Budget</code> through <code>StoreID</code>, so each store type shows the budget of its stores. Members has no route to Budget at all.</p>
+</details>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>You connected two facts at <strong>coarser grains</strong> through the dimensions they share. Budget vs actual now works at store, category and month, and nowhere finer.</li>
+<li>A <strong>many-to-many</strong> relationship is a tool, not a mistake, when neither side is unique. Keeping it single-direction kept the model unambiguous.</li>
+<li>You met the symptoms you'll diagnose for the rest of your career: the <strong>repeating number</strong> (no path), the <strong>confident wrong answer</strong> (a question below the fact's grain) and the <strong>meaningless sum</strong> (default summarization).</li>
+<li>You chose <em>not</em> to create a relationship, for a reason you can explain. That's modeling too.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-2-1.html"><div class="dir">← Previous</div><div class="ttl">Lab 2.1 · Laying out the star</div></a>
+        <a class="next" href="lab-2-3.html"><div class="dir">Next →</div><div class="ttl">Lab 2.3 · The VertiPaq diet</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-read-the-grain-first-5-min" class="lvl2">Part A · Read the grain first (5 min)</a><a href="#part-b-connect-the-budget-15-min" class="lvl2">Part B · Connect the budget (15 min)</a><a href="#part-c-four-traps-10-min" class="lvl2">Part C · Four traps (10 min)</a><a href="#trap-1-budget-by-product" class="lvl3">Trap 1 · Budget by product</a><a href="#trap-2-budget-by-weekday" class="lvl3">Trap 2 · Budget by weekday</a><a href="#trap-3-budget-by-member-tier" class="lvl3">Trap 3 · Budget by member tier</a><a href="#trap-4-the-kiosk-that-kept-its-budget" class="lvl3">Trap 4 · The kiosk that kept its budget</a><a href="#part-d-the-weather-problem-15-min" class="lvl2">Part D · The weather problem (15 min)</a><a href="#part-e-tidy-up-5-min" class="lvl2">Part E · Tidy up (5 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

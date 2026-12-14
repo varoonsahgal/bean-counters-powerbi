@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2.1 · Laying out the star · Bean Counters</title>
+<meta name="description" content="Seven clean tables are sitting in a model that doesn&#39;t know they&#39;re related. Give it a proper fiscal Date table, five relationships that filter the right way, sensible sort orders and hierarchies, and a tidy home for measures.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 2.1 · Laying out the star · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-2-1" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class="active"><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="active" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 2 · The Roast</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 2 · Lab 1 of 4</div>
+        <h1>Lab 2.1 · Laying out the star</h1>
+        <p class="subtitle">Seven clean tables are sitting in a model that doesn&#39;t know they&#39;re related. Give it a proper fiscal Date table, five relationships that filter the right way, sensible sort orders and hierarchies, and a tidy home for measures.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>75 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Model view · DAX</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM; web model editing covers most of it (work account)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Every time someone asks a question that crosses stores, products and time, we build another flat export. Finance runs a July-to-June year and nobody's spreadsheet agrees on which quarter is Q1. Can we have one model that answers all of it?"</em>
+— Head of Finance, Bean Counter Coffee Co.</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<ul>
+<li>A <code>Date</code> table, one row per day from 2024 to 2026, with calendar <strong>and</strong> fiscal columns, marked as the model's date table</li>
+<li>Five relationships from <code>Sales</code> to its dimensions, including an <strong>inactive</strong> one for ship dates</li>
+<li>Sort orders, hidden plumbing and two hierarchies (calendar and fiscal)</li>
+<li>A <code>_Measures</code> table holding your first measure, <code>Line Count</code></li>
+</ul>
+<p><strong>Skills:</strong> auto date/time · <code>CALENDAR</code> and <code>ADDCOLUMNS</code> · Mark as date table · Model view · cardinality and cross-filter direction · inactive relationships · Sort by column · hierarchies · Enter data</p>
+<h2 id="part-a-pick-your-starting-point-10-min">Part A · Pick your starting point (10 min)</h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">From your Day 1 file</label><label for="__tabbed_1_2">Catch-up: from the clean files</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open <code>BeanCounter_Day1.pbix</code> and immediately <strong>File → Save as</strong> <code>BeanCounter_Day2.pbix</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Check <strong>Table view</strong>: you should have the seven tables from Lab 1.3's last checkpoint, and nothing else.</li>
+<li class="task-list-item"><input type="checkbox"/> If you didn't do Lab 1.2's first stretch goal, add a full name now. <strong>Transform data</strong> → select <code>Members</code> → <strong>Add Column → Custom Column</strong>, name <code>FullName</code>, formula <code>[FirstName] &amp; " " &amp; [LastName]</code>, then set the type to <em>Text</em>:</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(WithGuest, <span class="tok-s">&quot;FullName&quot;</span>, <span class="tok-k">each</span> <span class="tok-col">[FirstName]</span> <span class="tok-op">&amp;</span> <span class="tok-s">&quot; &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-col">[LastName]</span>, <span class="tok-k">type</span> text)</code></pre></div>
+<p>(<code>WithGuest</code> is the last step from the Lab 1.2 solution. Use whatever your last step is called.)</p>
+</div>
+<div class="tabbed-block">
+<p>The <code>clean</code> folder holds the same seven tables, already cleaned. You only need to load and type them.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Start a blank report and save it as <code>C:\BeanCounter\BeanCounter_Day2.pbix</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Transform data → Manage Parameters → New Parameter</strong>: name <code>DataFolder</code>, type <em>Text</em>, current value <code>C:\BeanCounter\clean\</code> (with the trailing backslash).</li>
+<li class="task-list-item"><input type="checkbox"/> For each file in the clean folder, <strong>New Source → Text/CSV</strong>, switch the Source path to <code>DataFolder &amp; "&lt;file&gt;.csv"</code>, and name the query after the table: <code>Sales</code>, <code>Products</code>, <code>Stores</code>, <code>Members</code>, <code>Budget</code>, <code>Weather</code>, <code>RegionManagers</code>.</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Power Query's automatic types are close. Fix these:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>UnitPrice, DiscountAmount</td>
+<td>Fixed decimal number</td>
+</tr>
+<tr>
+<td>Sales</td>
+<td>OrderTime</td>
+<td>Time</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>UnitCost, ListPrice</td>
+<td>Fixed decimal number</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>BudgetAmount</td>
+<td>Fixed decimal number</td>
+</tr>
+<tr>
+<td>Members</td>
+<td>EmailOptIn</td>
+<td>True/False</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Add <code>FullName</code> to <code>Members</code>: <strong>Add Column → Custom Column</strong>, formula <code>[FirstName] &amp; " " &amp; [LastName]</code>, type <em>Text</em>.</p>
+</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Close &amp; Apply.</strong></li>
+</ul>
+<details class="solution">
+<summary><span class="ttl">The tidy way: one function, seven one-line queries</span></summary>
+<p>Create the function first: <strong>New Source → Blank Query</strong>, open the <strong>Advanced Editor</strong>, paste this, and rename the query <code>fnLoadClean</code>:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code>(file <span class="tok-k">as</span> text, types <span class="tok-k">as</span> list) <span class="tok-k">as</span> table <span class="tok-op">=&gt;</span>
+<span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Csv.Document</span>(<span class="tok-f">File.Contents</span>(DataFolder <span class="tok-op">&amp;</span> file), <span class="tok-col">[Delimiter = &quot;,&quot;, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]</span>),
+    Promoted <span class="tok-op">=</span> <span class="tok-f">Table.PromoteHeaders</span>(Source, <span class="tok-col">[PromoteAllScalars = true]</span>),
+    Typed <span class="tok-op">=</span> <span class="tok-f">Table.TransformColumnTypes</span>(Promoted, types, <span class="tok-s">&quot;en-US&quot;</span>)
+<span class="tok-k">in</span>
+    Typed</code></pre></div>
+<p>Then create one blank query per table, named as on the left below, and paste the right-hand side (without the trailing comma) into its formula bar after <code>=</code>:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Sales <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&quot;sales.csv&quot;</span>, {{<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;OrderLine&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-k">type</span> date},
+    {<span class="tok-s">&quot;OrderTime&quot;</span>, <span class="tok-k">type</span> time}, {<span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Channel&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-k">type</span> text},
+    {<span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;UnitPrice&quot;</span>, <span class="tok-f">Currency.Type</span>},
+    {<span class="tok-s">&quot;DiscountAmount&quot;</span>, <span class="tok-f">Currency.Type</span>}, {<span class="tok-s">&quot;ShipDate&quot;</span>, <span class="tok-k">type</span> date}}),
+Products <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&quot;products.csv&quot;</span>, {{<span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;ProductName&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Category&quot;</span>, <span class="tok-k">type</span> text},
+    {<span class="tok-s">&quot;Subcategory&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Temperature&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;IsSeasonal&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;SeasonMonths&quot;</span>, <span class="tok-k">type</span> text},
+    {<span class="tok-s">&quot;LaunchDate&quot;</span>, <span class="tok-k">type</span> date}, {<span class="tok-s">&quot;UnitCost&quot;</span>, <span class="tok-f">Currency.Type</span>}, {<span class="tok-s">&quot;ListPrice&quot;</span>, <span class="tok-f">Currency.Type</span>}}),
+Stores <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&quot;stores.csv&quot;</span>, {{<span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;StoreName&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;City&quot;</span>, <span class="tok-k">type</span> text},
+    {<span class="tok-s">&quot;State&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Region&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;StoreType&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;OpenDate&quot;</span>, <span class="tok-k">type</span> date},
+    {<span class="tok-s">&quot;CloseDate&quot;</span>, <span class="tok-k">type</span> date}, {<span class="tok-s">&quot;SquareFeet&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;Latitude&quot;</span>, <span class="tok-k">type</span> number}, {<span class="tok-s">&quot;Longitude&quot;</span>, <span class="tok-k">type</span> number}}),
+Members <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(
+    fnLoadClean(<span class="tok-s">&quot;members.csv&quot;</span>, {{<span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;FirstName&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;LastName&quot;</span>, <span class="tok-k">type</span> text},
+        {<span class="tok-s">&quot;Email&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;JoinDate&quot;</span>, <span class="tok-k">type</span> date}, {<span class="tok-s">&quot;BirthYear&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;Tier&quot;</span>, <span class="tok-k">type</span> text},
+        {<span class="tok-s">&quot;HomeStoreID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;City&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;State&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;EmailOptIn&quot;</span>, <span class="tok-k">type</span> logical}}),
+    <span class="tok-s">&quot;FullName&quot;</span>, <span class="tok-k">each</span> <span class="tok-col">[FirstName]</span> <span class="tok-op">&amp;</span> <span class="tok-s">&quot; &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-col">[LastName]</span>, <span class="tok-k">type</span> text),
+Budget <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&quot;budget.csv&quot;</span>, {{<span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Category&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;MonthStart&quot;</span>, <span class="tok-k">type</span> date},
+    {<span class="tok-s">&quot;BudgetAmount&quot;</span>, <span class="tok-f">Currency.Type</span>}}),
+Weather <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&quot;weather.csv&quot;</span>, {{<span class="tok-s">&quot;Date&quot;</span>, <span class="tok-k">type</span> date}, {<span class="tok-s">&quot;City&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;State&quot;</span>, <span class="tok-k">type</span> text},
+    {<span class="tok-s">&quot;HighTempF&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;LowTempF&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;PrecipIn&quot;</span>, <span class="tok-k">type</span> number}}),
+RegionManagers <span class="tok-op">=</span> fnLoadClean(<span class="tok-s">&quot;region_managers.csv&quot;</span>, {{<span class="tok-s">&quot;Region&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;ManagerName&quot;</span>, <span class="tok-k">type</span> text},
+    {<span class="tok-s">&quot;ManagerEmail&quot;</span>, <span class="tok-k">type</span> text}})</code></pre></div>
+<p>Seven queries, one place that knows how to read a CSV. If the delimiter or encoding ever changes, you fix it once.</p>
+</details>
+</div>
+</div>
+</div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · ingredients on the counter</span></p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td>383,088</td>
+</tr>
+<tr>
+<td>Products</td>
+<td>42</td>
+</tr>
+<tr>
+<td>Members (incl. GUEST)</td>
+<td>5,001</td>
+</tr>
+<tr>
+<td>Stores</td>
+<td>14</td>
+</tr>
+<tr>
+<td>RegionManagers</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>1,865</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>7,270</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="part-b-switch-off-auto-datetime-5-min">Part B · Switch off auto date/time (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>File → Options and settings → Options</strong>. Under <strong>Current File → Data Load</strong>, find <em>Time intelligence</em> and untick <strong>Auto date/time</strong>. Click <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Do the same under <strong>Global → Data Load</strong> so future files start clean.</li>
+</ul>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">What did that just delete?</span></p>
+<p>Until now, Power BI kept a hidden calendar table behind each of the model's 8 date columns: 10,594 rows that you couldn't see, couldn't reuse and couldn't give a fiscal year. In a few minutes you'll replace all of them with one <code>Date</code> table you control. (Even after today's relationships, 4 columns, such as <code>Stores[OpenDate]</code>, would still get one if the setting stayed on.)</p>
+</div>
+<h2 id="part-c-build-the-date-table-15-min">Part C · Build the Date table (15 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Go to <strong>Table view</strong> or <strong>Report view</strong> → <strong>Modeling → New table</strong>. Paste this into the formula bar and press <span class="keys"><kbd class="key-enter">Enter</kbd></span>:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Date <span class="tok-op">=</span>
+<span class="tok-f">ADDCOLUMNS</span> (
+    <span class="tok-f">CALENDAR</span> ( <span class="tok-f">DATE</span> ( <span class="tok-n">2024</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span> ), <span class="tok-f">DATE</span> ( <span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">31</span> ) ),
+    <span class="tok-s">&quot;Year&quot;</span>, <span class="tok-f">YEAR</span> ( <span class="tok-m">[Date]</span> ),
+    <span class="tok-s">&quot;Quarter&quot;</span>, <span class="tok-s">&quot;Q&quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">QUARTER</span> ( <span class="tok-m">[Date]</span> ),
+    <span class="tok-s">&quot;Month Number&quot;</span>, <span class="tok-f">MONTH</span> ( <span class="tok-m">[Date]</span> ),
+    <span class="tok-s">&quot;Month&quot;</span>, <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Date]</span>, <span class="tok-s">&quot;mmm&quot;</span> ),
+    <span class="tok-s">&quot;Year Month&quot;</span>, <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Date]</span>, <span class="tok-s">&quot;yyyy-mm&quot;</span> ),
+    <span class="tok-s">&quot;Month Start&quot;</span>, <span class="tok-f">DATE</span> ( <span class="tok-f">YEAR</span> ( <span class="tok-m">[Date]</span> ), <span class="tok-f">MONTH</span> ( <span class="tok-m">[Date]</span> ), <span class="tok-n">1</span> ),
+    <span class="tok-s">&quot;Weekday Number&quot;</span>, <span class="tok-f">WEEKDAY</span> ( <span class="tok-m">[Date]</span>, <span class="tok-n">2</span> ),
+    <span class="tok-s">&quot;Weekday&quot;</span>, <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Date]</span>, <span class="tok-s">&quot;ddd&quot;</span> ),
+    <span class="tok-s">&quot;Is Weekend&quot;</span>, <span class="tok-f">WEEKDAY</span> ( <span class="tok-m">[Date]</span>, <span class="tok-n">2</span> ) <span class="tok-op">&gt;=</span> <span class="tok-n">6</span>,
+    <span class="tok-s">&quot;Fiscal Year&quot;</span>, <span class="tok-s">&quot;FY&quot;</span> <span class="tok-op">&amp;</span> ( <span class="tok-f">YEAR</span> ( <span class="tok-m">[Date]</span> ) <span class="tok-op">+</span> <span class="tok-f">IF</span> ( <span class="tok-f">MONTH</span> ( <span class="tok-m">[Date]</span> ) <span class="tok-op">&gt;=</span> <span class="tok-n">7</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span> ) ),
+    <span class="tok-s">&quot;Fiscal Quarter&quot;</span>, <span class="tok-s">&quot;FQ&quot;</span> <span class="tok-op">&amp;</span> ( <span class="tok-f">INT</span> ( <span class="tok-f">MOD</span> ( <span class="tok-f">MONTH</span> ( <span class="tok-m">[Date]</span> ) <span class="tok-op">+</span> <span class="tok-n">5</span>, <span class="tok-n">12</span> ) <span class="tok-op">/</span> <span class="tok-n">3</span> ) <span class="tok-op">+</span> <span class="tok-n">1</span> ),
+    <span class="tok-s">&quot;Fiscal Month Number&quot;</span>, <span class="tok-f">MOD</span> ( <span class="tok-f">MONTH</span> ( <span class="tok-m">[Date]</span> ) <span class="tok-op">+</span> <span class="tok-n">5</span>, <span class="tok-n">12</span> ) <span class="tok-op">+</span> <span class="tok-n">1</span>
+)</code></pre></div>
+<p>Read it from the inside out. <code>CALENDAR</code> makes one column called <code>Date</code> with every day in the range. <code>ADDCOLUMNS</code> adds a column for each pair of <em>name, expression</em>. The fiscal maths shifts the calendar by six months: July becomes month 1, June becomes month 12, and July 2025 belongs to <strong>FY2026</strong>.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> With the new <code>Date</code> table selected: <strong>Table tools → Mark as date table</strong> → choose the <strong>Date</strong> column → <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select the <strong>Date</strong> column and set <strong>Column tools → Format</strong> to a short date format such as <code>2001-03-14</code> (<em>yyyy-mm-dd</em>). Set <strong>Month Start</strong> the same way.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · the calendar</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rows in Date</td>
+<td>1,096</td>
+</tr>
+<tr>
+<td>First / last Date</td>
+<td>2024-01-01 / 2026-12-31</td>
+</tr>
+<tr>
+<td>Distinct Month Start</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Distinct Fiscal Year</td>
+<td>4 (FY2024 … FY2027)</td>
+</tr>
+<tr>
+<td>Fiscal Month Number for any July date</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="hint">
+<summary><span class="ttl">Mark as date table is greyed out, or complains</span></summary>
+<p>The column you pick must be of type <strong>Date</strong> (or Date/Time), contain <strong>no blanks</strong>, have <strong>unique</strong> values, and cover <strong>whole days with no gaps</strong>. A <code>CALENDAR</code> table always passes. If you built the table another way, check for duplicates and gaps.</p>
+</details>
+<details class="solution">
+<summary><span class="ttl">Prefer Power Query? The same table in M</span></summary>
+<p><strong>New Source → Blank Query</strong>, rename it <code>Date</code>, open the <strong>Advanced Editor</strong> and paste:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    StartDate <span class="tok-op">=</span> <span class="tok-f">#date</span>(<span class="tok-n">2024</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>),
+    EndDate <span class="tok-op">=</span> <span class="tok-f">#date</span>(<span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">31</span>),
+    Days <span class="tok-op">=</span> <span class="tok-f">List.Dates</span>(StartDate, <span class="tok-f">Duration.Days</span>(EndDate <span class="tok-op">-</span> StartDate) <span class="tok-op">+</span> <span class="tok-n">1</span>, <span class="tok-f">#duration</span>(<span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>)),
+    Base <span class="tok-op">=</span> <span class="tok-f">Table.FromList</span>(Days, <span class="tok-f">Splitter.SplitByNothing</span>(), <span class="tok-k">type</span> table <span class="tok-col">[Date = date]</span>),
+    AddYear <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Base, <span class="tok-s">&quot;Year&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.Year</span>(<span class="tok-col">[Date]</span>), <span class="tok-f">Int64.Type</span>),
+    AddQuarter <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddYear, <span class="tok-s">&quot;Quarter&quot;</span>, <span class="tok-k">each</span> <span class="tok-s">&quot;Q&quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">Text.From</span>(<span class="tok-f">Date.QuarterOfYear</span>(<span class="tok-col">[Date]</span>)), <span class="tok-k">type</span> text),
+    AddMonthNumber <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddQuarter, <span class="tok-s">&quot;Month Number&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>), <span class="tok-f">Int64.Type</span>),
+    AddMonth <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddMonthNumber, <span class="tok-s">&quot;Month&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.ToText</span>(<span class="tok-col">[Date]</span>, <span class="tok-col">[Format = &quot;MMM&quot;, Culture = &quot;en-US&quot;]</span>), <span class="tok-k">type</span> text),
+    AddYearMonth <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddMonth, <span class="tok-s">&quot;Year Month&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.ToText</span>(<span class="tok-col">[Date]</span>, <span class="tok-col">[Format = &quot;yyyy-MM&quot;, Culture = &quot;en-US&quot;]</span>), <span class="tok-k">type</span> text),
+    AddMonthStart <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddYearMonth, <span class="tok-s">&quot;Month Start&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.StartOfMonth</span>(<span class="tok-col">[Date]</span>), <span class="tok-k">type</span> date),
+    AddWeekdayNumber <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddMonthStart, <span class="tok-s">&quot;Weekday Number&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.DayOfWeek</span>(<span class="tok-col">[Date]</span>, <span class="tok-f">Day.Monday</span>) <span class="tok-op">+</span> <span class="tok-n">1</span>, <span class="tok-f">Int64.Type</span>),
+    AddWeekday <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddWeekdayNumber, <span class="tok-s">&quot;Weekday&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.ToText</span>(<span class="tok-col">[Date]</span>, <span class="tok-col">[Format = &quot;ddd&quot;, Culture = &quot;en-US&quot;]</span>), <span class="tok-k">type</span> text),
+    AddIsWeekend <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddWeekday, <span class="tok-s">&quot;Is Weekend&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.DayOfWeek</span>(<span class="tok-col">[Date]</span>, <span class="tok-f">Day.Monday</span>) <span class="tok-op">&gt;=</span> <span class="tok-n">5</span>, <span class="tok-k">type</span> logical),
+    AddFiscalYear <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddIsWeekend, <span class="tok-s">&quot;Fiscal Year&quot;</span>,
+        <span class="tok-k">each</span> <span class="tok-s">&quot;FY&quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">Text.From</span>(<span class="tok-f">Date.Year</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">+</span> (<span class="tok-k">if</span> <span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">&gt;=</span> <span class="tok-n">7</span> <span class="tok-k">then</span> <span class="tok-n">1</span> <span class="tok-k">else</span> <span class="tok-n">0</span>)), <span class="tok-k">type</span> text),
+    AddFiscalQuarter <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddFiscalYear, <span class="tok-s">&quot;Fiscal Quarter&quot;</span>,
+        <span class="tok-k">each</span> <span class="tok-s">&quot;FQ&quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">Text.From</span>(<span class="tok-f">Number.IntegerDivide</span>(<span class="tok-f">Number.Mod</span>(<span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">+</span> <span class="tok-n">5</span>, <span class="tok-n">12</span>), <span class="tok-n">3</span>) <span class="tok-op">+</span> <span class="tok-n">1</span>), <span class="tok-k">type</span> text),
+    AddFiscalMonth <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(AddFiscalQuarter, <span class="tok-s">&quot;Fiscal Month Number&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Number.Mod</span>(<span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">+</span> <span class="tok-n">5</span>, <span class="tok-n">12</span>) <span class="tok-op">+</span> <span class="tok-n">1</span>, <span class="tok-f">Int64.Type</span>)
+<span class="tok-k">in</span>
+    AddFiscalMonth</code></pre></div>
+<p>Note the format strings: M uses .NET formats (<code>MMM</code>, <code>yyyy-MM</code>), where capital <code>M</code> means month and small <code>m</code> means minute. DAX's <code>FORMAT</code> uses Excel-style codes, where <code>mmm</code> is the month. Both tables come out identical, and the test kitchen checks every column of every row against the same rules.</p>
+</details>
+<h2 id="part-d-relationships-15-min">Part D · Relationships (15 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Switch to <strong>Model view</strong> (third icon down the left edge). Drag the tables into a rough star: <code>Sales</code> in the middle, dimensions around it, <code>Budget</code> and <code>Weather</code> off to one side for now.</li>
+<li class="task-list-item"><input type="checkbox"/> Power BI may already have <strong>autodetected</strong> some relationships from matching column names. Open <strong>Modeling → Manage relationships</strong> and compare with the table below. Delete anything that isn't on it (for example <code>Budget</code> or <code>Weather</code> links; those are Lab 2.2's job).</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Create each missing relationship by dragging the column in <code>Sales</code> onto the matching column in the dimension, or with <strong>Manage relationships → New</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>From (many side)</th>
+<th>To (one side)</th>
+<th>Cardinality</th>
+<th>Cross-filter direction</th>
+<th>Active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Sales[ProductID]</code></td>
+<td><code>Products[ProductID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>Sales[StoreID]</code></td>
+<td><code>Stores[StoreID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>Sales[MemberID]</code></td>
+<td><code>Members[MemberID]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>Sales[OrderDate]</code></td>
+<td><code>Date[Date]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>Sales[ShipDate]</code></td>
+<td><code>Date[Date]</code></td>
+<td>Many to one (*:1)</td>
+<td>Single</td>
+<td>❌ inactive</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Create the <code>OrderDate</code> relationship <strong>before</strong> the <code>ShipDate</code> one. When you drag <code>ShipDate</code> onto <code>Date[Date]</code>, Desktop creates it as <strong>inactive</strong> (a dashed line) automatically, because an active route from Date to Sales already exists.</p>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Click each line in turn. The properties show the two columns, the cardinality (1 and * at the ends) and an arrow showing which way filters flow. Every arrow should point <strong>into</strong> <code>Sales</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · five lines, one dashed</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relationships in Manage relationships</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Inactive (dashed)</td>
+<td>1: <code>Sales[ShipDate]</code> → <code>Date[Date]</code></td>
+</tr>
+<tr>
+<td>Any cross-filter set to <em>Both</em></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer proof to eyeballing? Open <strong>DAX query view</strong>, run <code>EVALUATE INFO.VIEW.RELATIONSHIPS ()</code>, and count the rows. You'll use DAX query view properly tomorrow.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">Desktop says the relationship can't be created because a column has duplicate values</span></summary>
+<p>The column you dragged <em>to</em> (the one side) must be unique. If <code>Members[MemberID]</code> complains, the GUEST row was added twice, or the keep-latest de-duplication in Lab 1.2 didn't run. Check the row count against Checkpoint A.</p>
+</details>
+<div class="admonition mac">
+<p class="admonition-title"><span class="ttl">On a Mac</span></p>
+<p>If you're working in the browser instead of a VM, open the semantic model in the service and choose <strong>Open data model</strong>. Web model editing (generally available) lets you create and edit relationships and calculated tables, so Parts C to F work there much as they do in Desktop. Part B doesn't apply: auto date/time is a Desktop setting.</p>
+</div>
+<h2 id="part-e-sort-hide-and-arrange-15-min">Part E · Sort, hide and arrange (15 min)</h2>
+<h3 id="sort-text-by-a-number">Sort text by a number</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In <strong>Table view</strong>, select <code>Date[Month]</code> → <strong>Column tools → Sort by column → Month Number</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select <code>Date[Weekday]</code> → <strong>Sort by column → Weekday Number</strong>.</li>
+</ul>
+<p><code>Year Month</code> (<code>2025-07</code>) and <code>Fiscal Quarter</code> (<code>FQ1</code>) already sort correctly as text, so they don't need a sort column.</p>
+<h3 id="hide-the-plumbing">Hide the plumbing</h3>
+<ul class="task-list">
+<li class="task-list-item">
+<p><input type="checkbox"/> In the <strong>Data pane</strong> (or Model view), right-click each of these and choose <strong>Hide in report view</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Hide</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales</td>
+<td><code>ProductID</code>, <code>StoreID</code>, <code>MemberID</code>, <code>OrderDate</code>, <code>ShipDate</code></td>
+<td>Report authors should use the dimension columns, so filters always flow from the right place</td>
+</tr>
+<tr>
+<td>Date</td>
+<td><code>Month Number</code>, <code>Weekday Number</code>, <code>Fiscal Month Number</code></td>
+<td>Sort helpers, not things people slice by</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<h3 id="hierarchies">Hierarchies</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In the Data pane, right-click <code>Date[Year]</code> → <strong>Create hierarchy</strong>. Rename it <code>Calendar</code>. Right-click <code>Quarter</code> → <strong>Add to hierarchy → Calendar</strong>, then <code>Month</code>, then <code>Date</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Make a second hierarchy called <code>Fiscal</code>: <code>Fiscal Year</code> › <code>Fiscal Quarter</code> › <code>Year Month</code> › <code>Date</code>.</li>
+</ul>
+<div class="admonition pitfall">
+<p class="admonition-title"><span class="ttl">Why not Month in the fiscal hierarchy?</span></p>
+<p><code>Month</code> is sorted by <code>Month Number</code>, so under FY2026 it would list <strong>Jan to Jun before Jul to Dec</strong>, the wrong way round for a July-to-June year. <code>Year Month</code> (<code>2025-07</code>, <code>2025-08</code>, … <code>2026-06</code>) sorts chronologically within any fiscal year.</p>
+</div>
+<h3 id="default-summarization">Default summarization</h3>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Select <code>Date[Year]</code> → <strong>Column tools → Summarization → Don't summarize</strong>. Do the same for <code>Sales[OrderLine]</code>.</li>
+</ul>
+<p>You'll do a full hygiene pass in Lab 2.3. These two matter now because they'll otherwise be summed the moment you drag them into a visual.</p>
+<h2 id="part-f-a-home-for-measures-10-min">Part F · A home for measures (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Home → Enter data</strong>. Name the table <code>_Measures</code>, leave the single empty column alone, and click <strong>Load</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select <code>_Measures</code> in the Data pane → <strong>New measure</strong>, and enter:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Line Count <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( Sales )</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> With the measure selected, set <strong>Measure tools → Format</strong> to <em>Whole number</em> with a thousands separator.</li>
+<li class="task-list-item"><input type="checkbox"/> Right-click <code>_Measures[Column1]</code> → <strong>Delete from model</strong>. The table's icon changes to a calculator and it moves to the top of the Data pane.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Why <code>Line Count</code> and not <code>Net Sales</code>?</span></p>
+<p>Tomorrow you'll build the real menu of measures (Net Sales, Orders, Avg Ticket…) and test each against known answers. Today you only need something that counts rows so you can prove the relationships work. A line count is the simplest measure there is.</p>
+</div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In <strong>Report view</strong>, build three small visuals to test every relationship:<ol>
+<li>A <strong>matrix</strong>: rows <code>Date[Fiscal Year]</code>, values <code>Line Count</code>.</li>
+<li>A <strong>table</strong>: <code>Stores[Region]</code>, <code>Line Count</code>.</li>
+<li>A <strong>table</strong>: <code>Products[Category]</code>, <code>Line Count</code>.</li>
+</ol>
+</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint F · the relationships at work</span></p>
+<table>
+<thead>
+<tr>
+<th>Fiscal Year</th>
+<th>Line Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024 <em>(Jan–Jun 2024)</em></td>
+<td>63,959</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>149,272</td>
+</tr>
+<tr>
+<td>FY2026</td>
+<td>169,857</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>383,088</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Line Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Northwest</td>
+<td>136,086</td>
+</tr>
+<tr>
+<td>Mountain</td>
+<td>90,623</td>
+</tr>
+<tr>
+<td>South</td>
+<td>85,106</td>
+</tr>
+<tr>
+<td>Midwest</td>
+<td>56,507</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>14,766</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Line Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espresso Bar</td>
+<td>178,166</td>
+</tr>
+<tr>
+<td>Brewed &amp; Tea</td>
+<td>93,162</td>
+</tr>
+<tr>
+<td>Bakery</td>
+<td>78,720</td>
+</tr>
+<tr>
+<td>Whole Bean</td>
+<td>22,306</td>
+</tr>
+<tr>
+<td>Merch</td>
+<td>10,734</td>
+</tr>
+</tbody>
+</table>
+<p>No row says <strong>(Blank)</strong>, and FY2027 doesn't appear: the Date table runs to December 2026, but there are no sales after June, and the matrix hides empty rows.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">Every fiscal year shows the same number</span></summary>
+<p>That's the <strong>repeating number</strong>: the <code>OrderDate</code> relationship is missing or inactive, so <code>Date</code> can't filter <code>Sales</code>. Check Manage relationships. The solid line should be <code>OrderDate</code>; the dashed one <code>ShipDate</code>.</p>
+</details>
+<details class="hint">
+<summary><span class="ttl">Months come out Apr, Aug, Dec…</span></summary>
+<p>The sort-by-column step didn't stick, or you sorted a different <code>Month</code> column. Select <code>Date[Month]</code> and check <strong>Sort by column</strong> shows <em>Month Number</em>.</p>
+</details>
+<details class="instructor">
+<summary><span class="ttl">Facilitation notes</span></summary>
+<ul>
+<li>The most common snag is a relationship autodetected the wrong way round or as many-to-many between <code>Budget</code> and <code>Stores</code>/<code>Products</code>. Have people delete anything not in the Part D table before they start.</li>
+<li>People who built Day 1 without <code>Members[FullName]</code> hit errors in Day 4 tooltips. Make sure Part A's step is done.</li>
+<li>If someone's Fiscal Year matrix shows FY2027 with a blank value, they've switched on <em>Show items with no data</em>. That's fine, and a nice moment to explain why.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Describe it.</strong> In Model view, select <code>Line Count</code> and add a <strong>Description</strong>: <em>Number of sales lines (order lines) in the current filter context.</em> Hover over the measure in the Data pane to see it.</li>
+<li><strong>A second diagram.</strong> Model view supports several layouts of the same model. Click <strong>+</strong> next to the <em>All tables</em> tab to make one, add <code>Sales</code> and <em>Add related tables</em>, and keep that as your "sales star" view.</li>
+<li><strong>Prove the ship-date gap.</strong> Temporarily change the <code>CALENDAR</code> end date to <code>DATE ( 2026, 6, 30 )</code>. Nothing visible changes, because ship dates use the inactive relationship. Tomorrow's <em>Shipped Sales</em> measure would send 27 lines to (Blank). Change it back.</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>You stated the range of time the model covers, once, in a table you control, and turned off the hidden calendars Power BI was building behind your back.</li>
+<li>Five relationships turned seven separate tables into a star. Filters now flow from each dimension into <code>Sales</code>, and only one way.</li>
+<li>A dashed line is a deliberate choice: <code>ShipDate</code> is available to measures without confusing every visual.</li>
+<li>Sorting, hiding and hierarchies are small acts of kindness to whoever builds reports on this model, which tomorrow is you.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="day2.html"><div class="dir">← Previous</div><div class="ttl">Day 2 · The Roast</div></a>
+        <a class="next" href="lab-2-2.html"><div class="dir">Next →</div><div class="ttl">Lab 2.2 · Budget meets the weather</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-pick-your-starting-point-10-min" class="lvl2">Part A · Pick your starting point (10 min)</a><a href="#part-b-switch-off-auto-datetime-5-min" class="lvl2">Part B · Switch off auto date/time (5 min)</a><a href="#part-c-build-the-date-table-15-min" class="lvl2">Part C · Build the Date table (15 min)</a><a href="#part-d-relationships-15-min" class="lvl2">Part D · Relationships (15 min)</a><a href="#part-e-sort-hide-and-arrange-15-min" class="lvl2">Part E · Sort, hide and arrange (15 min)</a><a href="#sort-text-by-a-number" class="lvl3">Sort text by a number</a><a href="#hide-the-plumbing" class="lvl3">Hide the plumbing</a><a href="#hierarchies" class="lvl3">Hierarchies</a><a href="#default-summarization" class="lvl3">Default summarization</a><a href="#part-f-a-home-for-measures-10-min" class="lvl2">Part F · A home for measures (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

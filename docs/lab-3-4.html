@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3.4 · House specials · Bean Counters</title>
+<meta name="description" content="Every café has a specials board: what&#39;s selling, who&#39;s on top, what&#39;s hot this week. Build ranks, a top-product measure, labels that write themselves, your first reusable DAX function, and a few calculations that live on a single visual.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 3.4 · House specials · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-3-4" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class="active"><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="active" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 3 · The Grind</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 3 · Lab 4 of 4</div>
+        <h1>Lab 3.4 · House specials</h1>
+        <p class="subtitle">Every café has a specials board: what&#39;s selling, who&#39;s on top, what&#39;s hot this week. Build ranks, a top-product measure, labels that write themselves, your first reusable DAX function, and a few calculations that live on a single visual.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 min (+ stretch)</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core → Advanced</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · DAX query view · visual calculations</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM, or web modeling in the service (functions and visual calculations need a current Desktop or the service)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Store managers keep asking 'where do I rank?' and 'what's my best seller?'. I'd like the store report to tell them, with a title that says which store and year they're looking at, so screenshots in emails make sense."</em>
+— Head of Retail Communications</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8 · Ranking &amp; labels</code></td>
+<td>Store Rank, Product Rank, Top Product, Store Status, Report Title</td>
+</tr>
+<tr>
+<td><code>6 · Time</code></td>
+<td>Net Sales YoY %, rewritten with your function</td>
+</tr>
+<tr>
+<td><em>(model functions)</em></td>
+<td><code>BC.PctChange</code></td>
+</tr>
+</tbody>
+</table>
+<p>…plus three <strong>visual calculations</strong> on one matrix, and a single DAX query that proves the whole day's work.</p>
+<p><strong>Skills:</strong> <code>RANKX</code> · ties · <code>TOPN</code> · <code>CONCATENATEX</code> · <code>SWITCH ( TRUE () )</code> · <code>SELECTEDVALUE</code> · <code>ISFILTERED</code> · <code>FORMAT</code> · user-defined functions · <code>RUNNINGSUM</code>, <code>MOVINGAVERAGE</code>, <code>PREVIOUS</code></p>
+<h2 id="part-a-where-do-i-rank-10-min">Part A · Where do I rank? (10 min)</h2>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Store Rank]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ),
+            <span class="tok-f">RANKX</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ), <span class="tok-m">[Net Sales]</span>, , <span class="tok-k">DESC</span>, DENSE )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Product Rank]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ),
+            <span class="tok-f">RANKX</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ), <span class="tok-m">[Net Sales]</span>, , <span class="tok-k">DESC</span>, DENSE )
+        )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">CALCULATETABLE</span> (
+    <span class="tok-f">SUMMARIZECOLUMNS</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span>, <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;Store Rank&quot;</span>, <span class="tok-m">[Store Rank]</span> ),
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-m">[Store Rank]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run it, then <strong>Update model with changes</strong>. Folder <code>8 · Ranking &amp; labels</code>, whole number.</li>
+<li class="task-list-item"><input type="checkbox"/> On a report page, build a table with <code>Stores[StoreName]</code>, <code>Net Sales</code> and <code>Store Rank</code>, plus slicers on <code>Date[Fiscal Year]</code> and <code>Stores[Region]</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint A · the league table</span></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Capitol Hill's rank, all years</td>
+<td>2</td>
+</tr>
+<tr>
+<td>LoDo's rank, FY2026</td>
+<td>3</td>
+</tr>
+<tr>
+<td>North Loop's rank, FY2026</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Stores ranked in FY2026 / in calendar 2024</td>
+<td>14 / 13</td>
+</tr>
+<tr>
+<td>Oat Milk Latte's product rank, FY2026</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Cold Brew's product rank, FY2026</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>Now select <strong>Mountain</strong> in the Region slicer. LoDo's rank becomes <strong>1</strong>.</p>
+</div>
+<details class="answer">
+<summary><span class="ttl">Why does the rank change with the Region slicer, when the measure says ALL ( Stores[StoreName] )?</span></summary>
+<p><code>ALL ( Stores[StoreName] )</code> removes the filter on the <strong>store name column only</strong>. The slicer filters <code>Stores[Region]</code>, which stays in place. So <code>RANKX</code> iterates all 14 names, but <code>[Net Sales]</code> is blank for every store outside Mountain, and blanks rank last. The effect: a rank <em>within the selected region</em>. Usually that's what a store manager wants. If you need "rank in the whole company, whatever the slicer says", use <code>ALL ( Stores )</code>, or <code>ALLSELECTED ( Stores[StoreName] )</code> to rank only among stores visible after the slicers.</p>
+</details>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">The two guards</span></p>
+<ul>
+<li><code>ISINSCOPE ( Stores[StoreName] )</code> hides the rank on the total row, where "rank of all stores" means nothing.</li>
+<li><code>NOT ISBLANK ( [Net Sales] )</code> stops stores with no sales (North Loop in 2024, before it opened) appearing at the bottom with a rank of their own.</li>
+</ul>
+<p><code>DENSE</code> means two stores tied for 3<sup>rd</sup> are followed by 4<sup>th</sup>, not 5<sup>th</sup>.</p>
+</div>
+<h2 id="part-b-whats-my-best-seller-8-min">Part B · What's my best seller? (8 min)</h2>
+<p><code>TOPN</code> returns a <strong>table</strong>: the top <em>n</em> rows by an expression. <code>CONCATENATEX</code> turns a table into text.</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Top Product]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ),
+            <span class="tok-f">CONCATENATEX</span> (
+                <span class="tok-f">TOPN</span> ( <span class="tok-n">1</span>, <span class="tok-f">VALUES</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ), <span class="tok-m">[Net Sales]</span> ),
+                <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span>,
+                <span class="tok-s">&quot; &amp; &quot;</span>,
+                <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span>, <span class="tok-k">ASC</span>
+            )
+        )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;Top Product&quot;</span>, <span class="tok-m">[Top Product]</span> )
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run, then <strong>Update model with changes</strong> (folder <code>8 · Ranking &amp; labels</code>).</li>
+<li class="task-list-item"><input type="checkbox"/> Add <code>Top Product</code> to your store table, and build a small matrix of <code>Date[Year Month]</code> by <code>Top Product</code>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · the specials board</span></p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Top Product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024 / FY2025 / FY2026</td>
+<td>Latte / Latte / Latte</td>
+</tr>
+<tr>
+<td>July 2025</td>
+<td>Iced Latte</td>
+</tr>
+<tr>
+<td>October 2025</td>
+<td>Maple Pecan Latte</td>
+</tr>
+<tr>
+<td>December 2025</td>
+<td>Peppermint Mocha</td>
+</tr>
+<tr>
+<td>Bean Club Online, FY2026</td>
+<td>House Blend 12oz</td>
+</tr>
+<tr>
+<td>South Congress, FY2026</td>
+<td>Iced Latte</td>
+</tr>
+<tr>
+<td>The Loop Kiosk, FY2026</td>
+<td>Iced Latte</td>
+</tr>
+</tbody>
+</table>
+<p>The kiosk's Iced Latte beat Latte by just $0.86. With an exact tie, <code>TOPN</code> returns both rows and the measure shows both names joined by <code>&amp;</code>, sorted A–Z.</p>
+</div>
+<details class="why">
+<summary><span class="ttl">Why the NOT ISBLANK guard?</span></summary>
+<p>For a month with no sales (say, August 2026), every product's Net Sales is blank, so every product ties for first and <code>TOPN</code> returns all of them. Without the guard you'd get a list of every product on the menu.</p>
+</details>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Use <code>TOPN</code> as a table in DAX query view for "top three this year":</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-f">CALCULATETABLE</span> (
+    <span class="tok-f">TOPN</span> ( <span class="tok-n">3</span>, <span class="tok-f">ADDCOLUMNS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ), <span class="tok-s">&quot;@Net&quot;</span>, <span class="tok-m">[Net Sales]</span> ), <span class="tok-m">[@Net]</span> ),
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-m">[@Net]</span> <span class="tok-k">DESC</span></code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B2 · top three, FY2026</span></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Product</th>
+<th>Net Sales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Latte</td>
+<td>$68,008</td>
+</tr>
+<tr>
+<td>2</td>
+<td>House Blend 12oz</td>
+<td>$54,094</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Oat Milk Latte</td>
+<td>$53,889</td>
+</tr>
+</tbody>
+</table>
+<p>Together, 15.1% of FY2026 net sales.</p>
+</div>
+<h2 id="part-c-labels-that-write-themselves-8-min">Part C · Labels that write themselves (8 min)</h2>
+<p><code>SWITCH ( TRUE (), … )</code> checks conditions in order and returns the first match. It's DAX's readable answer to nested <code>IF</code>s.</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Store Status]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> Growth <span class="tok-op">=</span> <span class="tok-m">[Net Sales YoY %]</span>
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">SWITCH</span> (
+                <span class="tok-f">TRUE</span> (),
+                <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ), <span class="tok-f">BLANK</span> (),
+                <span class="tok-f">ISBLANK</span> ( Growth ), <span class="tok-s">&quot;New&quot;</span>,
+                Growth <span class="tok-op">&gt;=</span> <span class="tok-n">0.20</span>, <span class="tok-s">&quot;Hot streak&quot;</span>,
+                Growth <span class="tok-op">&gt;=</span> <span class="tok-n">0.05</span>, <span class="tok-s">&quot;Steady&quot;</span>,
+                Growth <span class="tok-op">&gt;=</span> <span class="tok-n">0</span>, <span class="tok-s">&quot;Flat&quot;</span>,
+                <span class="tok-s">&quot;Cooling&quot;</span>
+            )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Report Title]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> StoreCount <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ) )
+        <span class="tok-k">VAR</span> StoreLabel <span class="tok-op">=</span>
+            <span class="tok-f">SWITCH</span> (
+                <span class="tok-f">TRUE</span> (),
+                <span class="tok-k">NOT</span> <span class="tok-f">ISFILTERED</span> ( Stores ), <span class="tok-s">&quot;All stores&quot;</span>,
+                StoreCount <span class="tok-op">=</span> <span class="tok-n">1</span>, <span class="tok-f">SELECTEDVALUE</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ),
+                <span class="tok-f">FORMAT</span> ( StoreCount, <span class="tok-s">&quot;0&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot; stores&quot;</span>
+            )
+        <span class="tok-k">VAR</span> YearLabel <span class="tok-op">=</span> <span class="tok-f">SELECTEDVALUE</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;All years&quot;</span> )
+        <span class="tok-k">RETURN</span>
+            StoreLabel <span class="tok-op">&amp;</span> <span class="tok-s">&quot; · &quot;</span> <span class="tok-op">&amp;</span> YearLabel <span class="tok-op">&amp;</span> <span class="tok-s">&quot; · &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;$#,0&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot; net sales&quot;</span>
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">CALCULATETABLE</span> (
+    <span class="tok-f">SUMMARIZECOLUMNS</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span>, <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span>, <span class="tok-s">&quot;Store Status&quot;</span>, <span class="tok-m">[Store Status]</span> ),
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;FY2026&quot;</span>
+)</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run, then <strong>Update model with changes</strong> (folder <code>8 · Ranking &amp; labels</code>).</li>
+<li class="task-list-item"><input type="checkbox"/> Add <code>Store Status</code> to the store table.</li>
+<li class="task-list-item"><input type="checkbox"/> Add a <strong>card</strong> with <code>Report Title</code>. In the card's format pane, turn off the category label so only the text shows. Click a store in the table and a fiscal year in the slicer and watch the title change.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint C · status board and title</span></p>
+<table>
+<thead>
+<tr>
+<th>Store Status, FY2026</th>
+<th>Stores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hot streak (≥ 20%)</td>
+<td>2: Deep Ellum, North Loop</td>
+</tr>
+<tr>
+<td>Steady (5–20%)</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Flat (0–5%)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cooling (&lt; 0%)</td>
+<td>1: The Loop Kiosk</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Selection</th>
+<th>Report Title</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing selected</td>
+<td><code>All stores · All years · $2,547,071 net sales</code></td>
+</tr>
+<tr>
+<td>Capitol Hill, FY2026</td>
+<td><code>Capitol Hill · FY2026 · $125,756 net sales</code></td>
+</tr>
+</tbody>
+</table>
+<p>Look at who's on a "Hot streak": the two stores that opened partway through FY2025, so their prior year is short. The labels are only as smart as the measure under them. That's the LFL lesson from Lab 3.2 again.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Titles from measures</span></p>
+<p>Most visuals let you bind their <strong>title</strong> to a measure: in the format pane, <strong>Title → Text → fx</strong> (conditional formatting), then pick <code>Report Title</code>. Day 4 uses this so every screenshot explains itself.</p>
+</div>
+<h2 id="part-d-your-first-dax-function-8-min">Part D · Your first DAX function (8 min)</h2>
+<p>You've written "percent change, but blank if either side is blank" once. Next week someone will need it for orders, members and margin. Write it once, as a <strong>user-defined function</strong>, and call it everywhere.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> In a new DAX query tab:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">DEFINE</span>
+    <span class="tok-k">FUNCTION</span> BC.PctChange <span class="tok-op">=</span> ( newValue, oldValue ) <span class="tok-op">=</span><span class="tok-op">&gt;</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( newValue ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( oldValue ),
+            <span class="tok-f">DIVIDE</span> ( newValue <span class="tok-op">-</span> oldValue, oldValue )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales YoY %]</span> <span class="tok-op">=</span> <span class="tok-f">BC.PctChange</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-m">[Net Sales PY]</span> )
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span> )
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Run it. Above <code>FUNCTION</code>, CodeLens offers <strong>Update model: Add new function</strong>. Above the measure it offers <strong>Update model: Overwrite measure</strong>. Click <strong>Update model with changes</strong> to do both.</li>
+<li class="task-list-item"><input type="checkbox"/> Find <code>BC.PctChange</code> in the Model explorer (Model view). The measure that uses it keeps its format string.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · same answer, reusable logic</span></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Net Sales YoY %, FY2026</td>
+<td>+18.3% (unchanged)</td>
+</tr>
+<tr>
+<td>Net Sales YoY %, FY2026, Capitol Hill</td>
+<td>+10.5%</td>
+</tr>
+<tr>
+<td>Net Sales YoY %, FY2024</td>
+<td>blank (no prior year in the data)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><span class="ttl">About DAX functions</span></p>
+<ul>
+<li><strong>Generally available since June 2026.</strong> Functions need a model at <strong>compatibility level 1702</strong> or later. If Desktop reports that your model is too old for functions, follow its prompt to upgrade.</li>
+<li><strong>Parameters</strong> can have optional type hints (for example <code>newValue : NUMERIC</code>) and a passing mode: values are evaluated once, before the call, unless you ask for an expression to be evaluated inside the function. We left the hints off to keep the first function minimal.</li>
+<li><strong>Names</strong> may contain periods. Use a prefix (<code>BC.</code>) so your functions can't collide with built-in functions or with function libraries you import later.</li>
+<li><strong>Where they live:</strong> in the model, alongside tables and measures, so they're saved in the <code>.pbix</code>, appear in TMDL (Day 5) and travel with the semantic model.</li>
+</ul>
+</div>
+<h2 id="part-e-calculations-on-a-visual-6-min">Part E · Calculations on a visual (6 min)</h2>
+<p>Some calculations only make sense on one visual: "running total down <em>this</em> table", "change from the row above". <strong>Visual calculations</strong> are DAX that runs on the visual's own grid, after the model has done its work.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Build a <strong>matrix</strong> with <code>Date[Year Month]</code> on rows and <code>Net Sales</code> in values. In the Filters pane, set <code>Date[Fiscal Year]</code> to <strong>FY2026</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select the matrix and choose <strong>New visual calculation</strong> on the Home ribbon. The visual calculation editor opens with a formula bar. Add these three, one at a time:</li>
+</ul>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Running Net <span class="tok-op">=</span> <span class="tok-f">RUNNINGSUM</span> ( <span class="tok-m">[Net Sales]</span> )</code></pre></div>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>Moving Avg 3M <span class="tok-op">=</span> <span class="tok-f">MOVINGAVERAGE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-n">3</span> )</code></pre></div>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code>vs Prev Month <span class="tok-op">=</span> <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-f">PREVIOUS</span> ( <span class="tok-m">[Net Sales]</span> ) ), <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> <span class="tok-f">PREVIOUS</span> ( <span class="tok-m">[Net Sales]</span> ) )</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint E · the visual does the arithmetic</span></p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Visual calculation</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-12</td>
+<td>Running Net</td>
+<td>$616,519 (= Net Sales FYTD for December)</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td>Moving Avg 3M</td>
+<td>$96,483</td>
+</tr>
+<tr>
+<td>2026-06</td>
+<td>vs Prev Month</td>
+<td>−$5,813 (May was $101,203)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Visual calculation or measure?</span></p>
+<p><code>[Net Sales]</code> inside a visual calculation means <em>the Net Sales value in this cell of the visual</em>. Visual calculations can't be reused by other visuals, and they depend on the visual's sort order and axis. That's perfect for presentation arithmetic like running totals and moving averages. Anything the business would call a definition (FYTD, YoY, budget variance) belongs in the model as a measure, where every report gets the same answer.</p>
+</div>
+<h2 id="part-f-the-proof-query-3-min">Part F · The proof query (3 min)</h2>
+<p>One query to show your instructor, or your future self, that the day's work hangs together:</p>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>,
+    <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+    <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span>,
+    <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-m">[Iced Share]</span>,
+    <span class="tok-s">&quot;Budget Var %&quot;</span>, <span class="tok-m">[Budget Var %]</span>,
+    <span class="tok-s">&quot;Top Product&quot;</span>, <span class="tok-m">[Top Product]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint F · the whole day on one ticket</span></p>
+<table>
+<thead>
+<tr>
+<th>Fiscal Year</th>
+<th>Net Sales</th>
+<th>YoY %</th>
+<th>Iced Share</th>
+<th>Budget Var %</th>
+<th>Top Product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FY2024</td>
+<td>$395,813</td>
+<td></td>
+<td>26.5%</td>
+<td>-4.0%</td>
+<td>Latte</td>
+</tr>
+<tr>
+<td>FY2025</td>
+<td>$985,408</td>
+<td>+149.0%</td>
+<td>29.3%</td>
+<td>-5.3%</td>
+<td>Latte</td>
+</tr>
+<tr>
+<td>FY2026</td>
+<td>$1,165,849</td>
+<td>+18.3%</td>
+<td>30.1%</td>
+<td>-5.2%</td>
+<td>Latte</td>
+</tr>
+</tbody>
+</table>
+<p>No FY2027 row: every measure is blank there, including the guarded ones, so <code>SUMMARIZECOLUMNS</code> leaves it out. If an FY2027 row appears, one of your measures isn't guarded. (Top Product is the usual suspect.)</p>
+</div>
+<details class="instructor">
+<summary><span class="ttl">Teaching notes</span></summary>
+<ul>
+<li>Timebox Part A. The Region-slicer question is the real lesson, and it's worth five minutes of discussion.</li>
+<li>People love <code>Report Title</code>. Use it to preview Day 4's "every visual explains itself" principle.</li>
+<li>If Desktop in the room is older than June 2026, Part D won't work. Demo it from the instructor machine, and have everyone keep the Lab 3.3 version of Net Sales YoY %.</li>
+<li>Visual calculations: emphasise <em>presentation vs definition</em>. Someone will ask "why not do everything this way?". Answer: you can't reuse it, and you can't test it in DAX query view.</li>
+</ul>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>More functions.</strong> Write <code>BC.SafeShare = ( part, whole ) =&gt; DIVIDE ( part, whole )</code> and rewrite <code>Iced Share</code> and <code>Member Share</code> to call it. Then think about whether a two-line function earns its keep.</li>
+<li><strong>RANK, the window function.</strong> Rewrite Store Rank with <code>RANK ( DENSE, ALLSELECTED ( Stores[StoreName] ), ORDERBY ( [Net Sales], DESC ) )</code> and compare its behaviour with the Region slicer.</li>
+<li><strong>Top product's share.</strong> Write a measure returning the top product's share of the current Net Sales, using <code>TOPN</code> inside <code>CALCULATE</code> as a filter.</li>
+</ol>
+<h2 id="the-full-day-3-script">The full Day 3 script</h2>
+<p>This is the same file as <a href="downloads/day3-measures.dax">day3-measures.dax</a>: every Day 3 measure in its final form, plus the function and the proof query. Paste it into DAX query view and click <strong>Update model with changes</strong> to catch up.</p>
+<details class="solution">
+<summary><span class="ttl">Show the full script</span></summary>
+<div class="codeblock lang-dax"><div class="code-head"><span class="lang">DAX</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// Bean Counters · Day 3 catch-up script</span>
+<span class="tok-c">// Every Day 3 measure (canonical names) plus the BC.PctChange function.</span>
+<span class="tok-c">//</span>
+<span class="tok-c">// How to use</span>
+<span class="tok-c">//   1. Open your Day 2 model. It needs Sales, Products, Stores, Members, Date (marked as a date table),</span>
+<span class="tok-c">//      Budget, Weather, the relationships from Lab 2.1 / 2.2, and a _Measures table.</span>
+<span class="tok-c">//   2. Desktop: DAX query view -&gt; paste this whole script -&gt; Run. The query at the bottom should return</span>
+<span class="tok-c">//      FY2024, FY2025 and FY2026.</span>
+<span class="tok-c">//   3. Click &quot;Update model with changes&quot; above DEFINE. Everything below is added to (or overwrites) the model.</span>
+<span class="tok-c">//   4. Set formats and display folders (Lab 3.1, Part E). A script can&#x27;t set those.</span>
+<span class="tok-k">DEFINE</span>
+    <span class="tok-c">// ---------------------------------------------------------------- function (Lab 3.4)</span>
+    <span class="tok-k">FUNCTION</span> BC.PctChange <span class="tok-op">=</span> ( newValue, oldValue ) <span class="tok-op">=</span><span class="tok-op">&gt;</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( newValue ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( oldValue ),
+            <span class="tok-f">DIVIDE</span> ( newValue <span class="tok-op">-</span> oldValue, oldValue )
+        )
+
+    <span class="tok-c">// ---------------------------------------------------------------- 1 · Sales / 2 · Margin (Lab 3.1)</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Sales]</span> <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-t">Sales</span><span class="tok-col">[UnitPrice]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Discounts]</span> <span class="tok-op">=</span> <span class="tok-f">SUM</span> ( <span class="tok-t">Sales</span><span class="tok-col">[DiscountAmount]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales]</span> <span class="tok-op">=</span> <span class="tok-m">[Gross Sales]</span> <span class="tok-op">-</span> <span class="tok-m">[Discounts]</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Units Sold]</span> <span class="tok-op">=</span> <span class="tok-f">SUM</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Orders]</span> <span class="tok-op">=</span> <span class="tok-f">DISTINCTCOUNT</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderID]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Avg Ticket]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-m">[Orders]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Items per Order]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Units Sold]</span>, <span class="tok-m">[Orders]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[COGS]</span> <span class="tok-op">=</span> <span class="tok-f">SUMX</span> ( Sales, <span class="tok-t">Sales</span><span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-f">RELATED</span> ( <span class="tok-t">Products</span><span class="tok-col">[UnitCost]</span> ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Profit]</span> <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> <span class="tok-m">[COGS]</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Gross Margin %]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Gross Profit]</span>, <span class="tok-m">[Net Sales]</span> )
+
+    <span class="tok-c">// ---------------------------------------------------------------- 3 · Customers / 4 · Mix (Lab 3.2)</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Member Sales]</span> <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">KEEPFILTERS</span> ( <span class="tok-t">Sales</span><span class="tok-col">[MemberID]</span> <span class="tok-op">&lt;&gt;</span> <span class="tok-s">&quot;GUEST&quot;</span> ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Member Share]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Member Sales]</span>, <span class="tok-m">[Net Sales]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Iced Sales]</span> <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">KEEPFILTERS</span> ( <span class="tok-t">Products</span><span class="tok-col">[Temperature]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Iced&quot;</span> ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Hot Sales]</span> <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">KEEPFILTERS</span> ( <span class="tok-t">Products</span><span class="tok-col">[Temperature]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Hot&quot;</span> ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Iced Share]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Iced Sales]</span>, <span class="tok-m">[Iced Sales]</span> <span class="tok-op">+</span> <span class="tok-m">[Hot Sales]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Mobile Share]</span> <span class="tok-op">=</span>
+        <span class="tok-f">DIVIDE</span> ( <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">KEEPFILTERS</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Channel]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Mobile Order&quot;</span> ) ), <span class="tok-m">[Net Sales]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Online Sales]</span> <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">KEEPFILTERS</span> ( <span class="tok-t">Sales</span><span class="tok-col">[Channel]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;Online&quot;</span> ) )
+
+    <span class="tok-c">// ---------------------------------------------------------------- 5 · Share of total (Lab 3.2)</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[% of All Stores]</span> <span class="tok-op">=</span>
+        <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">REMOVEFILTERS</span> ( Stores ) ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[% of Category]</span> <span class="tok-op">=</span>
+        <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">REMOVEFILTERS</span> ( Products ), <span class="tok-f">VALUES</span> ( <span class="tok-t">Products</span><span class="tok-col">[Category]</span> ) ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[% of Selected]</span> <span class="tok-op">=</span>
+        <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">ALLSELECTED</span> ( Stores ) ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[LFL Net Sales]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> WindowStart <span class="tok-op">=</span> <span class="tok-f">DATE</span> ( <span class="tok-n">2024</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span> )
+        <span class="tok-k">VAR</span> WindowEnd <span class="tok-op">=</span> <span class="tok-f">DATE</span> ( <span class="tok-n">2026</span>, <span class="tok-n">6</span>, <span class="tok-n">30</span> )
+        <span class="tok-k">VAR</span> LFLStores <span class="tok-op">=</span>
+            <span class="tok-f">FILTER</span> (
+                Stores,
+                <span class="tok-t">Stores</span><span class="tok-col">[OpenDate]</span> <span class="tok-op">&lt;=</span> WindowStart
+                    <span class="tok-op">&amp;&amp;</span> ( <span class="tok-f">ISBLANK</span> ( <span class="tok-t">Stores</span><span class="tok-col">[CloseDate]</span> ) <span class="tok-op">||</span> <span class="tok-t">Stores</span><span class="tok-col">[CloseDate]</span> <span class="tok-op">&gt;=</span> WindowEnd )
+            )
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, LFLStores )
+
+    <span class="tok-c">// ---------------------------------------------------------------- 6 · Time (Lab 3.3; YoY % from Lab 3.4)</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales PY]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> LastSale <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-f">REMOVEFILTERS</span> () )
+        <span class="tok-k">VAR</span> DatesWithSales <span class="tok-op">=</span> <span class="tok-f">FILTER</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-op">&lt;=</span> LastSale )
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( DatesWithSales ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales YoY]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> Cur <span class="tok-op">=</span> <span class="tok-m">[Net Sales]</span>
+        <span class="tok-k">VAR</span> Prev <span class="tok-op">=</span> <span class="tok-m">[Net Sales PY]</span>
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Cur ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Prev ), Cur <span class="tok-op">-</span> Prev )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales YoY %]</span> <span class="tok-op">=</span> <span class="tok-f">BC.PctChange</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-m">[Net Sales PY]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales FYTD]</span> <span class="tok-op">=</span> <span class="tok-f">TOTALYTD</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-s">&quot;6-30&quot;</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales PYTD]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> LastSale <span class="tok-op">=</span> <span class="tok-f">CALCULATE</span> ( <span class="tok-f">MAX</span> ( <span class="tok-t">Sales</span><span class="tok-col">[OrderDate]</span> ), <span class="tok-f">REMOVEFILTERS</span> () )
+        <span class="tok-k">VAR</span> DatesWithSales <span class="tok-op">=</span> <span class="tok-f">FILTER</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> <span class="tok-op">&lt;=</span> LastSale )
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales FYTD]</span>, <span class="tok-f">SAMEPERIODLASTYEAR</span> ( DatesWithSales ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Net Sales 28D]</span> <span class="tok-op">=</span>
+        <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">DATESINPERIOD</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span>, <span class="tok-f">MAX</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ), <span class="tok-op">-</span><span class="tok-n">28</span>, DAY ) )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Shipped Sales]</span> <span class="tok-op">=</span>
+        <span class="tok-f">CALCULATE</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-f">USERELATIONSHIP</span> ( <span class="tok-t">Sales</span><span class="tok-col">[ShipDate]</span>, <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ) )
+
+    <span class="tok-c">// ---------------------------------------------------------------- 7 · Budget &amp; weather (Lab 3.3)</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Amount]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> )
+                <span class="tok-op">||</span> <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[Subcategory]</span> )
+                <span class="tok-op">||</span> <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Date]</span> ),
+            <span class="tok-f">BLANK</span> (),
+            <span class="tok-f">SUM</span> ( <span class="tok-t">Budget</span><span class="tok-col">[BudgetAmount]</span> )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Var]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> Bud <span class="tok-op">=</span> <span class="tok-m">[Budget Amount]</span>
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">IF</span> ( <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( Bud ), <span class="tok-m">[Net Sales]</span> <span class="tok-op">-</span> Bud )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Budget Var %]</span> <span class="tok-op">=</span> <span class="tok-f">DIVIDE</span> ( <span class="tok-m">[Budget Var]</span>, <span class="tok-m">[Budget Amount]</span> )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Avg High Temp]</span> <span class="tok-op">=</span>
+        <span class="tok-f">CALCULATE</span> ( <span class="tok-f">AVERAGE</span> ( <span class="tok-t">Weather</span><span class="tok-col">[HighTempF]</span> ), <span class="tok-f">TREATAS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Stores</span><span class="tok-col">[City]</span> ), <span class="tok-t">Weather</span><span class="tok-col">[City]</span> ) )
+
+    <span class="tok-c">// ---------------------------------------------------------------- 8 · Ranking &amp; labels (Lab 3.4)</span>
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Store Rank]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ),
+            <span class="tok-f">RANKX</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ), <span class="tok-m">[Net Sales]</span>, , <span class="tok-k">DESC</span>, DENSE )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Product Rank]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-f">ISINSCOPE</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ) <span class="tok-op">&amp;&amp;</span> <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ),
+            <span class="tok-f">RANKX</span> ( <span class="tok-f">ALL</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ), <span class="tok-m">[Net Sales]</span>, , <span class="tok-k">DESC</span>, DENSE )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Top Product]</span> <span class="tok-op">=</span>
+        <span class="tok-f">IF</span> (
+            <span class="tok-k">NOT</span> <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ),
+            <span class="tok-f">CONCATENATEX</span> (
+                <span class="tok-f">TOPN</span> ( <span class="tok-n">1</span>, <span class="tok-f">VALUES</span> ( <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span> ), <span class="tok-m">[Net Sales]</span> ),
+                <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span>,
+                <span class="tok-s">&quot; &amp; &quot;</span>,
+                <span class="tok-t">Products</span><span class="tok-col">[ProductName]</span>, <span class="tok-k">ASC</span>
+            )
+        )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Store Status]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> Growth <span class="tok-op">=</span> <span class="tok-m">[Net Sales YoY %]</span>
+        <span class="tok-k">RETURN</span>
+            <span class="tok-f">SWITCH</span> (
+                <span class="tok-f">TRUE</span> (),
+                <span class="tok-f">ISBLANK</span> ( <span class="tok-m">[Net Sales]</span> ), <span class="tok-f">BLANK</span> (),
+                <span class="tok-f">ISBLANK</span> ( Growth ), <span class="tok-s">&quot;New&quot;</span>,
+                Growth <span class="tok-op">&gt;=</span> <span class="tok-n">0.20</span>, <span class="tok-s">&quot;Hot streak&quot;</span>,
+                Growth <span class="tok-op">&gt;=</span> <span class="tok-n">0.05</span>, <span class="tok-s">&quot;Steady&quot;</span>,
+                Growth <span class="tok-op">&gt;=</span> <span class="tok-n">0</span>, <span class="tok-s">&quot;Flat&quot;</span>,
+                <span class="tok-s">&quot;Cooling&quot;</span>
+            )
+    <span class="tok-k">MEASURE</span> <span class="tok-t">&#x27;_Measures&#x27;</span><span class="tok-col">[Report Title]</span> <span class="tok-op">=</span>
+        <span class="tok-k">VAR</span> StoreCount <span class="tok-op">=</span> <span class="tok-f">COUNTROWS</span> ( <span class="tok-f">VALUES</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ) )
+        <span class="tok-k">VAR</span> StoreLabel <span class="tok-op">=</span>
+            <span class="tok-f">SWITCH</span> (
+                <span class="tok-f">TRUE</span> (),
+                <span class="tok-k">NOT</span> <span class="tok-f">ISFILTERED</span> ( Stores ), <span class="tok-s">&quot;All stores&quot;</span>,
+                StoreCount <span class="tok-op">=</span> <span class="tok-n">1</span>, <span class="tok-f">SELECTEDVALUE</span> ( <span class="tok-t">Stores</span><span class="tok-col">[StoreName]</span> ),
+                <span class="tok-f">FORMAT</span> ( StoreCount, <span class="tok-s">&quot;0&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot; stores&quot;</span>
+            )
+        <span class="tok-k">VAR</span> YearLabel <span class="tok-op">=</span> <span class="tok-f">SELECTEDVALUE</span> ( <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>, <span class="tok-s">&quot;All years&quot;</span> )
+        <span class="tok-k">RETURN</span>
+            StoreLabel <span class="tok-op">&amp;</span> <span class="tok-s">&quot; · &quot;</span> <span class="tok-op">&amp;</span> YearLabel <span class="tok-op">&amp;</span> <span class="tok-s">&quot; · &quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">FORMAT</span> ( <span class="tok-m">[Net Sales]</span>, <span class="tok-s">&quot;$#,0&quot;</span> ) <span class="tok-op">&amp;</span> <span class="tok-s">&quot; net sales&quot;</span>
+
+<span class="tok-c">// ---------------------------------------------------------------- smoke test</span>
+<span class="tok-k">EVALUATE</span>
+<span class="tok-f">SUMMARIZECOLUMNS</span> (
+    <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span>,
+    <span class="tok-s">&quot;Net Sales&quot;</span>, <span class="tok-m">[Net Sales]</span>,
+    <span class="tok-s">&quot;YoY %&quot;</span>, <span class="tok-m">[Net Sales YoY %]</span>,
+    <span class="tok-s">&quot;Iced Share&quot;</span>, <span class="tok-m">[Iced Share]</span>,
+    <span class="tok-s">&quot;Budget Var %&quot;</span>, <span class="tok-m">[Budget Var %]</span>,
+    <span class="tok-s">&quot;Top Product&quot;</span>, <span class="tok-m">[Top Product]</span>
+)
+<span class="tok-k">ORDER BY</span> <span class="tok-t">&#x27;Date&#x27;</span><span class="tok-col">[Fiscal Year]</span></code></pre></div>
+</details>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li><strong>Ranks</strong> with <code>RANKX</code> respond to slicers in ways you now understand: <code>ALL</code> on one column removes only that column's filter.</li>
+<li><strong><code>TOPN</code> + <code>CONCATENATEX</code></strong> turned a table into a label, with a guard for empty periods and a rule for ties.</li>
+<li><strong>Text measures</strong> (<code>SWITCH ( TRUE () )</code>, <code>SELECTEDVALUE</code>, <code>FORMAT</code>) made the report describe its own context.</li>
+<li><strong>A DAX function</strong> packaged logic once for every measure that needs it.</li>
+<li><strong>Visual calculations</strong> handled presentation arithmetic on one visual without adding anything to the model.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="lab-3-3.html"><div class="dir">← Previous</div><div class="ttl">Lab 3.3 · The roast log</div></a>
+        <a class="next" href="day4.html"><div class="dir">Next →</div><div class="ttl">Day 4 · The Pour</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-where-do-i-rank-10-min" class="lvl2">Part A · Where do I rank? (10 min)</a><a href="#part-b-whats-my-best-seller-8-min" class="lvl2">Part B · What&#39;s my best seller? (8 min)</a><a href="#part-c-labels-that-write-themselves-8-min" class="lvl2">Part C · Labels that write themselves (8 min)</a><a href="#part-d-your-first-dax-function-8-min" class="lvl2">Part D · Your first DAX function (8 min)</a><a href="#part-e-calculations-on-a-visual-6-min" class="lvl2">Part E · Calculations on a visual (6 min)</a><a href="#part-f-the-proof-query-3-min" class="lvl2">Part F · The proof query (3 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#the-full-day-3-script" class="lvl2">The full Day 3 script</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

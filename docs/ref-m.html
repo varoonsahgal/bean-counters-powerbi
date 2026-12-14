@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Query M cheat sheet · Bean Counters</title>
+<meta name="description" content="Enough M to read what the editor writes for you, fix it with confidence, and write the handful of steps the buttons can&#39;t. Every code block on this page is checked by Microsoft&#39;s own M parser when the site is built.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Power Query M cheat sheet · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="ref-m" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="active">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="active" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Reference</span></div>
+      <div class="page-head">
+        <div class="kicker">Reference · Power Query M</div>
+        <h1>Power Query M cheat sheet</h1>
+        <p class="subtitle">Enough M to read what the editor writes for you, fix it with confidence, and write the handful of steps the buttons can&#39;t. Every code block on this page is checked by Microsoft&#39;s own M parser when the site is built.</p>
+        
+      </div>
+      
+      <p>You don't need to <em>write</em> M from scratch to be good at Power Query. You do need to <strong>read</strong> it: the formula bar and the Advanced Editor are where you fix a hard-coded path, a wrong type or a step that broke folding. This page is the vocabulary.</p>
+<h2 id="the-shape-of-a-query">The shape of a query</h2>
+<p>Every query is one <code>let … in</code> expression. Each line inside <code>let</code> is a <strong>step</strong>: a name, <code>=</code>, and an expression that usually takes the previous step as input. The value after <code>in</code> is what the query returns.</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Csv.Document</span>(<span class="tok-f">File.Contents</span>(DataFolder <span class="tok-op">&amp;</span> <span class="tok-s">&quot;weather.csv&quot;</span>), <span class="tok-col">[Delimiter = &quot;,&quot;, Encoding = 65001]</span>),
+    Promoted <span class="tok-op">=</span> <span class="tok-f">Table.PromoteHeaders</span>(Source, <span class="tok-col">[PromoteAllScalars = true]</span>),
+    <span class="tok-id">#&quot;Changed Type&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.TransformColumnTypes</span>(Promoted, {{<span class="tok-s">&quot;Date&quot;</span>, <span class="tok-k">type</span> date}, {<span class="tok-s">&quot;HighTempF&quot;</span>, <span class="tok-f">Int64.Type</span>}}),
+    <span class="tok-c">// a step can use any earlier step, not only the one above it</span>
+    RowCount <span class="tok-op">=</span> <span class="tok-f">Table.RowCount</span>(<span class="tok-id">#&quot;Changed Type&quot;</span>)
+<span class="tok-k">in</span>
+    <span class="tok-id">#&quot;Changed Type&quot;</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step names with spaces or symbols need <code>#"…"</code></td>
+<td><code>#"Changed Type"</code>, <code>#"Removed Columns1"</code></td>
+</tr>
+<tr>
+<td>Steps are separated by commas; the last step before <code>in</code> has none</td>
+<td><code>Promoted = …,</code> then <code>Typed = …</code></td>
+</tr>
+<tr>
+<td><strong>M is case-sensitive</strong></td>
+<td><code>Table.SelectRows</code> works; <code>table.selectrows</code> is an error</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td><code>// to end of line</code> and <code>/* block */</code></td>
+</tr>
+<tr>
+<td>The query returns whatever follows <code>in</code>, which needn't be the last step</td>
+<td>Handy for debugging: point <code>in</code> at an earlier step</td>
+</tr>
+<tr>
+<td>Rename a step in <strong>Applied steps</strong> and the editor rewrites every reference to it</td>
+<td>Prefer short names without spaces when you edit by hand</td>
+</tr>
+</tbody>
+</table>
+<h2 id="values-and-how-to-reach-into-them">Values and how to reach into them</h2>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    aNumber <span class="tok-op">=</span> <span class="tok-n">3.45</span>,
+    aText <span class="tok-op">=</span> <span class="tok-s">&quot;Bean Counter&quot;</span>,
+    aLogical <span class="tok-op">=</span> <span class="tok-k">true</span>,
+    nothing <span class="tok-op">=</span> <span class="tok-k">null</span>,
+    aDate <span class="tok-op">=</span> <span class="tok-f">#date</span>(<span class="tok-n">2025</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span>),
+    aDateTime <span class="tok-op">=</span> <span class="tok-f">#datetime</span>(<span class="tok-n">2025</span>, <span class="tok-n">7</span>, <span class="tok-n">1</span>, <span class="tok-n">8</span>, <span class="tok-n">30</span>, <span class="tok-n">0</span>),
+    aDuration <span class="tok-op">=</span> <span class="tok-f">#duration</span>(<span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>),
+    aList <span class="tok-op">=</span> {<span class="tok-s">&quot;Bean&quot;</span>, <span class="tok-s">&quot;Gold&quot;</span>, <span class="tok-s">&quot;Reserve&quot;</span>},
+    aRange <span class="tok-op">=</span> {<span class="tok-n">1</span>..<span class="tok-n">12</span>},
+    aRecord <span class="tok-op">=</span> <span class="tok-col">[StoreID = &quot;S01&quot;, StoreName = &quot;Capitol Hill&quot;, SquareFeet = 2400]</span>,
+    aTable <span class="tok-op">=</span> <span class="tok-f">#table</span>({<span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-s">&quot;StoreName&quot;</span>}, {{<span class="tok-s">&quot;S01&quot;</span>, <span class="tok-s">&quot;Capitol Hill&quot;</span>}, {<span class="tok-s">&quot;S02&quot;</span>, <span class="tok-s">&quot;Ballard&quot;</span>}})
+<span class="tok-k">in</span>
+    aTable</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>You want…</th>
+<th>Write</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a field of a record</td>
+<td><code>aRecord[StoreName]</code></td>
+<td><code>"Capitol Hill"</code></td>
+</tr>
+<tr>
+<td>a field that might not exist</td>
+<td><code>aRecord[Manager]?</code></td>
+<td><code>null</code> instead of an error</td>
+</tr>
+<tr>
+<td>an item of a list (0-based)</td>
+<td><code>aList{0}</code></td>
+<td><code>"Bean"</code></td>
+</tr>
+<tr>
+<td>a column of a table, as a list</td>
+<td><code>aTable[StoreName]</code></td>
+<td><code>{"Capitol Hill", "Ballard"}</code></td>
+</tr>
+<tr>
+<td>a row of a table, as a record</td>
+<td><code>aTable{1}</code></td>
+<td><code>[StoreID = "S02", …]</code></td>
+</tr>
+<tr>
+<td>the row where a key matches</td>
+<td><code>aTable{[StoreID = "S02"]}[StoreName]</code></td>
+<td><code>"Ballard"</code> (errors if zero or several rows match)</td>
+</tr>
+<tr>
+<td>a default for null</td>
+<td><code>[BirthYear] ?? 0</code></td>
+<td><code>0</code> when BirthYear is null</td>
+</tr>
+<tr>
+<td>text joining</td>
+<td><code>"S" &amp; Text.From(1)</code></td>
+<td><code>"S1"</code></td>
+</tr>
+<tr>
+<td>list, record or table combining</td>
+<td><code>{1, 2} &amp; {3}</code></td>
+<td><code>{1, 2, 3}</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="each-and-_">each and _</h2>
+<p><code>each</code> is shorthand for a one-argument function, and <code>_</code> is that argument. Inside a row-by-row function, <code>[Column]</code> means <code>_[Column]</code>, the column's value on the current row.</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.AddColumn</span>(Sales, <span class="tok-s">&quot;LineAmount&quot;</span>, <span class="tok-k">each</span> <span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> <span class="tok-col">[UnitPrice]</span>, <span class="tok-f">Currency.Type</span>)</code></pre></div>
+<p>That's the same as writing the function out in full:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.AddColumn</span>(Sales, <span class="tok-s">&quot;LineAmount&quot;</span>, (row) <span class="tok-op">=&gt;</span> row<span class="tok-col">[Quantity]</span> <span class="tok-op">*</span> row<span class="tok-col">[UnitPrice]</span>, <span class="tok-f">Currency.Type</span>)</code></pre></div>
+<p>When the function receives a single value rather than a row, <code>_</code> <em>is</em> the value. That's how <code>Text.Proper(Text.Trim(_))</code> cleans a column in <code>Table.TransformColumns</code>, and <code>each Text.StartsWith(_, "20")</code> tests each column name in <code>List.Select</code>.</p>
+<h2 id="types">Types</h2>
+<table>
+<thead>
+<tr>
+<th>Type in M</th>
+<th>In the editor's type menu</th>
+<th>Use for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type text</code></td>
+<td>Text</td>
+<td>IDs, names, codes, anything not used in arithmetic</td>
+</tr>
+<tr>
+<td><code>Int64.Type</code></td>
+<td>Whole number</td>
+<td>Counts, quantities, years</td>
+</tr>
+<tr>
+<td><code>Currency.Type</code></td>
+<td>Fixed decimal number</td>
+<td><strong>Money</strong>: exactly four decimal places, no floating-point surprises</td>
+</tr>
+<tr>
+<td><code>type number</code></td>
+<td>Decimal number</td>
+<td>Measurements, ratios, temperatures</td>
+</tr>
+<tr>
+<td><code>Percentage.Type</code></td>
+<td>Percentage</td>
+<td>0–1 values to display as %</td>
+</tr>
+<tr>
+<td><code>type date</code></td>
+<td>Date</td>
+<td>Days</td>
+</tr>
+<tr>
+<td><code>type time</code></td>
+<td>Time</td>
+<td>Times of day</td>
+</tr>
+<tr>
+<td><code>type datetime</code></td>
+<td>Date/Time</td>
+<td>Timestamps (split them before loading; see <a href="lab-1-1.html">Lab 1.1</a>)</td>
+</tr>
+<tr>
+<td><code>type logical</code></td>
+<td>True/False</td>
+<td>Flags</td>
+</tr>
+<tr>
+<td><code>type nullable number</code></td>
+<td>(any type plus null)</td>
+<td>Declaring that blanks are allowed</td>
+</tr>
+<tr>
+<td><code>type table [StoreID = text, SquareFeet = Int64.Type]</code></td>
+<td>—</td>
+<td>Describing a whole table, e.g. in <code>#table</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Two ways to set a type</span></p>
+<p><code>Table.TransformColumnTypes</code> <strong>converts</strong> values, and errors on anything that won't convert. The type argument of <code>Table.AddColumn</code> or <code>Table.TransformColumns</code> only <strong>declares</strong> the type of the result. Declare it every time you add a column, or the column arrives as <em>Any</em> (ABC123 in the header) and loads as text.</p>
+</div>
+<h2 id="locale-say-what-the-source-means">Locale: say what the source means</h2>
+<p>A date like <code>03/04/2025</code> is 3 April in the UK and 4 March in the US. The editor guesses using <em>your PC's</em> locale. When the source uses a different convention, tell M the source's culture:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.TransformColumnTypes</span>(Promoted, {{<span class="tok-s">&quot;Joined&quot;</span>, <span class="tok-k">type</span> date}}, <span class="tok-s">&quot;en-GB&quot;</span>)</code></pre></div>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Date.FromText</span>(<span class="tok-s">&quot;13/03/2024&quot;</span>, <span class="tok-col">[Format = &quot;dd/MM/yyyy&quot;, Culture = &quot;en-GB&quot;]</span>)</code></pre></div>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Number.FromText</span>(<span class="tok-s">&quot;1.234,50&quot;</span>, <span class="tok-s">&quot;de-DE&quot;</span>)</code></pre></div>
+<p>In the editor: right-click the column header → <strong>Change Type → Using Locale…</strong>. Taught in <a href="lab-1-2.html">Lab 1.2</a>.</p>
+<h2 id="functions-used-in-this-course">Functions used in this course</h2>
+<h3 id="table">Table</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Table.PromoteHeaders</code></td>
+<td>First row becomes the headers</td>
+<td><code>Table.PromoteHeaders(Source, [PromoteAllScalars = true])</code></td>
+</tr>
+<tr>
+<td><code>Table.TransformColumnTypes</code></td>
+<td>Converts column types</td>
+<td><code>Table.TransformColumnTypes(T, {{"Quantity", Int64.Type}})</code></td>
+</tr>
+<tr>
+<td><code>Table.SelectRows</code></td>
+<td>Keeps rows that pass a test (filter)</td>
+<td><code>Table.SelectRows(T, each [Extension] = ".csv")</code></td>
+</tr>
+<tr>
+<td><code>Table.SelectColumns</code> / <code>Table.RemoveColumns</code></td>
+<td>Keep / drop columns</td>
+<td><code>Table.RemoveColumns(T, {"Total"})</code></td>
+</tr>
+<tr>
+<td><code>Table.RenameColumns</code></td>
+<td>Renames</td>
+<td><code>Table.RenameColumns(T, {{"Product ID", "ProductID"}})</code></td>
+</tr>
+<tr>
+<td><code>Table.AddColumn</code></td>
+<td>Adds a calculated column</td>
+<td><code>Table.AddColumn(T, "Order Hour", each Time.Hour([OrderTime]), Int64.Type)</code></td>
+</tr>
+<tr>
+<td><code>Table.TransformColumns</code></td>
+<td>Applies a function to existing columns</td>
+<td><code>Table.TransformColumns(T, {{"Category", Text.Trim, type text}})</code></td>
+</tr>
+<tr>
+<td><code>Table.ReplaceValue</code></td>
+<td>Find and replace</td>
+<td><code>Table.ReplaceValue(T, "T", "0", Replacer.ReplaceValue, {"PrecipIn"})</code></td>
+</tr>
+<tr>
+<td><code>Table.SplitColumn</code></td>
+<td>Splits one column into several</td>
+<td><code>Table.SplitColumn(T, "Location", Splitter.SplitTextByEachDelimiter({", "}), {"City", "State"})</code></td>
+</tr>
+<tr>
+<td><code>Table.Distinct</code></td>
+<td>Removes duplicate rows (all columns, or the ones listed)</td>
+<td><code>Table.Distinct(T)</code></td>
+</tr>
+<tr>
+<td><code>Table.Group</code></td>
+<td>Group By</td>
+<td><code>Table.Group(T, {"StoreID"}, {{"Lines", each Table.RowCount(_), Int64.Type}})</code></td>
+</tr>
+<tr>
+<td><code>Table.Max</code></td>
+<td>The row (record) with the largest value</td>
+<td><code>Table.Max(_, "Last Updated")</code></td>
+</tr>
+<tr>
+<td><code>Table.UnpivotOtherColumns</code></td>
+<td>Columns to rows, keeping the named ones</td>
+<td><code>Table.UnpivotOtherColumns(T, {"StoreID", "Category"}, "Month", "BudgetAmount")</code></td>
+</tr>
+<tr>
+<td><code>Table.Combine</code></td>
+<td>Appends tables</td>
+<td><code>Table.Combine({Sales2025, Sales2026})</code></td>
+</tr>
+<tr>
+<td><code>Table.NestedJoin</code> + <code>Table.ExpandTableColumn</code></td>
+<td>Merge (join), then pick columns from the match</td>
+<td>see <a href="#merge-and-check-for-orphans">Merge</a></td>
+</tr>
+<tr>
+<td><code>Table.Sort</code></td>
+<td>Sorts</td>
+<td><code>Table.Sort(T, {{"OrderDate", Order.Ascending}})</code></td>
+</tr>
+<tr>
+<td><code>Table.RowCount</code> / <code>Table.ColumnNames</code></td>
+<td>Count rows / list column names</td>
+<td><code>Table.ColumnNames(T)</code></td>
+</tr>
+<tr>
+<td><code>Table.Buffer</code></td>
+<td>Loads a table into memory once</td>
+<td>see <a href="#tablebuffer-use-sparingly">Table.Buffer</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="text">Text</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Text.Trim</code></td>
+<td><code>Text.Trim("Bakery ")</code></td>
+<td><code>"Bakery"</code></td>
+</tr>
+<tr>
+<td><code>Text.Proper</code> / <code>Text.Upper</code> / <code>Text.Lower</code></td>
+<td><code>Text.Proper("DIAZ")</code></td>
+<td><code>"Diaz"</code></td>
+</tr>
+<tr>
+<td><code>Text.Contains</code></td>
+<td><code>Text.Contains("sales_2025_03 - Copy.csv", "Copy")</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>Text.StartsWith</code> / <code>Text.EndsWith</code></td>
+<td><code>Text.StartsWith("2025-07", "20")</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>Text.Length</code></td>
+<td><code>Text.Length("S01")</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>Text.Replace</code></td>
+<td><code>Text.Replace("$3.45", "$", "")</code></td>
+<td><code>"3.45"</code></td>
+</tr>
+<tr>
+<td><code>Text.BeforeDelimiter</code> / <code>Text.AfterDelimiter</code></td>
+<td><code>Text.AfterDelimiter("Boulder, CO", ", ")</code></td>
+<td><code>"CO"</code></td>
+</tr>
+<tr>
+<td><code>Text.Split</code></td>
+<td><code>Text.Split("9/10/11", "/")</code></td>
+<td><code>{"9", "10", "11"}</code></td>
+</tr>
+<tr>
+<td><code>Text.PadStart</code></td>
+<td><code>Text.PadStart("7", 2, "0")</code></td>
+<td><code>"07"</code></td>
+</tr>
+<tr>
+<td><code>Text.From</code></td>
+<td><code>Text.From(2026)</code></td>
+<td><code>"2026"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="list">List</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>List.Sum</code> / <code>List.Max</code> / <code>List.Min</code></td>
+<td><code>List.Sum(Budget_Wide[Total])</code></td>
+<td>the grand total</td>
+</tr>
+<tr>
+<td><code>List.Contains</code></td>
+<td><code>List.Contains({"y", "yes", "true", "1"}, "yes")</code></td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>List.Select</code></td>
+<td><code>List.Select({"StoreID", "2024-01", "Total"}, each Text.StartsWith(_, "20"))</code></td>
+<td><code>{"2024-01"}</code></td>
+</tr>
+<tr>
+<td><code>List.Transform</code></td>
+<td><code>List.Transform({"2024-01", "2024-02"}, each {_, Int64.Type})</code></td>
+<td>a type list for <code>Table.TransformColumnTypes</code></td>
+</tr>
+<tr>
+<td><code>List.Distinct</code> / <code>List.Count</code></td>
+<td><code>List.Count(List.Distinct(Sales[OrderID]))</code></td>
+<td>number of tickets</td>
+</tr>
+<tr>
+<td><code>List.Dates</code></td>
+<td><code>List.Dates(#date(2024, 1, 1), 1096, #duration(1, 0, 0, 0))</code></td>
+<td>every day for three years</td>
+</tr>
+</tbody>
+</table>
+<h3 id="date-time-and-number">Date, time and number</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Date.FromText</code></td>
+<td><code>Date.FromText("2025-07" &amp; "-01")</code></td>
+<td>1 July 2025</td>
+</tr>
+<tr>
+<td><code>DateTime.Date</code> / <code>DateTime.Time</code></td>
+<td><code>DateTime.Date(#datetime(2025, 7, 1, 8, 12, 47))</code></td>
+<td>1 July 2025</td>
+</tr>
+<tr>
+<td><code>Date.Year</code> / <code>Date.Month</code> / <code>Date.Day</code></td>
+<td><code>Date.Month(#date(2025, 7, 14))</code></td>
+<td><code>7</code></td>
+</tr>
+<tr>
+<td><code>Date.StartOfMonth</code> / <code>Date.EndOfMonth</code></td>
+<td><code>Date.StartOfMonth(#date(2025, 7, 14))</code></td>
+<td>1 July 2025</td>
+</tr>
+<tr>
+<td><code>Date.AddDays</code> / <code>Date.AddMonths</code></td>
+<td><code>Date.AddDays(#date(2026, 6, 30), 3)</code></td>
+<td>3 July 2026</td>
+</tr>
+<tr>
+<td><code>Date.DayOfWeek</code></td>
+<td><code>Date.DayOfWeek(#date(2025, 7, 14), Day.Monday)</code></td>
+<td><code>0</code> (Monday = 0)</td>
+</tr>
+<tr>
+<td><code>Date.ToText</code></td>
+<td><code>Date.ToText(#date(2025, 7, 1), [Format = "MMM yyyy"])</code></td>
+<td><code>"Jul 2025"</code></td>
+</tr>
+<tr>
+<td><code>Time.Hour</code></td>
+<td><code>Time.Hour(#time(8, 12, 47))</code></td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td><code>Duration.Days</code></td>
+<td><code>Duration.Days(#date(2026, 12, 31) - #date(2024, 1, 1))</code></td>
+<td><code>1095</code></td>
+</tr>
+<tr>
+<td><code>Number.Round</code></td>
+<td><code>Number.Round(6.625, 2)</code></td>
+<td><code>6.62</code> (banker's rounding by default)</td>
+</tr>
+<tr>
+<td><code>Number.FromText</code></td>
+<td><code>Number.FromText("3.45", "en-US")</code></td>
+<td><code>3.45</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="recipes">Recipes</h2>
+<h3 id="combine-a-folder-by-rule">Combine a folder by rule</h3>
+<p>The Combine Files button builds helper queries for you. This is the same thing in one query, with the trap files filtered by rule (<a href="lab-1-1.html">Lab 1.1</a>):</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Folder.Files</span>(DataFolder <span class="tok-op">&amp;</span> <span class="tok-s">&quot;sales&quot;</span>),
+    MonthlyOnly <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Source, <span class="tok-k">each</span> <span class="tok-col">[Extension]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;.csv&quot;</span> <span class="tok-k">and</span> <span class="tok-k">not</span> <span class="tok-f">Text.Contains</span>(<span class="tok-col">[Name]</span>, <span class="tok-s">&quot;Copy&quot;</span>)),
+    Parsed <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(MonthlyOnly, <span class="tok-s">&quot;Data&quot;</span>, <span class="tok-k">each</span>
+        <span class="tok-f">Table.PromoteHeaders</span>(<span class="tok-f">Csv.Document</span>(<span class="tok-col">[Content]</span>, <span class="tok-col">[Delimiter = &quot;,&quot;, Encoding = 65001]</span>), <span class="tok-col">[PromoteAllScalars = true]</span>)),
+    Combined <span class="tok-op">=</span> <span class="tok-f">Table.Combine</span>(Parsed<span class="tok-col">[Data]</span>)
+<span class="tok-k">in</span>
+    Combined</code></pre></div>
+<h3 id="parameters">Parameters</h3>
+<p>A parameter is a query whose value carries <code>meta</code> information. This is what <code>DataFolder</code> looks like in the Advanced Editor:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-s">&quot;C:\BeanCounter\raw\&quot;</span> <span class="tok-k">meta</span> <span class="tok-col">[IsParameterQuery = true, Type = &quot;Text&quot;, IsParameterQueryRequired = true]</span></code></pre></div>
+<p>Incremental refresh (<a href="lab-5-3.html">Lab 5.3</a>) needs two <strong>Date/Time</strong> parameters with exactly these case-sensitive names, and a filter that uses them. Note <code>&gt;=</code> on one side and <code>&lt;</code> on the other, so no row lands in two partitions:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">#datetime</span>(<span class="tok-n">2026</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>) <span class="tok-k">meta</span> <span class="tok-col">[IsParameterQuery = true, Type = &quot;DateTime&quot;, IsParameterQueryRequired = true]</span></code></pre></div>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.SelectRows</span>(Source, <span class="tok-k">each</span> <span class="tok-col">[OrderDateTime]</span> <span class="tok-op">&gt;=</span> RangeStart <span class="tok-k">and</span> <span class="tok-col">[OrderDateTime]</span> <span class="tok-op">&lt;</span> RangeEnd)</code></pre></div>
+<h3 id="custom-functions">Custom functions</h3>
+<p>Turn any repeated pattern into a function: <strong>right-click a query → Create Function</strong>, or write one. A query whose whole body is a function shows an <em>fx</em> icon:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-c">// fnReadCsv: read one CSV from the course folder, headers promoted</span>
+(fileName <span class="tok-k">as</span> text) <span class="tok-k">as</span> table <span class="tok-op">=&gt;</span>
+<span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Csv.Document</span>(<span class="tok-f">File.Contents</span>(DataFolder <span class="tok-op">&amp;</span> fileName), <span class="tok-col">[Delimiter = &quot;,&quot;, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]</span>),
+    Promoted <span class="tok-op">=</span> <span class="tok-f">Table.PromoteHeaders</span>(Source, <span class="tok-col">[PromoteAllScalars = true]</span>)
+<span class="tok-k">in</span>
+    Promoted</code></pre></div>
+<p>Call it like any other function: <code>fnReadCsv("stores.csv")</code>, or invoke it per row with <code>Table.AddColumn(Files, "Data", each fnReadCsv([Name]))</code>.</p>
+<h3 id="handle-errors">Handle errors</h3>
+<p><code>try</code> catches an error. <code>otherwise</code> supplies a fallback value:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.AddColumn</span>(Promoted, <span class="tok-s">&quot;BirthYearNumber&quot;</span>, <span class="tok-k">each</span> <span class="tok-k">try</span> <span class="tok-f">Number.FromText</span>(<span class="tok-col">[Birth Year]</span>) <span class="tok-k">otherwise</span> <span class="tok-k">null</span>, <span class="tok-k">type</span> nullable number)</code></pre></div>
+<p>Without <code>otherwise</code>, <code>try</code> returns a record you can inspect: <code>[HasError = true, Error = [Reason = …, Message = …, Detail = …]]</code>. To keep the message, use <code>catch</code>:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">try</span> <span class="tok-f">Date.FromText</span>(<span class="tok-s">&quot;31/02/2025&quot;</span>, <span class="tok-col">[Culture = &quot;en-GB&quot;]</span>) catch (e) <span class="tok-op">=&gt;</span> e<span class="tok-col">[Message]</span></code></pre></div>
+<p>Whole rows with errors: <strong>Home → Keep Rows → Keep Errors</strong> (to look at them) or <strong>Remove Rows → Remove Errors</strong> (to drop them):</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.SelectRowsWithErrors</span>(Typed, {<span class="tok-s">&quot;BirthYear&quot;</span>})</code></pre></div>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.RemoveRowsWithErrors</span>(Typed, {<span class="tok-s">&quot;BirthYear&quot;</span>})</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title"><span class="ttl">Don't remove errors you haven't read</span></p>
+<p>An error row is the data telling you something. Keep Errors first, understand the cause, fix it upstream in the step that caused it, and only then decide whether removing is right.</p>
+</div>
+<h3 id="merge-and-check-for-orphans">Merge and check for orphans</h3>
+<p>A <strong>left outer</strong> merge brings in columns from another table. A <strong>left anti</strong> merge returns only the rows that <em>don't</em> match, which makes it a quick referential-integrity test:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Merged <span class="tok-op">=</span> <span class="tok-f">Table.NestedJoin</span>(Sales, {<span class="tok-s">&quot;ProductID&quot;</span>}, Products, {<span class="tok-s">&quot;ProductID&quot;</span>}, <span class="tok-s">&quot;Product&quot;</span>, <span class="tok-f">JoinKind.LeftOuter</span>),
+    Expanded <span class="tok-op">=</span> <span class="tok-f">Table.ExpandTableColumn</span>(Merged, <span class="tok-s">&quot;Product&quot;</span>, {<span class="tok-s">&quot;Category&quot;</span>, <span class="tok-s">&quot;UnitCost&quot;</span>})
+<span class="tok-k">in</span>
+    Expanded</code></pre></div>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Table.RowCount</span>(<span class="tok-f">Table.NestedJoin</span>(Sales, {<span class="tok-s">&quot;ProductID&quot;</span>}, Products, {<span class="tok-s">&quot;ProductID&quot;</span>}, <span class="tok-s">&quot;Match&quot;</span>, <span class="tok-f">JoinKind.LeftAnti</span>))</code></pre></div>
+<p>The anti-join count should be <code>0</code>. Anything else will become a <code>(Blank)</code> row in your visuals on Day 2.</p>
+<h3 id="keep-the-latest-version-of-each-row">Keep the latest version of each row</h3>
+<p>Group by the key and keep the whole row with the newest timestamp (<a href="lab-1-2.html">Lab 1.2</a>):</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Latest <span class="tok-op">=</span> <span class="tok-f">Table.Group</span>(Updated, {<span class="tok-s">&quot;Member ID&quot;</span>}, {{<span class="tok-s">&quot;Latest&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Table.Max</span>(_, <span class="tok-s">&quot;Last Updated&quot;</span>), <span class="tok-k">type</span> record}}),
+    Expanded <span class="tok-op">=</span> <span class="tok-f">Table.ExpandRecordColumn</span>(Latest, <span class="tok-s">&quot;Latest&quot;</span>, {<span class="tok-s">&quot;Email&quot;</span>, <span class="tok-s">&quot;Tier&quot;</span>, <span class="tok-s">&quot;Last Updated&quot;</span>})
+<span class="tok-k">in</span>
+    Expanded</code></pre></div>
+<h3 id="a-date-table-in-power-query">A Date table in Power Query</h3>
+<p>The course builds its Date table in DAX (<a href="lab-2-1.html">Lab 2.1</a>). This is the Power Query alternative, which is better when several models share one date dimension:</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    StartDate <span class="tok-op">=</span> <span class="tok-f">#date</span>(<span class="tok-n">2024</span>, <span class="tok-n">1</span>, <span class="tok-n">1</span>),
+    EndDate <span class="tok-op">=</span> <span class="tok-f">#date</span>(<span class="tok-n">2026</span>, <span class="tok-n">12</span>, <span class="tok-n">31</span>),
+    Dates <span class="tok-op">=</span> <span class="tok-f">List.Dates</span>(StartDate, <span class="tok-f">Duration.Days</span>(EndDate <span class="tok-op">-</span> StartDate) <span class="tok-op">+</span> <span class="tok-n">1</span>, <span class="tok-f">#duration</span>(<span class="tok-n">1</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>, <span class="tok-n">0</span>)),
+    AsTable <span class="tok-op">=</span> <span class="tok-f">Table.FromList</span>(Dates, <span class="tok-f">Splitter.SplitByNothing</span>(), {<span class="tok-s">&quot;Date&quot;</span>}),
+    Typed <span class="tok-op">=</span> <span class="tok-f">Table.TransformColumnTypes</span>(AsTable, {{<span class="tok-s">&quot;Date&quot;</span>, <span class="tok-k">type</span> date}}),
+    Year <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Typed, <span class="tok-s">&quot;Year&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.Year</span>(<span class="tok-col">[Date]</span>), <span class="tok-f">Int64.Type</span>),
+    MonthNumber <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Year, <span class="tok-s">&quot;Month Number&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>), <span class="tok-f">Int64.Type</span>),
+    Month <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(MonthNumber, <span class="tok-s">&quot;Month&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Date.ToText</span>(<span class="tok-col">[Date]</span>, <span class="tok-col">[Format = &quot;MMM&quot;, Culture = &quot;en-US&quot;]</span>), <span class="tok-k">type</span> text),
+    FiscalYear <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Month, <span class="tok-s">&quot;Fiscal Year&quot;</span>, <span class="tok-k">each</span>
+        <span class="tok-s">&quot;FY&quot;</span> <span class="tok-op">&amp;</span> <span class="tok-f">Text.From</span>(<span class="tok-f">Date.Year</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">+</span> (<span class="tok-k">if</span> <span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">&gt;=</span> <span class="tok-n">7</span> <span class="tok-k">then</span> <span class="tok-n">1</span> <span class="tok-k">else</span> <span class="tok-n">0</span>)), <span class="tok-k">type</span> text),
+    FiscalMonth <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(FiscalYear, <span class="tok-s">&quot;Fiscal Month Number&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">Number.Mod</span>(<span class="tok-f">Date.Month</span>(<span class="tok-col">[Date]</span>) <span class="tok-op">+</span> <span class="tok-n">5</span>, <span class="tok-n">12</span>) <span class="tok-op">+</span> <span class="tok-n">1</span>, <span class="tok-f">Int64.Type</span>)
+<span class="tok-k">in</span>
+    FiscalMonth</code></pre></div>
+<h2 id="performance-and-folding">Performance and folding</h2>
+<h3 id="order-steps-so-folding-lasts">Order steps so folding lasts</h3>
+<p>Against a database, put the steps that fold <strong>first</strong> and the ones that don't <strong>last</strong>. Once one step can't fold, every step after it runs on your machine (<a href="day1.html#upstream-thinking-and-query-folding">Day 1</a>, <a href="lab-1-4.html">Lab 1.4</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Usually folds</th>
+<th>Usually breaks folding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter rows (<code>Table.SelectRows</code> with simple comparisons)</td>
+<td><code>Table.AddIndexColumn</code></td>
+</tr>
+<tr>
+<td>Choose or remove columns, rename</td>
+<td><code>Text.Proper</code> and other text functions without a SQL equivalent</td>
+</tr>
+<tr>
+<td>Change type</td>
+<td>Merging with a different source</td>
+</tr>
+<tr>
+<td>Group By, sort</td>
+<td><code>Table.Buffer</code></td>
+</tr>
+<tr>
+<td>Merge with a table in the same database</td>
+<td>Many pivot / unpivot steps, depending on the connector</td>
+</tr>
+<tr>
+<td>Simple arithmetic columns</td>
+<td>Anything after a step that already broke folding</td>
+</tr>
+</tbody>
+</table>
+<p>To hand-write SQL and still let later steps fold (on connectors that support it):</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-f">Value.NativeQuery</span>(<span class="tok-f">Sql.Database</span>(<span class="tok-s">&quot;localhost&quot;</span>, <span class="tok-s">&quot;BeanCounter&quot;</span>), <span class="tok-s">&quot;SELECT * FROM dbo.vw_SalesLine&quot;</span>, <span class="tok-k">null</span>, <span class="tok-col">[EnableFolding = true]</span>)</code></pre></div>
+<h3 id="tablebuffer-use-sparingly">Table.Buffer: use sparingly</h3>
+<p><code>Table.Buffer</code> loads a table into memory once, so that later steps read the copy instead of going back to the source. It helps when a step reads the same small table many times (a lookup used inside a row-by-row function) and when you need a sort order to be respected by a later step. It costs memory, and it <strong>stops folding</strong> at that point. Don't sprinkle it "for speed".</p>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    ProductsBuffered <span class="tok-op">=</span> <span class="tok-f">Table.Buffer</span>(<span class="tok-f">Table.SelectColumns</span>(Products, {<span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-s">&quot;UnitCost&quot;</span>})),
+    WithCost <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(Sales, <span class="tok-s">&quot;UnitCost&quot;</span>, <span class="tok-k">each</span> ProductsBuffered{<span class="tok-col">[ProductID = [ProductID]</span>]}<span class="tok-col">[UnitCost]</span>, <span class="tok-f">Currency.Type</span>)
+<span class="tok-k">in</span>
+    WithCost</code></pre></div>
+<p>(A merge is usually the better answer for this particular job. The example shows the shape of the pattern.)</p>
+<h3 id="privacy-levels-and-the-formulafirewall">Privacy levels and the Formula.Firewall</h3>
+<p>If one query combines data from two sources, Power Query checks their <strong>privacy levels</strong> (Private, Organizational, Public) before letting data from one be sent to the other. When it can't prove that's safe, you get a <code>Formula.Firewall</code> error. Fix it by setting the right privacy level for each source in <strong>File → Options and settings → Data source settings</strong>, or by restructuring so each source is read in its own query before they're combined. See <a href="troubleshooting.html#formula-firewall">Troubleshooting</a>.</p>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="ref-dax.html"><div class="dir">← Previous</div><div class="ttl">DAX cookbook</div></a>
+        <a class="next" href="data.html"><div class="dir">Next →</div><div class="ttl">Data dictionary</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#the-shape-of-a-query" class="lvl2">The shape of a query</a><a href="#values-and-how-to-reach-into-them" class="lvl2">Values and how to reach into them</a><a href="#each-and-_" class="lvl2">each and _</a><a href="#types" class="lvl2">Types</a><a href="#locale-say-what-the-source-means" class="lvl2">Locale: say what the source means</a><a href="#functions-used-in-this-course" class="lvl2">Functions used in this course</a><a href="#table" class="lvl3">Table</a><a href="#text" class="lvl3">Text</a><a href="#list" class="lvl3">List</a><a href="#date-time-and-number" class="lvl3">Date, time and number</a><a href="#recipes" class="lvl2">Recipes</a><a href="#combine-a-folder-by-rule" class="lvl3">Combine a folder by rule</a><a href="#parameters" class="lvl3">Parameters</a><a href="#custom-functions" class="lvl3">Custom functions</a><a href="#handle-errors" class="lvl3">Handle errors</a><a href="#merge-and-check-for-orphans" class="lvl3">Merge and check for orphans</a><a href="#keep-the-latest-version-of-each-row" class="lvl3">Keep the latest version of each row</a><a href="#a-date-table-in-power-query" class="lvl3">A Date table in Power Query</a><a href="#performance-and-folding" class="lvl2">Performance and folding</a><a href="#order-steps-so-folding-lasts" class="lvl3">Order steps so folding lasts</a><a href="#tablebuffer-use-sparingly" class="lvl3">Table.Buffer: use sparingly</a><a href="#privacy-levels-and-the-formulafirewall" class="lvl3">Privacy levels and the Formula.Firewall</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

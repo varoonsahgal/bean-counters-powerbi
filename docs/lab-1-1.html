@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1.1 · The receiving dock · Bean Counters</title>
+<meta name="description" content="Thirty months of point-of-sale exports arrive in one folder, along with two things that shouldn&#39;t be there. Connect through a parameter, catch the traps, and combine everything into one clean Sales table.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Lab 1.1 · The receiving dock · Bean Counters">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="" data-slug="lab-1-1" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class="active"><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Course navigation">
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--copper)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Start here</div>
+      
+      <a href="index.html" class="" data-progress-slug="index"><span>Course home</span><span class="done">✓</span></a>
+      
+      <a href="start.html" class="" data-progress-slug="start"><span>Setup &amp; downloads</span><span class="done">✓</span></a>
+      
+      <a href="mac.html" class="" data-progress-slug="mac"><span class="tag">Mac</span><span>Mac test kitchen</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-1)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 1 · Green Beans</div>
+      
+      <a href="day1.html" class="" data-progress-slug="day1"><span class="tag">D1</span><span>Day 1 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-1.html" class="active" data-progress-slug="lab-1-1"><span class="tag">1.1</span><span>The receiving dock</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-2.html" class="" data-progress-slug="lab-1-2"><span class="tag">1.2</span><span>Sorting the beans</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-3.html" class="" data-progress-slug="lab-1-3"><span class="tag">1.3</span><span>The sideways budget</span><span class="done">✓</span></a>
+      
+      <a href="lab-1-4.html" class="" data-progress-slug="lab-1-4"><span class="tag">1.4</span><span>Folding detective</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-2)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 2 · The Roast</div>
+      
+      <a href="day2.html" class="" data-progress-slug="day2"><span class="tag">D2</span><span>Day 2 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-1.html" class="" data-progress-slug="lab-2-1"><span class="tag">2.1</span><span>Laying out the star</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-2.html" class="" data-progress-slug="lab-2-2"><span class="tag">2.2</span><span>Budget meets the weather</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-3.html" class="" data-progress-slug="lab-2-3"><span class="tag">2.3</span><span>The VertiPaq diet</span><span class="done">✓</span></a>
+      
+      <a href="lab-2-4.html" class="" data-progress-slug="lab-2-4"><span class="tag">2.4</span><span>Sabotage &amp; swap</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-3)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 3 · The Grind</div>
+      
+      <a href="day3.html" class="" data-progress-slug="day3"><span class="tag">D3</span><span>Day 3 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-1.html" class="" data-progress-slug="lab-3-1"><span class="tag">3.1</span><span>First pull</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-2.html" class="" data-progress-slug="lab-3-2"><span class="tag">3.2</span><span>Dialing in</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-3.html" class="" data-progress-slug="lab-3-3"><span class="tag">3.3</span><span>The roast log</span><span class="done">✓</span></a>
+      
+      <a href="lab-3-4.html" class="" data-progress-slug="lab-3-4"><span class="tag">3.4</span><span>House specials</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-4)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 4 · The Pour</div>
+      
+      <a href="day4.html" class="" data-progress-slug="day4"><span class="tag">D4</span><span>Day 4 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-1.html" class="" data-progress-slug="lab-4-1"><span class="tag">4.1</span><span>The morning briefing</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-2.html" class="" data-progress-slug="lab-4-2"><span class="tag">4.2</span><span>Behind the counter</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-3.html" class="" data-progress-slug="lab-4-3"><span class="tag">4.3</span><span>The heat check</span><span class="done">✓</span></a>
+      
+      <a href="lab-4-4.html" class="" data-progress-slug="lab-4-4"><span class="tag">4.4</span><span>Quality control</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--roast-5)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Day 5 · The Café</div>
+      
+      <a href="day5.html" class="" data-progress-slug="day5"><span class="tag">D5</span><span>Day 5 overview</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-1.html" class="" data-progress-slug="lab-5-1"><span class="tag">5.1</span><span>Staff only</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-2.html" class="" data-progress-slug="lab-5-2"><span class="tag">5.2</span><span>Opening the doors</span><span class="done">✓</span></a>
+      
+      <a href="lab-5-3.html" class="" data-progress-slug="lab-5-3"><span class="tag">5.3</span><span>The night shift</span><span class="done">✓</span></a>
+      
+      <a href="capstone.html" class="" data-progress-slug="capstone"><span class="tag">★</span><span>Capstone: FY26 review</span><span class="done">✓</span></a>
+      
+    </div>
+    
+    <div class="nav-group">
+      <div class="nav-group-title"><svg class="bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="var(--muted)"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--bg)" stroke-width="1.6" fill="none"/></svg>Reference</div>
+      
+      <a href="ref-dax.html" class="" data-progress-slug="ref-dax"><span class="tag">REF</span><span>DAX cookbook</span><span class="done">✓</span></a>
+      
+      <a href="ref-m.html" class="" data-progress-slug="ref-m"><span class="tag">REF</span><span>M cheat sheet</span><span class="done">✓</span></a>
+      
+      <a href="data.html" class="" data-progress-slug="data"><span class="tag">REF</span><span>Data dictionary</span><span class="done">✓</span></a>
+      
+      <a href="troubleshooting.html" class="" data-progress-slug="troubleshooting"><span class="tag">REF</span><span>Troubleshooting</span><span class="done">✓</span></a>
+      
+      <a href="glossary.html" class="" data-progress-slug="glossary"><span class="tag">REF</span><span>Glossary</span><span class="done">✓</span></a>
+      
+      <a href="instructor.html" class="" data-progress-slug="instructor"><span class="tag">Guide</span><span>Instructor guide</span><span class="done">✓</span></a>
+      
+    </div>
+    
+  </aside>
+  <main class="content" id="main">
+    <div class="prose">
+      <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Day 1 · Green Beans</span></div>
+      <div class="page-head">
+        <div class="kicker">Day 1 · Lab 1 of 4</div>
+        <h1>Lab 1.1 · The receiving dock</h1>
+        <p class="subtitle">Thirty months of point-of-sale exports arrive in one folder, along with two things that shouldn&#39;t be there. Connect through a parameter, catch the traps, and combine everything into one clean Sales table.</p>
+        
+        <div class="meta-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>55 min</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Core</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg>Power BI Desktop · Power Query</span>
+          <span class="chip mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac: Windows VM, or the browser path (Power Query Online)</span>
+          
+        </div>
+        
+      </div>
+      
+      <div class="lab-progress" aria-live="polite"><span>Progress</span><div class="bar"><div class="fill"></div></div><span class="count"></span><button class="reset" type="button">Reset</button></div>
+      
+      <div class="admonition story">
+<p class="admonition-title"><span class="ttl">The ticket</span></p>
+<p><em>"Every night the POS system drops a CSV for the month into <code>raw\sales</code>. Finance says the numbers in last quarter's spreadsheet 'felt high'. Can you load the lot and tell us what we actually sold?"</em>
+— Head of Operations, Bean Counter Coffee Co.</p>
+</div>
+<h2 id="what-youll-build">What you'll build</h2>
+<p>A <code>Sales</code> query with <strong>one row per order line</strong>, typed correctly, with separate date and time columns and no phantom rows. You'll also make a <code>DataFolder</code> parameter that every query this week uses.</p>
+<p><strong>Skills:</strong> Folder connector · Combine Files · parameters · filtering file lists · Date/Time extraction · Replace Values · profiling the whole data set</p>
+<h2 id="part-a-a-parameter-for-the-folder-5-min">Part A · A parameter for the folder (5 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Open Power BI Desktop and start a blank report. Save it immediately as <code>C:\BeanCounter\BeanCounter_Day1.pbix</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> <strong>Home → Transform data</strong> to open the Power Query editor.</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> <strong>Home → Manage Parameters → New Parameter</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td><code>DataFolder</code></td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Root folder of the course files, ending in a backslash</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Suggested values</td>
+<td>Any value</td>
+</tr>
+<tr>
+<td>Current value</td>
+<td><code>C:\BeanCounter\raw\</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Click <strong>OK</strong>. A <code>DataFolder</code> query appears with a parameter icon.</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">The trailing backslash matters</span></p>
+<p>Every query will build paths like <code>DataFolder &amp; "sales"</code>. With the backslash, that gives <code>C:\BeanCounter\raw\sales</code>. Without it, you get <code>C:\BeanCounter\rawsales</code>, a folder that doesn't exist.</p>
+</div>
+<h2 id="part-b-connect-to-the-folder-10-min">Part B · Connect to the folder (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Still in Power Query: <strong>Home → New Source → More… → Folder → Connect</strong>. Type the path <code>C:\BeanCounter\raw\sales</code> and click <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> The dialog lists the folder's files. Don't combine yet. Click <strong>Transform Data</strong>. You now have a query with one row <strong>per file</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Rename the query <code>Sales</code> (double-click its name in the Queries pane).</li>
+<li class="task-list-item"><input type="checkbox"/> Make it use the parameter. Click the <strong>Source</strong> step and replace the path in the formula bar so it reads:</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Folder.Files</span>(DataFolder <span class="tok-op">&amp;</span> <span class="tok-s">&quot;sales&quot;</span>)</code></pre></div>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Look at the file list. Scroll down the <strong>Name</strong> column and count the rows.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint B · what's in the box</span></p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Files in the folder</td>
+<td>32</td>
+</tr>
+<tr>
+<td>…of which <code>.csv</code></td>
+<td>31</td>
+</tr>
+<tr>
+<td>Monthly exports you actually want</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p>Two files don't belong. Find them before reading on.</p>
+</div>
+<details class="hint">
+<summary><span class="ttl">Which two?</span></summary>
+<p><code>README.txt</code> isn't data at all. <code>sales_2025_03 - Copy.csv</code> is someone's accidental copy of March 2025. If you combine it, March 2025 is counted twice, and nothing will error. The totals will just quietly be wrong.</p>
+</details>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Filter them out <strong>by rule, not by hand</strong>, so next month's stray file is caught too:<ol>
+<li>On the <strong>Extension</strong> column: <strong>Text Filters → Equals</strong> → <code>.csv</code></li>
+<li>On the <strong>Name</strong> column: <strong>Text Filters → Does Not Contain</strong> → <code>Copy</code></li>
+</ol>
+</li>
+<li class="task-list-item"><input type="checkbox"/> Confirm that 30 rows remain.</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Source, <span class="tok-k">each</span> <span class="tok-col">[Extension]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;.csv&quot;</span> <span class="tok-k">and</span> <span class="tok-k">not</span> <span class="tok-f">Text.Contains</span>(<span class="tok-col">[Name]</span>, <span class="tok-s">&quot;Copy&quot;</span>))</code></pre></div>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why filter by rule?</span></p>
+<p>Deleting the two rows by hand (<strong>Remove Rows</strong>) hard-codes <em>those</em> filenames. The rule (<em>only CSVs, never copies</em>) keeps protecting you every night the export runs. In production you'd tighten it further, for example to only names matching <code>sales_YYYY_MM.csv</code>.</p>
+</div>
+<h2 id="part-c-combine-10-min">Part C · Combine (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Click the <strong>Combine Files</strong> button (the double-arrow icon in the <strong>Content</strong> column header).</li>
+<li class="task-list-item"><input type="checkbox"/> In the dialog, leave <strong>Sample file</strong> = <em>First file</em>, check that the preview shows comma-separated columns with headers, and click <strong>OK</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Power Query creates a helper group, <em>Transform File from Sales</em>, containing a sample file, a parameter and a function. Leave these alone. They hold the "how to read one file" logic, applied to every file.</li>
+<li class="task-list-item"><input type="checkbox"/> Back in <code>Sales</code>, remove the <strong>Source.Name</strong> column (right-click → <strong>Remove</strong>).</li>
+<li class="task-list-item">
+<p><input type="checkbox"/> Check the automatic <strong>Changed Type</strong> step. The types should be:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OrderID, StoreID, Channel, MemberID, ProductID</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>OrderLine, Quantity</td>
+<td>Whole number</td>
+</tr>
+<tr>
+<td>OrderDateTime</td>
+<td>Date/Time</td>
+</tr>
+<tr>
+<td>UnitPrice, DiscountAmount</td>
+<td>Fixed decimal number (or Decimal number)</td>
+</tr>
+<tr>
+<td>ShipDate</td>
+<td>Date</td>
+</tr>
+</tbody>
+</table>
+<p>Fix any that differ: click the type icon in the column header.</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title"><span class="ttl">Fixed decimal for money</span></p>
+<p><em>Fixed decimal number</em> (the $ icon) stores four decimal places exactly. <em>Decimal number</em> is floating point. For currency, fixed decimal avoids the odd $0.0000001 rounding surprise in totals.</p>
+</div>
+<h2 id="part-d-one-datetime-becomes-two-columns-10-min">Part D · One datetime becomes two columns (10 min)</h2>
+<p><code>OrderDateTime</code> holds values like <code>2025-07-14 08:12:47</code>. There are 246,683 distinct values, almost one per row. On Day 2 you'll see why that's poison for the model's compression. Split it now:</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Select <strong>OrderDateTime</strong> → <strong>Add Column → Date → Date Only</strong>. Rename the new column <code>OrderDate</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Select <strong>OrderDateTime</strong> again → <strong>Add Column → Time → Time Only</strong>. Rename it <code>OrderTime</code>.</li>
+<li class="task-list-item"><input type="checkbox"/> Remove <strong>OrderDateTime</strong>.</li>
+<li class="task-list-item"><input type="checkbox"/> Drag <code>OrderDate</code> and <code>OrderTime</code> to just after <code>OrderLine</code> (optional, but tidy).</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint D · cardinality</span></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Distinct values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OrderDateTime <em>(before)</em></td>
+<td>246,683</td>
+</tr>
+<tr>
+<td>OrderDate</td>
+<td>912</td>
+</tr>
+<tr>
+<td>OrderTime</td>
+<td>47,195</td>
+</tr>
+</tbody>
+</table>
+<p>Turn on <strong>View → Column profile</strong> and set profiling to <strong>entire data set</strong> (status bar, bottom-left) to see these counts. Two columns with a few thousand and a few tens of thousands of values compress far better than one with a quarter of a million.</p>
+</div>
+<h2 id="part-e-guests-get-a-name-10-min">Part E · Guests get a name (10 min)</h2>
+<p>About four in ten order lines have no loyalty member. Their <code>MemberID</code> is empty.</p>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> Set column profiling to <strong>entire data set</strong> if you haven't already, then look at <strong>MemberID</strong> in the column quality bar.</li>
+<li class="task-list-item"><input type="checkbox"/> Select <strong>MemberID</strong> → <strong>Transform → Replace Values</strong>. Leave <strong>Value To Find</strong> empty, set <strong>Replace With</strong> to <code>GUEST</code>, open <strong>Advanced options</strong> and tick <strong>Match entire cell contents</strong>. Click <strong>OK</strong>. (Without that tick, Power Query treats the value as a substring to find inside text, which isn't what you want here.)</li>
+</ul>
+<div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-op">=</span> <span class="tok-f">Table.ReplaceValue</span>(<span class="tok-id">#&quot;Removed Columns1&quot;</span>, <span class="tok-s">&quot;&quot;</span>, <span class="tok-s">&quot;GUEST&quot;</span>, <span class="tok-f">Replacer.ReplaceValue</span>, {<span class="tok-s">&quot;MemberID&quot;</span>})</code></pre></div>
+<p>(Your previous step name may differ. Use whatever the step above is called.)</p>
+<details class="hint">
+<summary><span class="ttl">My blanks show as <em>null</em> (in italics), and nothing was replaced</span></summary>
+<p>Some CSV settings turn empty fields into <code>null</code> rather than empty text. Run Replace Values again with <strong>Value To Find</strong> = <code>null</code>, or edit the formula to replace <code>null</code>. The checkpoint below tells you when you've got them all.</p>
+</details>
+<div class="admonition why">
+<p class="admonition-title"><span class="ttl">Why not leave them blank?</span></p>
+<p>On Day 2, <code>Sales[MemberID]</code> relates to a <code>Members</code> table. A blank key shows up in visuals as <strong>(Blank)</strong>, which managers read as "missing data". A real <code>GUEST</code> member row (you'll add it in Lab 1.2) says what it means: <em>walk-in, no loyalty card</em>.</p>
+</div>
+<h2 id="part-f-load-and-verify-10-min">Part F · Load and verify (10 min)</h2>
+<ul class="task-list">
+<li class="task-list-item"><input type="checkbox"/> <strong>Home → Close &amp; Apply.</strong> The status bar counts rows as they load.</li>
+<li class="task-list-item"><input type="checkbox"/> In <strong>Table view</strong>, select the <code>Sales</code> table. The row count is in the bottom-left corner.</li>
+<li class="task-list-item"><input type="checkbox"/> In <strong>Report view</strong>, add a <strong>Card</strong> visual with <code>Quantity</code> (it sums automatically), then a second card with <code>OrderID</code> set to <strong>Count (Distinct)</strong>.</li>
+</ul>
+<div class="admonition check">
+<p class="admonition-title"><span class="ttl">Checkpoint F · the receiving dock ticket</span></p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sales rows</td>
+<td>383,088</td>
+</tr>
+<tr>
+<td>Sum of Quantity</td>
+<td>418,344</td>
+</tr>
+<tr>
+<td>Distinct OrderID</td>
+<td>247,744</td>
+</tr>
+<tr>
+<td>Rows where MemberID = GUEST</td>
+<td>158,219</td>
+</tr>
+<tr>
+<td>First / last OrderDate</td>
+<td>2024-01-01 / 2026-06-30</td>
+</tr>
+</tbody>
+</table>
+<p>If you got <strong>396,063</strong> rows, the <code>- Copy</code> file slipped through. That's 12,975 phantom rows and <strong>$84,822</strong> of sales that never happened. That's exactly the "felt high" Finance complained about.</p>
+</div>
+<details class="solution">
+<summary><span class="ttl">Full M for the Sales query</span></summary>
+<p><div class="codeblock lang-m"><div class="code-head"><span class="lang">Power Query M</span><button class="copy" type="button">Copy</button></div><pre class=""><code><span class="tok-k">let</span>
+    Source <span class="tok-op">=</span> <span class="tok-f">Folder.Files</span>(DataFolder <span class="tok-op">&amp;</span> <span class="tok-s">&quot;sales&quot;</span>),
+    KeepMonthlyCsv <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(Source, <span class="tok-k">each</span> <span class="tok-col">[Extension]</span> <span class="tok-op">=</span> <span class="tok-s">&quot;.csv&quot;</span> <span class="tok-k">and</span> <span class="tok-k">not</span> <span class="tok-f">Text.Contains</span>(<span class="tok-col">[Name]</span>, <span class="tok-s">&quot;Copy&quot;</span>)),
+    <span class="tok-id">#&quot;Filtered Hidden Files1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.SelectRows</span>(KeepMonthlyCsv, <span class="tok-k">each</span> <span class="tok-col">[Attributes]</span>?<span class="tok-col">[Hidden]</span>? <span class="tok-op">&lt;&gt;</span> <span class="tok-k">true</span>),
+    <span class="tok-id">#&quot;Invoke Custom Function1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Filtered Hidden Files1&quot;</span>, <span class="tok-s">&quot;Transform File from Sales&quot;</span>, <span class="tok-k">each</span> <span class="tok-id">#&quot;Transform File from Sales&quot;</span>(<span class="tok-col">[Content]</span>)),
+    <span class="tok-id">#&quot;Removed Other Columns1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.SelectColumns</span>(<span class="tok-id">#&quot;Invoke Custom Function1&quot;</span>, {<span class="tok-s">&quot;Source.Name&quot;</span>, <span class="tok-s">&quot;Transform File from Sales&quot;</span>}),
+    <span class="tok-id">#&quot;Expanded Table Column1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.ExpandTableColumn</span>(<span class="tok-id">#&quot;Removed Other Columns1&quot;</span>, <span class="tok-s">&quot;Transform File from Sales&quot;</span>,
+        {<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-s">&quot;OrderLine&quot;</span>, <span class="tok-s">&quot;OrderDateTime&quot;</span>, <span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-s">&quot;Channel&quot;</span>, <span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-s">&quot;UnitPrice&quot;</span>, <span class="tok-s">&quot;DiscountAmount&quot;</span>, <span class="tok-s">&quot;ShipDate&quot;</span>}),
+    <span class="tok-id">#&quot;Changed Type&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.TransformColumnTypes</span>(<span class="tok-id">#&quot;Expanded Table Column1&quot;</span>, {
+        {<span class="tok-s">&quot;OrderID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;OrderLine&quot;</span>, <span class="tok-f">Int64.Type</span>}, {<span class="tok-s">&quot;OrderDateTime&quot;</span>, <span class="tok-k">type</span> datetime}, {<span class="tok-s">&quot;StoreID&quot;</span>, <span class="tok-k">type</span> text},
+        {<span class="tok-s">&quot;Channel&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;MemberID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;ProductID&quot;</span>, <span class="tok-k">type</span> text}, {<span class="tok-s">&quot;Quantity&quot;</span>, <span class="tok-f">Int64.Type</span>},
+        {<span class="tok-s">&quot;UnitPrice&quot;</span>, <span class="tok-f">Currency.Type</span>}, {<span class="tok-s">&quot;DiscountAmount&quot;</span>, <span class="tok-f">Currency.Type</span>}, {<span class="tok-s">&quot;ShipDate&quot;</span>, <span class="tok-k">type</span> date}}),
+    <span class="tok-id">#&quot;Removed Columns&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.RemoveColumns</span>(<span class="tok-id">#&quot;Changed Type&quot;</span>, {<span class="tok-s">&quot;Source.Name&quot;</span>}),
+    <span class="tok-id">#&quot;Inserted Date&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Removed Columns&quot;</span>, <span class="tok-s">&quot;OrderDate&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">DateTime.Date</span>(<span class="tok-col">[OrderDateTime]</span>), <span class="tok-k">type</span> date),
+    <span class="tok-id">#&quot;Inserted Time&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.AddColumn</span>(<span class="tok-id">#&quot;Inserted Date&quot;</span>, <span class="tok-s">&quot;OrderTime&quot;</span>, <span class="tok-k">each</span> <span class="tok-f">DateTime.Time</span>(<span class="tok-col">[OrderDateTime]</span>), <span class="tok-k">type</span> time),
+    <span class="tok-id">#&quot;Removed Columns1&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.RemoveColumns</span>(<span class="tok-id">#&quot;Inserted Time&quot;</span>, {<span class="tok-s">&quot;OrderDateTime&quot;</span>}),
+    <span class="tok-id">#&quot;Replaced Value&quot;</span> <span class="tok-op">=</span> <span class="tok-f">Table.ReplaceValue</span>(<span class="tok-id">#&quot;Removed Columns1&quot;</span>, <span class="tok-s">&quot;&quot;</span>, <span class="tok-s">&quot;GUEST&quot;</span>, <span class="tok-f">Replacer.ReplaceValue</span>, {<span class="tok-s">&quot;MemberID&quot;</span>})
+<span class="tok-k">in</span>
+    <span class="tok-id">#&quot;Replaced Value&quot;</span></code></pre></div>
+The generated step names and the helper function name (<em>Transform File from Sales</em>) depend on your clicks. What matters is the order: <strong>filter files → combine → type → split datetime → replace blanks</strong>.</p>
+</details>
+<h2 id="stretch-goals">Stretch goals</h2>
+<ol>
+<li><strong>Bulletproof the file filter.</strong> Replace the two filters with one rule that keeps only names that look like <code>sales_####_##.csv</code>. <em>Hint:</em> <code>Text.StartsWith</code>, <code>Text.Length</code> and <code>Text.EndsWith</code> combined with <code>and</code>.</li>
+<li><strong>Make the sample file robust.</strong> Open <em>Transform Sample File</em>. Its <em>Promoted Headers</em> and <em>Changed Type</em> steps came from the first month only. What happens if a future export adds a column? (Combine Files expands only the columns listed in <em>Expanded Table Column1</em>.)</li>
+<li><strong>Hour of day.</strong> Add a column <code>OrderHour = Time.Hour([OrderTime])</code>. Which hour has the most orders? You'll chart it on Day 4.</li>
+</ol>
+<h2 id="what-just-happened">What just happened</h2>
+<ul>
+<li>A <strong>parameter</strong> decoupled <em>where</em> the data lives from <em>how</em> it's shaped. That's the single most useful Power Query habit.</li>
+<li><strong>Combine Files</strong> turned 30 files into one table by applying one function to each file. The helper queries <em>are</em> that function.</li>
+<li>The data had <strong>silent traps</strong>: nothing errored, but a copy file inflated sales by $84,822. Checkpoints with known totals are how professionals catch this. They reconcile the load against a trusted number before anyone builds a chart.</li>
+<li>You reduced a high-cardinality datetime to two low-cardinality columns. That pays off on Day 2.</li>
+</ul>
+      <nav class="pager" aria-label="Previous and next">
+        <a class="prev" href="day1.html"><div class="dir">← Previous</div><div class="ttl">Day 1 · Green Beans</div></a>
+        <a class="next" href="lab-1-2.html"><div class="dir">Next →</div><div class="ttl">Lab 1.2 · Sorting the beans</div></a>
+      </nav>
+    </div>
+  </main>
+  <aside class="toc" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <a href="#what-youll-build" class="lvl2">What you&#39;ll build</a><a href="#part-a-a-parameter-for-the-folder-5-min" class="lvl2">Part A · A parameter for the folder (5 min)</a><a href="#part-b-connect-to-the-folder-10-min" class="lvl2">Part B · Connect to the folder (10 min)</a><a href="#part-c-combine-10-min" class="lvl2">Part C · Combine (10 min)</a><a href="#part-d-one-datetime-becomes-two-columns-10-min" class="lvl2">Part D · One datetime becomes two columns (10 min)</a><a href="#part-e-guests-get-a-name-10-min" class="lvl2">Part E · Guests get a name (10 min)</a><a href="#part-f-load-and-verify-10-min" class="lvl2">Part F · Load and verify (10 min)</a><a href="#stretch-goals" class="lvl2">Stretch goals</a><a href="#what-just-happened" class="lvl2">What just happened</a>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

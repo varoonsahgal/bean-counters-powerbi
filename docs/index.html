@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean Counters · A five-day, hands-on Power BI bootcamp</title>
+<meta name="description" content="Bean Counters: A five-day, hands-on Power BI bootcamp. Connect, shape, model, DAX, visualize, publish. Hands-on labs with a fictional coffee company.">
+<meta name="theme-color" content="#2a1a12">
+<meta property="og:title" content="Bean Counters · A five-day, hands-on Power BI bootcamp">
+<meta property="og:description" content="A five-day, hands-on Power BI bootcamp - hands-on labs with a fictional coffee company.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..800,0..100,0..1;1,9..144,400..800,0..100,0..1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8da9f49b">
+<script>
+  (function(){try{var t=localStorage.getItem("bc:theme");try{t=JSON.parse(t)}catch(e){}if(t!=="dark"&&t!=="light"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){}})();
+</script>
+</head>
+<body class="home" data-slug="" data-base="">
+<a href="#main" style="position:absolute;left:-999px" onfocus="this.style.left='8px'">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Bean Counters home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M14 26h30v14a14 14 0 0 1-14 14h-2a14 14 0 0 1-14-14V26z" fill="var(--ink)"/>
+        <path d="M44 30h4a7 7 0 0 1 0 14h-4.6" fill="none" stroke="var(--ink)" stroke-width="4"/>
+        <rect x="20" y="36" width="4.5" height="10" rx="1.5" fill="var(--caramel)"/>
+        <rect x="26.8" y="32" width="4.5" height="14" rx="1.5" fill="var(--copper-2)"/>
+        <rect x="33.6" y="29" width="4.5" height="17" rx="1.5" fill="var(--caramel)"/>
+        <path d="M21 20c-3-4 3-6 0-11M30 20c-3-4 3-6 0-11M39 20c-3-4 3-6 0-11" fill="none" stroke="var(--copper)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Bean Counters</span><span class="brand-sub">Power BI bootcamp</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Days">
+      <a href="day1.html" class=""><span class="dot" style="background:var(--roast-1)"></span>Day 1</a><a href="day2.html" class=""><span class="dot" style="background:var(--roast-2)"></span>Day 2</a><a href="day3.html" class=""><span class="dot" style="background:var(--roast-3)"></span>Day 3</a><a href="day4.html" class=""><span class="dot" style="background:var(--roast-4)"></span>Day 4</a><a href="day5.html" class=""><span class="dot" style="background:var(--roast-5)"></span>Day 5</a>
+      <a href="ref-dax.html" class="">Reference</a>
+    </nav>
+    <div class="header-tools">
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search the course  ( / )" autocomplete="off" aria-label="Search the course">
+        <div class="search-results" id="search-results"></div>
+      </div>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Crema / espresso mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">☕ 5 days · 19 labs · 1 capstone</span>
+      <h1>Bean <em>Counters</em></h1>
+      <p class="lede">A five-day, hands-on Power BI bootcamp. You'll take a coffee company's messy point-of-sale exports and finish with a secured, published, fast report that leadership actually uses.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="day1.html">Start Day 1 <span aria-hidden="true">→</span></a>
+        <a class="btn" href="start.html">Setup &amp; downloads</a>
+        <a class="btn" href="mac.html">On a Mac?</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 470">
+        <defs>
+          <linearGradient id="cupg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a2416"/><stop offset="1" stop-color="#22140c"/></linearGradient>
+          <linearGradient id="crema" x1="0" x2="1"><stop offset="0" stop-color="#e9b46c"/><stop offset="1" stop-color="#c9823f"/></linearGradient>
+          <clipPath id="cupclip"><path d="M110 200h250v120a95 95 0 0 1-95 95h-60a95 95 0 0 1-95-95V200z"/></clipPath>
+        </defs>
+        <ellipse cx="240" cy="440" rx="200" ry="22" fill="#000" opacity=".08"/>
+        <ellipse cx="240" cy="420" rx="185" ry="30" fill="#efe2cf" stroke="#d9c4a6" stroke-width="2"/>
+        <ellipse cx="240" cy="414" rx="130" ry="16" fill="#e5d3ba"/>
+        <path d="M360 230h22a48 48 0 0 1 0 96h-30" fill="none" stroke="#2a1a12" stroke-width="20" stroke-linecap="round"/>
+        <path d="M110 200h250v120a95 95 0 0 1-95 95h-60a95 95 0 0 1-95-95V200z" fill="url(#cupg)"/>
+        <g clip-path="url(#cupclip)">
+          <rect x="140" y="300" width="32" height="140" rx="6" fill="#d29a5c"/>
+          <rect x="184" y="270" width="32" height="170" rx="6" fill="#e8b468"/>
+          <rect x="228" y="250" width="32" height="190" rx="6" fill="#d48a48"/>
+          <rect x="272" y="228" width="32" height="212" rx="6" fill="#f0c27f"/>
+          <rect x="316" y="212" width="32" height="228" rx="6" fill="#b0602a"/>
+        </g>
+        <ellipse cx="235" cy="200" rx="125" ry="18" fill="url(#crema)"/>
+        <ellipse cx="235" cy="200" rx="125" ry="18" fill="none" stroke="#2a1a12" stroke-width="3"/>
+        <g class="steam" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M150 170 C 165 150, 175 160, 190 140 S 215 120, 232 128 S 262 96, 280 100 S 310 60, 336 52" stroke="#b0602a" stroke-width="5"/>
+          <path d="M175 178c-10-16 10-22 0-38M240 176c-10-16 10-22 0-38M305 176c-10-16 10-22 0-38" stroke="#c9a77f" stroke-width="4" opacity=".55"/>
+        </g>
+        <g fill="#fffdf9" stroke="#b0602a" stroke-width="4">
+          <circle cx="190" cy="140" r="7"/><circle cx="232" cy="128" r="7"/><circle cx="280" cy="100" r="7"/><circle cx="336" cy="52" r="9" fill="#b0602a"/>
+        </g>
+        <g transform="translate(372 52)">
+          <rect x="0" y="-22" width="118" height="44" rx="12" fill="#fffdf9" stroke="#e8dbc8"/>
+          <text x="14" y="-2" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a7461">NET SALES YoY</text>
+          <text x="14" y="15" font-family="Fraunces, Georgia, serif" font-size="17" font-weight="700" fill="#47704f">+18.3%</text>
+        </g>
+        <g transform="translate(26 300) rotate(-18)"><ellipse rx="18" ry="26" fill="#6a3a1c"/><path d="M-6 20c8-10 10-28 4-40" stroke="#efe2cf" stroke-width="3" fill="none"/></g>
+        <g transform="translate(470 380) rotate(24)"><ellipse rx="15" ry="22" fill="#8c5226"/><path d="M-5 17c7-9 8-24 3-34" stroke="#efe2cf" stroke-width="3" fill="none"/></g>
+        <g transform="translate(70 400) rotate(40)"><ellipse rx="12" ry="17" fill="#3d2112"/><path d="M-4 13c6-7 6-18 2-26" stroke="#efe2cf" stroke-width="2.5" fill="none"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="eyebrow-s">The menu</div><h2>Five days, from green bean to espresso</h2></div>
+    <p>Each day is a roast level. You start with raw, unroasted data. By Friday it's a production-strength report that's secured, refreshed on schedule, and delivered to the people who need it.</p>
+  </div>
+  <div class="days">
+    
+    <a class="day-card" href="day1.html" style="--roast: var(--roast-1)" data-labs="lab-1-1,lab-1-2,lab-1-3,lab-1-4">
+      <div class="dnum"><span>Day 1</span>
+        <svg class="bean-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="currentColor"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--surface)" stroke-width="1.6" fill="none"/></svg></div>
+      <h3>Green Beans</h3>
+      <div class="roast">Connect &amp; shape · Unroasted</div>
+      <ul><li>Power BI landscape &amp; licensing</li><li>Get Data &amp; storage modes</li><li>Power Query cleaning</li><li>Reshape: unpivot, append, merge</li><li>Upstream thinking &amp; query folding</li></ul>
+      <div class="go"><span>Open Day 1 →</span><span class="prog"></span></div>
+    </a>
+    
+    <a class="day-card" href="day2.html" style="--roast: var(--roast-2)" data-labs="lab-2-1,lab-2-2,lab-2-3,lab-2-4">
+      <div class="dnum"><span>Day 2</span>
+        <svg class="bean-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="currentColor"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--surface)" stroke-width="1.6" fill="none"/></svg></div>
+      <h3>The Roast</h3>
+      <div class="roast">Model · Light roast</div>
+      <ul><li>Star schema &amp; grain</li><li>Relationships &amp; filter flow</li><li>Date tables</li><li>Multiple facts</li><li>VertiPaq &amp; model hygiene</li></ul>
+      <div class="go"><span>Open Day 2 →</span><span class="prog"></span></div>
+    </a>
+    
+    <a class="day-card" href="day3.html" style="--roast: var(--roast-3)" data-labs="lab-3-1,lab-3-2,lab-3-3,lab-3-4">
+      <div class="dnum"><span>Day 3</span>
+        <svg class="bean-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="currentColor"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--surface)" stroke-width="1.6" fill="none"/></svg></div>
+      <h3>The Grind</h3>
+      <div class="roast">DAX · Medium roast</div>
+      <ul><li>Measures vs columns</li><li>Row context &amp; iterators</li><li>CALCULATE &amp; filter context</li><li>Time intelligence</li><li>Ranking, UDFs &amp; DAX query view</li></ul>
+      <div class="go"><span>Open Day 3 →</span><span class="prog"></span></div>
+    </a>
+    
+    <a class="day-card" href="day4.html" style="--roast: var(--roast-4)" data-labs="lab-4-1,lab-4-2,lab-4-3,lab-4-4">
+      <div class="dnum"><span>Day 4</span>
+        <svg class="bean-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="currentColor"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--surface)" stroke-width="1.6" fill="none"/></svg></div>
+      <h3>The Pour</h3>
+      <div class="roast">Visualize · Dark roast</div>
+      <ul><li>Dashboard design &amp; themes</li><li>Choosing visuals</li><li>Drill-through &amp; tooltips</li><li>Bookmarks &amp; field parameters</li><li>Performance &amp; accessibility</li></ul>
+      <div class="go"><span>Open Day 4 →</span><span class="prog"></span></div>
+    </a>
+    
+    <a class="day-card" href="day5.html" style="--roast: var(--roast-5)" data-labs="lab-5-1,lab-5-2,lab-5-3,capstone">
+      <div class="dnum"><span>Day 5</span>
+        <svg class="bean-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(35 12 12)" fill="currentColor"/><path d="M8 18c3-3 5-9 8-12" stroke="var(--surface)" stroke-width="1.6" fill="none"/></svg></div>
+      <h3>The Café</h3>
+      <div class="roast">Publish, secure &amp; scale · Espresso</div>
+      <ul><li>Workspaces, apps &amp; sharing</li><li>Row-level security</li><li>Refresh, gateways &amp; incremental refresh</li><li>Dataflows &amp; layered architecture</li><li>Capstone: FY26 review</li></ul>
+      <div class="go"><span>Open Day 5 →</span><span class="prog"></span></div>
+    </a>
+    
+  </div>
+</section>
+
+<section class="strip">
+  <div class="section split">
+    <div>
+      <div class="eyebrow-s">The scenario</div>
+      <h2 style="margin-top:0">Meet Bean Counter Coffee Co.</h2>
+      <p class="lead">A fictional specialty coffee chain with 13 cafés across four regions, plus an online "Bean Club" that ships whole beans and gear.</p>
+      <p>The fiscal year runs July–June. <strong>FY26 closed on 30 June 2026</strong>, and leadership wants a year-in-review they can trust: sales, margin, budget, loyalty, and that hunch that hot days sell iced lattes. The data arrives the way real data does. There are monthly POS exports with a stray duplicate file, a CRM dump full of inconsistent casing and duplicate members, a finance budget laid out sideways, and a weather feed with gaps.</p>
+      <p>You're the new BI developer. All week you build one model, one set of measures and one report, so every lab builds on the one before. If you fall behind, catch-up files get you back in the game.</p>
+      <p><a href="data.html">Read the data dictionary →</a></p>
+    </div>
+    <div class="menu-board">
+      <h3>Today's data menu</h3>
+      <div class="sub">BeanCounter.zip · 8.4 MB · synthetic</div>
+      <div class="row"><span>Order lines (Jan 2024 – Jun 2026)</span><span class="dots"></span><b>383,088</b></div>
+      <div class="row"><span>Distinct orders</span><span class="dots"></span><b>247,744</b></div>
+      <div class="row"><span>Loyalty members</span><span class="dots"></span><b>5,000</b></div>
+      <div class="row"><span>Cafés + online store</span><span class="dots"></span><b>13 + 1</b></div>
+      <div class="row"><span>Menu items</span><span class="dots"></span><b>42</b></div>
+      <div class="row"><span>Monthly budget lines</span><span class="dots"></span><b>1,865</b></div>
+      <div class="row"><span>Daily weather readings</span><span class="dots"></span><b>7,270</b></div>
+      <div class="row"><span>Data-quality traps</span><span class="dots"></span><b>9</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div><div class="eyebrow-s">How the labs work</div><h2>Built to be followed, and checked</h2></div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg></div>
+      <h3>Order-ticket checkpoints</h3><p>Every lab ends with numbers you should see. Each one was computed independently from the data, so if yours differ, it's your model, not a typo.</p></div>
+    <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div>
+      <h3>Catch-up files</h3><p>Fell behind? Every day starts from known-good files. Paste-in DAX query scripts rebuild a day's measures in about a minute.</p></div>
+    <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg></div>
+      <h3>Break-fix built in</h3><p>Deliberate traps, a sabotage-and-swap model clinic, and a folding detective lab. You learn to diagnose problems, not just follow clicks.</p></div>
+    <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10M18 20V4M6 20v-4"/></svg></div>
+      <h3>Enterprise habits</h3><p>Upstream-first data prep, star schemas, explicit measures, row-level security, incremental refresh, PBIP and Git. The way production teams work.</p></div>
+    <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+      <h3>Mac-friendly</h3><p>Power BI Desktop is Windows-only, so there's a tested guide to the free options: a Windows VM, the browser-only path, and tools that check your work on macOS.</p></div>
+    <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div>
+      <h3>Progress that sticks</h3><p>Tick off steps as you go. Your progress is saved in this browser, and each day card shows how far you've brewed.</p></div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="section split">
+    <div class="panel">
+      <div class="eyebrow-s">Test kitchen report</div>
+      <h3 style="font-size:1.5rem">Every number on this site was checked</h3>
+      <div class="kpis" style="margin-bottom:8px">
+        <div class="kpi"><div class="v">572</div><div class="l">lab numbers recomputed by a DuckDB "DAX twin"</div></div>
+        <div class="kpi"><div class="v">172/172</div><div class="l">data &amp; Power Query replay tests passed</div></div>
+        <div class="kpi"><div class="v">87/87</div><div class="l">DAX snippets linted against the model</div></div>
+        <div class="kpi"><div class="v">57/57</div><div class="l">M snippets parsed by Microsoft's parser</div></div>
+      </div>
+      <p style="font-size:.9rem;color:var(--muted);margin:0">Last run 2026-12-13 21:11 on macOS, with no Power BI install required. <a href="mac.html">How it works →</a></p>
+    </div>
+    <div>
+      <div class="eyebrow-s">Who it's for</div>
+      <h2 style="margin-top:0">Analysts who want to build it properly</h2>
+      <p>The course suits analysts, finance and operations people, and SQL developers who've opened Power BI and want to go from "I made a chart" to "I built the company's model". Day 1 moves quickly over the basics. Days 3–5 go deep: filter context, time intelligence, security, refresh at scale.</p>
+      <p><strong>You'll need</strong> Windows with Power BI Desktop (free), or a Mac with one of the options in the <a href="mac.html">test kitchen</a>. You'll also need 8.4 MB of course data and, for Day 5, a Power BI Pro or Fabric trial license.</p>
+      <div class="btn-row"><a class="btn primary" href="start.html">Get set up</a><a class="btn" href="instructor.html">Instructor guide</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong style="color:var(--ink)">Bean Counters</strong> · A five-day, hands-on Power BI bootcamp.<br>
+      Bean Counter Coffee Co. and every person, store and transaction in the data are fictional.</div>
+    <div><a href="start.html">Setup</a> · <a href="mac.html">Mac test kitchen</a> · <a href="data.html">Data dictionary</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="instructor.html">Instructor guide</a></div>
+  </div>
+</footer>
+<script src="assets/js/site.js?v=8da9f49b" defer></script>
+</body>
+</html>

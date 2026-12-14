@@ -1,0 +1,9 @@
+duckdb>=1.1
+pandas>=2.2
+numpy>=1.26
+markdown>=3.6
+pymdown-extensions>=10.8
+pygments>=2.18
+jinja2>=3.1
+sqlglot>=25
+pbixray>=0.3
